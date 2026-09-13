@@ -215,15 +215,29 @@ export const snapshotStatusServer = (): boolean => false;
 // UUID layanan yang lazim dipakai printer termal pasaran. Wajib didaftarkan:
 // dengan acceptAllDevices, layanan yang tidak disebut di optionalServices tetap
 // tidak bisa diakses meski perangkatnya sudah terpilih.
-const LAYANAN_PRINTER = [
-  "000018f0-0000-1000-8000-00805f9b34fb", // paling umum (Goojprt, Zjiang, dll)
-  "0000ff00-0000-1000-8000-00805f9b34fb",
-  "0000ffe0-0000-1000-8000-00805f9b34fb", // modul HM-10
-  "0000ff80-0000-1000-8000-00805f9b34fb",
-  "0000fee7-0000-1000-8000-00805f9b34fb",
-  "49535343-fe7d-4ae5-8fa9-9fafd205e455", // Microchip/ISSC
-  "6e400001-b5a3-f393-e0a9-e50e24dcca9e", // Nordic UART
+// Pasangan layanan → karakteristik DATA yang dikenal, berurutan menurut
+// keandalan. Urutan ini penting: printer termal lazim mengekspos beberapa
+// layanan sekaligus, dan sebagian di antaranya saluran perintah/konfigurasi,
+// bukan saluran cetak. Mengambil begitu saja karakteristik pertama yang bisa
+// ditulisi berbahaya, karena urutan penelusuran GATT BERBEDA antar platform —
+// Chrome di Windows dan di Android tidak menjamin urutan yang sama. Data struk
+// yang nyasar ke saluran perintah membuat printer masuk mode diagnostik
+// (hex dump) dan memuntahkan byte mentah sepanjang gulungan kertas.
+const SALURAN_PRINTER: { layanan: string; tulis: string[] }[] = [
+  // Paling umum: Goojprt, Zjiang, Rongta, dan sebagian besar printer saku.
+  { layanan: "000018f0-0000-1000-8000-00805f9b34fb", tulis: ["00002af1-0000-1000-8000-00805f9b34fb"] },
+  { layanan: "0000ff00-0000-1000-8000-00805f9b34fb", tulis: ["0000ff02-0000-1000-8000-00805f9b34fb"] },
+  {
+    layanan: "49535343-fe7d-4ae5-8fa9-9fafd205e455", // Microchip/ISSC
+    tulis: ["49535343-8841-43f4-a8d4-ecbe34729bb3", "49535343-aca3-481c-91ec-d85e28a60318"],
+  },
+  { layanan: "0000ffe0-0000-1000-8000-00805f9b34fb", tulis: ["0000ffe1-0000-1000-8000-00805f9b34fb"] }, // HM-10
+  { layanan: "0000ff80-0000-1000-8000-00805f9b34fb", tulis: ["0000ff82-0000-1000-8000-00805f9b34fb"] },
+  { layanan: "0000fee7-0000-1000-8000-00805f9b34fb", tulis: ["0000fec7-0000-1000-8000-00805f9b34fb"] },
+  { layanan: "6e400001-b5a3-f393-e0a9-e50e24dcca9e", tulis: ["6e400002-b5a3-f393-e0a9-e50e24dcca9e"] }, // Nordic UART
 ];
+
+const LAYANAN_PRINTER = SALURAN_PRINTER.map((x) => x.layanan);
 
 let perangkatAktif: PerangkatBT | null = null;
 let tulisAktif: KarakteristikBT | null = null;
@@ -246,7 +260,20 @@ export const putuskan = () => {
 
 export const sedangTersambung = (): boolean => Boolean(perangkatAktif?.gatt?.connected && tulisAktif);
 
-/** Telusuri seluruh layanan, ambil karakteristik pertama yang bisa ditulisi. */
+const bisaDitulis = (k: KarakteristikBT) => Boolean(k.properties?.write || k.properties?.writeWithoutResponse);
+
+/**
+ * Pilih karakteristik DATA printer.
+ *
+ * Dua lintasan, sengaja tidak asal ambil yang pertama ketemu:
+ *   1. Cari pasangan layanan+karakteristik yang memang dikenal sebagai saluran
+ *      cetak, mengikuti urutan SALURAN_PRINTER.
+ *   2. Baru sesudah itu, karakteristik apa pun yang bisa ditulisi di dalam
+ *      layanan yang dikenal.
+ *
+ * Lintasan pertama membuat hasilnya sama di Windows maupun Android, terlepas
+ * dari urutan penelusuran GATT masing-masing platform.
+ */
 const cariKarakteristikTulis = async (server: ServerGATT): Promise<KarakteristikBT> => {
   let layanan: LayananBT[] = [];
   try {
@@ -255,16 +282,30 @@ const cariKarakteristikTulis = async (server: ServerGATT): Promise<Karakteristik
     throw new GalatPrinter("tidak-dikenali", "Layanan printer tidak bisa dibaca.");
   }
 
+  const perLayanan = new Map<string, KarakteristikBT[]>();
   for (const l of layanan) {
-    let daftar: KarakteristikBT[] = [];
     try {
-      daftar = await l.getCharacteristics();
+      perLayanan.set(l.uuid.toLowerCase(), await l.getCharacteristics());
     } catch {
-      continue;
+      /* layanan ini dilewati */
     }
-    for (const k of daftar) {
-      if (k.properties?.write || k.properties?.writeWithoutResponse) return k;
+  }
+
+  // Lintasan 1 — pasangan yang dikenal.
+  for (const saluran of SALURAN_PRINTER) {
+    const daftar = perLayanan.get(saluran.layanan);
+    if (!daftar) continue;
+    for (const uuidTulis of saluran.tulis) {
+      const cocok = daftar.find((k) => k.uuid.toLowerCase() === uuidTulis && bisaDitulis(k));
+      if (cocok) return cocok;
     }
+  }
+
+  // Lintasan 2 — apa pun yang bisa ditulisi, tetap di dalam layanan yang dikenal.
+  for (const saluran of SALURAN_PRINTER) {
+    const daftar = perLayanan.get(saluran.layanan);
+    const cocok = daftar?.find(bisaDitulis);
+    if (cocok) return cocok;
   }
 
   throw new GalatPrinter(
@@ -379,16 +420,36 @@ export const siapkanSambungan = async (opsi?: { bolehMintaIzin?: boolean }): Pro
 
 const jeda = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+/** Apakah karakteristik ini mendukung tulis BERBALASAN (ada tanda terima). */
+const punyaBalasan = (k: KarakteristikBT) =>
+  Boolean(k.properties?.write) &&
+  (typeof k.writeValueWithResponse === "function" || typeof k.writeValue === "function");
+
+/**
+ * Kirim satu potong.
+ *
+ * Tulis BERBALASAN diutamakan, meski lebih lambat. Tulis tanpa-balasan tidak
+ * punya kendali aliran maupun tanda terima: bila penyangga printer penuh atau
+ * potongannya melebihi MTU, paketnya HILANG DIAM-DIAM — tidak ada galat yang
+ * bisa ditangkap. Satu potong yang hilang menggeser seluruh aliran byte,
+ * sehingga sisa data gambar dibaca printer sebagai perintah dan bisa
+ * menjerumuskannya ke mode diagnostik. Untuk struk, benar jauh lebih penting
+ * daripada cepat.
+ */
 const tulisSatuPotong = async (k: KarakteristikBT, potong: Uint8Array): Promise<void> => {
   // Salin ke buffer sendiri: sebagian implementasi menahan referensi ke memori
   // yang dikirim, dan subarray() berbagi buffer dengan seluruh cetakan.
   const data = new Uint8Array(potong);
-  if (k.properties?.writeWithoutResponse && typeof k.writeValueWithoutResponse === "function") {
-    await k.writeValueWithoutResponse(data);
+  if (punyaBalasan(k)) {
+    if (typeof k.writeValueWithResponse === "function") {
+      await k.writeValueWithResponse(data);
+      return;
+    }
+    await k.writeValue!(data);
     return;
   }
-  if (typeof k.writeValueWithResponse === "function") {
-    await k.writeValueWithResponse(data);
+  if (typeof k.writeValueWithoutResponse === "function") {
+    await k.writeValueWithoutResponse(data);
     return;
   }
   if (typeof k.writeValue === "function") {
@@ -408,7 +469,12 @@ const tulisSatuPotong = async (k: KarakteristikBT, potong: Uint8Array): Promise<
 export const kirimBytes = async (bytes: Uint8Array): Promise<void> => {
   if (!tulisAktif) throw new GalatPrinter("putus", "Sambungan printer tidak siap.");
 
-  const ukuranDicoba = [512, 256, 128, 64, 20];
+  // Tanpa balasan, kegagalan tidak terlihat — jadi mulai dari potongan yang
+  // aman untuk MTU kecil dan beri jeda lebih panjang. Dengan balasan, potongan
+  // besar aman karena penulisan yang gagal melempar galat dan bisa diturunkan.
+  const berbalasan = punyaBalasan(tulisAktif);
+  const ukuranDicoba = berbalasan ? [512, 256, 128, 64, 20] : [182, 128, 64, 20];
+  const jedaPotong = berbalasan ? 0 : 14;
   let mulaiDari = 0;
 
   for (let i = 0; i < ukuranDicoba.length; i++) {
@@ -420,9 +486,9 @@ export const kirimBytes = async (bytes: Uint8Array): Promise<void> => {
         }
         await tulisSatuPotong(tulisAktif, bytes.subarray(posisi, Math.min(posisi + ukuran, bytes.length)));
         mulaiDari = posisi + ukuran;
-        // Jeda kecil supaya penyangga printer tidak kebanjiran pada tulis
-        // tanpa-balasan, yang tidak punya kendali aliran.
-        await jeda(6);
+        // Tulis berbalasan sudah menunggu tanda terima, jadi tidak perlu jeda
+        // tambahan. Tanpa balasan, jeda inilah satu-satunya rem yang ada.
+        if (jedaPotong > 0) await jeda(jedaPotong);
       }
       return;
     } catch (e) {

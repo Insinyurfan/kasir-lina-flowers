@@ -3,10 +3,12 @@
 import { Fragment, useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ReceiptText, Filter, X, Printer, Settings, Save, User, Trash2, Camera, Calendar, Search, Plus, Pencil, Download, Check, ArrowDown, ArrowUp, ArrowUpDown, FileText } from "lucide-react";
+import { ReceiptText, Filter, X, Printer, Settings, Save, User, Trash2, Camera, Calendar, Search, Plus, Pencil, Download, Check, ArrowDown, ArrowUp, ArrowUpDown, FileText, Bluetooth } from "lucide-react";
 import ManualTransactionModal, { type ManualTransaction } from "@/components/ManualTransactionModal";
 import { getSavedUserSession } from "@/lib/userSession";
 import { toast } from "@/lib/toast";
+import { cetakGambar, periksaDukungan, pesanGalat } from "@/lib/printerTermal";
+import { renderStrukKeImageData, siapkanKanvasLogo } from "@/lib/strukTermalCanvas";
 import { formatQtySatuan, formatUnitPriceSatuan } from "@/lib/satuan";
 import { JEDA_POLLING, useIntervalSaatTerlihat } from "@/lib/pollingHemat";
 import { compressProductImage } from "@/lib/compressProductImage";
@@ -51,7 +53,6 @@ const pengirimanLevels: Record<string, number> = {
 
 type RiwayatSortKey = "tanggal" | "pelanggan" | "kasir";
 type SortDirection = "asc" | "desc";
-type PrinterProfile = "bluetooth" | "usb";
 type StoreInfo = {
   brand: string;
   address: string;
@@ -190,7 +191,9 @@ export default function RiwayatPenjualanPage() {
   const [groupAneka, setGroupAneka] = useState(false);
   // Nomor awal penomoran nota (untuk nota lanjutan pelanggan yang sama, mis. mulai dari 5).
   const [notaStartNo, setNotaStartNo] = useState(1);
-  const [printerProfile, setPrinterProfile] = useState<PrinterProfile>("bluetooth");
+  // Cetak langsung ke printer termal Bluetooth (Web Bluetooth).
+  const [btDidukung, setBtDidukung] = useState<boolean | null>(null);
+  const [sedangCetakBt, setSedangCetakBt] = useState(false);
   const [manualModalOpen, setManualModalOpen] = useState(false);
   const [editingTransaction, setEditingTransaction] = useState<any>(null);
   const [highlightedId, setHighlightedId] = useState<number | null>(null);
@@ -214,16 +217,6 @@ export default function RiwayatPenjualanPage() {
     actorId: user?.id,
     actorName: user?.fullName || user?.username,
     actorRole: user?.role,
-  };
-
-  useEffect(() => {
-    const savedProfile = localStorage.getItem("lina_printer_profile");
-    if (savedProfile === "usb" || savedProfile === "bluetooth") setPrinterProfile(savedProfile);
-  }, []);
-
-  const updatePrinterProfile = (profile: PrinterProfile) => {
-    setPrinterProfile(profile);
-    localStorage.setItem("lina_printer_profile", profile);
   };
 
   useEffect(() => {
@@ -535,7 +528,10 @@ export default function RiwayatPenjualanPage() {
   const getPrintFileName = (extension = "jpg") =>
     `${printType === "struk" ? "struk" : printType === "nota" ? "nota" : "surat-jalan"}-TRX-${(selectedTrx?.trxNumber ?? selectedTrx?.id)?.toString().padStart(4, "0") || "0000"}.${extension}`;
 
-  const createReceiptImageBlob = async (mode: "digital" | "thermal" = "digital", mimeType?: "image/jpeg" | "image/png") => {
+  // Dipisah dari createReceiptImageBlob: kanvas yang sama dipakai dua arah —
+  // diunduh sebagai PDF/JPG, atau dikirim ke printer termal Bluetooth. Tata
+  // letak struk harga cukup ada di SATU tempat.
+  const createReceiptCanvas = async (mode: "digital" | "thermal" = "digital") => {
     if (!selectedTrx) return null;
 
     const isThermal = mode === "thermal";
@@ -570,8 +566,25 @@ export default function RiwayatPenjualanPage() {
     if (storeInfo.receiptLogo) {
       try {
         const logo = await loadImage(storeInfo.receiptLogo);
-        ctx.drawImage(logo, width / 2 - logoSize / 2, y, logoSize, logoSize);
-        y += logoSize + (isThermal ? 10 : 14);
+        // Rasio asli dipertahankan. Sebelumnya logo dipaksa ke kotak
+        // logoSize x logoSize, sehingga logo yang tidak persegi tercetak
+        // gepeng — terlihat jelas di kertas termal. Lebarnya tetap seperti
+        // semula; yang berubah hanya tingginya agar mengikuti gambar.
+        const rasioLogo = logo.width > 0 ? logo.height / logo.width : 1;
+        let lebarLogo = logoSize;
+        let tinggiLogo = Math.round(lebarLogo * rasioLogo);
+        if (tinggiLogo > logoSize) {
+          tinggiLogo = logoSize;
+          lebarLogo = Math.round(tinggiLogo / rasioLogo);
+        }
+        // Khusus termal: logo di-halftone dulu. Logo toko ini sangat terang
+        // (luminansi rata-rata 235), jadi kalau dibiarkan bernada abu ia akan
+        // lenyap saat diambang jadi hitam-putih untuk printer.
+        const sumberLogo = isThermal
+          ? siapkanKanvasLogo(logo, { lebar: lebarLogo, tinggi: tinggiLogo }) || logo
+          : logo;
+        ctx.drawImage(sumberLogo, width / 2 - lebarLogo / 2, y, lebarLogo, tinggiLogo);
+        y += tinggiLogo + (isThermal ? 10 : 14);
       } catch {
         y += 4;
       }
@@ -668,9 +681,72 @@ export default function RiwayatPenjualanPage() {
     finalCtx.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
     finalCtx.drawImage(draftCanvas, 0, 0);
 
+    return finalCanvas;
+  };
+
+  const createReceiptImageBlob = async (mode: "digital" | "thermal" = "digital", mimeType?: "image/jpeg" | "image/png") => {
+    const finalCanvas = await createReceiptCanvas(mode);
+    if (!finalCanvas) return null;
     return new Promise<Blob | null>((resolve) => {
-      finalCanvas.toBlob((blob) => resolve(blob), mimeType || (isThermal ? "image/png" : "image/jpeg"), 0.95);
+      finalCanvas.toBlob((blob) => resolve(blob), mimeType || (mode === "thermal" ? "image/png" : "image/jpeg"), 0.95);
     });
+  };
+
+  useEffect(() => {
+    let batal = false;
+    periksaDukungan().then((d) => {
+      if (!batal) setBtDidukung(d.didukung);
+    });
+    return () => {
+      batal = true;
+    };
+  }, []);
+
+  const handleCetakBluetooth = async () => {
+    if (!selectedTrx || sedangCetakBt) return;
+    setSedangCetakBt(true);
+    try {
+      // Memakai perender yang SAMA dengan halaman struk dan test print, bukan
+      // perender termal lama di berkas ini. Perender lama memuat logo ke dalam
+      // kotak 48 titik sehingga tercetak sangat kecil; yang ini memberi logo
+      // selebar kertas. Satu template untuk semua cetakan termal berarti hasil
+      // cetak dari mana pun terlihat sama.
+      const trx = selectedTrx as PrintTransaction;
+      const gambar = await renderStrukKeImageData({
+        mode: "struk",
+        toko: storeInfo,
+        transaksi: {
+          id: trx.id,
+          trxNumber: trx.trxNumber,
+          tanggal: trx.tanggal,
+          total_harga: trx.total_harga,
+          nama_kasir: trx.nama_kasir,
+          nama_pembeli: trx.nama_pembeli,
+          items: (trx.items || []).map((it) => ({
+            id: it.id,
+            jumlah: it.jumlah,
+            subtotal: it.subtotal,
+            satuanHarga: it.satuanHarga,
+            variantName: it.variantName,
+            label: it.label,
+            product: { nama_produk: it.product?.nama_produk || "-" },
+          })),
+        },
+      });
+      await cetakGambar(gambar);
+      toast.success("Struk dikirim ke printer.");
+    } catch (e) {
+      const kode = (e as { kode?: string })?.kode;
+      // Menutup pemilih perangkat bukan kegagalan.
+      if (kode === "dibatalkan") return;
+      if (kode === "belum-dikonfigurasi") {
+        toast.error("Belum ada printer di perangkat ini. Atur dulu di halaman Akun → Printer Termal.");
+        return;
+      }
+      toast.error(pesanGalat(e));
+    } finally {
+      setSedangCetakBt(false);
+    }
   };
 
   const handleDownloadJpg = async () => {
@@ -829,7 +905,13 @@ export default function RiwayatPenjualanPage() {
     const thermalPaperWidthMm = 58;
     const thermalContentWidthMm = 51.5;
     const thermalPrintPaddingMm = 0.8;
-    const thermalPrintOffsetMm = printerProfile === "usb" ? (thermalPaperWidthMm - thermalContentWidthMm) / 2 - 1 : -1.2;
+    // Pergeseran margin cetak untuk dialog cetak Windows. Dulu bisa dipilih
+    // lewat toggle "Bluetooth / USB Center", tapi toggle itu dihapus: satu-satunya
+    // efeknya cuma menggeser ~3,45mm, sementara namanya membuat orang mengira ia
+    // mengatur sambungan printer. Nilai di bawah adalah profil yang selama ini
+    // menjadi default. Kalau hasil cetak lewat dialog Windows tampak bergeser ke
+    // samping, angka inilah yang disetel.
+    const thermalPrintOffsetMm = -1.2;
     const paperHeightMm = Math.min(Math.max(Math.ceil(receiptArea.scrollHeight * 0.264583 * 1.55) + 28, 120), 760);
 
     const fullHtml = `<!DOCTYPE html>
@@ -1937,29 +2019,6 @@ export default function RiwayatPenjualanPage() {
               <div className="p-4 bg-white border-t mt-auto md:shrink-0 z-10 shadow-[0_-10px_20px_-10px_rgba(0,0,0,0.05)]">
                 {printType === "struk" && (
                   <>
-                    <div className="mb-3 hidden md:block">
-                      <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">Mode Printer Windows</p>
-                      <div className="grid grid-cols-2 gap-2 rounded-xl bg-pink-50 p-1">
-                        <button
-                          type="button"
-                          onClick={() => updatePrinterProfile("bluetooth")}
-                          className={`rounded-lg px-3 py-2 text-xs font-bold transition-all ${
-                            printerProfile === "bluetooth" ? "bg-white text-pink-600 shadow-sm" : "text-slate-500 hover:text-slate-700"
-                          }`}
-                        >
-                          Bluetooth
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => updatePrinterProfile("usb")}
-                          className={`rounded-lg px-3 py-2 text-xs font-bold transition-all ${
-                            printerProfile === "usb" ? "bg-white text-pink-600 shadow-sm" : "text-slate-500 hover:text-slate-700"
-                          }`}
-                        >
-                          USB Center
-                        </button>
-                      </div>
-                    </div>
                     <div className="grid grid-cols-2 gap-3 mb-3">
                       <button
                         type="button"
@@ -1976,6 +2035,16 @@ export default function RiwayatPenjualanPage() {
                         <Download size={18} /> JPG
                       </button>
                     </div>
+                    {btDidukung && (
+                      <button
+                        type="button"
+                        onClick={handleCetakBluetooth}
+                        disabled={sedangCetakBt}
+                        className="mb-3 w-full rounded-xl bg-sky-500 py-3 font-bold text-white flex items-center justify-center gap-2 transition-all hover:bg-sky-600 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+                      >
+                        <Bluetooth size={18} /> {sedangCetakBt ? "Mencetak..." : "Cetak Bluetooth"}
+                      </button>
+                    )}
                   </>
                 )}
                 {(printType === "nota" || printType === "surat-jalan") && (

@@ -2,8 +2,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
-import { ArrowLeft, Printer, Share2 } from "lucide-react";
+import { ArrowLeft, Bluetooth, Printer, Share2 } from "lucide-react";
 import { formatQtySatuan, formatUnitPriceSatuan } from "@/lib/satuan";
+import { cetakGambar, periksaDukungan, pesanGalat } from "@/lib/printerTermal";
+import { renderStrukKeImageData } from "@/lib/strukTermalCanvas";
 
 type ReceiptType = "struk" | "surat-jalan";
 
@@ -102,6 +104,49 @@ export default function ReceiptPage() {
     window.print();
   };
 
+  // Jalur Bluetooth BERDAMPINGAN dengan tombol Cetak di atas — bukan
+  // menggantikannya. Kasir memilih sendiri tiap kali, dan pengguna iOS (yang
+  // tidak punya Web Bluetooth sama sekali) tetap punya jalan cetak.
+  const [btDidukung, setBtDidukung] = useState<boolean | null>(null);
+  const [sedangCetakBt, setSedangCetakBt] = useState(false);
+  const [kabarBt, setKabarBt] = useState<{ tipe: "ok" | "galat"; teks: string; keAkun?: boolean } | null>(null);
+
+  useEffect(() => {
+    let batal = false;
+    periksaDukungan().then((d) => {
+      if (!batal) setBtDidukung(d.didukung);
+    });
+    return () => {
+      batal = true;
+    };
+  }, []);
+
+  const handleCetakBluetooth = async () => {
+    if (!transaction || sedangCetakBt) return;
+    setSedangCetakBt(true);
+    setKabarBt(null);
+    try {
+      const gambar = await renderStrukKeImageData({
+        transaksi: transaction,
+        toko: storeInfo,
+        mode: receiptType,
+      });
+      await cetakGambar(gambar);
+      setKabarBt({ tipe: "ok", teks: "Struk sudah dikirim ke printer." });
+    } catch (e) {
+      const kode = (e as { kode?: string })?.kode;
+      if (kode === "dibatalkan") return;
+      // Belum punya printer bukan galat teknis — arahkan ke tempat mengaturnya.
+      if (kode === "belum-dikonfigurasi") {
+        setKabarBt({ tipe: "galat", teks: "Belum ada printer di perangkat ini.", keAkun: true });
+        return;
+      }
+      setKabarBt({ tipe: "galat", teks: pesanGalat(e) });
+    } finally {
+      setSedangCetakBt(false);
+    }
+  };
+
   if (isLoading) {
     return <main className="receipt-shell screen-only">Memuat struk...</main>;
   }
@@ -183,6 +228,27 @@ export default function ReceiptPage() {
       </section>
 
       <nav className="receipt-actions screen-only">
+        {kabarBt && (
+          <p className={`receipt-note ${kabarBt.tipe === "galat" ? "bad" : "good"}`}>
+            {kabarBt.teks}
+            {kabarBt.keAkun && (
+              <a href="/akun" className="receipt-note-link">
+                Atur printer
+              </a>
+            )}
+          </p>
+        )}
+        {btDidukung && (
+          <button
+            type="button"
+            onClick={handleCetakBluetooth}
+            disabled={sedangCetakBt}
+            className="receipt-action bluetooth"
+          >
+            <Bluetooth size={19} />
+            {sedangCetakBt ? "Mencetak..." : "Cetak Bluetooth"}
+          </button>
+        )}
         <button type="button" onClick={() => history.back()} className="receipt-action secondary">
           <ArrowLeft size={18} /> Kembali
         </button>
@@ -334,6 +400,45 @@ export default function ReceiptPage() {
           border-top: 1px solid #e2e8f0;
           box-shadow: 0 -10px 24px rgba(15, 23, 42, 0.08);
           font-family: Arial, sans-serif;
+        }
+
+        .receipt-action.bluetooth {
+          grid-column: 1 / -1;
+          background: #0ea5e9;
+        }
+
+        .receipt-action.bluetooth:disabled {
+          opacity: 0.6;
+        }
+
+        .receipt-note {
+          grid-column: 1 / -1;
+          margin: 0 0 2px;
+          padding: 8px 10px;
+          border-radius: 10px;
+          font-size: 12.5px;
+          font-weight: 700;
+          line-height: 1.35;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+        }
+
+        .receipt-note.good {
+          background: #ecfdf5;
+          color: #047857;
+        }
+
+        .receipt-note.bad {
+          background: #fef2f2;
+          color: #b91c1c;
+        }
+
+        .receipt-note-link {
+          flex-shrink: 0;
+          text-decoration: underline;
+          color: inherit;
         }
 
         .receipt-action {

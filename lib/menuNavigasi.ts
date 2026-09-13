@@ -28,6 +28,7 @@ import {
   LineChart,
   Package,
   PackageCheck,
+  Printer,
   Scale,
   ShoppingCart,
   Store,
@@ -86,6 +87,9 @@ const LAPORAN: MenuNavigasi = { href: "/laporan", label: "Laporan", Ikon: LineCh
 
 const LOG_AKTIVITAS: MenuNavigasi = { href: "/log-aktivitas", label: "Log Aktivitas", Ikon: ClipboardList, syarat: "kecualiTamu" };
 const MANAJEMEN_AKUN: MenuNavigasi = { href: "/akun", label: "Manajemen Akun", Ikon: Users, syarat: "ownerSaja" };
+// Printer menempel pada PERANGKAT, bukan akun — jadi semua kasir perlu bisa
+// mengaturnya sendiri di HP/laptop masing-masing, bukan hanya Owner.
+const PRINTER: MenuNavigasi = { href: "/printer", label: "Printer Termal", Ikon: Printer, syarat: "kecualiTamu" };
 
 // Katalog publik — halaman yang dilihat pembeli. Selama ini satu-satunya cara
 // ke sana dari dalam aplikasi adalah menutup lalu membuka ulang webnya, dan di
@@ -131,7 +135,7 @@ export const KELOMPOK_MENU: KelompokMenu[] = [
   {
     id: "sistem",
     label: "Sistem",
-    menu: [LOG_AKTIVITAS, MANAJEMEN_AKUN],
+    menu: [LOG_AKTIVITAS, PRINTER, MANAJEMEN_AKUN],
   },
 ];
 
@@ -152,6 +156,7 @@ export const URUTAN_LACI_HP: MenuNavigasi[] = [
   UNDUH_NOTA,
   LAPORAN,
   LOG_AKTIVITAS,
+  PRINTER,
   PAPAN_TUGAS,
   PENGRAJIN,
   PIUTANG,

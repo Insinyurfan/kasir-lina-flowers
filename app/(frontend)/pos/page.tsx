@@ -4,11 +4,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useCartStore, SATUAN_LABELS, computeCartRowId, hitungHargaSatuan, formatQtySatuan, formatUnitPriceSatuan, type CartItem } from "@/lib/store";
 import { Search, Plus, Minus, Trash2, ShoppingCart, Flower2, Wallet, User, UserCheck, LogOut, Camera, X, Pencil, Check } from "lucide-react";
 import Image from "next/image";
+import { GaleriProduk } from "@/components/GaleriProduk";
+import { PenampilFoto } from "@/components/PenampilFoto";
+import { FormFotoVarian, unggahFoto, type FotoDraf } from "@/components/FotoProdukForm";
+import { fotoItem } from "@/lib/fotoProduk";
 import { getSavedUserSession } from "@/lib/userSession";
-import { urlGambar } from "@/lib/gambar";
 import { useTampilBertahap } from "@/lib/tampilBertahap";
 
 type Variant = {
+  gambar?: string | null;
   id: number;
   name: string;
   priceModifier: number | null;
@@ -22,6 +26,7 @@ type Product = {
   stok: number;
   barcode: string | null;
   gambar: string | null;
+  gambarTambahan?: string[];
   gambarPosX?: number;
   gambarPosY?: number;
   variants?: Variant[];
@@ -33,6 +38,12 @@ type UserSession = {
   fullName?: string | null;
   role: string;
 };
+
+// Hindari menyimpan seluruh galeri dan daftar varian di setiap baris keranjang.
+function produkKeranjang(p: Product) {
+  const { id, nama_produk, stok, harga, satuanHarga, gambar } = p;
+  return { id, nama_produk, stok, harga, satuanHarga, gambar };
+}
 
 // Bersihkan nama pelanggan: buang simbol khusus (@ ! _ dll) dan paksa HURUF KAPITAL.
 // Hanya izinkan huruf, angka, spasi, dan tanda nama umum (titik, koma, apostrof, tanda hubung, kurung).
@@ -76,7 +87,7 @@ const FlyingItem = ({ startX, startY, img }: { startX: number, startY: number, i
       style={style}
     >
       {img ? (
-        <img src={urlGambar(img)} alt="" className="w-full h-full object-cover" />
+        <Image src={img} alt="" fill sizes="80px" className="object-cover" />
       ) : (
         <Flower2 className="w-full h-full text-pink-300 p-4" />
       )}
@@ -193,6 +204,11 @@ export default function PosPage() {
   const [newVariantName, setNewVariantName] = useState("");
   const [newVariantPrice, setNewVariantPrice] = useState("");
   const [isAddingVariant, setIsAddingVariant] = useState(false);
+  const [fotoBaru, setFotoBaru] = useState<FotoDraf>();
+  const [memprosesFoto, setMemprosesFoto] = useState(false);
+  const [fotoAwal, setFotoAwal] = useState(0);
+  const [pratinjau, setPratinjau] = useState<{ src: string; judul: string }>();
+  const sibuk = isAddingVariant || memprosesFoto;
 
   const [isCartOpen, setIsCartOpen] = useState(false); // STATE BUKA/TUTUP KERANJANG
   // Daftar nama toko/pelanggan yang pernah ada (untuk autocomplete pilih nama → harga terhubung).
@@ -289,10 +305,14 @@ export default function PosPage() {
                  if (matchedProduct.variants && matchedProduct.variants.length > 0) {
                    setVariantCode("");
                    setCodeSuggestOpen(false);
+                   setFotoAwal(0);
+                   setFotoBaru(undefined);
+                   setNewVariantName("");
+                   setNewVariantPrice("");
                    setVariantModalProduct(matchedProduct);
                    alert(`✅ ${matchedProduct.nama_produk} — silakan pilih variasi.`);
                  } else {
-                   addToCart(matchedProduct);
+                   addToCart(produkKeranjang(matchedProduct));
                    alert(`✅ ${matchedProduct.nama_produk} otomatis masuk keranjang!`);
                  }
               } else {
@@ -353,8 +373,8 @@ export default function PosPage() {
   useEffect(() => {
     const name = namaPembeli.trim();
     if (!name || !isSessionStarted) {
-      setRememberedPrices({});
-      return;
+      const timeout = window.setTimeout(() => setRememberedPrices({}), 0);
+      return () => window.clearTimeout(timeout);
     }
     let cancelled = false;
     const customerId = customerIdByName[name.toUpperCase()];
@@ -466,7 +486,7 @@ export default function PosPage() {
     } catch {
       /* abaikan kegagalan jaringan */
     }
-  }, [setCart, user?.id]);
+  }, [setCart, user]);
 
   useEffect(() => {
     if (!user?.id) {
@@ -686,10 +706,11 @@ export default function PosPage() {
     } finally { setIsProcessing(false); }
   };
 
-  const triggerFlyAnimation = (e: React.MouseEvent, p: Product) => {
+  const triggerFlyAnimation = (e: React.MouseEvent, gambar: string | null) => {
+    if (!window.matchMedia("(max-width: 639px) and (prefers-reduced-motion: no-preference)").matches) return;
     const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
     animationIdRef.current += 1;
-    const newAnim = { id: animationIdRef.current, x: rect.left + rect.width / 2 - 40, y: rect.top + rect.height / 2 - 40, img: p.gambar };
+    const newAnim = { id: animationIdRef.current, x: rect.left + rect.width / 2 - 40, y: rect.top + rect.height / 2 - 40, img: gambar };
     setAnimations(prev => [...prev, newAnim]);
     setTimeout(() => {
       setAnimations(prev => prev.filter(anim => anim.id !== newAnim.id));
@@ -697,7 +718,11 @@ export default function PosPage() {
   };
 
   // Klik produk → selalu buka modal (pilih ukuran + kode pelanggan, lalu masukkan).
-  const handleProductClick = (_e: React.MouseEvent, p: Product) => {
+  const handleProductClick = (p: Product, awal = 0) => {
+    setFotoAwal(awal);
+    setFotoBaru(undefined);
+    setNewVariantName("");
+    setNewVariantPrice("");
     setVariantCode("");
     setCodeSuggestOpen(false);
     setVariantModalProduct(p);
@@ -711,7 +736,8 @@ export default function PosPage() {
     const hargaVarian = variant.priceModifier ?? p.harga;
     const base = resolveRememberedBase(p.id, variant.id, hargaVarian);
     addToCart({
-      ...p,
+      ...produkKeranjang(p),
+      gambar: fotoItem(p, variant.id),
       harga: base,
       hargaBase: base,
       hargaBaseAsli: hargaVarian, // harga katalog asli varian → agar override tersimpan saat refresh
@@ -726,7 +752,7 @@ export default function PosPage() {
   // Masukkan produk ke keranjang TANPA variasi (pakai harga dasar produk) + kode pelanggan.
   const handleNoVariantSelected = (p: Product) => {
     const base = resolveRememberedBase(p.id, 0, p.harga);
-    addToCart({ ...p, satuanPesan: p.satuanHarga ?? "pcs", hargaBase: base, hargaBaseAsli: p.harga, label: variantCode.trim() || null });
+    addToCart({ ...produkKeranjang(p), satuanPesan: p.satuanHarga ?? "pcs", hargaBase: base, hargaBaseAsli: p.harga, label: variantCode.trim() || null });
     setVariantModalProduct(null);
   };
 
@@ -747,7 +773,7 @@ export default function PosPage() {
 
   // Tambah varian baru langsung dari modal POS, lalu refresh produk & modal.
   const handleAddVariantInline = async () => {
-    if (!variantModalProduct) return;
+    if (!variantModalProduct || sibuk) return;
     const name = newVariantName.trim();
     if (!name) {
       alert("⚠️ Nama varian/kode tidak boleh kosong!");
@@ -755,11 +781,13 @@ export default function PosPage() {
     }
     setIsAddingVariant(true);
     try {
+      const gambar = fotoBaru ? await unggahFoto(fotoBaru, variantModalProduct.nama_produk) : null;
       const res = await fetch(`/api/produk/${variantModalProduct.id}/variants`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name,
+          gambar,
           price: Number(newVariantPrice) || variantModalProduct.harga,
           ...actorPayload,
         }),
@@ -781,8 +809,9 @@ export default function PosPage() {
       });
       setNewVariantName("");
       setNewVariantPrice("");
-    } catch {
-      alert("Gagal menambah varian.");
+      setFotoBaru(undefined);
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Gagal menambah varian.");
     } finally {
       setIsAddingVariant(false);
     }
@@ -894,7 +923,11 @@ export default function PosPage() {
                 {/* FOTO PRODUK DI KERANJANG — biar tahu bentukan barangnya */}
                 <div className="w-12 h-12 sm:w-14 sm:h-14 short:w-9! short:h-9! rounded-xl bg-pink-50 border border-pink-100 overflow-hidden shrink-0 flex items-center justify-center">
                   {item.gambar ? (
-                    <img src={urlGambar(item.gambar)} alt={item.nama_produk} className="w-full h-full object-cover" />
+                    <button type="button" className="relative size-full cursor-zoom-in"
+                      aria-label={`Perbesar foto ${item.variantName || item.nama_produk}`}
+                      onClick={() => setPratinjau({ src: item.gambar!, judul: [item.nama_produk, item.variantName].filter(Boolean).join(" · ") })}>
+                      <Image src={item.gambar} alt={item.variantName || item.nama_produk} fill sizes="56px" className="object-cover" />
+                    </button>
                   ) : (
                     <Flower2 size={22} className="text-pink-200" />
                   )}
@@ -903,6 +936,11 @@ export default function PosPage() {
                   <h4 className="font-bold text-sm sm:text-base short:text-xs! text-slate-800">
                     <ScrollingName text={item.nama_produk} />
                   </h4>
+                  {item.variantName && (
+                    <span className="mt-1 inline-block max-w-full break-words rounded-lg border border-amber-200 bg-amber-50 px-2 py-1 text-xs font-bold text-amber-700">
+                      {item.variantName}
+                    </span>
+                  )}
                   <p className="text-pink-600 text-sm sm:text-base short:text-xs! font-extrabold mt-0.5">
                     Rp {(item.harga * item.quantity).toLocaleString("id-ID")}
                   </p>
@@ -925,12 +963,6 @@ export default function PosPage() {
                   )}
                 </div>
                 <div className="flex items-center gap-1 shrink-0">
-                  {/* Badge variasi: di kanan bersama tombol aksi, ringkas & selalu terlihat */}
-                  {item.variantName && (
-                    <span className="max-w-[72px] truncate rounded-lg bg-amber-50 border border-amber-200 text-amber-600 px-2 py-1 text-xs font-black mr-0.5" title={item.variantName}>
-                      {item.variantName}
-                    </span>
-                  )}
                   {item.label && (
                     <span className="max-w-[72px] truncate rounded-lg bg-pink-100 border border-pink-300 text-pink-700 px-2 py-1 text-xs font-black mr-0.5" title={`Kode: ${item.label}`}>
                       {item.label}
@@ -1012,17 +1044,26 @@ export default function PosPage() {
          <FlyingItem key={anim.id} startX={anim.x} startY={anim.y} img={anim.img} />
       ))}
 
+      {pratinjau && (
+        <PenampilFoto foto={[pratinjau.src]} index={0} judul={pratinjau.judul}
+          onChange={() => {}} onClose={() => setPratinjau(undefined)} />
+      )}
       {/* MODAL PILIH VARIASI */}
       {variantModalProduct && (
-        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm" onClick={() => setVariantModalProduct(null)}>
-          <div className="w-full max-w-md rounded-3xl bg-white shadow-2xl overflow-hidden" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-amber-400 to-yellow-500 px-5 py-4 text-white">
+        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm" onClick={() => !sibuk && setVariantModalProduct(null)}>
+          <div className="w-full max-w-lg max-h-[92dvh] overflow-y-auto overscroll-contain rounded-3xl bg-white shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <div className="sticky top-0 z-40 flex items-center justify-between gap-3 bg-gradient-to-r from-amber-400 to-yellow-500 px-5 py-4 text-white">
               <div className="min-w-0">
                 <p className="text-[10px] font-black uppercase tracking-widest text-white/80">Pilih Variasi</p>
                 <h3 className="font-black text-lg leading-tight truncate">{variantModalProduct.nama_produk}</h3>
               </div>
-              <button onClick={() => setVariantModalProduct(null)} className="bg-white/20 hover:bg-white/30 p-2 rounded-full shrink-0"><X size={20} /></button>
+              <button disabled={sibuk} aria-label="Tutup pilihan variasi" onClick={() => setVariantModalProduct(null)} className="bg-white/20 hover:bg-white/30 p-2 rounded-full shrink-0"><X size={20} /></button>
             </div>
+            {variantModalProduct.gambar && (
+              <div className="relative h-[clamp(120px,23dvh,220px)] overflow-hidden bg-pink-50/50">
+                <GaleriProduk produk={variantModalProduct} awal={fotoAwal} mode="kasir" />
+              </div>
+            )}
             {/* Kode pelanggan (Aneka) — opsional, terpisah dari variasi. Autocomplete + boleh ketik baru. */}
             <div className="relative mx-4 mt-4">
               <label className="mb-1 block text-[10px] font-black uppercase tracking-widest text-amber-600">Kode Pelanggan (opsional)</label>
@@ -1032,7 +1073,7 @@ export default function PosPage() {
                 onChange={(e) => { setVariantCode(sanitizeCode(e.target.value)); setCodeSuggestOpen(true); }}
                 onFocus={() => setCodeSuggestOpen(true)}
                 onBlur={() => window.setTimeout(() => setCodeSuggestOpen(false), 150)}
-                placeholder="mis. AMN / SMT — kosongkan bila bukan Aneka"
+                placeholder="Contoh AMN / SMT"
                 autoComplete="off"
                 className="w-full rounded-xl border-2 border-amber-200 bg-amber-50 px-3 py-2.5 text-sm font-black text-amber-800 outline-none focus:border-amber-400"
               />
@@ -1058,29 +1099,44 @@ export default function PosPage() {
               })()}
             </div>
             {variantModalProduct.variants && variantModalProduct.variants.length > 0 && (
-            <div className="px-4 pt-3 pb-4 grid grid-cols-2 gap-3 max-h-[50vh] overflow-y-auto">
-              {(variantModalProduct.variants || []).map((v) => (
-                <button
-                  key={v.id}
-                  type="button"
-                  onClick={() => handleVariantSelected(variantModalProduct, v)}
-                  className="flex flex-col items-center justify-center gap-1 rounded-2xl border-2 border-amber-200 bg-amber-50 px-3 py-4 hover:border-amber-400 hover:bg-amber-100 active:scale-95 transition-all"
-                >
-                  <span className="text-base font-black text-slate-800">{v.name}</span>
-                  <span className="text-sm font-bold text-amber-600">
-                    Rp {(v.priceModifier ?? variantModalProduct.harga).toLocaleString("id-ID")}
-                    {(variantModalProduct.satuanHarga ?? "pcs") !== "pcs" && (
-                      <span className="text-[10px] text-slate-400"> /{SATUAN_LABELS[variantModalProduct.satuanHarga] ?? variantModalProduct.satuanHarga}</span>
-                    )}
-                  </span>
-                </button>
+            <div className="space-y-2 p-4">
+              {variantModalProduct.variants.map(v => (
+                <div key={v.id} className="flex items-stretch gap-2 rounded-2xl border border-amber-200 bg-amber-50/50 p-2">
+                  {(v.gambar || variantModalProduct.gambar) && (
+                    <button type="button" aria-label={`Perbesar foto ${v.name}`}
+                      onClick={() => setPratinjau({ src: v.gambar || variantModalProduct.gambar!, judul: variantModalProduct.nama_produk + " · " + v.name })}
+                      className="relative size-16 shrink-0 cursor-zoom-in overflow-hidden rounded-xl bg-white">
+                      <Image src={v.gambar || variantModalProduct.gambar!} alt={v.name} fill sizes="64px" className="object-cover" />
+                    </button>
+                  )}
+                  <button type="button" disabled={sibuk}
+                    onClick={e => {
+                      if (variantModalProduct.stok > 0) triggerFlyAnimation(e, fotoItem(variantModalProduct, v.id));
+                      handleVariantSelected(variantModalProduct, v);
+                    }}
+                    aria-label={`Tambah ${v.name} ke keranjang`}
+                    className="flex min-w-0 flex-1 items-center justify-between gap-2 rounded-xl p-1.5 text-left hover:bg-amber-100 active:scale-[0.98]">
+                    <span className="min-w-0">
+                      <span className="block break-words text-sm font-black text-slate-800">{v.name}</span>
+                      <span className="text-sm font-bold text-amber-700">
+                        Rp {(v.priceModifier ?? variantModalProduct.harga).toLocaleString("id-ID")}
+                        {(variantModalProduct.satuanHarga ?? "pcs") !== "pcs" && (
+                          <span className="text-[10px] text-slate-500"> /{SATUAN_LABELS[variantModalProduct.satuanHarga] ?? variantModalProduct.satuanHarga}</span>
+                        )}
+                      </span>
+                    </span>
+                    <span className="shrink-0 rounded-full bg-pink-600 p-2 text-white"><Plus size={17} /></span>
+                  </button>
+                </div>
               ))}
             </div>
             )}
             {/* TAMBAH VARIAN CEPAT — tanpa harus ke halaman Produk */}
             <div className="border-t border-amber-100 bg-amber-50/50 px-4 py-3">
               <p className="text-[10px] font-black uppercase tracking-widest text-amber-600 mb-2">Tambah Varian (Opsional)</p>
-              <div className="flex flex-col gap-2">
+              <fieldset disabled={sibuk} className="flex min-w-0 items-center gap-3">
+                <FormFotoVarian foto={fotoBaru} nama={newVariantName || "baru"} onChange={setFotoBaru} onBusy={setMemprosesFoto} />
+                <div className="flex min-w-0 flex-1 flex-col gap-2">
                 <input
                   type="text"
                   value={newVariantName}
@@ -1094,7 +1150,7 @@ export default function PosPage() {
                     type="number"
                     value={newVariantPrice}
                     onChange={(e) => setNewVariantPrice(e.target.value)}
-                    placeholder={`Harga Varian (${(variantModalProduct.harga ?? 0).toLocaleString("id-ID")})`}
+                    placeholder="Harga (Rp)"
                     className="min-w-0 flex-1 rounded-xl border border-amber-200 bg-white px-3 py-2.5 text-sm font-bold text-slate-700 outline-none focus:border-amber-400"
                     onKeyDown={(e) => { if (e.key === "Enter") handleAddVariantInline(); }}
                   />
@@ -1107,18 +1163,23 @@ export default function PosPage() {
                     {isAddingVariant ? "..." : "+ Tambah"}
                   </button>
                 </div>
-              </div>
-              <p className="mt-1.5 text-[10px] font-semibold text-slate-400">Kosongkan harga untuk pakai harga dasar produk.</p>
+                </div>
+              </fieldset>
+              <p className="mt-1.5 text-[11px] font-semibold text-slate-500">Jika dikosongkan, harga mengikuti harga dasar Rp {variantModalProduct.harga.toLocaleString("id-ID")}.</p>
             </div>
 
             {/* Tombol tambah ke keranjang — SELALU paling bawah agar rapi. */}
             <div className="border-t border-slate-100 p-4">
               <button
                 type="button"
-                onClick={() => handleNoVariantSelected(variantModalProduct)}
+                disabled={sibuk}
+                onClick={e => {
+                  if (variantModalProduct.stok > 0) triggerFlyAnimation(e, variantModalProduct.gambar);
+                  handleNoVariantSelected(variantModalProduct);
+                }}
                 className="flex w-full items-center justify-between gap-2 rounded-2xl border-2 border-dashed border-pink-300 bg-pink-50 px-4 py-3 hover:border-pink-400 hover:bg-pink-100 active:scale-[0.99] transition-all"
               >
-                <span className="text-sm font-black text-pink-700">Tambah ke Keranjang</span>
+                <span className="text-sm font-black text-pink-700">{variantModalProduct.variants?.length ? "Tambah tanpa variasi" : "Tambah ke Keranjang"}</span>
                 <span className="text-sm font-bold text-pink-500">
                   Rp {variantModalProduct.harga.toLocaleString("id-ID")}
                   {(variantModalProduct.satuanHarga ?? "pcs") !== "pcs" && (
@@ -1400,7 +1461,7 @@ export default function PosPage() {
 >          {produkTampil.map((p) => (
            <article
   key={p.id}
-  onClick={(e) => handleProductClick(e, p)}
+  onClick={() => handleProductClick(p)}
   className="
     group
     flex
@@ -1421,28 +1482,8 @@ export default function PosPage() {
 >
               {/* FOTO: Menggunakan aspect-square persis seperti halaman utama */}
               <div className="relative w-full aspect-square short:aspect-[3/2] bg-pink-50 overflow-hidden shrink-0">
-  {p.gambar ? (
-    <Image
-      src={p.gambar}
-      alt={p.nama_produk}
-      fill
-      sizes="(max-width: 640px) 50vw, 240px"
-      className="
-        object-cover
-        transition-transform
-        duration-300
-        group-hover:scale-105
-      "
-      style={{
-        objectPosition: `${p.gambarPosX ?? 50}% ${p.gambarPosY ?? 50}%`,
-      }}
-    />
-  ) : (
-    <div className="w-full h-full flex items-center justify-center">
-      <Flower2 size={42} className="text-pink-200" />
-    </div>
-  )}
-</div>
+                <GaleriProduk mode="kartu" produk={p} onOpen={i => handleProductClick(p, i)} />
+              </div>
 
               {/* INFO PRODUK & HARGA */}
           <div className="p-3 short:p-2 flex flex-col flex-1">
@@ -1493,151 +1534,13 @@ export default function PosPage() {
          {isCartOpen && (
             <div className="bg-white rounded-3xl shadow-2xl border border-pink-100 w-[90vw] sm:w-[400px] mb-4 flex flex-col h-[60vh] sm:h-[65vh] max-h-[700px] overflow-hidden transform origin-bottom-right transition-all animate-in slide-in-from-bottom-5">
 
-              <div className="p-2 sm:p-4 short:p-1.5! bg-pink-600 text-white font-bold flex justify-between items-center gap-2 shadow-md z-10">
-                {isEditingCustomer ? (
-                  <div className="flex items-center gap-1.5 flex-1 min-w-0">
-                    <User size={14} className="text-pink-200 shrink-0" />
-                    <input
-                      type="text"
-                      value={customerDraft}
-                      onChange={(e) => setCustomerDraft(sanitizeCustomerName(e.target.value))}
-                      onKeyDown={(e) => { if (e.key === "Enter") commitCustomerEdit(); if (e.key === "Escape") setIsEditingCustomer(false); }}
-                      autoFocus
-                      className="flex-1 min-w-0 rounded-lg bg-pink-700/60 px-2 py-1 text-xs sm:text-sm text-white placeholder-pink-200 outline-none border border-pink-300/40 focus:border-white"
-                      placeholder="Nama pelanggan"
-                    />
-                    <button onClick={commitCustomerEdit} className="bg-white/20 hover:bg-white/30 p-1 rounded-full shrink-0" title="Simpan nama"><Check size={16} /></button>
-                  </div>
-                ) : (
-                  <button onClick={startEditCustomer} className="flex items-center gap-2 text-xs sm:text-sm min-w-0 group" title="Klik untuk ubah nama pelanggan">
-                    <User size={14} className="text-pink-200 shrink-0" />
-                    <span className="truncate">{namaPembeli}</span>
-                    <Pencil size={12} className="text-pink-200 opacity-70 group-hover:opacity-100 shrink-0" />
-                  </button>
-                )}
-                <button onClick={() => setIsCartOpen(false)} className="text-pink-200 hover:text-white bg-pink-700/50 p-1 rounded-full shrink-0"><X size={16}/></button>
-              </div>
-
-              <div className="flex-1 overflow-y-auto p-2 sm:p-4 short:p-2! space-y-2 sm:space-y-3 short:space-y-2! bg-pink-50/50">
-                {cart.length > 0 ? (
-                  cart.map((item) => (
-                    <div key={item.id} className="bg-white shadow-sm p-3 short:p-2! rounded-2xl border border-pink-50 space-y-2.5 short:space-y-1!">
-                      <div className="flex justify-between items-start gap-2">
-                        {/* FOTO PRODUK DI KERANJANG — biar tahu bentukan barangnya */}
-                        <div className="w-12 h-12 sm:w-14 sm:h-14 short:w-9! short:h-9! rounded-xl bg-pink-50 border border-pink-100 overflow-hidden shrink-0 flex items-center justify-center">
-                          {item.gambar ? (
-                            <img src={urlGambar(item.gambar)} alt={item.nama_produk} className="w-full h-full object-cover" />
-                          ) : (
-                            <Flower2 size={22} className="text-pink-200" />
-                          )}
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <h4 className="font-bold text-sm sm:text-base short:text-xs! text-slate-800">
-                            <ScrollingName text={item.nama_produk} />
-                          </h4>
-                          <p className="text-pink-600 text-sm sm:text-base short:text-xs! font-extrabold mt-0.5">
-                            Rp {(item.harga * item.quantity).toLocaleString("id-ID")}
-                          </p>
-                          <p className="text-xs font-semibold text-slate-400 mt-0.5">
-                            Rp {item.harga.toLocaleString("id-ID")} / {SATUAN_LABELS[item.satuanPesan ?? "pcs"] ?? item.satuanPesan ?? "pcs"}
-                          </p>
-                          {(item.satuanPesan ?? item.satuanHarga) === "setengah_gross" && (
-                            <p className="mt-0.5 text-[11px] font-black text-pink-500">= {formatQtySatuan(item.quantity, "setengah_gross")}</p>
-                          )}
-                          {item.hargaBaseAsli != null && item.hargaBase != null && item.hargaBase !== item.hargaBaseAsli && (
-                            <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                              <span className="inline-flex items-center gap-1 rounded-full bg-green-50 px-2 py-0.5 text-[10px] font-black text-green-600">✓ Harga disesuaikan</span>
-                              <span className="text-[11px] font-semibold text-slate-400">
-                                <span className="line-through">Rp {item.hargaBaseAsli.toLocaleString("id-ID")}</span>
-                                {" → "}
-                                <span className="font-black text-slate-600">Rp {item.hargaBase.toLocaleString("id-ID")}</span>
-                                {" / "}{SATUAN_LABELS[item.satuanHarga ?? "pcs"] ?? item.satuanHarga}
-                              </span>
-                            </div>
-                          )}
-                        </div>
-                        <div className="flex items-center gap-1 shrink-0">
-                          {/* Badge variasi: di kanan bersama tombol aksi, ringkas & selalu terlihat */}
-                          {item.variantName && (
-                            <span className="max-w-[72px] truncate rounded-lg bg-amber-50 border border-amber-200 text-amber-600 px-2 py-1 text-xs font-black mr-0.5" title={item.variantName}>
-                              {item.variantName}
-                            </span>
-                          )}
-                          {item.label && (
-                            <span className="max-w-[72px] truncate rounded-lg bg-pink-100 border border-pink-300 text-pink-700 px-2 py-1 text-xs font-black mr-0.5" title={`Kode: ${item.label}`}>
-                              {item.label}
-                            </span>
-                          )}
-                          <button onClick={() => openPriceEdit(item)} className="p-2.5 text-slate-400 hover:bg-pink-50 hover:text-pink-600 rounded-xl" title="Sesuaikan harga & kode pelanggan"><Pencil size={18} /></button>
-                          <button onClick={() => removeFromCart(item.id)} className="p-2.5 text-red-400 hover:bg-red-50 rounded-xl" title="Hapus"><Trash2 size={18} /></button>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-2 flex-wrap">
-                        {/* Ganti satuan (hanya untuk produk non-pcs) */}
-                        {(item.satuanHarga ?? "pcs") !== "pcs" && (
-                          <select
-                            value={item.satuanPesan ?? item.satuanHarga ?? "pcs"}
-                            onChange={(e) => updateSatuanPesan(item.id, e.target.value)}
-                            className="text-xs sm:text-sm font-bold border border-pink-200 rounded-xl px-2.5 py-2 bg-pink-50 text-pink-600 outline-none cursor-pointer min-w-0"
-                          >
-                            {(["gross", "setengah_gross", "lusin", "pcs"] as const).map(s => (
-                              <option key={s} value={s}>
-                                {SATUAN_LABELS[s]} — Rp {hitungHargaSatuan(item.hargaBase ?? item.harga, item.satuanHarga ?? "pcs", s).toLocaleString("id-ID")}
-                              </option>
-                            ))}
-                          </select>
-                        )}
-                        <div className="flex items-center gap-1 bg-slate-50 p-1 rounded-xl border border-slate-100 ml-auto">
-                          <button onClick={() => handleQtyStep(item.id, item.quantity - 1)} className="p-2 bg-white shadow-sm rounded-lg text-slate-500 active:scale-95" aria-label="Kurangi"><Minus size={16}/></button>
-                          <input
-                            type="text"
-                            inputMode="numeric"
-                            value={qtyDraft[item.id] ?? String(item.quantity)}
-                            onChange={(e) => {
-                              const digits = e.target.value.replace(/\D/g, "");
-                              setQtyDraft((prev) => ({ ...prev, [item.id]: digits }));
-                            }}
-                            onFocus={(e) => e.target.select()}
-                            onBlur={() => commitQtyDraft(item.id)}
-                            onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }}
-                            className="w-12 text-center text-sm font-bold bg-transparent outline-none text-slate-700"
-                            aria-label="Jumlah"
-                          />
-                          <button onClick={() => handleQtyStep(item.id, item.quantity + 1)} className="p-2 bg-white shadow-sm rounded-lg text-pink-600 active:scale-95" aria-label="Tambah"><Plus size={16}/></button>
-                        </div>
-                      </div>
-                    </div>
-                  ))
-                ) : (
-                  <div className="h-full flex flex-col items-center justify-center text-slate-300 gap-2">
-                     <ShoppingCart size={36} className="opacity-50" />
-                     <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Keranjang Kosong</p>
-                  </div>
-                )}
-              </div>
-
-              <div className="p-3 sm:p-5 short:p-2! bg-white border-t border-pink-100 space-y-3 sm:space-y-4 short:space-y-2! shadow-[0_-10px_20px_-10px_rgba(0,0,0,0.05)]">
-                 <div className="bg-pink-50 p-2 sm:p-3 short:p-1.5! rounded-lg sm:rounded-xl border border-pink-100">
-                  <label className="text-[9px] sm:text-[10px] uppercase font-extrabold text-slate-400 mb-0.5 sm:mb-1 flex items-center gap-1 short:hidden"><Wallet size={10}/> Metode Pembayaran</label>
-                  <select value={metodePembayaran} onChange={(e) => setMetodePembayaran(e.target.value)} className="w-full bg-transparent outline-none font-bold text-pink-600 text-xs sm:text-sm short:text-xs! cursor-pointer">
-                    <option value="Tunai">💵 Tunai (Cash)</option><option value="QRIS">📱 QRIS / E-Wallet</option><option value="Transfer Bank">🏦 Transfer Bank</option><option value="Belum Bayar">🔴 Belum Bayar (Piutang)</option>
-                  </select>
-                </div>
-
-                <div className="flex justify-between items-end px-1">
-                  <span className="text-slate-500 font-bold text-[9px] sm:text-xs uppercase">Total Tagihan</span>
-                  <span className="text-lg sm:text-2xl short:text-base! font-black text-pink-600">Rp {getTotal().toLocaleString("id-ID")}</span>
-                </div>
-
-                <button onClick={handleCheckout} disabled={isProcessing || cart.length === 0} className="w-full py-3 sm:py-4 short:py-2! bg-pink-600 text-white rounded-xl font-bold text-xs sm:text-base short:text-xs! shadow-lg shadow-pink-200 hover:bg-pink-700 transition-all active:scale-[0.98] disabled:opacity-50">
-                  {isProcessing ? "MEMPROSES..." : "SELESAIKAN PESANAN"}
-                </button>
-              </div>
+              {renderCartPanel(true)}
             </div>
          )}
 
          {/* TOMBOL MENGAMBANG KERANJANG */}
          <button 
+           aria-label={isCartOpen ? "Tutup keranjang" : "Buka keranjang"}
            onClick={() => setIsCartOpen(!isCartOpen)} 
            className="bg-pink-600 text-white p-4 md:p-5 rounded-full shadow-2xl shadow-pink-400/50 hover:bg-pink-700 hover:scale-105 transition-all active:scale-95 flex items-center justify-center relative z-50 border-4 border-white"
          >

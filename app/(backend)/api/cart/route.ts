@@ -77,11 +77,11 @@ const getCartItems = async (userId: number, scope: CartScope) => {
       LEAST(ci."quantity", p."stok")::int AS "quantity",
       p."stok"::int AS "stok",
       p."barcode",
-      p."gambar"
+      COALESCE(v."gambar", p."gambar") AS "gambar"
     FROM "UserCart" c
     JOIN "UserCartItem" ci ON ci."cartId" = c."id"
     JOIN "Product" p ON p."id" = ci."productId"
-    LEFT JOIN "ProductVariant" v ON v."id" = ci."variantId"
+    LEFT JOIN "ProductVariant" v ON v."id" = ci."variantId" AND v."productId" = p."id"
     WHERE c."userId" = ${userId}
       AND c."scope" = ${scope}
       AND p."stok" > 0

@@ -1,24 +1,40 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { recordActivityLog } from "@/lib/activityLog";
-// Masa transisi: gambar bisa berada di R2 (baru) ATAU Supabase (lama).
-// Keduanya dipanggil; masing-masing tidak melakukan apa-apa untuk URL yang
-// bukan miliknya.
-import { hapusGambarR2 } from "@/lib/r2Storage";
-import { deleteProductImageFromStorage } from "@/lib/supabaseStorage";
+import { bacaFoto, bacaGaleri, bersihkanFoto, DataProdukError, semuaFoto } from "@/lib/fotoProdukServer";
 import { actorFromUser, requireRole } from "@/lib/apiAuth";
 import { normalisasiNamaProduk } from "@/lib/namaProduk";
 
 export const dynamic = 'force-dynamic';
 
-const cleanupProductImage = async (imageUrl?: string | null) => {
-  try {
-    await hapusGambarR2(imageUrl);
-    await deleteProductImageFromStorage(imageUrl);
-  } catch (error) {
-    console.error("Gagal menghapus foto produk dari Supabase Storage", error);
-  }
-};
+const varianProduk = {
+  select: { id: true, name: true, priceModifier: true, gambar: true },
+  orderBy: { order: "asc" },
+} as const;
+
+type VarianLama = { id: number; name: string; gambar: string | null; priceModifier: number | null };
+
+function bacaVarian(input: unknown, lama: VarianLama[] = [], fotoLama: string[] = []) {
+  if (!Array.isArray(input)) throw new DataProdukError("Daftar variasi tidak valid.");
+  const nama = new Set<string>();
+  const ids = new Set<number>();
+  return input.filter(v => typeof v?.name === "string" && v.name.trim()).map((v, order) => {
+    const name = v.name.trim();
+    // Form lama belum mengirim id. Cocokkan nama supaya keranjang tetap terhubung.
+    const asal = lama.find(item => v.id != null ? item.id === v.id : item.name === name);
+    if (v.id != null && !asal) throw new DataProdukError("Variasi sudah berubah. Muat ulang produk.");
+    if (nama.has(name) || (asal && ids.has(asal.id))) throw new DataProdukError("Variasi tidak boleh sama.");
+    nama.add(name);
+    if (asal) ids.add(asal.id);
+    return {
+      id: asal?.id,
+      name,
+      gambar: v.gambar === undefined ? asal?.gambar ?? null : bacaFoto(v.gambar, fotoLama),
+      priceModifier: v.priceModifier == null ? asal?.priceModifier ?? null : Number(v.priceModifier),
+      order,
+    };
+  });
+}
 
 export async function GET(request: Request) {
   try {
@@ -35,10 +51,11 @@ export async function GET(request: Request) {
           nama_produk: true,
           stok: true,
           gambar: true,
+          gambarTambahan: true,
           gambarPosX: true,
           gambarPosY: true,
           variants: {
-            select: { id: true, name: true },
+            select: { id: true, name: true, gambar: true },
             orderBy: { order: "asc" }
           },
         },
@@ -61,10 +78,7 @@ export async function GET(request: Request) {
       where: { isArchived: showArsip },
       orderBy: { id: "desc" },
       include: {
-        variants: {
-          select: { id: true, name: true, priceModifier: true },
-          orderBy: { order: "asc" }
-        }
+        variants: varianProduk
       }
     });
     return NextResponse.json(products);
@@ -93,26 +107,13 @@ export async function POST(request: Request) {
         satuanHarga: data.satuanHarga || "pcs",
         stok: Number(data.stok),
         barcode: finalBarcode,
-        gambar: data.gambar || null,
+        ...bacaGaleri(data),
         gambarPosX: data.gambarPosX != null ? Math.max(0, Math.min(100, Number(data.gambarPosX))) : 50,
         gambarPosY: data.gambarPosY != null ? Math.max(0, Math.min(100, Number(data.gambarPosY))) : 50,
-        variants: data.variants && Array.isArray(data.variants)
-          ? {
-              create: data.variants
-                .filter((v: any) => v.name && v.name.trim())
-                .map((v: any, idx: number) => ({
-                  name: v.name.trim(),
-                  priceModifier: v.priceModifier != null ? Number(v.priceModifier) : 0,
-                  order: idx,
-                }))
-            }
-          : undefined,
+        variants: { create: bacaVarian(data.variants ?? []) },
       },
       include: {
-        variants: {
-          select: { id: true, name: true, priceModifier: true },
-          orderBy: { order: "asc" }
-        }
+        variants: varianProduk
       }
     });
     await recordActivityLog({
@@ -129,7 +130,8 @@ export async function POST(request: Request) {
       },
     });
     return NextResponse.json(newProduct, { status: 201 });
-  } catch {
+  } catch (error) {
+    if (error instanceof DataProdukError) return NextResponse.json({ error: error.message }, { status: 400 });
     return NextResponse.json({ error: "Gagal membuat produk" }, { status: 500 });
   }
 }
@@ -164,7 +166,15 @@ export async function PATCH(request: Request) {
       return NextResponse.json(updated);
     }
 
-    const before = await prisma.product.findUnique({ where: { id: Number(data.id) } });
+    const before = await prisma.product.findUnique({
+      where: { id: Number(data.id) },
+      include: { variants: varianProduk },
+    });
+    if (!before) return NextResponse.json({ error: "Produk tidak ditemukan." }, { status: 404 });
+    const fotoLama = semuaFoto(before);
+    const variants = isOwner && data.variants !== undefined
+      ? bacaVarian(data.variants, before.variants, fotoLama)
+      : undefined;
 
     let finalBarcode = data.barcode;
     if (!finalBarcode || finalBarcode.trim() === "") {
@@ -180,31 +190,21 @@ export async function PATCH(request: Request) {
         satuanHarga: isOwner ? (data.satuanHarga || before?.satuanHarga || "pcs") : (before?.satuanHarga || "pcs"),
         stok: Number(data.stok),
         barcode: finalBarcode,
-        gambar: data.gambar || null,
+        ...bacaGaleri(data, before),
         gambarPosX: data.gambarPosX != null ? Math.max(0, Math.min(100, Number(data.gambarPosX))) : (before?.gambarPosX ?? 50),
         gambarPosY: data.gambarPosY != null ? Math.max(0, Math.min(100, Number(data.gambarPosY))) : (before?.gambarPosY ?? 50),
-        // Non-Owner: variasi (memuat harga) diabaikan — tidak disentuh sama sekali.
-        variants: isOwner && data.variants !== undefined ? {
-          deleteMany: {},
-          create: data.variants
-            .filter((v: any) => v.name && v.name.trim())
-            .map((v: any, idx: number) => ({
-              name: v.name.trim(),
-              priceModifier: v.priceModifier != null ? Number(v.priceModifier) : 0,
-              order: idx,
-            }))
-        } : undefined,
+        // Pertahankan id untuk keranjang, pesanan, dan harga pelanggan.
+        variants: variants && {
+          deleteMany: { id: { in: before.variants.filter(v => !variants.some(item => item.id === v.id)).map(v => v.id) } },
+          update: variants.flatMap(({ id, ...fields }) => id ? [{ where: { id }, data: fields }] : []),
+          create: variants.filter(v => !v.id),
+        },
       },
       include: {
-        variants: {
-          select: { id: true, name: true, priceModifier: true },
-          orderBy: { order: "asc" }
-        }
+        variants: varianProduk
       }
     });
-    if (before?.gambar && before.gambar !== updatedProduct.gambar) {
-      await cleanupProductImage(before.gambar);
-    }
+    await bersihkanFoto(fotoLama, semuaFoto(updatedProduct));
     await recordActivityLog({
       action: "UPDATE",
       entity: "Produk",
@@ -232,7 +232,8 @@ export async function PATCH(request: Request) {
       },
     });
     return NextResponse.json(updatedProduct);
-  } catch {
+  } catch (error) {
+    if (error instanceof DataProdukError) return NextResponse.json({ error: error.message }, { status: 400 });
     return NextResponse.json({ error: "Gagal memperbarui produk" }, { status: 500 });
   }
 }
@@ -246,7 +247,7 @@ export async function DELETE(request: Request) {
 
     const data = await request.json();
     const { id } = data;
-    const product = await prisma.product.findUnique({ where: { id: Number(id) } });
+    const product = await prisma.product.findUnique({ where: { id: Number(id) }, include: { variants: varianProduk } });
 
     await prisma.$transaction(async (tx) => {
       await tx.orderRequestItem.deleteMany({ where: { productId: Number(id) } });
@@ -254,7 +255,7 @@ export async function DELETE(request: Request) {
       await tx.product.delete({ where: { id: Number(id) } });
     });
 
-    await cleanupProductImage(product?.gambar);
+    await bersihkanFoto(semuaFoto(product));
     await recordActivityLog({
       action: "HAPUS",
       entity: "Produk",

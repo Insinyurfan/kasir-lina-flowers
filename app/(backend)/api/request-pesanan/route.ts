@@ -1,11 +1,14 @@
 import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
+import { fotoItem } from "@/lib/fotoProduk";
 import { getActorFromPayload, recordActivityLog } from "@/lib/activityLog";
 import { getServerSessionUser } from "@/lib/serverSession";
 import { checkRateLimit, getClientIp, recordHit, tooManyRequests, type RateLimitRule } from "@/lib/rateLimit";
 
 export const dynamic = "force-dynamic";
+
+const fotoPesanan = { select: { gambar: true, variants: { select: { id: true, gambar: true } } } } as const;
 
 // POST di rute ini terbuka untuk tamu, dan tiap pesanan yang masuk membuat
 // notifikasi ke seluruh Owner/Admin — tanpa batas, satu skrip bisa membanjiri
@@ -136,7 +139,7 @@ export async function GET(request: Request) {
       const tersimpan = await prisma.orderRequest.findUnique({
         where: { code: kodeOrderan },
         include: {
-          items: { orderBy: { id: "asc" } },
+          items: { orderBy: { id: "asc" }, include: { product: fotoPesanan } },
           transaction: { select: { id: true, trxNumber: true } },
         },
       });
@@ -168,6 +171,7 @@ export async function GET(request: Request) {
           id: item.id,
           productId: item.productId,
           variantId: item.variantId,
+          gambar: fotoItem(item.product, item.variantId),
           productName: item.productName,
           variantName: item.variantName,
           quantity: item.quantity,
@@ -319,7 +323,7 @@ export async function GET(request: Request) {
       include: {
         items: {
           include: {
-            product: { select: { gambar: true } },
+            product: fotoPesanan,
           },
           orderBy: { id: "asc" },
         },
@@ -333,6 +337,10 @@ export async function GET(request: Request) {
     return NextResponse.json(
       requests.map((orderRequest) => ({
         ...orderRequest,
+        items: orderRequest.items.map(item => ({
+          ...item,
+          product: { gambar: fotoItem(item.product, item.variantId) },
+        })),
         phone: canSeePhone ? orderRequest.phone : maskPhone(orderRequest.phone),
       }))
     );

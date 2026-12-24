@@ -4550,6 +4550,7 @@ export namespace Prisma {
     stok: number
     barcode: number
     gambar: number
+    gambarTambahan: number
     gambarPosX: number
     gambarPosY: number
     isArchived: number
@@ -4607,6 +4608,7 @@ export namespace Prisma {
     stok?: true
     barcode?: true
     gambar?: true
+    gambarTambahan?: true
     gambarPosX?: true
     gambarPosY?: true
     isArchived?: true
@@ -4707,6 +4709,7 @@ export namespace Prisma {
     stok: number
     barcode: string | null
     gambar: string | null
+    gambarTambahan: string[]
     gambarPosX: number
     gambarPosY: number
     isArchived: boolean
@@ -4739,6 +4742,7 @@ export namespace Prisma {
     stok?: boolean
     barcode?: boolean
     gambar?: boolean
+    gambarTambahan?: boolean
     gambarPosX?: boolean
     gambarPosY?: boolean
     isArchived?: boolean
@@ -4758,6 +4762,7 @@ export namespace Prisma {
     stok?: boolean
     barcode?: boolean
     gambar?: boolean
+    gambarTambahan?: boolean
     gambarPosX?: boolean
     gambarPosY?: boolean
     isArchived?: boolean
@@ -4771,6 +4776,7 @@ export namespace Prisma {
     stok?: boolean
     barcode?: boolean
     gambar?: boolean
+    gambarTambahan?: boolean
     gambarPosX?: boolean
     gambarPosY?: boolean
     isArchived?: boolean
@@ -4784,12 +4790,13 @@ export namespace Prisma {
     stok?: boolean
     barcode?: boolean
     gambar?: boolean
+    gambarTambahan?: boolean
     gambarPosX?: boolean
     gambarPosY?: boolean
     isArchived?: boolean
   }
 
-  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nama_produk" | "harga" | "satuanHarga" | "stok" | "barcode" | "gambar" | "gambarPosX" | "gambarPosY" | "isArchived", ExtArgs["result"]["product"]>
+  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nama_produk" | "harga" | "satuanHarga" | "stok" | "barcode" | "gambar" | "gambarTambahan" | "gambarPosX" | "gambarPosY" | "isArchived", ExtArgs["result"]["product"]>
   export type ProductInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     TransactionItems?: boolean | Product$TransactionItemsArgs<ExtArgs>
     cartItems?: boolean | Product$cartItemsArgs<ExtArgs>
@@ -4818,6 +4825,7 @@ export namespace Prisma {
       stok: number
       barcode: string | null
       gambar: string | null
+      gambarTambahan: string[]
       gambarPosX: number
       gambarPosY: number
       isArchived: boolean
@@ -5256,6 +5264,7 @@ export namespace Prisma {
     readonly stok: FieldRef<"Product", 'Int'>
     readonly barcode: FieldRef<"Product", 'String'>
     readonly gambar: FieldRef<"Product", 'String'>
+    readonly gambarTambahan: FieldRef<"Product", 'String[]'>
     readonly gambarPosX: FieldRef<"Product", 'Int'>
     readonly gambarPosY: FieldRef<"Product", 'Int'>
     readonly isArchived: FieldRef<"Product", 'Boolean'>
@@ -5815,6 +5824,7 @@ export namespace Prisma {
     id: number | null
     productId: number | null
     name: string | null
+    gambar: string | null
     priceModifier: number | null
     order: number | null
     createdAt: Date | null
@@ -5825,6 +5835,7 @@ export namespace Prisma {
     id: number | null
     productId: number | null
     name: string | null
+    gambar: string | null
     priceModifier: number | null
     order: number | null
     createdAt: Date | null
@@ -5835,6 +5846,7 @@ export namespace Prisma {
     id: number
     productId: number
     name: number
+    gambar: number
     priceModifier: number
     order: number
     createdAt: number
@@ -5861,6 +5873,7 @@ export namespace Prisma {
     id?: true
     productId?: true
     name?: true
+    gambar?: true
     priceModifier?: true
     order?: true
     createdAt?: true
@@ -5871,6 +5884,7 @@ export namespace Prisma {
     id?: true
     productId?: true
     name?: true
+    gambar?: true
     priceModifier?: true
     order?: true
     createdAt?: true
@@ -5881,6 +5895,7 @@ export namespace Prisma {
     id?: true
     productId?: true
     name?: true
+    gambar?: true
     priceModifier?: true
     order?: true
     createdAt?: true
@@ -5978,6 +5993,7 @@ export namespace Prisma {
     id: number
     productId: number
     name: string
+    gambar: string | null
     priceModifier: number | null
     order: number
     createdAt: Date
@@ -6007,6 +6023,7 @@ export namespace Prisma {
     id?: boolean
     productId?: boolean
     name?: boolean
+    gambar?: boolean
     priceModifier?: boolean
     order?: boolean
     createdAt?: boolean
@@ -6018,6 +6035,7 @@ export namespace Prisma {
     id?: boolean
     productId?: boolean
     name?: boolean
+    gambar?: boolean
     priceModifier?: boolean
     order?: boolean
     createdAt?: boolean
@@ -6029,6 +6047,7 @@ export namespace Prisma {
     id?: boolean
     productId?: boolean
     name?: boolean
+    gambar?: boolean
     priceModifier?: boolean
     order?: boolean
     createdAt?: boolean
@@ -6040,13 +6059,14 @@ export namespace Prisma {
     id?: boolean
     productId?: boolean
     name?: boolean
+    gambar?: boolean
     priceModifier?: boolean
     order?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ProductVariantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "productId" | "name" | "priceModifier" | "order" | "createdAt" | "updatedAt", ExtArgs["result"]["productVariant"]>
+  export type ProductVariantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "productId" | "name" | "gambar" | "priceModifier" | "order" | "createdAt" | "updatedAt", ExtArgs["result"]["productVariant"]>
   export type ProductVariantInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     product?: boolean | ProductDefaultArgs<ExtArgs>
   }
@@ -6066,6 +6086,7 @@ export namespace Prisma {
       id: number
       productId: number
       name: string
+      gambar: string | null
       priceModifier: number | null
       order: number
       createdAt: Date
@@ -6497,6 +6518,7 @@ export namespace Prisma {
     readonly id: FieldRef<"ProductVariant", 'Int'>
     readonly productId: FieldRef<"ProductVariant", 'Int'>
     readonly name: FieldRef<"ProductVariant", 'String'>
+    readonly gambar: FieldRef<"ProductVariant", 'String'>
     readonly priceModifier: FieldRef<"ProductVariant", 'Int'>
     readonly order: FieldRef<"ProductVariant", 'Int'>
     readonly createdAt: FieldRef<"ProductVariant", 'DateTime'>
@@ -31529,6 +31551,7 @@ export namespace Prisma {
     stok: 'stok',
     barcode: 'barcode',
     gambar: 'gambar',
+    gambarTambahan: 'gambarTambahan',
     gambarPosX: 'gambarPosX',
     gambarPosY: 'gambarPosY',
     isArchived: 'isArchived'
@@ -31541,6 +31564,7 @@ export namespace Prisma {
     id: 'id',
     productId: 'productId',
     name: 'name',
+    gambar: 'gambar',
     priceModifier: 'priceModifier',
     order: 'order',
     createdAt: 'createdAt',
@@ -32058,6 +32082,7 @@ export namespace Prisma {
     stok?: IntFilter<"Product"> | number
     barcode?: StringNullableFilter<"Product"> | string | null
     gambar?: StringNullableFilter<"Product"> | string | null
+    gambarTambahan?: StringNullableListFilter<"Product">
     gambarPosX?: IntFilter<"Product"> | number
     gambarPosY?: IntFilter<"Product"> | number
     isArchived?: BoolFilter<"Product"> | boolean
@@ -32076,6 +32101,7 @@ export namespace Prisma {
     stok?: SortOrder
     barcode?: SortOrderInput | SortOrder
     gambar?: SortOrderInput | SortOrder
+    gambarTambahan?: SortOrder
     gambarPosX?: SortOrder
     gambarPosY?: SortOrder
     isArchived?: SortOrder
@@ -32097,6 +32123,7 @@ export namespace Prisma {
     satuanHarga?: StringFilter<"Product"> | string
     stok?: IntFilter<"Product"> | number
     gambar?: StringNullableFilter<"Product"> | string | null
+    gambarTambahan?: StringNullableListFilter<"Product">
     gambarPosX?: IntFilter<"Product"> | number
     gambarPosY?: IntFilter<"Product"> | number
     isArchived?: BoolFilter<"Product"> | boolean
@@ -32115,6 +32142,7 @@ export namespace Prisma {
     stok?: SortOrder
     barcode?: SortOrderInput | SortOrder
     gambar?: SortOrderInput | SortOrder
+    gambarTambahan?: SortOrder
     gambarPosX?: SortOrder
     gambarPosY?: SortOrder
     isArchived?: SortOrder
@@ -32136,6 +32164,7 @@ export namespace Prisma {
     stok?: IntWithAggregatesFilter<"Product"> | number
     barcode?: StringNullableWithAggregatesFilter<"Product"> | string | null
     gambar?: StringNullableWithAggregatesFilter<"Product"> | string | null
+    gambarTambahan?: StringNullableListFilter<"Product">
     gambarPosX?: IntWithAggregatesFilter<"Product"> | number
     gambarPosY?: IntWithAggregatesFilter<"Product"> | number
     isArchived?: BoolWithAggregatesFilter<"Product"> | boolean
@@ -32148,6 +32177,7 @@ export namespace Prisma {
     id?: IntFilter<"ProductVariant"> | number
     productId?: IntFilter<"ProductVariant"> | number
     name?: StringFilter<"ProductVariant"> | string
+    gambar?: StringNullableFilter<"ProductVariant"> | string | null
     priceModifier?: IntNullableFilter<"ProductVariant"> | number | null
     order?: IntFilter<"ProductVariant"> | number
     createdAt?: DateTimeFilter<"ProductVariant"> | Date | string
@@ -32159,6 +32189,7 @@ export namespace Prisma {
     id?: SortOrder
     productId?: SortOrder
     name?: SortOrder
+    gambar?: SortOrderInput | SortOrder
     priceModifier?: SortOrderInput | SortOrder
     order?: SortOrder
     createdAt?: SortOrder
@@ -32174,6 +32205,7 @@ export namespace Prisma {
     NOT?: ProductVariantWhereInput | ProductVariantWhereInput[]
     productId?: IntFilter<"ProductVariant"> | number
     name?: StringFilter<"ProductVariant"> | string
+    gambar?: StringNullableFilter<"ProductVariant"> | string | null
     priceModifier?: IntNullableFilter<"ProductVariant"> | number | null
     order?: IntFilter<"ProductVariant"> | number
     createdAt?: DateTimeFilter<"ProductVariant"> | Date | string
@@ -32185,6 +32217,7 @@ export namespace Prisma {
     id?: SortOrder
     productId?: SortOrder
     name?: SortOrder
+    gambar?: SortOrderInput | SortOrder
     priceModifier?: SortOrderInput | SortOrder
     order?: SortOrder
     createdAt?: SortOrder
@@ -32203,6 +32236,7 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"ProductVariant"> | number
     productId?: IntWithAggregatesFilter<"ProductVariant"> | number
     name?: StringWithAggregatesFilter<"ProductVariant"> | string
+    gambar?: StringNullableWithAggregatesFilter<"ProductVariant"> | string | null
     priceModifier?: IntNullableWithAggregatesFilter<"ProductVariant"> | number | null
     order?: IntWithAggregatesFilter<"ProductVariant"> | number
     createdAt?: DateTimeWithAggregatesFilter<"ProductVariant"> | Date | string
@@ -33931,6 +33965,7 @@ export namespace Prisma {
     stok: number
     barcode?: string | null
     gambar?: string | null
+    gambarTambahan?: ProductCreategambarTambahanInput | string[]
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
@@ -33949,6 +33984,7 @@ export namespace Prisma {
     stok: number
     barcode?: string | null
     gambar?: string | null
+    gambarTambahan?: ProductCreategambarTambahanInput | string[]
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
@@ -33966,6 +34002,7 @@ export namespace Prisma {
     stok?: IntFieldUpdateOperationsInput | number
     barcode?: NullableStringFieldUpdateOperationsInput | string | null
     gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    gambarTambahan?: ProductUpdategambarTambahanInput | string[]
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
@@ -33984,6 +34021,7 @@ export namespace Prisma {
     stok?: IntFieldUpdateOperationsInput | number
     barcode?: NullableStringFieldUpdateOperationsInput | string | null
     gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    gambarTambahan?: ProductUpdategambarTambahanInput | string[]
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
@@ -34002,6 +34040,7 @@ export namespace Prisma {
     stok: number
     barcode?: string | null
     gambar?: string | null
+    gambarTambahan?: ProductCreategambarTambahanInput | string[]
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
@@ -34014,6 +34053,7 @@ export namespace Prisma {
     stok?: IntFieldUpdateOperationsInput | number
     barcode?: NullableStringFieldUpdateOperationsInput | string | null
     gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    gambarTambahan?: ProductUpdategambarTambahanInput | string[]
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
@@ -34027,6 +34067,7 @@ export namespace Prisma {
     stok?: IntFieldUpdateOperationsInput | number
     barcode?: NullableStringFieldUpdateOperationsInput | string | null
     gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    gambarTambahan?: ProductUpdategambarTambahanInput | string[]
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
@@ -34034,6 +34075,7 @@ export namespace Prisma {
 
   export type ProductVariantCreateInput = {
     name: string
+    gambar?: string | null
     priceModifier?: number | null
     order?: number
     createdAt?: Date | string
@@ -34045,6 +34087,7 @@ export namespace Prisma {
     id?: number
     productId: number
     name: string
+    gambar?: string | null
     priceModifier?: number | null
     order?: number
     createdAt?: Date | string
@@ -34053,6 +34096,7 @@ export namespace Prisma {
 
   export type ProductVariantUpdateInput = {
     name?: StringFieldUpdateOperationsInput | string
+    gambar?: NullableStringFieldUpdateOperationsInput | string | null
     priceModifier?: NullableIntFieldUpdateOperationsInput | number | null
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -34064,6 +34108,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     productId?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
+    gambar?: NullableStringFieldUpdateOperationsInput | string | null
     priceModifier?: NullableIntFieldUpdateOperationsInput | number | null
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -34074,6 +34119,7 @@ export namespace Prisma {
     id?: number
     productId: number
     name: string
+    gambar?: string | null
     priceModifier?: number | null
     order?: number
     createdAt?: Date | string
@@ -34082,6 +34128,7 @@ export namespace Prisma {
 
   export type ProductVariantUpdateManyMutationInput = {
     name?: StringFieldUpdateOperationsInput | string
+    gambar?: NullableStringFieldUpdateOperationsInput | string | null
     priceModifier?: NullableIntFieldUpdateOperationsInput | number | null
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -34092,6 +34139,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     productId?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
+    gambar?: NullableStringFieldUpdateOperationsInput | string | null
     priceModifier?: NullableIntFieldUpdateOperationsInput | number | null
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -35952,6 +36000,14 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
+  export type StringNullableListFilter<$PrismaModel = never> = {
+    equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    has?: string | StringFieldRefInput<$PrismaModel> | null
+    hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
+    hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
   export type BoolFilter<$PrismaModel = never> = {
     equals?: boolean | BooleanFieldRefInput<$PrismaModel>
     not?: NestedBoolFilter<$PrismaModel> | boolean
@@ -36015,6 +36071,7 @@ export namespace Prisma {
     stok?: SortOrder
     barcode?: SortOrder
     gambar?: SortOrder
+    gambarTambahan?: SortOrder
     gambarPosX?: SortOrder
     gambarPosY?: SortOrder
     isArchived?: SortOrder
@@ -36106,6 +36163,7 @@ export namespace Prisma {
     id?: SortOrder
     productId?: SortOrder
     name?: SortOrder
+    gambar?: SortOrder
     priceModifier?: SortOrder
     order?: SortOrder
     createdAt?: SortOrder
@@ -36123,6 +36181,7 @@ export namespace Prisma {
     id?: SortOrder
     productId?: SortOrder
     name?: SortOrder
+    gambar?: SortOrder
     priceModifier?: SortOrder
     order?: SortOrder
     createdAt?: SortOrder
@@ -36133,6 +36192,7 @@ export namespace Prisma {
     id?: SortOrder
     productId?: SortOrder
     name?: SortOrder
+    gambar?: SortOrder
     priceModifier?: SortOrder
     order?: SortOrder
     createdAt?: SortOrder
@@ -37499,6 +37559,10 @@ export namespace Prisma {
     deleteMany?: UserCartScalarWhereInput | UserCartScalarWhereInput[]
   }
 
+  export type ProductCreategambarTambahanInput = {
+    set: string[]
+  }
+
   export type TransactionItemCreateNestedManyWithoutProductInput = {
     create?: XOR<TransactionItemCreateWithoutProductInput, TransactionItemUncheckedCreateWithoutProductInput> | TransactionItemCreateWithoutProductInput[] | TransactionItemUncheckedCreateWithoutProductInput[]
     connectOrCreate?: TransactionItemCreateOrConnectWithoutProductInput | TransactionItemCreateOrConnectWithoutProductInput[]
@@ -37567,6 +37631,11 @@ export namespace Prisma {
     connectOrCreate?: TarifPengrajinCreateOrConnectWithoutProductInput | TarifPengrajinCreateOrConnectWithoutProductInput[]
     createMany?: TarifPengrajinCreateManyProductInputEnvelope
     connect?: TarifPengrajinWhereUniqueInput | TarifPengrajinWhereUniqueInput[]
+  }
+
+  export type ProductUpdategambarTambahanInput = {
+    set?: string[]
+    push?: string | string[]
   }
 
   export type BoolFieldUpdateOperationsInput = {
@@ -39205,6 +39274,7 @@ export namespace Prisma {
 
   export type ProductVariantCreateWithoutProductInput = {
     name: string
+    gambar?: string | null
     priceModifier?: number | null
     order?: number
     createdAt?: Date | string
@@ -39214,6 +39284,7 @@ export namespace Prisma {
   export type ProductVariantUncheckedCreateWithoutProductInput = {
     id?: number
     name: string
+    gambar?: string | null
     priceModifier?: number | null
     order?: number
     createdAt?: Date | string
@@ -39376,6 +39447,7 @@ export namespace Prisma {
     id?: IntFilter<"ProductVariant"> | number
     productId?: IntFilter<"ProductVariant"> | number
     name?: StringFilter<"ProductVariant"> | string
+    gambar?: StringNullableFilter<"ProductVariant"> | string | null
     priceModifier?: IntNullableFilter<"ProductVariant"> | number | null
     order?: IntFilter<"ProductVariant"> | number
     createdAt?: DateTimeFilter<"ProductVariant"> | Date | string
@@ -39417,6 +39489,7 @@ export namespace Prisma {
     stok: number
     barcode?: string | null
     gambar?: string | null
+    gambarTambahan?: ProductCreategambarTambahanInput | string[]
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
@@ -39434,6 +39507,7 @@ export namespace Prisma {
     stok: number
     barcode?: string | null
     gambar?: string | null
+    gambarTambahan?: ProductCreategambarTambahanInput | string[]
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
@@ -39466,6 +39540,7 @@ export namespace Prisma {
     stok?: IntFieldUpdateOperationsInput | number
     barcode?: NullableStringFieldUpdateOperationsInput | string | null
     gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    gambarTambahan?: ProductUpdategambarTambahanInput | string[]
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
@@ -39483,6 +39558,7 @@ export namespace Prisma {
     stok?: IntFieldUpdateOperationsInput | number
     barcode?: NullableStringFieldUpdateOperationsInput | string | null
     gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    gambarTambahan?: ProductUpdategambarTambahanInput | string[]
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
@@ -39927,6 +40003,7 @@ export namespace Prisma {
     stok: number
     barcode?: string | null
     gambar?: string | null
+    gambarTambahan?: ProductCreategambarTambahanInput | string[]
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
@@ -39944,6 +40021,7 @@ export namespace Prisma {
     stok: number
     barcode?: string | null
     gambar?: string | null
+    gambarTambahan?: ProductCreategambarTambahanInput | string[]
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
@@ -40055,6 +40133,7 @@ export namespace Prisma {
     stok?: IntFieldUpdateOperationsInput | number
     barcode?: NullableStringFieldUpdateOperationsInput | string | null
     gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    gambarTambahan?: ProductUpdategambarTambahanInput | string[]
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
@@ -40072,6 +40151,7 @@ export namespace Prisma {
     stok?: IntFieldUpdateOperationsInput | number
     barcode?: NullableStringFieldUpdateOperationsInput | string | null
     gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    gambarTambahan?: ProductUpdategambarTambahanInput | string[]
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
@@ -40689,6 +40769,7 @@ export namespace Prisma {
     stok: number
     barcode?: string | null
     gambar?: string | null
+    gambarTambahan?: ProductCreategambarTambahanInput | string[]
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
@@ -40706,6 +40787,7 @@ export namespace Prisma {
     stok: number
     barcode?: string | null
     gambar?: string | null
+    gambarTambahan?: ProductCreategambarTambahanInput | string[]
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
@@ -40782,6 +40864,7 @@ export namespace Prisma {
     stok?: IntFieldUpdateOperationsInput | number
     barcode?: NullableStringFieldUpdateOperationsInput | string | null
     gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    gambarTambahan?: ProductUpdategambarTambahanInput | string[]
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
@@ -40799,6 +40882,7 @@ export namespace Prisma {
     stok?: IntFieldUpdateOperationsInput | number
     barcode?: NullableStringFieldUpdateOperationsInput | string | null
     gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    gambarTambahan?: ProductUpdategambarTambahanInput | string[]
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
@@ -41738,6 +41822,7 @@ export namespace Prisma {
     stok: number
     barcode?: string | null
     gambar?: string | null
+    gambarTambahan?: ProductCreategambarTambahanInput | string[]
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
@@ -41755,6 +41840,7 @@ export namespace Prisma {
     stok: number
     barcode?: string | null
     gambar?: string | null
+    gambarTambahan?: ProductCreategambarTambahanInput | string[]
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
@@ -41819,6 +41905,7 @@ export namespace Prisma {
     stok?: IntFieldUpdateOperationsInput | number
     barcode?: NullableStringFieldUpdateOperationsInput | string | null
     gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    gambarTambahan?: ProductUpdategambarTambahanInput | string[]
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
@@ -41836,6 +41923,7 @@ export namespace Prisma {
     stok?: IntFieldUpdateOperationsInput | number
     barcode?: NullableStringFieldUpdateOperationsInput | string | null
     gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    gambarTambahan?: ProductUpdategambarTambahanInput | string[]
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
@@ -42133,6 +42221,7 @@ export namespace Prisma {
     stok: number
     barcode?: string | null
     gambar?: string | null
+    gambarTambahan?: ProductCreategambarTambahanInput | string[]
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
@@ -42150,6 +42239,7 @@ export namespace Prisma {
     stok: number
     barcode?: string | null
     gambar?: string | null
+    gambarTambahan?: ProductCreategambarTambahanInput | string[]
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
@@ -42220,6 +42310,7 @@ export namespace Prisma {
     stok?: IntFieldUpdateOperationsInput | number
     barcode?: NullableStringFieldUpdateOperationsInput | string | null
     gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    gambarTambahan?: ProductUpdategambarTambahanInput | string[]
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
@@ -42237,6 +42328,7 @@ export namespace Prisma {
     stok?: IntFieldUpdateOperationsInput | number
     barcode?: NullableStringFieldUpdateOperationsInput | string | null
     gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    gambarTambahan?: ProductUpdategambarTambahanInput | string[]
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
@@ -42328,6 +42420,7 @@ export namespace Prisma {
   export type ProductVariantCreateManyProductInput = {
     id?: number
     name: string
+    gambar?: string | null
     priceModifier?: number | null
     order?: number
     createdAt?: Date | string
@@ -42457,6 +42550,7 @@ export namespace Prisma {
 
   export type ProductVariantUpdateWithoutProductInput = {
     name?: StringFieldUpdateOperationsInput | string
+    gambar?: NullableStringFieldUpdateOperationsInput | string | null
     priceModifier?: NullableIntFieldUpdateOperationsInput | number | null
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -42466,6 +42560,7 @@ export namespace Prisma {
   export type ProductVariantUncheckedUpdateWithoutProductInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
+    gambar?: NullableStringFieldUpdateOperationsInput | string | null
     priceModifier?: NullableIntFieldUpdateOperationsInput | number | null
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -42475,6 +42570,7 @@ export namespace Prisma {
   export type ProductVariantUncheckedUpdateManyWithoutProductInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
+    gambar?: NullableStringFieldUpdateOperationsInput | string | null
     priceModifier?: NullableIntFieldUpdateOperationsInput | number | null
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
+import { bersihkanFoto, semuaFoto } from "@/lib/fotoProdukServer";
 import { recordActivityLog } from "@/lib/activityLog";
 import { actorFromUser, requireRole } from "@/lib/apiAuth";
 
@@ -15,11 +16,11 @@ export async function DELETE(
 
     const { id: idParam } = await params;
     const id = Number(idParam);
-    const product = await prisma.product.findUnique({ where: { id } });
-
-    await prisma.product.delete({
-      where: { id: id },
+    const product = await prisma.product.delete({
+      where: { id },
+      include: { variants: { select: { gambar: true } } },
     });
+    await bersihkanFoto(semuaFoto(product));
 
     await recordActivityLog({
       action: "HAPUS",
@@ -39,7 +40,7 @@ export async function DELETE(
     });
 
     return NextResponse.json({ message: "Produk berhasil dihapus" });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: "Gagal menghapus produk" },
       { status: 500 }

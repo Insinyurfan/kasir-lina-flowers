@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useMemo, useRef } from "react";
+import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -19,18 +19,16 @@ import {
   MessageCircle,
   ArrowLeft,
   PackageSearch,
-  Maximize2,
-  ZoomIn,
-  ZoomOut,
-  RotateCcw,
   ShoppingCart,
   Eye,
   Menu,
 } from "lucide-react";
 import { useTampilBertahap } from "@/lib/tampilBertahap";
-import { urlGambar } from "@/lib/gambar";
+import { GaleriProduk } from "@/components/GaleriProduk";
+import { daftarFoto, fotoItem } from "@/lib/fotoProduk";
 
 type Variant = {
+  gambar?: string | null;
   id: number;
   name: string;
 };
@@ -44,6 +42,7 @@ type Product = {
   nama_produk: string;
   tersedia: boolean;
   gambar: string | null;
+  gambarTambahan?: string[];
   gambarPosX?: number;
   gambarPosY?: number;
   variants?: Variant[];
@@ -158,8 +157,7 @@ export default function KatalogPage() {
   // Kode orderan yang sedang disunting. Kosong = keranjang baru.
   const [kodeEdit, setKodeEdit] = useState("");
   const [modeBelanja, setModeBelanja] = useState(false);
-  // Foto yang sedang dibuka layar penuh. null = penampil tertutup.
-  const [fotoLayarPenuh, setFotoLayarPenuh] = useState<{ src: string; judul: string } | null>(null);
+  const [fotoAwal, setFotoAwal] = useState(0);
 
   useEffect(() => {
     Promise.all([
@@ -229,12 +227,12 @@ export default function KatalogPage() {
   // Modal dan panel keranjang mengunci scroll latar supaya isi di belakangnya
   // tidak ikut bergeser saat panel di-scroll.
   useEffect(() => {
-    const isPanelOpen = isCartOpen || selectedProduct !== null || fotoLayarPenuh !== null;
+    const isPanelOpen = isCartOpen || selectedProduct !== null;
     document.body.style.overflow = isPanelOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [isCartOpen, selectedProduct, fotoLayarPenuh]);
+  }, [isCartOpen, selectedProduct]);
 
   const ubahModeBelanja = (aktif: boolean) => {
     setModeBelanja(aktif);
@@ -289,7 +287,8 @@ export default function KatalogPage() {
   // pengunjung sudah menyalakan mode pesan.
   const bisaPesan = canOrder && modeBelanja;
 
-  const openProduct = (product: Product) => {
+  const openProduct = (product: Product, awal = 0) => {
+    setFotoAwal(awal);
     setSelectedProduct(product);
     setSelectedVariantId(0);
     setModalQuantity(1);
@@ -314,7 +313,7 @@ export default function KatalogPage() {
           variantId,
           productName: product.nama_produk,
           variantName: variant?.name ?? null,
-          gambar: product.gambar,
+          gambar: fotoItem(product, variantId),
           quantity: Math.min(quantity, MAX_QUANTITY_PER_ITEM),
         },
       ];
@@ -485,7 +484,6 @@ export default function KatalogPage() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      if (fotoLayarPenuh) return;
       if (isCartOpen) {
         // Menyamakan perilaku dengan tombol X di panel: setelah orderan
         // tersimpan, menutup berarti sekalian membereskan keranjangnya.
@@ -498,8 +496,10 @@ export default function KatalogPage() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fotoLayarPenuh, isCartOpen, selectedProduct, step]);
+  }, [isCartOpen, selectedProduct, step]);
 
+  const pilihan = selectedProduct?.variants?.find(v => v.id === selectedVariantId);
+  const fotoModal = selectedProduct ? daftarFoto(selectedProduct, pilihan) : [];
   const modalHasVariants = Boolean(selectedProduct?.variants && selectedProduct.variants.length > 0);
   const canAddFromModal = Boolean(selectedProduct?.tersedia) && (!modalHasVariants || selectedVariantId > 0);
 
@@ -513,7 +513,7 @@ export default function KatalogPage() {
             <div className="flex items-center gap-3 min-w-0 shrink-0">
               <div className="w-10 h-10 flex-shrink-0 rounded-xl overflow-hidden border-2 border-pink-200 bg-white flex items-center justify-center shadow-sm">
                 {storeInfo.logo ? (
-                  <img src={storeInfo.logo} alt="Logo" className="w-full h-full object-contain p-0.5" />
+                  <Image src={storeInfo.logo} unoptimized width={40} height={40} alt="Logo" className="w-full h-full object-contain p-0.5" />
                 ) : (
                   <Flower2 size={22} className="text-pink-500" />
                 )}
@@ -750,29 +750,14 @@ export default function KatalogPage() {
                   className="group rounded-2xl bg-white border border-pink-100 overflow-hidden shadow-sm hover:shadow-lg hover:shadow-pink-100 hover:border-pink-300 transition-all duration-200 cursor-pointer active:scale-[0.97]"
                 >
                   <div className="relative aspect-square overflow-hidden bg-gradient-to-br from-pink-50 to-rose-50">
-                    {product.gambar ? (
-                      <Image
-                        src={product.gambar}
-                        alt={product.nama_produk}
-                        fill
-                        // Kartu katalog paling lebar ~300px; `sizes` mencegah
-                        // Vercel mengirim versi besar ke layar kecil.
-                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 300px"
-                        className="object-cover group-hover:scale-105 transition-transform duration-300"
-                        style={{ objectPosition: `${product.gambarPosX ?? 50}% ${product.gambarPosY ?? 50}%` }}
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center">
-                        <Flower2 size={42} className="text-pink-200" />
-                      </div>
-                    )}
+                    <GaleriProduk produk={product} mode="kartu" onOpen={i => openProduct(product, i)} />
                     {product.variants && product.variants.length > 0 && (
                       <span className="absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-400 to-yellow-500 px-2 py-0.5 text-[10px] font-black text-white shadow-md shadow-amber-300/50 ring-1 ring-white/40">
                         ✦ {product.variants.length} Variasi
                       </span>
                     )}
                     {!product.tersedia && (
-                      <div className="absolute inset-0 bg-white/70 backdrop-blur-[1px] flex items-center justify-center">
+                      <div className="pointer-events-none absolute inset-0 bg-white/70 backdrop-blur-[1px] flex items-center justify-center">
                         <span className="rounded-full bg-slate-800/85 px-3 py-1 text-[11px] font-black text-white">
                           Stok Habis
                         </span>
@@ -858,37 +843,8 @@ export default function KatalogPage() {
             className="bg-white rounded-3xl overflow-hidden w-full max-w-sm shadow-2xl max-h-[92vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative aspect-square bg-gradient-to-br from-pink-50 to-rose-50 overflow-hidden">
-              {selectedProduct.gambar ? (
-                <Image
-                  src={selectedProduct.gambar}
-                  alt={selectedProduct.nama_produk}
-                  fill
-                  sizes="(max-width: 640px) 100vw, 384px"
-                  className="object-cover"
-                  style={{ objectPosition: `${selectedProduct.gambarPosX ?? 50}% ${selectedProduct.gambarPosY ?? 50}%` }}
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center">
-                  <Flower2 size={72} className="text-pink-200" />
-                </div>
-              )}
-              {/* URUTAN LAPISAN penting di sini. Lapisan ketuk-untuk-perbesar
-                  menutupi seluruh foto, jadi tanpa z-index yang tegas ia akan
-                  menimpa tombol X dan Perbesar yang ditulis lebih dulu —
-                  menekan X justru membuka foto. Tanda "Stok Habis" dibuat
-                  tembus-klik supaya produk yang habis pun fotonya tetap bisa
-                  diperbesar. */}
-              {selectedProduct.gambar && (
-                <button
-                  type="button"
-                  aria-label="Perbesar foto"
-                  onClick={() =>
-                    setFotoLayarPenuh({ src: selectedProduct.gambar!, judul: selectedProduct.nama_produk })
-                  }
-                  className="absolute inset-0 z-10 cursor-zoom-in"
-                />
-              )}
+            <div className={`relative aspect-square max-h-[48dvh] w-full bg-pink-50/60 ${fotoModal.length > 1 ? "mb-16" : ""}`}>
+              <GaleriProduk key={selectedVariantId} produk={selectedProduct} varian={pilihan} awal={pilihan ? 0 : fotoAwal} />
               {!selectedProduct.tersedia && (
                 <div className="pointer-events-none absolute inset-0 z-[5] flex items-center justify-center bg-white/70 backdrop-blur-[1px]">
                   <span className="rounded-full bg-slate-800/85 px-4 py-1.5 text-xs font-black text-white">
@@ -904,17 +860,6 @@ export default function KatalogPage() {
               >
                 <X size={18} />
               </button>
-              {selectedProduct.gambar && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    setFotoLayarPenuh({ src: selectedProduct.gambar!, judul: selectedProduct.nama_produk })
-                  }
-                  className="absolute bottom-3 right-3 z-20 flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-2 text-[11px] font-bold text-white backdrop-blur-sm transition-colors hover:bg-black/75"
-                >
-                  <Maximize2 size={14} /> Perbesar
-                </button>
-              )}
             </div>
             <div className="p-5">
               <h2 className="font-black text-slate-800 text-lg leading-snug">{selectedProduct.nama_produk}</h2>
@@ -925,26 +870,28 @@ export default function KatalogPage() {
                     <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-gradient-to-r from-amber-400 to-yellow-500 text-white text-[9px]">✦</span>
                     Pilih Variasi
                   </p>
-                  <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 snap-x">
+                  <div className="flex max-h-48 flex-wrap gap-2 overflow-y-auto p-0.5">
                     {selectedProduct.variants!.map((v) => (
                       <button
                         key={v.id}
                         type="button"
                         onClick={() => setSelectedVariantId(v.id)}
                         aria-pressed={selectedVariantId === v.id}
-                        className={`snap-start shrink-0 rounded-full border px-4 py-2 transition-colors ${
+                        className={`inline-flex max-w-full items-center gap-2 rounded-xl border p-1.5 pr-3 text-left transition-colors ${
                           selectedVariantId === v.id
-                            ? "border-pink-500 bg-pink-500 text-white shadow-md shadow-pink-200"
-                            : "border-amber-200 bg-amber-50 text-slate-800 hover:border-amber-400"
+                            ? "border-pink-500 bg-pink-50 text-pink-700 ring-1 ring-pink-500"
+                            : "border-slate-200 bg-white text-slate-800 hover:border-pink-300"
                         }`}
                       >
-                        <span className="text-sm font-black whitespace-nowrap">{v.name}</span>
+                        {(v.gambar || selectedProduct.gambar) && <Image src={v.gambar || selectedProduct.gambar!} alt="" width={44} height={44} className="size-11 shrink-0 rounded-lg object-cover" />}
+                        <span className="break-words px-1 text-sm font-bold">{v.name}</span>
+                        {selectedVariantId === v.id && <Check size={15} className="shrink-0" />}
                       </button>
                     ))}
                   </div>
                 </div>
               ) : (
-                <p className="mt-1 text-xs text-slate-400 font-medium">Ketuk foto untuk memperbesar</p>
+                fotoModal.length > 0 && <p className="mt-1 text-xs text-slate-400 font-medium">Ketuk foto untuk memperbesar</p>
               )}
 
               {!bisaPesan && canOrder && (
@@ -1011,16 +958,6 @@ export default function KatalogPage() {
         </div>
       )}
 
-      {/* FOTO LAYAR PENUH — di atas modal produk (z-60 vs z-50) supaya modalnya
-          tetap terbuka di belakang dan pengunjung kembali ke sana saat menutup. */}
-      {fotoLayarPenuh && (
-        <PenampilFoto
-          src={fotoLayarPenuh.src}
-          judul={fotoLayarPenuh.judul}
-          onClose={() => setFotoLayarPenuh(null)}
-        />
-      )}
-
       {/* PANEL KERANJANG & CHECKOUT */}
       {isCartOpen && (
         <div
@@ -1076,11 +1013,13 @@ export default function KatalogPage() {
                     <ul className="space-y-3">
                       {cart.map((item) => {
                         const key = cartItemKey(item.productId, item.variantId);
+                        const produk = products.find(p => p.id === item.productId);
+                        const gambar = produk ? fotoItem(produk, item.variantId) : item.gambar;
                         return (
                           <li key={key} className="flex gap-3 rounded-2xl border border-pink-100 bg-pink-50/40 p-3">
                             <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-white">
-                              {item.gambar ? (
-                                <Image src={item.gambar} alt={item.productName} fill sizes="64px" className="object-cover" />
+                              {gambar ? (
+                                <Image src={gambar} alt={item.variantName || item.productName} fill sizes="64px" className="object-cover" />
                               ) : (
                                 <div className="flex h-full w-full items-center justify-center">
                                   <Flower2 size={22} className="text-pink-200" />
@@ -1288,175 +1227,6 @@ export default function KatalogPage() {
           </div>
         </div>
       )}
-    </div>
-  );
-}
-
-// Penampil foto layar penuh dengan perbesaran.
-//
-// Kartu katalog memang kecil, padahal yang dijual adalah barang yang perlu
-// dilihat detailnya. Di sini foto ditampilkan sebesar layar, bisa diperbesar
-// sampai 5x, lalu digeser untuk melihat bagiannya.
-//
-// Memakai <img> polos, BUKAN next/image: fotonya ditampilkan pada ukuran yang
-// berubah-ubah mengikuti perbesaran, jadi tidak ada satu ukuran yang bisa
-// diminta ke pengoptimal.
-//
-// Alamatnya WAJIB lewat urlGambar(). Kartu katalog aman memakai URL R2 mentah
-// karena next/image membuat SERVER yang mengambilnya, tapi <img> di sini
-// membuat PERAMBAN yang menembak langsung ke r2.dev — dan host itu diblokir
-// sebagian ISP (termasuk jaringan tempat proyek ini dikembangkan). Tanpa
-// penyaluran, tombol "Perbesar" hanya menampilkan foto rusak bagi pemakai itu.
-const SKALA_MIN = 1;
-const SKALA_MAKS = 5;
-
-function PenampilFoto({ src, judul, onClose }: { src: string; judul: string; onClose: () => void }) {
-  const [skala, setSkala] = useState(1);
-  const [geser, setGeser] = useState({ x: 0, y: 0 });
-  // Dipakai untuk mematikan animasi selama jari masih menempel — kalau tidak,
-  // gerakan menggeser terasa tertinggal dari jarinya. Disimpan sebagai state,
-  // bukan dibaca dari ref saat render: nilai ref tidak memicu render ulang,
-  // jadi animasinya tidak akan pernah menyala kembali setelah dilepas.
-  const [sedangSentuh, setSedangSentuh] = useState(false);
-
-  // Jejak jari/kursor yang sedang menyentuh layar. Satu titik = menggeser,
-  // dua titik = mencubit untuk memperbesar.
-  const titikAktif = useRef(new Map<number, { x: number; y: number }>());
-  const jarakAwal = useRef(0);
-  const skalaAwal = useRef(1);
-  const geserAwal = useRef({ x: 0, y: 0 });
-  const titikSeretAwal = useRef({ x: 0, y: 0 });
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
-  // Saat kembali ke ukuran asli, geserannya ikut dinolkan — kalau tidak, foto
-  // bisa tertinggal di luar layar dan tampak hilang.
-  const terapkanSkala = (berikutnya: number) => {
-    const bersih = Math.min(SKALA_MAKS, Math.max(SKALA_MIN, berikutnya));
-    setSkala(bersih);
-    if (bersih === SKALA_MIN) setGeser({ x: 0, y: 0 });
-    return bersih;
-  };
-
-  const jarakDuaTitik = () => {
-    const [a, b] = [...titikAktif.current.values()];
-    return Math.hypot(a.x - b.x, a.y - b.y);
-  };
-
-  const onPointerDown = (e: React.PointerEvent) => {
-    (e.target as Element).setPointerCapture?.(e.pointerId);
-    titikAktif.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    setSedangSentuh(true);
-
-    if (titikAktif.current.size === 2) {
-      jarakAwal.current = jarakDuaTitik();
-      skalaAwal.current = skala;
-    } else if (titikAktif.current.size === 1) {
-      titikSeretAwal.current = { x: e.clientX, y: e.clientY };
-      geserAwal.current = geser;
-    }
-  };
-
-  const onPointerMove = (e: React.PointerEvent) => {
-    if (!titikAktif.current.has(e.pointerId)) return;
-    titikAktif.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-
-    if (titikAktif.current.size === 2 && jarakAwal.current > 0) {
-      terapkanSkala((skalaAwal.current * jarakDuaTitik()) / jarakAwal.current);
-      return;
-    }
-    // Menggeser hanya masuk akal saat fotonya lebih besar dari layar.
-    if (titikAktif.current.size === 1 && skala > 1) {
-      setGeser({
-        x: geserAwal.current.x + (e.clientX - titikSeretAwal.current.x),
-        y: geserAwal.current.y + (e.clientY - titikSeretAwal.current.y),
-      });
-    }
-  };
-
-  const onPointerUp = (e: React.PointerEvent) => {
-    titikAktif.current.delete(e.pointerId);
-    jarakAwal.current = 0;
-    if (titikAktif.current.size === 0) setSedangSentuh(false);
-  };
-
-  return (
-    <div className="fixed inset-0 z-[60] flex flex-col bg-black/95" role="dialog" aria-label={`Foto ${judul}`}>
-      <div className="flex items-start justify-between gap-3 px-4 py-3">
-        <p className="min-w-0 flex-1 truncate text-sm font-bold text-white/90">{judul}</p>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Tutup foto"
-          className="rounded-full bg-white/15 p-2 text-white transition-colors hover:bg-white/25"
-        >
-          <X size={20} />
-        </button>
-      </div>
-
-      <div
-        className="relative flex-1 touch-none overflow-hidden"
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
-        onDoubleClick={() => terapkanSkala(skala > 1 ? 1 : 2.5)}
-        onWheel={(e) => terapkanSkala(skala + (e.deltaY < 0 ? 0.3 : -0.3))}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={urlGambar(src)}
-          alt={judul}
-          draggable={false}
-          className="absolute inset-0 m-auto max-h-full max-w-full select-none object-contain"
-          style={{
-            transform: `translate(${geser.x}px, ${geser.y}px) scale(${skala})`,
-            cursor: skala > 1 ? "grab" : "zoom-in",
-            transition: sedangSentuh ? "none" : "transform 120ms ease-out",
-          }}
-        />
-      </div>
-
-      <div className="flex items-center justify-center gap-2 px-4 py-4">
-        <button
-          type="button"
-          onClick={() => terapkanSkala(skala - 0.5)}
-          disabled={skala <= SKALA_MIN}
-          aria-label="Perkecil"
-          className="rounded-full bg-white/15 p-3 text-white transition-colors hover:bg-white/25 disabled:opacity-35"
-        >
-          <ZoomOut size={18} />
-        </button>
-        <span className="w-16 text-center text-sm font-black text-white/90">{Math.round(skala * 100)}%</span>
-        <button
-          type="button"
-          onClick={() => terapkanSkala(skala + 0.5)}
-          disabled={skala >= SKALA_MAKS}
-          aria-label="Perbesar"
-          className="rounded-full bg-white/15 p-3 text-white transition-colors hover:bg-white/25 disabled:opacity-35"
-        >
-          <ZoomIn size={18} />
-        </button>
-        <button
-          type="button"
-          onClick={() => terapkanSkala(1)}
-          disabled={skala === SKALA_MIN}
-          aria-label="Kembalikan ukuran"
-          className="ml-2 rounded-full bg-white/15 p-3 text-white transition-colors hover:bg-white/25 disabled:opacity-35"
-        >
-          <RotateCcw size={18} />
-        </button>
-      </div>
-
-      <p className="pb-4 text-center text-[11px] font-medium text-white/45">
-        Cubit atau putar roda tetikus untuk memperbesar · seret untuk menggeser · ketuk dua kali untuk cepat
-      </p>
     </div>
   );
 }

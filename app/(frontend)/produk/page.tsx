@@ -1,12 +1,13 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Package, Plus, Edit, Trash2, X, Search, Camera, Flower2, ShoppingCart, Minus, MessageCircle, Archive, RotateCcw, ArrowUp, ArrowDown, ArrowUpDown } from "lucide-react";
 import Barcode from "react-barcode";
-import Image from "next/image";
 import { getSavedUserSession } from "@/lib/userSession";
-import { compressProductImage } from "@/lib/compressProductImage";
+import { FormGaleri, FormFotoVarian, unggahFoto, type FotoDraf } from "@/components/FotoProdukForm";
+import { GaleriProduk } from "@/components/GaleriProduk";
+import { daftarFoto } from "@/lib/fotoProduk";
 import { computeCartRowId } from "@/lib/satuan";
 import { toast } from "@/lib/toast";
 import { urlGambar } from "@/lib/gambar";
@@ -27,10 +28,11 @@ type Product = {
   stok: number;
   barcode?: string | null;
   gambar?: string | null;
+  gambarTambahan?: string[];
   gambarPosX?: number;
   gambarPosY?: number;
   isArchived?: boolean;
-  variants?: Array<{ id: number; name: string; priceModifier: number | null }>;
+  variants?: Array<{ id: number; name: string; priceModifier: number | null; gambar?: string | null }>;
 };
 
 type GuestCartItem = Omit<Product, "id"> & {
@@ -74,11 +76,12 @@ export default function ManajemenProdukPage() {
   const [guestCart, setGuestCart] = useState<GuestCartItem[]>([]);
   const [isGuestCartOpen, setIsGuestCartOpen] = useState(false);
   const [isGuestCartLoaded, setIsGuestCartLoaded] = useState(false);
-  const [selectedImageFile, setSelectedImageFile] = useState<File | null>(null);
-
-  const [zoomData, setZoomData] = useState<{ type: 'foto' | 'barcode', content: string, title: string } | null>(null);
-
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [galeri, setGaleri] = useState<FotoDraf[]>([]);
+  const [memprosesFoto, setMemprosesFoto] = useState(false);
+  const sibuk = isSaving || memprosesFoto;
+  const [zoomData, setZoomData] = useState<
+    { type: "foto"; produk: Product; title: string; awal?: number } | { type: "barcode"; content: string; title: string }
+  >();
 
   const [formData, setFormData] = useState({
     id: 0,
@@ -87,11 +90,10 @@ export default function ManajemenProdukPage() {
     satuanHarga: "gross",
     stok: "",
     barcode: "",
-    gambar: "",
     gambarPosX: 50,
     gambarPosY: 50,
     hasVariants: false,
-    variants: [] as Array<{ name: string; priceModifier: number | null }>,
+    variants: [] as Array<{ id?: number; name: string; priceModifier: number | null; foto?: FotoDraf }>,
   });
   const [bulkVariantPrice, setBulkVariantPrice] = useState("");
 
@@ -184,7 +186,7 @@ export default function ManajemenProdukPage() {
   const handleOpenAdd = () => {
     if (isGuest) return;
     setIsEdit(false);
-    setSelectedImageFile(null);
+    setGaleri([]);
     setFormData({
       id: 0,
       nama_produk: "",
@@ -192,7 +194,6 @@ export default function ManajemenProdukPage() {
       satuanHarga: "gross",
       stok: "",
       barcode: "",
-      gambar: "",
       gambarPosX: 50,
       gambarPosY: 50,
       hasVariants: false,
@@ -202,10 +203,10 @@ export default function ManajemenProdukPage() {
     setIsModalOpen(true);
   };
 
-  const handleOpenEdit = (produk: Product & { variants?: Array<{ id: number; name: string; priceModifier: number | null }> }) => {
+  const handleOpenEdit = (produk: Product) => {
     if (isGuest) return;
     setIsEdit(true);
-    setSelectedImageFile(null);
+    setGaleri(daftarFoto(produk).map(src => ({ src })));
     setBulkVariantPrice("");
     setFormData({
       id: produk.id,
@@ -214,72 +215,46 @@ export default function ManajemenProdukPage() {
       satuanHarga: produk.satuanHarga || "pcs",
       stok: produk.stok.toString(),
       barcode: produk.barcode || "",
-      gambar: produk.gambar || "",
       gambarPosX: produk.gambarPosX ?? 50,
       gambarPosY: produk.gambarPosY ?? 50,
       hasVariants: produk.variants ? produk.variants.length > 0 : false,
-      variants: produk.variants ? produk.variants.map(v => ({ name: v.name, priceModifier: v.priceModifier })) : []
+      variants: (produk.variants ?? []).map(v => ({
+        id: v.id, name: v.name, priceModifier: v.priceModifier,
+        foto: v.gambar ? { src: v.gambar } : undefined,
+      }))
     });
     setIsModalOpen(true);
   };
 
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      try {
-        const compressedFile = await compressProductImage(file);
-        setSelectedImageFile(compressedFile);
-        const reader = new FileReader();
-        reader.onloadend = () => setFormData((current) => ({ ...current, gambar: reader.result as string }));
-        reader.readAsDataURL(compressedFile);
-      } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Gagal mengompres foto.");
-      } finally {
-        e.target.value = "";
-      }
-    }
-  };
-
-  const uploadSelectedProductImage = async () => {
-    if (!selectedImageFile) return formData.gambar || null;
-
-    const uploadData = new FormData();
-    uploadData.append("file", selectedImageFile);
-    uploadData.append("nama_produk", formData.nama_produk || "produk");
-
-    const uploadRes = await fetch("/api/upload/produk", {
-      method: "POST",
-      body: uploadData,
-    });
-    const uploadResult = await uploadRes.json();
-
-    if (!uploadRes.ok) {
-      throw new Error(uploadResult.error || "Gagal upload foto produk.");
-    }
-
-    return uploadResult.url as string;
-  };
-
   const handleSimpan = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isGuest) return;
+    if (isGuest || sibuk) return;
+    const validVariants = formData.hasVariants ? formData.variants.filter(v => v.name.trim()) : [];
+    if (formData.variants.some(v => v.foto && !v.name.trim())) {
+      toast.error("Isi nama variasi yang sudah diberi foto.");
+      return;
+    }
+    if (new Set(validVariants.map(v => v.name.trim())).size !== validVariants.length) {
+      toast.error("Nama variasi tidak boleh sama.");
+      return;
+    }
     setIsSaving(true);
     try {
-      const gambar = await uploadSelectedProductImage();
+      const urls: string[] = [];
+      for (const foto of galeri) urls.push(await unggahFoto(foto, formData.nama_produk));
+      const variants = [];
+      for (const { foto, ...v } of validVariants) {
+        variants.push({ ...v, gambar: foto ? await unggahFoto(foto, formData.nama_produk) : null });
+      }
       const method = isEdit ? "PATCH" : "POST";
-
-      // Filter variants - hanya yang punya nama
-      const validVariants = formData.hasVariants
-        ? formData.variants.filter(v => v.name && v.name.trim())
-        : [];
-
       const res = await fetch("/api/produk", {
         method: method,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
-          gambar,
-          variants: validVariants,
+          gambar: urls[0] ?? null,
+          gambarTambahan: urls.slice(1),
+          variants,
           ...actorPayload
         }),
       });
@@ -287,7 +262,7 @@ export default function ManajemenProdukPage() {
       const result = await res.json();
 
       if (res.ok) {
-        setSelectedImageFile(null);
+        setGaleri([]);
         setIsModalOpen(false);
         fetchProduk();
         toast.success(
@@ -299,12 +274,7 @@ export default function ManajemenProdukPage() {
         toast.error("Gagal menyimpan produk: " + (result.error || "Terjadi kesalahan server"));
       }
     } catch (error) {
-      // JANGAN kembalikan ini menjadi `catch {}` dengan pesan tetap. Unggahan
-      // foto melempar galat dari sini (lihat uploadSelectedProductImage), dan
-      // pesannya menyebutkan sebab yang sesungguhnya — env R2 belum lengkap,
-      // token ditolak, dan seterusnya. Menggantinya dengan "koneksi jaringan
-      // bermasalah" pernah membuat kegagalan unggah tidak bisa ditelusuri sama
-      // sekali dari sisi pemakai.
+      // Teruskan penyebab kegagalan dari penyimpanan foto.
       toast.error(
         error instanceof Error
           ? `Gagal menyimpan produk: ${error.message}`
@@ -589,24 +559,9 @@ export default function ManajemenProdukPage() {
                   key={p.id}
                   className="overflow-hidden rounded-2xl border border-pink-100 bg-white text-left shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
                 >
-                  <button
-                    type="button"
-                    onClick={() => p.gambar && setZoomData({ type: 'foto', content: p.gambar, title: p.nama_produk })}
-                    className="relative flex aspect-square w-full items-center justify-center overflow-hidden bg-pink-50"
-                    title={p.gambar ? "Lihat foto produk" : p.nama_produk}
-                  >
-                    {p.gambar ? (
-                      <Image
-                        src={p.gambar}
-                        alt={p.nama_produk}
-                        fill
-                        sizes="(max-width: 640px) 50vw, 260px"
-                        className="object-cover"
-                      />
-                    ) : (
-                      <Camera size={34} className="text-pink-200" />
-                    )}
-                  </button>
+                  <div className="group relative aspect-square w-full overflow-hidden bg-pink-50">
+                    <GaleriProduk produk={p} mode="kartu" onOpen={awal => setZoomData({ type: "foto", produk: p, title: p.nama_produk, awal })} />
+                  </div>
                   <div className="p-4 space-y-2">
                     <h3 className="font-bold text-slate-800 leading-snug line-clamp-2">{p.nama_produk}</h3>
                     <span className={`inline-flex px-3 py-1 rounded-full text-xs font-bold ${p.stok > 0 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
@@ -806,7 +761,7 @@ export default function ManajemenProdukPage() {
                       <div className="flex gap-3">
                         <button
                           type="button"
-                          onClick={() => p.gambar && setZoomData({ type: 'foto', content: p.gambar, title: p.nama_produk })}
+                          onClick={() => p.gambar && setZoomData({ type: 'foto', produk: p, title: p.nama_produk })}
                           className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-slate-100 bg-pink-50 flex items-center justify-center"
                           title={p.gambar ? "Lihat foto produk" : p.nama_produk}
                         >
@@ -907,7 +862,7 @@ export default function ManajemenProdukPage() {
                               <img
                                 src={urlGambar(p.gambar)}
                                 alt={p.nama_produk}
-                                onClick={() => setZoomData({ type: 'foto', content: p.gambar || "", title: p.nama_produk })}
+                                onClick={() => setZoomData({ type: 'foto', produk: p, title: p.nama_produk })}
                                 className="w-12 h-12 rounded-xl object-cover border border-slate-200 mx-auto bg-white cursor-zoom-in hover:scale-105 transition-transform"
                               />
                             ) : (
@@ -1093,39 +1048,23 @@ export default function ManajemenProdukPage() {
       {/* MODAL TAMBAH/EDIT */}
       {!isGuest && isModalOpen && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-3xl w-full max-w-md shadow-2xl overflow-hidden flex flex-col max-h-[calc(100vh-120px)]">
+          <div className="bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col max-h-[92dvh]">
             <div className="lina-panel-header p-5 border-b flex justify-between items-center flex-shrink-0">
               <h3 className="font-bold text-lg text-slate-800">{isEdit ? "Edit Produk" : "Tambah Produk Baru"}</h3>
-              <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-red-500"><X size={20} /></button>
+              <button disabled={sibuk} aria-label="Tutup form produk" onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-red-500"><X size={20} /></button>
             </div>
 
-            <form id="produk-form" onSubmit={handleSimpan} className="p-6 space-y-5 overflow-y-auto flex-1">
-
-              {/* UPLOAD GAMBAR */}
-              <div className="flex flex-col items-center justify-center mb-2">
-                <div className="relative group cursor-pointer" onClick={() => {
-                  // Admin boleh mengubah foto produk (risiko rendah — perbaikan tampilan).
-                  fileInputRef.current?.click();
-                }}>
-                  {formData.gambar ? (
-                    <img src={urlGambar(formData.gambar)} alt="Preview" className="w-24 h-24 rounded-2xl object-cover border-2 border-pink-200 shadow-sm" />
-                  ) : (
-                    <div className="w-24 h-24 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-300 flex flex-col items-center justify-center text-slate-400 group-hover:border-pink-400 group-hover:text-pink-500 transition-colors">
-                      <Camera size={28} className="mb-1" />
-                      <span className="text-[10px] font-bold uppercase tracking-wider">Upload</span>
-                    </div>
-                  )}
-                </div>
-                <input type="file" ref={fileInputRef} onChange={handleImageUpload} className="hidden" accept="image/*" />
-                <p className="text-[10px] text-slate-400 mt-3 text-center uppercase font-bold tracking-wide">
-                  JPG/PNG/WebP, mentah maks 20MB. Otomatis dikompres ke WebP.
-                </p>
-              </div>
+            <form id="produk-form" onSubmit={handleSimpan} className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
+              <fieldset disabled={sibuk} className="min-w-0 space-y-5">
+              <FormGaleri foto={galeri} onBusy={setMemprosesFoto} onChange={baru => {
+                if (baru[0] !== galeri[0]) setFormData(prev => ({ ...prev, gambarPosX: 50, gambarPosY: 50 }));
+                setGaleri(baru);
+              }} />
 
               {/* FOCAL POINT PICKER — muncul jika ada foto */}
-              {formData.gambar && (
+              {galeri[0] && (
                 <div>
-                  <label className="block text-xs font-bold text-slate-500 mb-1 uppercase">Posisi Fokus Foto</label>
+                  <label className="block text-xs font-bold text-slate-500 mb-1 uppercase">Posisi Fokus Foto Utama</label>
                   <p className="text-[11px] text-slate-400 mb-2">Klik pada bagian foto yang ingin ditonjolkan di tampilan kasir.</p>
                   <div
                     className="relative mx-auto rounded-2xl overflow-hidden cursor-crosshair border-2 border-pink-100 select-none"
@@ -1138,7 +1077,7 @@ export default function ManajemenProdukPage() {
                     }}
                   >
                     <img
-                      src={urlGambar(formData.gambar)}
+                      src={urlGambar(galeri[0].src)}
                       alt="Focal preview"
                       className="w-full h-full object-cover pointer-events-none"
                       style={{ objectPosition: `${formData.gambarPosX}% ${formData.gambarPosY}%` }}
@@ -1188,7 +1127,7 @@ export default function ManajemenProdukPage() {
                     value={formData.harga}
                     onChange={(e) => setFormData({ ...formData, harga: e.target.value })}
                     disabled={isEdit && isAdmin}
-                    className={`flex-1 border rounded-xl px-4 py-3 outline-none text-sm font-bold ${isEdit && isAdmin ? "bg-slate-100 border-slate-200 text-slate-500 cursor-not-allowed" : "border-slate-200 focus:border-pink-500 text-slate-700"}`}
+                    className={`min-w-0 flex-1 border rounded-xl px-4 py-3 outline-none text-sm font-bold ${isEdit && isAdmin ? "bg-slate-100 border-slate-200 text-slate-500 cursor-not-allowed" : "border-slate-200 focus:border-pink-500 text-slate-700"}`}
                     placeholder="0"
                   />
                   <select
@@ -1258,7 +1197,7 @@ export default function ManajemenProdukPage() {
                 </label>
 
                 {formData.hasVariants && (
-                  <div className={`space-y-3 bg-pink-50/50 p-4 rounded-2xl border border-pink-100 ${isEdit && isAdmin ? "pointer-events-none opacity-60 select-none" : ""}`}>
+                  <fieldset disabled={isEdit && isAdmin} className="min-w-0 space-y-3 rounded-2xl border border-pink-100 bg-pink-50/50 p-3 disabled:opacity-60">
                     {/* HARGA UNTUK SEMUA VARIASI (jika harga sama, beda warna saja) */}
                     <div className="rounded-xl bg-white border border-amber-200 p-3">
                       <label className="block text-[11px] font-bold text-amber-700 mb-1.5">⚡ Harga sama untuk semua variasi?</label>
@@ -1268,7 +1207,7 @@ export default function ManajemenProdukPage() {
                           value={bulkVariantPrice}
                           onChange={(e) => setBulkVariantPrice(e.target.value)}
                           placeholder="Masukkan harga sekali..."
-                          className="w-full sm:flex-1 border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-amber-400 text-sm font-semibold text-slate-700"
+                          className="min-w-0 w-full sm:flex-1 border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-amber-400 text-sm font-semibold text-slate-700"
                         />
                         <button
                           type="button"
@@ -1288,43 +1227,38 @@ export default function ManajemenProdukPage() {
                       <p className="text-[10px] text-slate-400 mt-1">Isi nama variasi dulu di bawah, lalu klik &quot;Terapkan ke Semua&quot;.</p>
                     </div>
 
+                    <p className="text-[11px] font-medium text-slate-500">Pilih satu foto tiap variasi. Jika kosong, foto utama akan digunakan.</p>
                     {formData.variants.map((variant, idx) => (
-                      <div key={idx} className="flex gap-2 items-end">
-                        <div className="flex-1">
+                      <div key={variant.id ?? `baru-${idx}`} className="flex items-center gap-2 rounded-xl border border-pink-100 bg-white p-2">
+                        <FormFotoVarian foto={variant.foto} nama={variant.name || String(idx + 1)} galeri={galeri}
+                          onBusy={setMemprosesFoto}
+                          onChange={foto => setFormData(prev => ({
+                            ...prev, variants: prev.variants.map((v, i) => i === idx ? { ...v, foto } : v),
+                          }))}
+                        />
+                        <div className="grid min-w-0 flex-1 gap-1.5">
                           <input
                             type="text"
                             value={variant.name}
-                            onChange={(e) => {
-                              const newVariants = [...formData.variants];
-                              newVariants[idx].name = e.target.value;
-                              setFormData({ ...formData, variants: newVariants });
-                            }}
-                            placeholder="Contoh: M, Merah, L, Biru"
-                            className="w-full border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-pink-500 text-sm font-semibold text-slate-700"
+                            aria-label={`Nama variasi ${idx + 1}`}
+                            onChange={e => setFormData({ ...formData, variants: formData.variants.map((v, i) => i === idx ? { ...v, name: e.target.value } : v) })}
+                            placeholder="Nama variasi"
+                            className="min-w-0 w-full rounded-lg border border-slate-200 px-2 py-2 text-sm font-semibold text-slate-700 outline-none focus:border-pink-500"
                           />
-                          <p className="text-[10px] text-slate-400 mt-1">Nama Variasi</p>
-                        </div>
-                        <div className="flex-1">
                           <input
                             type="number"
                             value={variant.priceModifier ?? ""}
-                            onChange={(e) => {
-                              const newVariants = [...formData.variants];
-                              newVariants[idx].priceModifier = e.target.value ? Number(e.target.value) : null;
-                              setFormData({ ...formData, variants: newVariants });
-                            }}
-                            placeholder="Harga variasi (Rp)"
-                            className="w-full border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-pink-500 text-sm font-semibold text-slate-700"
+                            aria-label={`Harga variasi ${idx + 1}`}
+                            onChange={e => setFormData({ ...formData, variants: formData.variants.map((v, i) => i === idx ? { ...v, priceModifier: e.target.value ? Number(e.target.value) : null } : v) })}
+                            placeholder="Harga (Rp)"
+                            className="min-w-0 w-full rounded-lg border border-slate-200 px-2 py-2 text-sm font-semibold text-slate-700 outline-none focus:border-pink-500"
                           />
-                          <p className="text-[10px] text-slate-400 mt-1">Harga Variasi (Rp)</p>
                         </div>
                         <button
                           type="button"
-                          onClick={() => {
-                            const newVariants = formData.variants.filter((_, i) => i !== idx);
-                            setFormData({ ...formData, variants: newVariants });
-                          }}
-                          className="p-2 bg-red-50 border border-red-200 rounded-lg text-red-500 hover:bg-red-100 transition-colors"
+                          aria-label={`Hapus variasi ${idx + 1}`}
+                          onClick={() => setFormData({ ...formData, variants: formData.variants.filter((_, i) => i !== idx) })}
+                          className="rounded-lg p-1.5 text-red-500 hover:bg-red-50"
                         >
                           <Trash2 size={16} />
                         </button>
@@ -1343,17 +1277,17 @@ export default function ManajemenProdukPage() {
                     >
                       <Plus size={16} /> Tambah Variasi
                     </button>
-                  </div>
+                  </fieldset>
                 )}
               </div>
-
+              </fieldset>
             </form>
 
             <div className="border-t border-slate-100 p-6 flex gap-3 flex-shrink-0 bg-white">
-              <button type="button" onClick={() => setIsModalOpen(false)} className="flex-1 py-3.5 bg-slate-100 hover:bg-slate-200 rounded-xl font-bold text-sm text-slate-600 transition-colors">Batal</button>
-              <button type="submit" form="produk-form" disabled={isSaving} className="flex-1 py-3.5 bg-pink-600 hover:bg-pink-700 text-white rounded-xl font-bold text-sm flex justify-center items-center gap-2 shadow-lg shadow-pink-200 transition-all disabled:opacity-50">
+              <button type="button" disabled={sibuk} onClick={() => setIsModalOpen(false)} className="flex-1 py-3.5 bg-slate-100 hover:bg-slate-200 rounded-xl font-bold text-sm text-slate-600 transition-colors">Batal</button>
+              <button type="submit" form="produk-form" disabled={sibuk} className="flex-1 py-3.5 bg-pink-600 hover:bg-pink-700 text-white rounded-xl font-bold text-sm flex justify-center items-center gap-2 shadow-lg shadow-pink-200 transition-all disabled:opacity-50">
                 {isSaving && <Flower2 size={18} className="animate-spin" />}
-                {isSaving ? "Menyimpan..." : "Simpan Data"}
+                {memprosesFoto ? "Memproses foto…" : isSaving ? "Menyimpan..." : "Simpan Data"}
               </button>
             </div>
           </div>
@@ -1364,7 +1298,7 @@ export default function ManajemenProdukPage() {
       {zoomData && (
         <div
           className="fixed inset-0 bg-black/90 z-[100] flex items-center justify-center p-6 backdrop-blur-sm"
-          onClick={() => setZoomData(null)}
+          onClick={() => setZoomData(undefined)}
         >
           <div
             className="relative bg-white p-6 md:p-8 rounded-3xl max-w-sm md:max-w-md w-full flex flex-col items-center shadow-2xl"
@@ -1372,13 +1306,15 @@ export default function ManajemenProdukPage() {
           >
             <div className="w-full flex justify-between items-center mb-6">
               <h3 className="font-bold text-slate-800 text-xl truncate pr-4">{zoomData.title}</h3>
-              <button onClick={() => setZoomData(null)} className="text-slate-400 hover:text-red-500 bg-slate-100 hover:bg-red-50 p-2 rounded-full transition-colors">
+              <button onClick={() => setZoomData(undefined)} className="text-slate-400 hover:text-red-500 bg-slate-100 hover:bg-red-50 p-2 rounded-full transition-colors">
                 <X size={24} />
               </button>
             </div>
 
             {zoomData.type === 'foto' ? (
-              <img src={urlGambar(zoomData.content)} alt={zoomData.title} className="w-full max-h-[60vh] object-contain rounded-2xl bg-slate-50 border border-slate-100" />
+              <div className="relative h-[min(55dvh,380px)] w-full overflow-hidden rounded-2xl bg-slate-50">
+                <GaleriProduk produk={zoomData.produk} awal={zoomData.awal} mode="kasir" />
+              </div>
             ) : (
               <div className="bg-white p-6 md:p-10 rounded-2xl w-full flex flex-col items-center justify-center border border-slate-200">
                 <Barcode value={zoomData.content} width={2.5} height={120} displayValue={false} background="transparent" />

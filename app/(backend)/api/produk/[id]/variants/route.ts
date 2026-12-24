@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
+import { bacaFoto, bersihkanFoto, DataProdukError } from "@/lib/fotoProdukServer";
 import { recordActivityLog } from "@/lib/activityLog";
 import { actorFromUser, requireRole } from "@/lib/apiAuth";
 
@@ -59,6 +60,7 @@ export async function POST(
       data: {
         productId,
         name: data.name?.trim(),
+        gambar: bacaFoto(data.gambar),
         priceModifier: Number(data.price) || 0,
         order: nextOrder,
       },
@@ -80,6 +82,7 @@ export async function POST(
 
     return NextResponse.json(newVariant, { status: 201 });
   } catch (error) {
+    if (error instanceof DataProdukError) return NextResponse.json({ error: error.message }, { status: 400 });
     console.error("Error creating variant:", error);
     return NextResponse.json({ error: "Gagal membuat varian produk" }, { status: 500 });
   }
@@ -111,16 +114,22 @@ export async function PATCH(
       }
     }
 
+    const where = { id: Number(data.variantId), productId };
+    const before = await prisma.productVariant.findUnique({ where });
+    if (!before) return NextResponse.json({ error: "Varian tidak ditemukan" }, { status: 404 });
     const updatedVariant = await prisma.productVariant.update({
-      where: { id: Number(data.variantId) },
+      where,
       data: {
         name: data.name?.trim(),
-        priceModifier: Number(data.price) || 0,
+        gambar: data.gambar === undefined ? undefined : bacaFoto(data.gambar, before.gambar ? [before.gambar] : []),
+        priceModifier: data.price === undefined ? undefined : Number(data.price) || 0,
       },
     });
+    if (before.gambar && before.gambar !== updatedVariant.gambar) await bersihkanFoto([before.gambar]);
 
     return NextResponse.json(updatedVariant);
   } catch (error) {
+    if (error instanceof DataProdukError) return NextResponse.json({ error: error.message }, { status: 400 });
     console.error("Error updating variant:", error);
     return NextResponse.json({ error: "Gagal memperbarui varian produk" }, { status: 500 });
   }
@@ -152,6 +161,7 @@ export async function DELETE(
     await prisma.productVariant.delete({
       where: { id: Number(data.variantId) },
     });
+    if (variant.gambar) await bersihkanFoto([variant.gambar]);
 
     await recordActivityLog({
       action: "HAPUS",

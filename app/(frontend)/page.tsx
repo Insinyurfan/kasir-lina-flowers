@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -12,6 +12,8 @@ import {
   ArrowUp,
   ArrowDown,
   Check,
+  ChevronLeft,
+  ChevronRight,
   ShoppingBag,
   Plus,
   Minus,
@@ -25,7 +27,7 @@ import {
 } from "lucide-react";
 import { useTampilBertahap } from "@/lib/tampilBertahap";
 import { GaleriProduk } from "@/components/GaleriProduk";
-import { daftarFoto, fotoItem } from "@/lib/fotoProduk";
+import { fotoItem } from "@/lib/fotoProduk";
 
 type Variant = {
   gambar?: string | null;
@@ -139,6 +141,7 @@ export default function KatalogPage() {
 
   // Varian & jumlah yang sedang dipilih di dalam modal produk.
   const [selectedVariantId, setSelectedVariantId] = useState(0);
+  const deretVariasi = useRef<HTMLDivElement>(null);
   const [modalQuantity, setModalQuantity] = useState(1);
 
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -499,8 +502,22 @@ export default function KatalogPage() {
   }, [isCartOpen, selectedProduct, step]);
 
   const pilihan = selectedProduct?.variants?.find(v => v.id === selectedVariantId);
-  const fotoModal = selectedProduct ? daftarFoto(selectedProduct, pilihan) : [];
-  const modalHasVariants = Boolean(selectedProduct?.variants && selectedProduct.variants.length > 0);
+  const variasiModal = selectedProduct?.variants ?? [];
+  const modalHasVariants = variasiModal.length > 0;
+  const tampilFotoVariasi = variasiModal.some(v => v.gambar);
+  const variasiBergeser = variasiModal.length > (tampilFotoVariasi ? 2 : 3);
+  const geserVariasi = (arah: number) => {
+    const deret = deretVariasi.current;
+    if (!deret) return;
+    const ujung = deret.scrollWidth - deret.clientWidth;
+    const tujuan = arah > 0 && deret.scrollLeft >= ujung - 1
+      ? 0
+      : arah < 0 && deret.scrollLeft <= 1
+        ? ujung
+        : deret.scrollLeft + arah * deret.clientWidth;
+    deret.scrollTo({ left: tujuan, behavior: "smooth" });
+  };
+  const pesanAktif = bisaPesan && selectedProduct?.tersedia;
   const canAddFromModal = Boolean(selectedProduct?.tersedia) && (!modalHasVariants || selectedVariantId > 0);
 
   return (
@@ -836,123 +853,149 @@ export default function KatalogPage() {
       {/* MODAL DETAIL PRODUK */}
       {selectedProduct && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm"
           onClick={() => setSelectedProduct(null)}
         >
           <div
-            className="bg-white rounded-3xl overflow-hidden w-full max-w-sm shadow-2xl max-h-[92vh] overflow-y-auto"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="nama-produk-detail"
+            className="katalog-detail overflow-hidden rounded-3xl bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className={`relative aspect-square max-h-[48dvh] w-full bg-pink-50/60 ${fotoModal.length > 1 ? "mb-16" : ""}`}>
+            <div className="relative min-h-0 min-w-0 overflow-hidden bg-pink-50">
               <GaleriProduk key={selectedVariantId} produk={selectedProduct} varian={pilihan} awal={pilihan ? 0 : fotoAwal} />
-              {!selectedProduct.tersedia && (
-                <div className="pointer-events-none absolute inset-0 z-[5] flex items-center justify-center bg-white/70 backdrop-blur-[1px]">
-                  <span className="rounded-full bg-slate-800/85 px-4 py-1.5 text-xs font-black text-white">
-                    Stok Habis
-                  </span>
-                </div>
-              )}
               <button
                 type="button"
-                aria-label="Tutup"
+                aria-label="Tutup detail produk"
                 onClick={() => setSelectedProduct(null)}
-                className="absolute top-3 right-3 z-20 p-2 rounded-full bg-black/40 text-white hover:bg-black/60 transition-colors"
+                className="absolute right-3 top-3 rounded-full bg-white/95 p-2 text-slate-700 shadow-sm ring-1 ring-black/5 transition-colors hover:bg-pink-50 hover:text-pink-600"
               >
                 <X size={18} />
               </button>
             </div>
-            <div className="p-5">
-              <h2 className="font-black text-slate-800 text-lg leading-snug">{selectedProduct.nama_produk}</h2>
-
-              {modalHasVariants ? (
-                <div className="mt-3">
-                  <p className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wide text-amber-600 mb-2">
-                    <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-gradient-to-r from-amber-400 to-yellow-500 text-white text-[9px]">✦</span>
-                    Pilih Variasi
-                  </p>
-                  <div className="flex max-h-48 flex-wrap gap-2 overflow-y-auto p-0.5">
-                    {selectedProduct.variants!.map((v) => (
-                      <button
-                        key={v.id}
-                        type="button"
-                        onClick={() => setSelectedVariantId(v.id)}
-                        aria-pressed={selectedVariantId === v.id}
-                        className={`inline-flex max-w-full items-center gap-2 rounded-xl border p-1.5 pr-3 text-left transition-colors ${
-                          selectedVariantId === v.id
-                            ? "border-pink-500 bg-pink-50 text-pink-700 ring-1 ring-pink-500"
-                            : "border-slate-200 bg-white text-slate-800 hover:border-pink-300"
-                        }`}
-                      >
-                        {(v.gambar || selectedProduct.gambar) && <Image src={v.gambar || selectedProduct.gambar!} alt="" width={44} height={44} className="size-11 shrink-0 rounded-lg object-cover" />}
-                        <span className="break-words px-1 text-sm font-bold">{v.name}</span>
-                        {selectedVariantId === v.id && <Check size={15} className="shrink-0" />}
-                      </button>
-                    ))}
-                  </div>
+            <div className="flex min-h-0 min-w-0 flex-col gap-2 p-4 sm:px-5">
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:#f9a8d4_transparent]">
+                <h2 id="nama-produk-detail" className="text-base font-extrabold leading-tight tracking-tight text-slate-900 [overflow-wrap:anywhere] sm:text-lg">
+                  {selectedProduct.nama_produk}
+                </h2>
+                <div className="mt-2 flex items-center justify-between gap-2 text-xs font-semibold">
+                  {modalHasVariants && (
+                    <span className="min-w-0 truncate text-slate-600">
+                      {pilihan && variasiBergeser ? `Pilihan · ${pilihan.name}` : <>Pilih variasi <span className="text-slate-400">({variasiModal.length})</span></>}
+                    </span>
+                  )}
+                  <span className={`inline-flex shrink-0 items-center gap-1.5 ${selectedProduct.tersedia ? "text-emerald-700" : "text-rose-600"}`}>
+                    <span className="size-1.5 rounded-full bg-current" />
+                    {selectedProduct.tersedia ? "Tersedia" : "Stok habis"}
+                  </span>
                 </div>
-              ) : (
-                fotoModal.length > 0 && <p className="mt-1 text-xs text-slate-400 font-medium">Ketuk foto untuk memperbesar</p>
-              )}
 
-              {!bisaPesan && canOrder && (
-                <button
-                  type="button"
-                  onClick={() => ubahModeBelanja(true)}
-                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-pink-200 bg-pink-50 py-3 text-sm font-black text-pink-600 transition-colors hover:bg-pink-100"
-                >
-                  <ShoppingCart size={16} /> Mau Pesan Produk Ini?
-                </button>
-              )}
-
-              {bisaPesan && selectedProduct.tersedia && (
-                <>
-                  <div className="mt-4 flex items-center justify-between gap-3">
-                    <span className="text-xs font-bold text-slate-500">Jumlah</span>
-                    <div className="flex items-center gap-1 rounded-xl border border-pink-100 bg-pink-50/60 p-1">
-                      <button
-                        type="button"
-                        aria-label="Kurangi jumlah"
-                        onClick={() => setModalQuantity((q) => Math.max(1, q - 1))}
-                        className="p-2 rounded-lg text-pink-600 hover:bg-white transition-colors disabled:opacity-40"
-                        disabled={modalQuantity <= 1}
-                      >
-                        <Minus size={15} />
+                {modalHasVariants ? (
+                  <div className="mt-2 flex items-center gap-1" role="group" aria-label="Pilih variasi">
+                    {variasiBergeser && (
+                      <button type="button" aria-label="Variasi sebelumnya" onClick={() => geserVariasi(-1)}
+                        className="flex h-11 w-7 shrink-0 items-center justify-center rounded-lg bg-pink-50 text-pink-700 hover:bg-pink-100">
+                        <ChevronLeft size={17} />
                       </button>
-                      <span className="w-9 text-center text-sm font-black text-slate-800">{modalQuantity}</span>
-                      <button
-                        type="button"
-                        aria-label="Tambah jumlah"
-                        onClick={() => setModalQuantity((q) => Math.min(MAX_QUANTITY_PER_ITEM, q + 1))}
-                        className="p-2 rounded-lg text-pink-600 hover:bg-white transition-colors disabled:opacity-40"
-                        disabled={modalQuantity >= MAX_QUANTITY_PER_ITEM}
-                      >
-                        <Plus size={15} />
-                      </button>
+                    )}
+                    <div ref={deretVariasi}
+                      className={`@container grid min-w-0 flex-1 snap-x snap-mandatory scroll-px-0.5 grid-flow-col gap-1.5 overflow-x-auto overscroll-x-contain p-0.5 [scrollbar-width:none] ${tampilFotoVariasi ? "auto-cols-[calc((100%-0.375rem)/2)]" : "auto-cols-[calc((100%-0.75rem)/3)]"}`}>
+                      {variasiModal.map(v => {
+                        const dipilih = selectedVariantId === v.id;
+                        const foto = v.gambar || selectedProduct.gambar;
+                        return (
+                          <button
+                            key={v.id}
+                            type="button"
+                            onClick={() => setSelectedVariantId(v.id)}
+                            aria-pressed={dipilih}
+                            className={`relative flex min-h-11 min-w-0 snap-start items-center gap-1.5 rounded-xl border p-1.5 text-[11px] font-bold leading-tight transition-colors sm:text-xs @max-[14rem]:gap-1 @max-[14rem]:p-1 ${tampilFotoVariasi ? "text-left" : "justify-center"} ${dipilih ? "border-pink-500 bg-pink-50 text-pink-700 ring-1 ring-pink-500" : "border-slate-200 text-slate-700 hover:border-pink-300 hover:bg-pink-50/50"}`}
+                          >
+                            {tampilFotoVariasi && foto && (
+                              <Image src={foto} alt="" width={36} height={36} className="size-8 shrink-0 rounded-lg object-cover sm:size-9 @max-[14rem]:size-6" />
+                            )}
+                            <span className="min-w-0 [overflow-wrap:anywhere]">{v.name}</span>
+                            {dipilih && <span className="absolute -right-0.5 -top-0.5 rounded-full bg-pink-600 p-0.5 text-white"><Check size={10} strokeWidth={3} /></span>}
+                          </button>
+                        );
+                      })}
                     </div>
+                    {variasiBergeser && (
+                      <button type="button" aria-label="Variasi berikutnya" onClick={() => geserVariasi(1)}
+                        className="flex h-11 w-7 shrink-0 items-center justify-center rounded-lg bg-pink-50 text-pink-700 hover:bg-pink-100">
+                        <ChevronRight size={17} />
+                      </button>
+                    )}
                   </div>
+                ) : (
+                  canOrder && selectedProduct.tersedia && (
+                    <p className="mt-3 flex items-center gap-2 rounded-xl bg-pink-50/75 px-3 py-2.5 text-xs font-medium text-slate-600">
+                      <MessageCircle size={16} className="shrink-0 text-pink-600" />
+                      Harga dikonfirmasi lewat WhatsApp
+                    </p>
+                  )
+                )}
+              </div>
 
-                  <button
-                    type="button"
-                    onClick={handleAddFromModal}
-                    disabled={!canAddFromModal}
-                    className="mt-3 w-full py-3 rounded-xl bg-pink-600 text-white font-black text-sm hover:bg-pink-700 transition-colors disabled:bg-slate-200 disabled:text-slate-400 flex items-center justify-center gap-2"
-                  >
-                    <ShoppingBag size={17} />
-                    {modalHasVariants && selectedVariantId === 0 ? "Pilih variasi dulu" : "Masukkan Keranjang"}
-                  </button>
-                  <p className="mt-2 text-center text-[11px] text-slate-400 font-medium">
-                    Harga dikonfirmasi pemilik lewat WhatsApp
-                  </p>
-                </>
-              )}
-
-              <button
-                type="button"
-                onClick={() => setSelectedProduct(null)}
-                className="mt-3 w-full py-3 rounded-xl bg-pink-50 border border-pink-100 text-pink-600 font-bold text-sm hover:bg-pink-100 transition-colors"
-              >
-                Tutup
-              </button>
+              <div className="shrink-0">
+                <div className="flex items-center gap-2">
+                  {pesanAktif ? (
+                    <>
+                      <div role="group" aria-label="Jumlah" className="flex h-11 shrink-0 items-center rounded-xl border border-pink-100 bg-pink-50/60">
+                        <button
+                          type="button"
+                          aria-label="Kurangi jumlah"
+                          onClick={() => setModalQuantity(q => Math.max(1, q - 1))}
+                          className="h-full rounded-xl px-2.5 text-pink-600 hover:bg-pink-100 disabled:opacity-40"
+                          disabled={modalQuantity <= 1}
+                        >
+                          <Minus size={15} />
+                        </button>
+                        <span className="w-6 text-center text-sm font-black tabular-nums text-slate-800">{modalQuantity}</span>
+                        <button
+                          type="button"
+                          aria-label="Tambah jumlah"
+                          onClick={() => setModalQuantity(q => Math.min(MAX_QUANTITY_PER_ITEM, q + 1))}
+                          className="h-full rounded-xl px-2.5 text-pink-600 hover:bg-pink-100 disabled:opacity-40"
+                          disabled={modalQuantity >= MAX_QUANTITY_PER_ITEM}
+                        >
+                          <Plus size={15} />
+                        </button>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={handleAddFromModal}
+                        disabled={!canAddFromModal}
+                        className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-pink-600 px-2 py-1.5 text-xs font-bold text-white transition-colors hover:bg-pink-700 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500 sm:text-sm"
+                      >
+                        <ShoppingBag size={16} className="shrink-0" />
+                        {modalHasVariants && !pilihan ? "Pilih variasi dulu" : "Masukkan Keranjang"}
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProduct(null)}
+                        className={`min-h-11 rounded-xl border border-slate-200 px-4 text-sm font-bold text-slate-600 hover:bg-slate-50 ${canOrder && selectedProduct.tersedia ? "" : "flex-1"}`}
+                      >
+                        Tutup
+                      </button>
+                      {canOrder && selectedProduct.tersedia && (
+                        <button
+                          type="button"
+                          onClick={() => ubahModeBelanja(true)}
+                          className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-pink-600 px-2 py-1.5 text-sm font-bold text-white transition-colors hover:bg-pink-700"
+                        >
+                          <ShoppingCart size={16} className="shrink-0" /> Pesan Produk
+                        </button>
+                      )}
+                    </>
+                  )}
+                </div>
+                {pesanAktif && modalHasVariants && <p className="mt-1.5 text-center text-[11px] font-medium text-slate-500">Harga dikonfirmasi lewat WhatsApp</p>}
+              </div>
             </div>
           </div>
         </div>

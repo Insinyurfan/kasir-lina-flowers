@@ -99,8 +99,8 @@ export function GaleriProduk({ produk, varian, awal = 0, mode = "detail", onOpen
                 <Image
                   src={src} alt={i === index ? judul : ""} fill draggable={false}
                   sizes={kartu ? "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 300px" : "(max-width: 640px) 100vw, 448px"}
-                  className={kartu ? "object-cover transition-transform duration-300 group-hover:scale-105" : "object-contain"}
-                  style={{ objectPosition: kartu && src === produk.gambar ? `${produk.gambarPosX ?? 50}% ${produk.gambarPosY ?? 50}%` : "center" }}
+                  className={mode === "kasir" ? "object-contain" : kartu ? "object-cover transition-transform duration-300 group-hover:scale-105" : "object-cover"}
+                  style={{ objectPosition: mode !== "kasir" && src === produk.gambar ? `${produk.gambarPosX ?? 50}% ${produk.gambarPosY ?? 50}%` : "center" }}
                 />
               )}
             </span>
@@ -113,7 +113,7 @@ export function GaleriProduk({ produk, varian, awal = 0, mode = "detail", onOpen
         </button>
         {banyak && (
           <>
-            <span aria-live="polite" className="pointer-events-none absolute bottom-2.5 left-2.5 rounded-full bg-black/55 px-2 py-1 text-[10px] font-bold tabular-nums text-white">
+            <span aria-live="polite" className={`pointer-events-none absolute left-2.5 rounded-full bg-black/55 px-2 py-1 text-[10px] font-bold tabular-nums text-white ${mode === "detail" ? "top-3" : "bottom-2.5"}`}>
               {index + 1} / {foto.length}
             </span>
             {[-1, 1].map(arah => (
@@ -129,11 +129,11 @@ export function GaleriProduk({ produk, varian, awal = 0, mode = "detail", onOpen
         )}
       </div>
       {mode === "detail" && banyak && (
-        <div ref={deret} className="absolute top-full flex w-full gap-2 overflow-x-auto px-4 py-2">
+        <div ref={deret} className="absolute bottom-3 left-3 flex max-w-[calc(100%-7.5rem)] gap-1.5 overflow-x-auto overscroll-x-contain rounded-xl bg-black/35 p-1 backdrop-blur-sm [scrollbar-width:none]">
           {foto.map((src, i) => (
             <button key={src} type="button" aria-label={`Lihat foto ${i + 1}`} aria-pressed={i === index}
               onClick={() => pilih(i)}
-              className={`relative size-12 shrink-0 overflow-hidden rounded-xl border-2 ${i === index ? "border-pink-500" : "border-slate-100 hover:border-pink-200"}`}
+              className={`relative size-10 shrink-0 overflow-hidden rounded-lg border-2 ${i === index ? "border-white" : "border-transparent opacity-75 hover:opacity-100"}`}
             >
               <Image src={src} alt="" fill sizes="48px" className="object-cover" />
             </button>

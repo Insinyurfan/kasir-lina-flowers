@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { requireUser } from "@/lib/apiAuth";
+import { requireStaff } from "@/lib/apiAuth";
 import { bentukPiutang, KELOMPOK_UMUR, type KelompokUmur, type PiutangTransaksi } from "@/lib/piutang";
 import { awalHariWIB } from "@/lib/waktu";
 
@@ -24,7 +24,7 @@ type KelompokPelanggan = {
 // Daftar transaksi belum lunas, dikelompokkan per pelanggan, tagihan tertua di atas.
 export async function GET(request: NextRequest) {
   try {
-    const auth = await requireUser(request);
+    const auth = await requireStaff(request);
     if (!auth.ok) return auth.response;
 
     const semua = request.nextUrl.searchParams.get("semua") === "1";

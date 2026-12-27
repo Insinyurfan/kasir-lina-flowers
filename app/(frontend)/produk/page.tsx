@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Package, Plus, Edit, Trash2, X, Search, Camera, Flower2, ShoppingCart, Minus, MessageCircle, Archive, RotateCcw, ArrowUp, ArrowDown, ArrowUpDown } from "lucide-react";
 import Barcode from "react-barcode";
 import { getSavedUserSession } from "@/lib/userSession";
@@ -26,6 +26,7 @@ type Product = {
   harga: number;
   satuanHarga?: string;
   stok: number;
+  tersedia?: boolean;
   barcode?: string | null;
   gambar?: string | null;
   gambarTambahan?: string[];
@@ -35,7 +36,7 @@ type Product = {
   variants?: Array<{ id: number; name: string; priceModifier: number | null; gambar?: string | null }>;
 };
 
-type GuestCartItem = Omit<Product, "id"> & {
+type GuestCartItem = Pick<Product, "nama_produk" | "barcode" | "gambar"> & {
   id: string; // id baris keranjang (berbasis teks, konsisten dengan skema server)
   productId: number;
   quantity: number;
@@ -74,6 +75,7 @@ export default function ManajemenProdukPage() {
   const [sortField, setSortField] = useState<"nama_produk" | "harga" | "id">("nama_produk");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
   const [guestCart, setGuestCart] = useState<GuestCartItem[]>([]);
+  const savedCart = useRef<GuestCartItem[]>([]);
   const [isGuestCartOpen, setIsGuestCartOpen] = useState(false);
   const [isGuestCartLoaded, setIsGuestCartLoaded] = useState(false);
   const [galeri, setGaleri] = useState<FotoDraf[]>([]);
@@ -109,7 +111,8 @@ export default function ManajemenProdukPage() {
   const fetchProduk = useCallback(async () => {
     setIsLoading(true);
     try {
-      const res = await fetch("/api/produk", { cache: 'no-store' });
+      const res = await fetch(isGuest ? "/api/produk?tamu=1" : "/api/produk", { cache: 'no-store' });
+      if (!res.ok) throw new Error("Produk tidak tersedia.");
       const data = (await res.json()) as Product[];
       setProdukList(data);
     } catch (error) {
@@ -117,7 +120,7 @@ export default function ManajemenProdukPage() {
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [isGuest]);
 
   const fetchArsip = useCallback(async () => {
     try {
@@ -141,46 +144,49 @@ export default function ManajemenProdukPage() {
   }, [fetchArsip, isGuest]);
 
   useEffect(() => {
-    if (!user?.id) {
-      const timeoutId = window.setTimeout(() => setIsGuestCartLoaded(true), 0);
-      return () => window.clearTimeout(timeoutId);
-    }
-
-    let isCancelled = false;
-
-    const fetchSavedCart = async () => {
-      try {
-        const res = await fetch(`/api/cart?userId=${user.id}&scope=produk`, { cache: "no-store" });
+    if (!isGuest || !user?.id) return;
+    const controller = new AbortController();
+    fetch(`/api/cart?userId=${user.id}&scope=produk`, { cache: "no-store", signal: controller.signal })
+      .then(async res => {
         const data = await res.json();
-        if (!isCancelled && Array.isArray(data.items)) {
-          setGuestCart(data.items);
-        }
-      } finally {
-        if (!isCancelled) setIsGuestCartLoaded(true);
-      }
-    };
-
-    fetchSavedCart();
-
-    return () => {
-      isCancelled = true;
-    };
-  }, [user?.id]);
+        if (!res.ok || !Array.isArray(data.items)) throw new Error();
+        if (controller.signal.aborted) return;
+        savedCart.current = data.items;
+        setGuestCart(data.items);
+        setIsGuestCartLoaded(true);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) toast.error("Keranjang gagal dimuat. Muat ulang halaman.");
+      });
+    return () => controller.abort();
+  }, [isGuest, user?.id]);
 
   useEffect(() => {
-    if (!user?.id || !isGuestCartLoaded) return;
-
-    const timeoutId = window.setTimeout(() => {
-      fetch("/api/cart", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId: user.id, scope: "produk", items: guestCart }),
-      }).catch(() => {
-        console.error("Gagal menyimpan keranjang produk");
-      });
+    if (!user?.id || !isGuestCartLoaded || guestCart === savedCart.current) return;
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(async () => {
+      try {
+        const res = await fetch("/api/cart", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
+          body: JSON.stringify({
+            userId: user.id, scope: "produk",
+            items: guestCart.map(({ productId, quantity }) => ({ productId, quantity })),
+          }),
+        });
+        if (!res.ok) throw new Error();
+        savedCart.current = guestCart;
+      } catch {
+        if (controller.signal.aborted) return;
+        setGuestCart(savedCart.current);
+        toast.error("Keranjang gagal disimpan. Periksa jumlah dan ketersediaan produk.");
+      }
     }, 350);
-
-    return () => window.clearTimeout(timeoutId);
+    return () => {
+      controller.abort();
+      window.clearTimeout(timeoutId);
+    };
   }, [guestCart, isGuestCartLoaded, user?.id]);
 
   const handleOpenAdd = () => {
@@ -251,10 +257,11 @@ export default function ManajemenProdukPage() {
         method: method,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          ...formData,
+          ...(isAdmin && isEdit
+            ? { id: formData.id, nama_produk: formData.nama_produk, stok: formData.stok }
+            : { ...formData, variants }),
           gambar: urls[0] ?? null,
           gambarTambahan: urls.slice(1),
-          variants,
           ...actorPayload
         }),
       });
@@ -360,7 +367,7 @@ export default function ManajemenProdukPage() {
   };
 
   const addToGuestCart = (produk: Product) => {
-    if (produk.stok <= 0) {
+    if (!produk.tersedia) {
       toast.info("Stok produk ini sedang habis.");
       return;
     }
@@ -371,11 +378,6 @@ export default function ManajemenProdukPage() {
       const rowId = computeCartRowId(produk.id, null, "pcs");
       const existingItem = current.find((item) => item.id === rowId);
       if (existingItem) {
-        if (existingItem.quantity >= produk.stok) {
-          toast.info("Jumlah pesanan sudah sesuai stok tersedia.");
-          return current;
-        }
-
         return current.map((item) =>
           item.id === rowId ? { ...item, quantity: item.quantity + 1 } : item
         );
@@ -391,7 +393,7 @@ export default function ManajemenProdukPage() {
       current.flatMap((item) => {
         if (item.id !== id) return [item];
         if (quantity <= 0) return [];
-        return [{ ...item, quantity: Math.min(quantity, item.stok) }];
+        return [{ ...item, quantity }];
       })
     );
   };
@@ -564,13 +566,13 @@ export default function ManajemenProdukPage() {
                   </div>
                   <div className="p-4 space-y-2">
                     <h3 className="font-bold text-slate-800 leading-snug line-clamp-2">{p.nama_produk}</h3>
-                    <span className={`inline-flex px-3 py-1 rounded-full text-xs font-bold ${p.stok > 0 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
-                      {p.stok > 0 ? "Tersedia" : "Stok Habis"}
+                    <span className={`inline-flex px-3 py-1 rounded-full text-xs font-bold ${p.tersedia ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                      {p.tersedia ? "Tersedia" : "Stok Habis"}
                     </span>
                     <button
                       type="button"
                       onClick={() => addToGuestCart(p)}
-                      disabled={p.stok <= 0}
+                      disabled={!p.tersedia || !isGuestCartLoaded}
                       className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-pink-600 px-3 py-3 text-sm font-black text-white shadow-md shadow-pink-100 transition-all hover:bg-pink-700 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none"
                     >
                       <Plus size={16} /> Masukkan Keranjang
@@ -647,7 +649,7 @@ export default function ManajemenProdukPage() {
                           <button
                             type="button"
                             onClick={() => updateGuestCartQuantity(item.id, item.quantity + 1)}
-                            disabled={item.quantity >= item.stok}
+                            disabled={!isGuestCartLoaded}
                             className="rounded-xl border border-pink-100 bg-pink-50 p-2 text-pink-600 transition-colors hover:bg-pink-100 disabled:cursor-not-allowed disabled:opacity-40"
                             title="Tambah jumlah"
                           >

@@ -1275,7 +1275,7 @@ export default function RiwayatPenjualanPage() {
           </div>
 
           <div className="flex flex-wrap items-center justify-end gap-2 w-full md:w-auto">
-            {user?.role === "Owner" && (
+            {(user?.role === "Owner" || user?.role === "Admin") && (
               <button
                 onClick={openAddManual}
                 className="bg-pink-600 text-white px-4 py-2 rounded-xl flex items-center gap-2 font-bold transition-all shadow-sm hover:bg-pink-700"

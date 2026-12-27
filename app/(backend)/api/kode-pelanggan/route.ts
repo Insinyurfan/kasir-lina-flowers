@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { requireStaff } from "@/lib/apiAuth";
 import prisma from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -6,7 +7,9 @@ export const dynamic = "force-dynamic";
 // Daftar kode pelanggan (mis. Aneka: AMN/SMT/HARLIS) untuk autocomplete di modal POS.
 // Sumber: master `CustomerCode` (di-seed dari variasi-kode lama) + kode yang dipakai
 // pada transaksi & keranjang (kolom `label`). Dinormalisasi UPPERCASE.
-export async function GET() {
+export async function GET(request: Request) {
+  const auth = await requireStaff(request);
+  if (!auth.ok) return auth.response;
   try {
     const [master, txnLabels, cartLabels] = await Promise.all([
       prisma.customerCode.findMany({ select: { code: true } }),

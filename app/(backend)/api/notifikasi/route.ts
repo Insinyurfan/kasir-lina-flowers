@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { Prisma } from "@/lib/generated/prisma";
 import { recordActivityLog } from "@/lib/activityLog";
-import { actorFromUser, requireRole, requireUser } from "@/lib/apiAuth";
+import { actorFromUser, requireRole, requireStaff } from "@/lib/apiAuth";
 
 type NotificationRow = {
   id: number;
@@ -28,8 +27,7 @@ const getTargetRoles = async () => {
     const rows = await prisma.$queryRaw<Array<{ role: string }>>`
       SELECT DISTINCT role
       FROM "User"
-      WHERE role IS NOT NULL
-        AND role <> 'Tamu'
+      WHERE role IN ('Admin', 'Owner')
     `;
     const roles = rows.map((row) => row.role).filter(Boolean);
     return roles.length > 0 ? roles : ["Admin", "Owner"];
@@ -40,26 +38,16 @@ const getTargetRoles = async () => {
 
 export const dynamic = "force-dynamic";
 
-const ensureNotificationHiddenColumn = async () => {
-  await prisma.$executeRawUnsafe(`
-    ALTER TABLE "Notification"
-    ADD COLUMN IF NOT EXISTS "hidden" BOOLEAN NOT NULL DEFAULT false
-  `);
-};
+const denied = () => NextResponse.json({ error: "Akses notifikasi ditolak." }, { status: 403 });
 
 export async function GET(request: Request) {
   try {
-    const auth = await requireUser(request);
+    const auth = await requireStaff(request);
     if (!auth.ok) return auth.response;
 
-    await ensureNotificationHiddenColumn();
-
     const { searchParams } = new URL(request.url);
-    const role = searchParams.get("role");
-
-    if (!role) {
-      return NextResponse.json({ error: "Role wajib diisi" }, { status: 400 });
-    }
+    const role = auth.user.role;
+    if (searchParams.getAll("role").some(value => value !== role)) return denied();
 
     const notifications = await prisma.$queryRaw<NotificationRow[]>`
       SELECT id, "transactionId", "targetRole", "senderRole", "senderName", "statusPengiriman", message, "isRead", "createdAt"
@@ -101,16 +89,10 @@ export async function POST(request: Request) {
     if (!auth.ok) return auth.response;
     const actor = actorFromUser(auth.user);
 
-    await ensureNotificationHiddenColumn();
-
-    const { transactionId, senderRole, senderName, statusPengiriman } = (await request.json()) as {
-      transactionId?: number;
-      senderRole?: string;
-      senderName?: string;
-      statusPengiriman?: string;
-    };
-
-    if (!transactionId || !senderRole || !statusPengiriman) {
+    const { transactionId, statusPengiriman } = await request.json();
+    const senderName = actor.name;
+    const senderRole = actor.role;
+    if (!transactionId || !Object.hasOwn(statusMessages, statusPengiriman)) {
       return NextResponse.json({ error: "Data notifikasi belum lengkap" }, { status: 400 });
     }
 
@@ -179,174 +161,52 @@ export async function POST(request: Request) {
   }
 }
 
-export async function PATCH(request: Request) {
+class OutsideInbox extends Error {}
+
+async function changeInbox(request: Request, hide: boolean) {
+  const auth = await requireStaff(request);
+  if (!auth.ok) return auth.response;
+  const actor = actorFromUser(auth.user);
+  const role = actor.role;
+  const payload = await request.json().catch(() => null);
+  const invalid = () => NextResponse.json({ error: "Pilihan notifikasi tidak valid." }, { status: 400 });
+  if (!payload || typeof payload !== "object") return invalid();
+  if (payload.role !== undefined && payload.role !== role) return denied();
+  if (payload.targetRole !== undefined && payload.targetRole !== role) return denied();
+  if (new URL(request.url).search) return invalid();
+
+  const all = (hide ? payload.deleteAll : payload.readAll) === true;
+  if ((hide ? payload.readAll : payload.deleteAll) !== undefined ||
+    Number(all) + Number("id" in payload) + Number("ids" in payload) !== 1) return invalid();
+  const ids: number[] = "id" in payload ? [payload.id] : payload.ids;
+  if (!all && (!Array.isArray(ids) || !ids.length || new Set(ids).size !== ids.length ||
+    ids.some(id => !Number.isSafeInteger(id) || id < 1))) return invalid();
+
   try {
-    const auth = await requireRole(request, ["Owner", "Admin"]);
-    if (!auth.ok) return auth.response;
-    const actor = actorFromUser(auth.user);
-
-    await ensureNotificationHiddenColumn();
-
-    const payload = (await request.json()) as {
-      id?: number;
-      ids?: number[];
-      role?: string;
-      readAll?: boolean;
-      isRead?: boolean;
-    };
-    const { id, ids, role, readAll, isRead } = payload;
-    const nextReadState = isRead === false ? false : true;
-
-    if (readAll && role) {
-      await prisma.notification.updateMany({
-        where: { targetRole: role },
-        data: { isRead: nextReadState },
-      });
-      await recordActivityLog({
-        action: "UPDATE",
-        entity: "Notifikasi",
-        title: nextReadState ? "Semua notifikasi ditandai dibaca" : "Semua notifikasi ditandai belum dibaca",
-        description: `${actor.name} mengubah status baca semua notifikasi role ${role}.`,
-        actor,
-        metadata: { role, readAll: true, isRead: nextReadState },
-      });
-      return NextResponse.json({ success: true });
-    }
-
-    if (Array.isArray(ids) && ids.length > 0) {
-      await prisma.notification.updateMany({
-        where: { id: { in: ids.map((item) => Number(item)).filter((item) => Number.isFinite(item)) } },
-        data: { isRead: nextReadState },
-      });
-      await recordActivityLog({
-        action: "UPDATE",
-        entity: "Notifikasi",
-        title: nextReadState ? "Notifikasi ditandai dibaca" : "Notifikasi ditandai belum dibaca",
-        description: `${actor.name} mengubah status baca ${ids.length} notifikasi.`,
-        actor,
-        metadata: { ids, isRead: nextReadState },
-      });
-      return NextResponse.json({ success: true });
-    }
-
-    if (!id) {
-      return NextResponse.json({ error: "ID notifikasi wajib diisi" }, { status: 400 });
-    }
-
-    await prisma.notification.updateMany({
-      where: { id: Number(id) },
-      data: { isRead: nextReadState },
+    const data = hide ? { hidden: true } : { isRead: payload.isRead !== false };
+    await prisma.$transaction(async tx => {
+      const where = { targetRole: role, hidden: false, ...(!all && { id: { in: ids } }) };
+      if (!all && await tx.notification.count({ where }) !== ids.length) throw new OutsideInbox();
+      const result = await tx.notification.updateMany({ where, data });
+      if (!all && result.count !== ids.length) throw new OutsideInbox();
     });
     await recordActivityLog({
-      action: "UPDATE",
-      entity: "Notifikasi",
-      entityId: id,
-      title: nextReadState ? "Notifikasi ditandai dibaca" : "Notifikasi ditandai belum dibaca",
-      description: `${actor.name} mengubah status baca notifikasi ID ${id}.`,
-      actor,
-      metadata: { id, isRead: nextReadState },
+      action: hide ? "HAPUS" : "BACA", entity: "Notifikasi",
+      title: hide ? "Notifikasi disembunyikan" : "Status baca diperbarui",
+      description: `${actor.name} memperbarui kotak masuk ${role}.`,
+      actor, metadata: { role, all, ids, ...data },
     });
-
     return NextResponse.json({ success: true });
-  } catch {
-    return NextResponse.json({ error: "Gagal memperbarui notifikasi" }, { status: 500 });
+  } catch (error) {
+    if (error instanceof OutsideInbox) return denied();
+    return NextResponse.json({ error: "Gagal memperbarui notifikasi." }, { status: 500 });
   }
 }
 
+export async function PATCH(request: Request) {
+  return changeInbox(request, false);
+}
+
 export async function DELETE(request: Request) {
-  try {
-    const auth = await requireRole(request, ["Owner", "Admin"]);
-    if (!auth.ok) return auth.response;
-    const actor = actorFromUser(auth.user);
-
-    await ensureNotificationHiddenColumn();
-
-    const payload = (await request.json()) as {
-      id?: number;
-      ids?: number[];
-      role?: string;
-      deleteAll?: boolean;
-    };
-    const { id, ids, role, deleteAll } = payload;
-
-    if (deleteAll && role) {
-      await prisma.$executeRaw`
-        UPDATE "Notification"
-        SET "hidden" = true
-        WHERE "targetRole" = ${role}
-      `;
-      await recordActivityLog({
-        action: "HAPUS",
-        entity: "Notifikasi",
-        title: "Semua notifikasi disembunyikan",
-        description: `${actor.name} menghapus semua notifikasi untuk role ${role}.`,
-        actor,
-        metadata: { role, deleteAll: true },
-      });
-      return NextResponse.json({ success: true });
-    }
-
-    if (Array.isArray(ids) && ids.length > 0) {
-      const cleanIds = ids.map((item) => Number(item)).filter((item) => Number.isFinite(item));
-      if (cleanIds.length === 0) {
-        return NextResponse.json({ error: "ID notifikasi tidak valid" }, { status: 400 });
-      }
-
-      if (role) {
-        await prisma.$executeRaw`
-          UPDATE "Notification"
-          SET "hidden" = true
-          WHERE id IN (${Prisma.join(cleanIds)})
-            AND "targetRole" = ${role}
-        `;
-      } else {
-        await prisma.$executeRaw`
-          UPDATE "Notification"
-          SET "hidden" = true
-          WHERE id IN (${Prisma.join(cleanIds)})
-        `;
-      }
-      await recordActivityLog({
-        action: "HAPUS",
-        entity: "Notifikasi",
-        title: `${cleanIds.length} notifikasi dihapus`,
-        description: `${actor.name} menghapus ${cleanIds.length} notifikasi.`,
-        actor,
-        metadata: { ids: cleanIds, role: role || null },
-      });
-      return NextResponse.json({ success: true });
-    }
-
-    if (!id) {
-      return NextResponse.json({ error: "ID notifikasi wajib diisi" }, { status: 400 });
-    }
-
-    if (role) {
-      await prisma.$executeRaw`
-        UPDATE "Notification"
-        SET "hidden" = true
-        WHERE id = ${Number(id)}
-          AND "targetRole" = ${role}
-      `;
-    } else {
-      await prisma.$executeRaw`
-        UPDATE "Notification"
-        SET "hidden" = true
-        WHERE id = ${Number(id)}
-      `;
-    }
-    await recordActivityLog({
-      action: "HAPUS",
-      entity: "Notifikasi",
-      entityId: id,
-      title: `Notifikasi dihapus: ID ${id}`,
-      description: `${actor.name} menghapus notifikasi ID ${id}.`,
-      actor,
-      metadata: { id, role: role || null },
-    });
-
-    return NextResponse.json({ success: true });
-  } catch {
-    return NextResponse.json({ error: "Gagal menghapus notifikasi" }, { status: 500 });
-  }
+  return changeInbox(request, true);
 }

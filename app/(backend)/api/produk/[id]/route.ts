@@ -10,7 +10,7 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const auth = await requireRole(request, ["Owner", "Admin"]);
+    const auth = await requireRole(request, ["Owner"]);
     if (!auth.ok) return auth.response;
     const actor = actorFromUser(auth.user);
 

@@ -28,6 +28,7 @@ type OrderRequest = {
   code: string;
   customerName: string;
   phone: string;
+  updatedAt: string;
   status: string;
   rejectionReason: string | null;
   totalPrice: number;
@@ -124,9 +125,10 @@ export default function RequestPesananPage() {
       const response = await fetch("/api/request-pesanan", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: request.id, ...body }),
+        body: JSON.stringify({ id: request.id, updatedAt: request.updatedAt, ...body }),
       });
       const data = await response.json();
+      if (response.status === 409) await fetchRequests();
       if (!response.ok) throw new Error(data?.error || "Gagal memproses request pesanan.");
 
       toast.success(

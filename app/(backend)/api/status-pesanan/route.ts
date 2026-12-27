@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getActorFromPayload, recordActivityLog } from "@/lib/activityLog";
-import { getServerSessionUser } from "@/lib/serverSession";
+import { requireStaff } from "@/lib/apiAuth";
 
 export const dynamic = "force-dynamic";
 
@@ -20,10 +20,9 @@ const statusDescriptions: Record<string, string> = {
 
 export async function GET(request: Request) {
   try {
-    const viewer = await getServerSessionUser(request);
-    if (!viewer || !["Owner", "Admin"].includes(viewer.role)) {
-      return NextResponse.json({ error: "Sesi Owner atau Admin diperlukan." }, { status: 401 });
-    }
+    const auth = await requireStaff(request);
+    if (!auth.ok) return auth.response;
+    const viewer = auth.user;
     const transactions = await prisma.transaction.findMany({
       where: { status_pengiriman: { in: activeStatuses } },
       include: {
@@ -69,6 +68,9 @@ export async function GET(request: Request) {
 
 export async function PATCH(request: Request) {
   try {
+    const auth = await requireStaff(request);
+    if (!auth.ok) return auth.response;
+    const authorizedUser = auth.user;
     const payload = (await request.json()) as {
       id?: number;
       status?: string;
@@ -77,10 +79,6 @@ export async function PATCH(request: Request) {
       actorName?: string;
       actorRole?: string;
     };
-    const authorizedUser = await getServerSessionUser(request);
-    if (!authorizedUser || !["Owner", "Admin"].includes(authorizedUser.role)) {
-      return NextResponse.json({ error: "Hanya Owner atau Admin yang dapat memperbarui pesanan." }, { status: 403 });
-    }
     const actor = getActorFromPayload({
       actorId: authorizedUser.id,
       actorName: authorizedUser.fullName || authorizedUser.username,
@@ -149,6 +147,9 @@ export async function PATCH(request: Request) {
       },
     });
 
+    if (authorizedUser.role !== "Owner" && updated.orderRequest) {
+      updated.orderRequest.phone = maskPhone(updated.orderRequest.phone);
+    }
     return NextResponse.json(updated);
   } catch {
     return NextResponse.json({ error: "Gagal memperbarui status pesanan." }, { status: 500 });

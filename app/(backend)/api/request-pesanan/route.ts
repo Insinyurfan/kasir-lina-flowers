@@ -1,9 +1,10 @@
 import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
+import type { Prisma } from "@/lib/generated/prisma";
 import prisma from "@/lib/prisma";
 import { fotoItem } from "@/lib/fotoProduk";
 import { getActorFromPayload, recordActivityLog } from "@/lib/activityLog";
-import { getServerSessionUser } from "@/lib/serverSession";
+import { requireStaff } from "@/lib/apiAuth";
 import { checkRateLimit, getClientIp, recordHit, tooManyRequests, type RateLimitRule } from "@/lib/rateLimit";
 
 export const dynamic = "force-dynamic";
@@ -33,7 +34,9 @@ type RequestPayload = {
   customerName?: string;
   phone?: string;
   items?: RequestItemPayload[];
-  action?: "accept" | "reject";
+  action?: "accept" | "reject" | "verify" | "track" | "create";
+  trx?: string;
+  updatedAt?: string;
   rejectionReason?: string;
   prices?: RequestPricePayload[];
   actorId?: number;
@@ -81,9 +84,7 @@ const KODE_PANJANG = 8;
 const makeRequestCode = () => {
   // Pengambilan-ulang (rejection sampling), bukan sekadar `byte % 31`: 256
   // tidak habis dibagi 31, jadi sisa pembagian polos membuat 8 karakter awal
-  // alfabet muncul lebih sering. Kode ini satu-satunya kunci untuk membuka dan
-  // mengubah orderan, jadi sebarannya harus benar-benar rata — bukan sekadar
-  // "terlihat acak".
+  // alfabet muncul lebih sering.
   const batasAman = Math.floor(256 / KODE_ALFABET.length) * KODE_ALFABET.length;
   let kode = "";
   while (kode.length < KODE_PANJANG) {
@@ -120,203 +121,174 @@ const createRequestNotifications = async (code: string, customerName: string) =>
   }
 };
 
+const mismatch = () => NextResponse.json({ error: "Data pesanan tidak cocok." }, { status: 404 });
+const invalid = () => NextResponse.json({ error: "Permintaan tidak valid." }, { status: 400 });
+
+function limitVerification(request: Request) {
+  const key = `pesanan:verifikasi:${getClientIp(request)}`;
+  const limit = checkRateLimit(key, ORDER_IP_RULE);
+  if (limit.limited) return tooManyRequests("Coba verifikasi lagi nanti.", limit.retryAfterSeconds);
+  recordHit(key, ORDER_IP_RULE);
+}
+
+async function readOrder(code: string, phone?: string) {
+  const order = await prisma.orderRequest.findUnique({
+    where: { code },
+    include: {
+      items: { orderBy: { id: "asc" }, include: { product: fotoPesanan } },
+      transaction: { select: { id: true, trxNumber: true } },
+    },
+  });
+  if (!order || (phone !== undefined && cleanPhone(order.phone) !== phone)) return mismatch();
+
+  const final = phone !== undefined && order.status === "Diterima" && order.transaction;
+  const bisaDiubah = order.status === "Menunggu";
+  return NextResponse.json({
+    code: order.code, status: order.status, createdAt: order.createdAt, bisaDiubah,
+    ...(bisaDiubah && { updatedAt: order.updatedAt }),
+    ...(final && { totalPrice: order.totalPrice, trxNumber: final.trxNumber ?? final.id }),
+    items: order.items.map(item => ({
+      id: item.id, productId: item.productId, variantId: item.variantId,
+      productName: item.productName, variantName: item.variantName,
+      gambar: fotoItem(item.product, item.variantId), quantity: item.quantity,
+      ...(final && { unitPrice: item.unitPrice, subtotal: item.subtotal }),
+    })),
+  });
+}
+
+async function trackOrder(trxParam: string, phone: string) {
+  const trxNum = Number(trxParam.replace(/^TRX-?/, ""));
+  if (!Number.isSafeInteger(trxNum) || trxNum > 2147483647 || trxNum <= 0) {
+    return mismatch();
+  }
+
+  const trx = await prisma.transaction.findFirst({
+    where: { OR: [{ trxNumber: trxNum }, { trxNumber: null, id: trxNum }] },
+    select: { id: true },
+  });
+  if (!trx) {
+    return mismatch();
+  }
+
+  const orderRequest = await prisma.orderRequest.findUnique({
+    where: { transactionId: trx.id },
+    include: {
+      items: { orderBy: { id: "asc" } },
+      statusHistory: { orderBy: { createdAt: "asc" } },
+      transaction: {
+        select: {
+          id: true,
+          trxNumber: true,
+          tanggal: true,
+          status_pengiriman: true,
+        },
+      },
+    },
+  });
+
+  // Pesan galat sengaja sama persis untuk "transaksi tidak ada" dan
+  // "nomor HP tidak cocok". Membedakannya akan memberi tahu penebak nomor
+  // TRX mana yang sungguh ada, dan itu separuh jalan menuju penyisiran.
+  if (!orderRequest) {
+    return mismatch();
+  }
+  if (cleanPhone(orderRequest.phone) !== phone) {
+    return mismatch();
+  }
+
+  const storedStatuses = new Set(orderRequest.statusHistory.map((item) => normalizeHistoryStatus(item.status)));
+  const baselineHistory = [
+    ...(!storedStatuses.has("Menunggu")
+      ? [{
+          id: -1,
+          status: "Menunggu",
+          description: "Request pesanan berhasil dikirim.",
+          createdAt: orderRequest.createdAt,
+        }]
+      : []),
+    ...(orderRequest.transaction && !storedStatuses.has("Diterima")
+      ? [{
+          id: -2,
+          status: "Diterima",
+          description: `Request diterima sebagai TRX-${String(orderRequest.transaction.trxNumber ?? orderRequest.transaction.id).padStart(4, "0")}.`,
+          createdAt: orderRequest.transaction.tanggal,
+        }]
+      : []),
+    ...(orderRequest.transaction && !storedStatuses.has("Sedang Disiapkan")
+      ? [{
+          id: -3,
+          status: "Sedang Disiapkan",
+          description: "Pesanan mulai disiapkan.",
+          createdAt: orderRequest.transaction.tanggal,
+        }]
+      : []),
+    ...(orderRequest.status === "Ditolak" && !storedStatuses.has("Ditolak")
+      ? [{
+          id: -4,
+          status: "Ditolak",
+          description: "Request pesanan ditolak.",
+          createdAt: orderRequest.updatedAt,
+        }]
+      : []),
+    ...(orderRequest.transaction &&
+    !["Sedang Disiapkan", "Diproses"].includes(orderRequest.transaction.status_pengiriman) &&
+    !storedStatuses.has(normalizeHistoryStatus(orderRequest.transaction.status_pengiriman))
+      ? [{
+          id: -5,
+          status: normalizeHistoryStatus(orderRequest.transaction.status_pengiriman),
+          description: getStatusDescription(
+            normalizeHistoryStatus(orderRequest.transaction.status_pengiriman),
+            "Pesanan sedang diproses."
+          ),
+          createdAt: orderRequest.updatedAt,
+        }]
+      : []),
+  ];
+  const history = [...baselineHistory, ...orderRequest.statusHistory]
+    .map((item) => ({
+      id: item.id, createdAt: item.createdAt,
+      status: normalizeHistoryStatus(item.status),
+      description: getStatusDescription(normalizeHistoryStatus(item.status), null),
+    }))
+    .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
+
+  return NextResponse.json({
+    code: orderRequest.code,
+    status: orderRequest.status,
+    createdAt: orderRequest.createdAt,
+    transaction: orderRequest.transaction
+      ? {
+          id: orderRequest.transaction.id,
+          trxNumber: orderRequest.transaction.trxNumber,
+          status_pengiriman: orderRequest.transaction.status_pengiriman,
+        }
+      : null,
+    statusHistory: history,
+    // Harga sengaja tidak ikut: saat pesanan masih "Menunggu", harganya
+    // memang belum dikonfirmasi pemilik, dan lacak publik ini hanya butuh
+    // menjawab "pesanan saya apa saja dan sudah sampai mana".
+    items: orderRequest.items.map((item) => ({
+      id: item.id,
+      productName: item.productName,
+      variantName: item.variantName,
+      quantity: item.quantity,
+    })),
+  });
+}
+
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
-    const kodeOrderan = searchParams.get("orderan")?.trim().toUpperCase();
-    const trxParam = searchParams.get("trx")?.trim().toUpperCase();
-
-    // ── BUKA KODE ORDERAN ────────────────────────────────────────────────
-    // Cukup kodenya saja, TANPA nomor HP. Kodenya 8 karakter acak dari 31
-    // kemungkinan per posisi, jadi tidak bisa disisir berurutan seperti nomor
-    // TRX yang menaik satu per satu.
-    //
-    // Balasannya SENGAJA tidak memuat nama maupun nomor HP. Kode ini dibuat
-    // untuk dibagikan (ditempel di chat, diteruskan ke teman), jadi harus aman
-    // bila sampai ke tangan orang lain: yang terlihat hanya daftar belanjanya,
-    // bukan siapa pemesannya.
-    if (kodeOrderan) {
-      const tersimpan = await prisma.orderRequest.findUnique({
-        where: { code: kodeOrderan },
-        include: {
-          items: { orderBy: { id: "asc" }, include: { product: fotoPesanan } },
-          transaction: { select: { id: true, trxNumber: true } },
-        },
-      });
-
-      if (!tersimpan) {
-        return NextResponse.json({ error: "Kode orderan tidak ditemukan." }, { status: 404 });
-      }
-
-      // Harga baru dibuka setelah pemilik menetapkannya. Selama masih
-      // "Menunggu", angka yang tersimpan barulah harga acuan produk — bukan
-      // harga yang berlaku untuk pembeli ini — sehingga menampilkannya justru
-      // menyesatkan dan mengunci negosiasi sebelum dimulai.
-      const sudahDihargai = tersimpan.status !== "Menunggu";
-
-      return NextResponse.json({
-        code: tersimpan.code,
-        status: tersimpan.status,
-        rejectionReason: tersimpan.rejectionReason,
-        createdAt: tersimpan.createdAt,
-        // Selama masih menunggu, pembeli boleh mengubah isinya sendiri.
-        bisaDiubah: tersimpan.status === "Menunggu",
-        // Nomor TRX diberitahukan di sini supaya pembeli tahu apa yang harus
-        // dimasukkan di halaman lacak — tanpa perlu menanyakannya lewat chat.
-        trxNumber: tersimpan.transaction
-          ? tersimpan.transaction.trxNumber ?? tersimpan.transaction.id
-          : null,
-        totalPrice: sudahDihargai ? tersimpan.totalPrice : null,
-        items: tersimpan.items.map((item) => ({
-          id: item.id,
-          productId: item.productId,
-          variantId: item.variantId,
-          gambar: fotoItem(item.product, item.variantId),
-          productName: item.productName,
-          variantName: item.variantName,
-          quantity: item.quantity,
-          unitPrice: sudahDihargai ? item.unitPrice : null,
-          subtotal: sudahDihargai ? item.subtotal : null,
-        })),
-      });
+    if (searchParams.size > 1) return invalid();
+    if (searchParams.has("orderan")) {
+      const code = searchParams.get("orderan")?.trim().toUpperCase();
+      return code ? await readOrder(code) : invalid();
     }
-
-    // ── LACAK PESANAN ────────────────────────────────────────────────────
-    // WAJIB disertai nomor HP. Nomor TRX berurutan (TRX-0205, 0206, 0207…),
-    // jadi tanpa kunci kedua siapa pun bisa menyisirnya dari 1 ke atas dan
-    // membaca seluruh pesanan pelanggan beserta nama dan nomor HP-nya.
-    if (trxParam) {
-      const phone = cleanPhone(searchParams.get("phone") || "");
-      if (phone.length < 8) {
-        return NextResponse.json({ error: "Nomor HP wajib diisi untuk melacak pesanan." }, { status: 400 });
-      }
-
-      const trxNum = Number(trxParam.replace(/^TRX-?/, ""));
-      if (!Number.isInteger(trxNum) || trxNum <= 0) {
-        return NextResponse.json({ error: "Nomor transaksi tidak valid." }, { status: 400 });
-      }
-
-      const trx = await prisma.transaction.findFirst({
-        where: { OR: [{ trxNumber: trxNum }, { trxNumber: null, id: trxNum }] },
-        select: { id: true },
-      });
-      if (!trx) {
-        return NextResponse.json({ error: "Nomor transaksi atau nomor HP tidak sesuai." }, { status: 404 });
-      }
-
-      const orderRequest = await prisma.orderRequest.findUnique({
-        where: { transactionId: trx.id },
-        include: {
-          items: { orderBy: { id: "asc" } },
-          statusHistory: { orderBy: { createdAt: "asc" } },
-          transaction: {
-            select: {
-              id: true,
-              trxNumber: true,
-              tanggal: true,
-              status_pengiriman: true,
-            },
-          },
-        },
-      });
-
-      // Pesan galat sengaja sama persis untuk "transaksi tidak ada" dan
-      // "nomor HP tidak cocok". Membedakannya akan memberi tahu penebak nomor
-      // TRX mana yang sungguh ada, dan itu separuh jalan menuju penyisiran.
-      if (!orderRequest) {
-        return NextResponse.json({ error: "Nomor transaksi atau nomor HP tidak sesuai." }, { status: 404 });
-      }
-      if (cleanPhone(orderRequest.phone) !== phone) {
-        return NextResponse.json({ error: "Nomor transaksi atau nomor HP tidak sesuai." }, { status: 404 });
-      }
-
-      const storedStatuses = new Set(orderRequest.statusHistory.map((item) => normalizeHistoryStatus(item.status)));
-      const baselineHistory = [
-        ...(!storedStatuses.has("Menunggu")
-          ? [{
-              id: -1,
-              status: "Menunggu",
-              description: "Request pesanan berhasil dikirim.",
-              createdAt: orderRequest.createdAt,
-            }]
-          : []),
-        ...(orderRequest.transaction && !storedStatuses.has("Diterima")
-          ? [{
-              id: -2,
-              status: "Diterima",
-              description: `Request diterima sebagai TRX-${String(orderRequest.transaction.trxNumber ?? orderRequest.transaction.id).padStart(4, "0")}.`,
-              createdAt: orderRequest.transaction.tanggal,
-            }]
-          : []),
-        ...(orderRequest.transaction && !storedStatuses.has("Sedang Disiapkan")
-          ? [{
-              id: -3,
-              status: "Sedang Disiapkan",
-              description: "Pesanan mulai disiapkan.",
-              createdAt: orderRequest.transaction.tanggal,
-            }]
-          : []),
-        ...(orderRequest.status === "Ditolak" && !storedStatuses.has("Ditolak")
-          ? [{
-              id: -4,
-              status: "Ditolak",
-              description: orderRequest.rejectionReason || "Request pesanan ditolak.",
-              createdAt: orderRequest.updatedAt,
-            }]
-          : []),
-        ...(orderRequest.transaction &&
-        !["Sedang Disiapkan", "Diproses"].includes(orderRequest.transaction.status_pengiriman) &&
-        !storedStatuses.has(normalizeHistoryStatus(orderRequest.transaction.status_pengiriman))
-          ? [{
-              id: -5,
-              status: normalizeHistoryStatus(orderRequest.transaction.status_pengiriman),
-              description: getStatusDescription(
-                normalizeHistoryStatus(orderRequest.transaction.status_pengiriman),
-                "Pesanan sedang diproses."
-              ),
-              createdAt: orderRequest.updatedAt,
-            }]
-          : []),
-      ];
-      const history = [...baselineHistory, ...orderRequest.statusHistory]
-        .map((item) => ({
-          ...item,
-          status: normalizeHistoryStatus(item.status),
-          description: getStatusDescription(normalizeHistoryStatus(item.status), item.description),
-        }))
-        .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
-
-      return NextResponse.json({
-        code: orderRequest.code,
-        customerName: orderRequest.customerName,
-        status: orderRequest.status,
-        rejectionReason: orderRequest.rejectionReason,
-        createdAt: orderRequest.createdAt,
-        transaction: orderRequest.transaction
-          ? {
-              id: orderRequest.transaction.id,
-              trxNumber: orderRequest.transaction.trxNumber,
-              status_pengiriman: orderRequest.transaction.status_pengiriman,
-            }
-          : null,
-        statusHistory: history,
-        // Harga sengaja tidak ikut: saat pesanan masih "Menunggu", harganya
-        // memang belum dikonfirmasi pemilik, dan lacak publik ini hanya butuh
-        // menjawab "pesanan saya apa saja dan sudah sampai mana".
-        items: orderRequest.items.map((item) => ({
-          id: item.id,
-          productName: item.productName,
-          variantName: item.variantName,
-          quantity: item.quantity,
-        })),
-      });
-    }
-
+    if (searchParams.size && !searchParams.has("status")) return invalid();
     const status = searchParams.get("status");
-    const viewer = await getServerSessionUser(request);
-    if (!viewer || !["Owner", "Admin"].includes(viewer.role)) {
-      return NextResponse.json({ error: "Sesi Owner atau Admin diperlukan." }, { status: 401 });
-    }
+    const auth = await requireStaff(request);
+    if (!auth.ok) return auth.response;
+    const viewer = auth.user;
     const canSeePhone = viewer?.role === "Owner";
     const requests = await prisma.orderRequest.findMany({
       where: status && status !== "Semua" ? { status } : undefined,
@@ -386,7 +358,7 @@ const siapkanItemPesanan = async (items: RequestItemPayload[] | undefined) => {
 
   const productIds = [...new Set(requestedItems.map((item) => item.productId))];
   const products = await prisma.product.findMany({
-    where: { id: { in: productIds } },
+    where: { id: { in: productIds }, isArchived: false },
     select: {
       id: true,
       nama_produk: true,
@@ -409,7 +381,7 @@ const siapkanItemPesanan = async (items: RequestItemPayload[] | undefined) => {
     const product = productById.get(productId);
     if (!product) throw new ValidationError("Produk tidak ditemukan.");
     if (quantity > product.stok) {
-      throw new ValidationError(`Stok ${product.nama_produk} hanya ${product.stok}.`);
+      throw new ValidationError("Sesuaikan jumlah pesanan dengan ketersediaan produk.");
     }
   }
 
@@ -448,6 +420,25 @@ const siapkanItemPesanan = async (items: RequestItemPayload[] | undefined) => {
 
 export async function POST(request: Request) {
   try {
+    if (new URL(request.url).search) return invalid();
+    const payload = (await request.json().catch(() => null)) as RequestPayload;
+    if (!payload || typeof payload !== "object" || typeof payload.phone !== "string") return invalid();
+    const phone = cleanPhone(payload.phone);
+    if (payload.action === "verify" || payload.action === "track") {
+      const field = payload.action === "verify" ? "code" : "trx";
+      const identifier = payload[field];
+      if (typeof identifier !== "string" || !identifier.trim() ||
+        Object.keys(payload).some(k => !["action", field, "phone"].includes(k))) return invalid();
+      const limited = limitVerification(request);
+      if (limited) return limited;
+      if (phone.length < 8) return mismatch();
+      const value = identifier.trim().toUpperCase();
+      return field === "code" ? await readOrder(value, phone) : await trackOrder(value, phone);
+    }
+    if ((payload.action !== undefined && payload.action !== "create") ||
+      Object.keys(payload).some(k => !["action", "phone", "customerName", "items"].includes(k)) ||
+      !Array.isArray(payload.items) || typeof payload.customerName !== "string") return invalid();
+
     const orderKey = `pesanan:ip:${getClientIp(request)}`;
     const orderLimit = checkRateLimit(orderKey, ORDER_IP_RULE);
     if (orderLimit.limited) {
@@ -461,9 +452,7 @@ export async function POST(request: Request) {
     // ditolak validasi pun tetap menyentuh database, jadi tetap perlu dibatasi.
     recordHit(orderKey, ORDER_IP_RULE);
 
-    const payload = (await request.json()) as RequestPayload;
     const customerName = payload.customerName?.trim().slice(0, 100) || "";
-    const phone = cleanPhone(payload.phone);
     if (customerName.length < 2) {
       return NextResponse.json({ error: "Nama wajib diisi minimal 2 karakter." }, { status: 400 });
     }
@@ -508,7 +497,6 @@ export async function POST(request: Request) {
       {
         code: created.code,
         status: created.status,
-        customerName: created.customerName,
       },
       { status: 201 }
     );
@@ -516,58 +504,46 @@ export async function POST(request: Request) {
     if (error instanceof ValidationError) {
       return NextResponse.json({ error: error.message }, { status: 400 });
     }
-    const message = error instanceof Error ? error.message : "Gagal mengirim request pesanan.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json({ error: "Gagal mengirim request pesanan." }, { status: 500 });
   }
 }
 
-// Perbarui isi orderan yang sudah tersimpan, dibuka kembali lewat kode orderan.
-//
-// Kunci akses satu-satunya adalah kodenya sendiri — memang begitu rancangannya,
-// sama seperti kode simulasi: yang memegang kode boleh mengubah isinya. Yang
-// menjaganya tetap aman adalah kodenya acak dan balasan GET-nya tidak pernah
-// memuat nama atau nomor HP, jadi kode yang bocor tidak membocorkan identitas.
+class OrderConflict extends Error {}
+const conflict = () => NextResponse.json({ error: "Orderan berubah. Buka ulang untuk meninjau rincian terbaru." }, { status: 409 });
+
+// PostgreSQL memeriksa ulang syarat setelah menunggu penulis lain. Kunci baris
+// dipertahankan sampai seluruh rincian, status dan transaksi selesai ditulis.
+async function claimOrder(tx: Prisma.TransactionClient, order: { id: number; updatedAt: Date }) {
+  const updatedAt = new Date(Math.max(Date.now(), order.updatedAt.getTime() + 1));
+  const result = await tx.orderRequest.updateMany({
+    where: { id: order.id, status: "Menunggu", transactionId: null, updatedAt: order.updatedAt },
+    data: { updatedAt },
+  });
+  if (result.count !== 1) throw new OrderConflict();
+  return updatedAt;
+}
+
 export async function PUT(request: Request) {
   try {
-    const editKey = `pesanan:ubah:${getClientIp(request)}`;
-    const editLimit = checkRateLimit(editKey, ORDER_IP_RULE);
-    if (editLimit.limited) {
-      const minutes = Math.ceil(editLimit.retryAfterSeconds / 60);
-      return tooManyRequests(
-        `Terlalu banyak perubahan dari perangkat ini. Coba lagi dalam ${minutes} menit.`,
-        editLimit.retryAfterSeconds
-      );
-    }
-    recordHit(editKey, ORDER_IP_RULE);
-
-    const payload = (await request.json()) as RequestPayload;
-    const code = payload.code?.trim().toUpperCase() || "";
-    if (!code) {
-      return NextResponse.json({ error: "Kode orderan wajib diisi." }, { status: 400 });
-    }
-
+    if (new URL(request.url).search) return invalid();
+    const payload = (await request.json().catch(() => null)) as RequestPayload;
+    if (!payload || typeof payload.code !== "string" || typeof payload.phone !== "string" ||
+      !Array.isArray(payload.items) || Object.keys(payload).some(k => !["code", "phone", "items", "updatedAt"].includes(k))) return invalid();
+    const limited = limitVerification(request);
+    if (limited) return limited;
+    const phone = cleanPhone(payload.phone);
     const tersimpan = await prisma.orderRequest.findUnique({
-      where: { code },
-      select: { id: true, code: true, status: true, customerName: true },
+      where: { code: payload.code.trim().toUpperCase() },
+      select: { id: true, phone: true, status: true, customerName: true, updatedAt: true },
     });
-    if (!tersimpan) {
-      return NextResponse.json({ error: "Kode orderan tidak ditemukan." }, { status: 404 });
-    }
-    // Sesudah pemilik menerima atau menolak, isinya dikunci. Membiarkannya
-    // berubah berarti pemilik sudah menetapkan harga (bahkan mungkin sudah
-    // memotong stok dan membuat transaksi) untuk daftar yang kemudian diam-diam
-    // berganti — dan tidak ada yang tahu sampai barangnya salah.
-    if (tersimpan.status !== "Menunggu") {
-      return NextResponse.json(
-        { error: `Orderan ini sudah ${tersimpan.status.toLowerCase()} dan tidak bisa diubah lagi.` },
-        { status: 409 }
-      );
-    }
+    if (phone.length < 8 || !tersimpan || cleanPhone(tersimpan.phone) !== phone) return mismatch();
+    if (tersimpan.status !== "Menunggu" || tersimpan.updatedAt.toISOString() !== payload.updatedAt) return conflict();
 
     const normalizedItems = await siapkanItemPesanan(payload.items);
     const totalPrice = normalizedItems.reduce((total, item) => total + item.subtotal, 0);
 
     const diperbarui = await prisma.$transaction(async (tx) => {
+      const updatedAt = await claimOrder(tx, tersimpan);
       // Baris lama dihapus lalu ditulis ulang, bukan dicocokkan satu per satu.
       // Kombinasi produk+varian bisa berubah bebas (varian diganti, produk
       // dibuang, produk baru masuk), jadi mencocokkan per baris justru lebih
@@ -576,7 +552,7 @@ export async function PUT(request: Request) {
       return tx.orderRequest.update({
         where: { id: tersimpan.id },
         data: {
-          totalPrice,
+          totalPrice, updatedAt,
           items: { create: normalizedItems },
           statusHistory: {
             create: {
@@ -602,18 +578,21 @@ export async function PUT(request: Request) {
     if (error instanceof ValidationError) {
       return NextResponse.json({ error: error.message }, { status: 400 });
     }
-    const message = error instanceof Error ? error.message : "Gagal memperbarui orderan.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    if (error instanceof OrderConflict) return conflict();
+    return NextResponse.json({ error: "Gagal memperbarui orderan." }, { status: 500 });
   }
 }
 
 export async function PATCH(request: Request) {
   try {
+    const auth = await requireStaff(request);
+    if (!auth.ok) return auth.response;
+    const authorizedUser = auth.user;
     const payload = (await request.json()) as RequestPayload;
-    const authorizedUser = await getServerSessionUser(request);
-    if (!authorizedUser || !["Owner", "Admin"].includes(authorizedUser.role)) {
-      return NextResponse.json({ error: "Hanya Owner atau Admin yang dapat memproses request." }, { status: 403 });
-    }
+    if (new URL(request.url).search || !payload || !Number.isInteger(payload.id) ||
+      !["accept", "reject"].includes(payload.action || "") ||
+      Object.keys(payload).some(k => !["id", "action", "updatedAt", "actorId", "actorName", "actorRole",
+        payload.action === "accept" ? "prices" : "rejectionReason"].includes(k))) return invalid();
     const actor = getActorFromPayload({
       actorId: authorizedUser.id,
       actorName: authorizedUser.fullName || authorizedUser.username,
@@ -628,9 +607,7 @@ export async function PATCH(request: Request) {
     if (!orderRequest) {
       return NextResponse.json({ error: "Request pesanan tidak ditemukan." }, { status: 404 });
     }
-    if (orderRequest.status !== "Menunggu") {
-      return NextResponse.json({ error: "Request ini sudah pernah diproses." }, { status: 409 });
-    }
+    if (orderRequest.status !== "Menunggu" || orderRequest.updatedAt.toISOString() !== payload.updatedAt) return conflict();
 
     if (payload.action === "reject") {
       const rejectionReason = payload.rejectionReason?.trim().slice(0, 300) || "";
@@ -638,18 +615,21 @@ export async function PATCH(request: Request) {
         return NextResponse.json({ error: "Alasan penolakan wajib diisi." }, { status: 400 });
       }
 
-      const rejected = await prisma.orderRequest.update({
-        where: { id: requestId },
-        data: {
-          status: "Ditolak",
-          rejectionReason,
-          statusHistory: {
-            create: {
-              status: "Ditolak",
-              description: rejectionReason,
+      const rejected = await prisma.$transaction(async tx => {
+        await claimOrder(tx, orderRequest);
+        return tx.orderRequest.update({
+          where: { id: requestId },
+          data: {
+            status: "Ditolak",
+            rejectionReason,
+            statusHistory: {
+              create: {
+                status: "Ditolak",
+                description: rejectionReason,
+              },
             },
           },
-        },
+        });
       });
       await recordActivityLog({
         action: "UPDATE",
@@ -660,6 +640,7 @@ export async function PATCH(request: Request) {
         actor,
         metadata: { rejectionReason },
       });
+      if (authorizedUser.role !== "Owner") rejected.phone = maskPhone(rejected.phone);
       return NextResponse.json(rejected);
     }
 
@@ -686,6 +667,7 @@ export async function PATCH(request: Request) {
     }
 
     const accepted = await prisma.$transaction(async (tx) => {
+      await claimOrder(tx, orderRequest);
       const products = await tx.product.findMany({
         where: { id: { in: orderRequest.items.map((item) => item.productId) } },
         select: { id: true, nama_produk: true, stok: true },
@@ -805,9 +787,10 @@ export async function PATCH(request: Request) {
       },
     });
 
+    if (authorizedUser.role !== "Owner") accepted.request.phone = maskPhone(accepted.request.phone);
     return NextResponse.json(accepted);
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Gagal memproses request pesanan.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    if (error instanceof OrderConflict) return conflict();
+    return NextResponse.json({ error: "Gagal memproses request pesanan." }, { status: 500 });
   }
 }

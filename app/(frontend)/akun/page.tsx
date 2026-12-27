@@ -62,14 +62,14 @@ export default function ManajemenAkunPage() {
   }, [akunList, currentUser]);
 
   const fetchAkun = useCallback(async () => {
-    const res = await fetch("/api/akun", { cache: "no-store" });
+    const res = await fetch(currentUser?.role === "Owner" ? "/api/akun" : "/api/akun?profil=1", { cache: "no-store" });
     if (res.ok) {
       const data = (await res.json()) as Account[];
       setAkunList(data);
       return data;
     }
     return [];
-  }, []);
+  }, [currentUser?.role]);
 
   const openAccountForm = useCallback((akun: Account) => {
     setIsEdit(true);

@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 import { recordActivityLog } from "@/lib/activityLog";
-import { requireRole, requireUser } from "@/lib/apiAuth";
+import { isKnownRole } from "@/lib/serverSession";
+import { requireRole, requireUser, singleMode, invalidMode } from "@/lib/apiAuth";
 
 export const dynamic = "force-dynamic";
 
@@ -14,11 +15,7 @@ type AccountRow = {
   role: string;
 };
 
-const normalizeRole = (role: string) => {
-  if (role === "Owner") return "Owner";
-  if (role === "Tamu") return "Tamu";
-  return "Admin";
-};
+const roleError = () => NextResponse.json({ error: "Peran tidak valid." }, { status: 400 });
 
 const findAccountById = async (id: number) => {
   const rows = await prisma.$queryRaw<AccountRow[]>`
@@ -75,6 +72,20 @@ export async function GET(request: Request) {
     const auth = await requireUser(request);
     if (!auth.ok) return auth.response;
 
+    const mode = singleMode(new URL(request.url).searchParams, ["kasir", "profil"]);
+    if (mode === false) return invalidMode();
+    if (mode === "kasir") {
+      if (auth.user.role === "Tamu") return NextResponse.json({ error: "Akses ditolak." }, { status: 403 });
+      const accounts = await prisma.user.findMany({
+        where: { role: { in: ["Owner", "Admin"] } },
+        select: { id: true, fullName: true, username: true },
+        orderBy: { id: "asc" },
+      });
+      return NextResponse.json(accounts.map(({id, fullName, username}) => ({ id, fullName: fullName || username })));
+    }
+    if (mode === "profil" || auth.user.role !== "Owner") {
+      return NextResponse.json([await findAccountById(auth.user.id)]);
+    }
     const users = await prisma.$queryRawUnsafe<AccountRow[]>(`
       SELECT ${accountSelectSql}
       FROM "User"
@@ -93,6 +104,7 @@ export async function POST(request: Request) {
     const actor = auth.user;
 
     const { username, fullName, profilePhoto, password, role } = await request.json();
+    if (!isKnownRole(role)) return roleError();
 
     const cleanUsername = String(username || "").trim().toLowerCase();
     const cleanFullName = String(fullName || "").trim();
@@ -111,7 +123,7 @@ export async function POST(request: Request) {
 
     const rows = await prisma.$queryRaw<AccountRow[]>`
       INSERT INTO "User" (username, "fullName", "profilePhoto", password, role)
-      VALUES (${cleanUsername}, ${cleanFullName}, ${profilePhoto || null}, ${hashedPassword}, ${normalizeRole(role)})
+      VALUES (${cleanUsername}, ${cleanFullName}, ${profilePhoto || null}, ${hashedPassword}, ${role})
       RETURNING id, username, "fullName", "profilePhoto", role
     `;
     const created = rows[0];
@@ -145,6 +157,10 @@ export async function PATCH(request: Request) {
 
     const { id, username, fullName, profilePhoto, password, oldPassword, role } = await request.json();
     const targetId = Number(id);
+    if (role !== undefined && !isKnownRole(role)) return roleError();
+    if (actor.role !== "Owner" && (actor.id !== targetId || (role !== undefined && role !== actor.role))) {
+      return NextResponse.json({ error: "Perubahan akun tidak diizinkan." }, { status: 403 });
+    }
     const target = await findAccountById(targetId);
     const mainOwner = await findMainOwner();
 
@@ -152,9 +168,6 @@ export async function PATCH(request: Request) {
       return NextResponse.json({ error: "Akun tidak ditemukan." }, { status: 404 });
     }
 
-    if (actor.role !== "Owner" && actor.id !== target.id) {
-      return NextResponse.json({ error: "Admin hanya bisa mengubah akun sendiri." }, { status: 403 });
-    }
 
     if (mainOwner?.id === target.id && actor.id !== target.id) {
       return NextResponse.json({ error: "Owner utama dengan ID terlama tidak bisa diubah oleh Owner lain." }, { status: 403 });
@@ -173,7 +186,7 @@ export async function PATCH(request: Request) {
     }
 
     const canChangeRole = actor.role === "Owner" && mainOwner?.id !== target.id;
-    const nextRole = canChangeRole ? normalizeRole(role) : target.role;
+    const nextRole = canChangeRole && role !== undefined ? role : target.role;
     const nextProfilePhoto = profilePhoto || null;
 
     const isChangingPassword = password && password.trim() !== "";

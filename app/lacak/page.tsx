@@ -20,9 +20,7 @@ type StatusHistory = {
 
 type TrackedOrder = {
   code: string;
-  customerName: string;
   status: string;
-  rejectionReason: string | null;
   createdAt: string;
   transaction: { id: number; trxNumber: number | null; status_pengiriman: string } | null;
   statusHistory: StatusHistory[];
@@ -71,10 +69,11 @@ export default function LacakPage() {
     setError("");
     setOrder(null);
     try {
-      const res = await fetch(
-        `/api/request-pesanan?trx=${encodeURIComponent(cleanTrx)}&phone=${encodeURIComponent(cleanPhone)}`,
-        { cache: "no-store" }
-      );
+      const res = await fetch("/api/request-pesanan", {
+        method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "track", trx: cleanTrx, phone: cleanPhone }),
+      });
+      setPhone("");
       const data = await res.json();
       if (!res.ok) {
         setError(data?.error || "Pesanan tidak ditemukan.");
@@ -130,7 +129,7 @@ export default function LacakPage() {
             <input
               type="tel"
               inputMode="tel"
-              value={phone}
+              autoComplete="off" value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="08xxxxxxxxxx"
               className="mt-1.5 w-full rounded-xl border border-pink-100 px-4 py-3 text-sm outline-none transition-colors focus:border-pink-400"
@@ -164,7 +163,7 @@ export default function LacakPage() {
                   <p className="text-[11px] font-black uppercase tracking-wide text-pink-500">Kode Pesanan</p>
                   <p className="mt-0.5 text-base font-black text-rose-950 break-all">{order.code}</p>
                   <p className="mt-1 text-xs font-semibold text-slate-500">
-                    Atas nama {order.customerName} · {formatWaktu(order.createdAt)}
+                    {formatWaktu(order.createdAt)}
                   </p>
                 </div>
                 <span className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-black ${statusStyle(order.status)}`}>
@@ -172,11 +171,6 @@ export default function LacakPage() {
                 </span>
               </div>
 
-              {order.status === "Ditolak" && order.rejectionReason && (
-                <p className="mt-3 rounded-xl border border-rose-100 bg-rose-50 px-3 py-2.5 text-xs font-semibold text-rose-700">
-                  Alasan: {order.rejectionReason}
-                </p>
-              )}
 
               {order.transaction && (
                 <p className="mt-3 rounded-xl border border-green-100 bg-green-50 px-3 py-2.5 text-xs font-semibold text-green-700">

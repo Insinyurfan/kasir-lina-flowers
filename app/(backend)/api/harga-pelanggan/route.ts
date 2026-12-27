@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { requireRole, requireUser } from "@/lib/apiAuth";
+import { requireRole, requireStaff } from "@/lib/apiAuth";
 
 export const dynamic = "force-dynamic";
 
@@ -31,7 +31,7 @@ const resolveCustomer = async (
 // GET /api/harga-pelanggan?customerId=12  (atau ?customerName=ANEKA)
 // Mengembalikan daftar harga khusus tersimpan untuk pelanggan tersebut.
 export async function GET(request: NextRequest) {
-  const auth = await requireUser(request);
+  const auth = await requireStaff(request);
   if (!auth.ok) return auth.response;
 
   const { searchParams } = new URL(request.url);

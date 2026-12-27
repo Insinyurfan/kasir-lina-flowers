@@ -20,7 +20,7 @@
  * versi baru aktif.
  */
 
-const VERSI = "v3"; // v3: kenali juga subdomain bawaan R2 (pub-*.r2.dev)
+const VERSI = "v4"; // Buang salinan lama halaman internal.
 const CACHE_ASET = `lina-${VERSI}-aset`;
 const CACHE_GAMBAR = `lina-${VERSI}-gambar`;
 const CACHE_HALAMAN = `lina-${VERSI}-halaman`;
@@ -153,7 +153,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (request.mode === "navigate") {
+  if (request.mode === "navigate" && url.pathname === "/" && !url.search) {
     event.respondWith(jaringanDuluCadanganCache(request, CACHE_HALAMAN));
   }
 });

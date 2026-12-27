@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { clearSavedUserSession } from "@/lib/userSession";
+import { clearSavedUserSession, SESSION_CHANGE } from "@/lib/userSession";
 
 // Penanganan 401 global. Setelah pengetatan otorisasi (identitas dari sesi ber-HMAC),
 // endpoint terproteksi membalas 401 saat sesi tidak ada/kedaluwarsa. Komponen ini
@@ -16,7 +16,7 @@ export default function SessionExpiryHandler() {
 
     const originalFetch = window.fetch.bind(window);
 
-    const isApiRequest = (input: RequestInfo | URL): boolean => {
+    const isProtected = (input: RequestInfo | URL, method: string): boolean => {
       try {
         const url =
           typeof input === "string"
@@ -26,6 +26,13 @@ export default function SessionExpiryHandler() {
               : input.url;
         const resolved = new URL(url, window.location.origin);
         // Hanya same-origin /api/* — abaikan host lain (mis. Supabase Storage).
+        if (resolved.pathname === "/api/login") return false;
+        if (resolved.pathname === "/api/request-pesanan" &&
+          (["POST", "PUT"].includes(method) || (method === "GET" && resolved.searchParams.has("orderan")))) return false;
+        if (method === "GET" && (
+          (resolved.pathname === "/api/produk" && resolved.searchParams.has("public")) ||
+          (resolved.pathname === "/api/pengaturan" && (resolved.searchParams.has("tampilan") || resolved.searchParams.has("ringkas")))
+        )) return false;
         return resolved.origin === window.location.origin && resolved.pathname.startsWith("/api/");
       } catch {
         return false;
@@ -37,7 +44,7 @@ export default function SessionExpiryHandler() {
 
       if (
         response.status === 401 &&
-        isApiRequest(input as RequestInfo | URL) &&
+        isProtected(input, (init?.method || (input instanceof Request ? input.method : "GET")).toUpperCase()) &&
         window.location.pathname !== "/login"
       ) {
         clearSavedUserSession();
@@ -53,8 +60,20 @@ export default function SessionExpiryHandler() {
       return response;
     };
 
+    const sessionChanged = (event: StorageEvent) => {
+      if (event.key !== SESSION_CHANGE) return;
+      sessionStorage.removeItem("user_lina");
+      window.location.reload();
+    };
+    const restored = (event: PageTransitionEvent) => {
+      if (event.persisted) window.location.reload();
+    };
+    window.addEventListener("pageshow", restored);
+    window.addEventListener("storage", sessionChanged);
     window.fetch = patched;
     return () => {
+      window.removeEventListener("storage", sessionChanged);
+      window.removeEventListener("pageshow", restored);
       window.fetch = originalFetch;
     };
   }, []);

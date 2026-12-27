@@ -23,12 +23,7 @@ export type ManualProduct = {
   variants?: ManualVariant[];
 };
 
-type CashierAccount = {
-  id: number;
-  username: string;
-  fullName?: string | null;
-  role: string;
-};
+type CashierAccount = { id: number; fullName: string };
 
 type UserSession = {
   id: number;
@@ -134,16 +129,51 @@ const createEmptyItem = (): ManualItem => ({
   origVariantName: "",
 });
 
-export default function ManualTransactionModal({ open, transaction, title, onClose, onSaved }: Props) {
+// Formulir baru untuk setiap pembukaan. Daftar kasir dan produk dimuat
+// terpisah agar respons jaringan tidak mereset pilihan atau harga yang diedit.
+export default function ManualTransactionModal(props: Props) {
+  if (!props.open) return null;
+  return <ManualForm key={props.transaction?.id ?? "baru"} {...props} />;
+}
+
+function initialItems(transaction: Props["transaction"]): ManualItem[] {
+  if (!transaction?.items?.length) return [createEmptyItem()];
+  return transaction.items.map((item) => {
+    const prodSatuan = item.product.satuanHarga || "pcs"; // satuan dasar produk
+    const satuanPesan = item.satuanHarga || "pcs";        // satuan yang dipesan
+    const hargaSatuan = Math.round(item.jumlah > 0 ? item.subtotal / item.jumlah : item.product.harga);
+    return {
+      rowId: newRowId(),
+      productId: String(item.product.id),
+      variantId: item.variantId != null ? String(item.variantId) : "",
+      quantity: String(item.jumlah),
+      harga: String(hargaSatuan),
+      satuan: satuanPesan,
+      satuanHarga: prodSatuan,
+      // Turunkan harga dasar (per satuan produk) dari data harga yang ada,
+      // agar ganti satuan pesan bisa menghitung ulang harga otomatis.
+      hargaBase: String(toHargaBase(hargaSatuan, prodSatuan, satuanPesan)),
+      label: item.label || "",
+      origVariantName: item.variantName || "",
+    };
+  });
+}
+
+function ManualForm({ transaction, title, onClose, onSaved }: Props) {
   const [currentUser] = useState<UserSession | null>(() => getSavedUserSession<UserSession>());
   const [products, setProducts] = useState<ManualProduct[]>([]);
   const [cashierAccounts, setCashierAccounts] = useState<CashierAccount[]>([]);
-  const [tanggal, setTanggal] = useState(formatDateTimeLocal(new Date()));
-  const [namaPembeli, setNamaPembeli] = useState("");
-  const [namaKasir, setNamaKasir] = useState("");
-  const [metode, setMetode] = useState("Tunai");
-  const [pengiriman, setPengiriman] = useState("Selesai");
-  const [items, setItems] = useState<ManualItem[]>([createEmptyItem()]);
+  const [tanggal, setTanggal] = useState(() => transaction
+    ? parseISODateTimeLocal(transaction.tanggal) : formatDateTimeLocal(new Date()));
+  const [namaPembeli, setNamaPembeli] = useState(transaction?.nama_pembeli || "");
+  const [kasirPilihan, setNamaKasir] = useState<string | null>(null);
+  const historis = transaction?.nama_kasir || "";
+  const namaKasir = kasirPilihan ?? (transaction
+    ? cashierAccounts.find(account => account.fullName.toUpperCase() === historis.toUpperCase())?.fullName ?? historis
+    : cashierAccounts.find(a => a.id === currentUser?.id)?.fullName ?? cashierAccounts[0]?.fullName ?? "");
+  const [metode, setMetode] = useState(transaction?.metode_pembayaran || "Tunai");
+  const [pengiriman, setPengiriman] = useState(transaction ? transaction.status_pengiriman || "Diproses" : "Selesai");
+  const [items, setItems] = useState<ManualItem[]>(() => initialItems(transaction));
   const [isSaving, setIsSaving] = useState(false);
   // Pemilih produk yang bisa DIKETIK: baris mana yang dropdown-nya terbuka + teks pencariannya.
   const [pickerRow, setPickerRow] = useState<string | null>(null);
@@ -162,17 +192,33 @@ export default function ManualTransactionModal({ open, transaction, title, onClo
   const [customerIdByName, setCustomerIdByName] = useState<Record<string, number>>({});
 
   useEffect(() => {
-    if (!open) return;
-
     fetch("/api/produk", { cache: "no-store" })
       .then((res) => res.json())
-      .then((data) => setProducts(Array.isArray(data) ? data : []));
+      .then((data: ManualProduct[]) => {
+        if (!Array.isArray(data) || !data.length) return;
+        setProducts(data);
+        // Kode Aneka lama disimpan sebagai nama variasi. Pindahkan ke label
+        // setelah bisa dibedakan dari varian asli menggunakan katalog.
+        const byId = new Map(data.map(p => [p.id, p]));
+        setItems((current) =>
+          current.map((it) => {
+            if (!it.origVariantName) return it;
+            const product = byId.get(Number(it.productId));
+            const isRealVariant = !!product?.variants?.some(
+              (v) => v.name === it.origVariantName || String(v.id) === it.variantId
+            );
+            if (isRealVariant) return it; // variasi ukuran asli → biarkan
+            if (it.label) return it.variantId ? { ...it, variantId: "" } : it;
+            return { ...it, label: it.origVariantName, variantId: "" };
+          })
+        );
+      });
 
-    fetch("/api/akun", { cache: "no-store" })
+    fetch("/api/akun?kasir=1", { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
         const accounts = Array.isArray(data)
-          ? (data as CashierAccount[]).filter((account) => account.role !== "Tamu")
+          ? (data as CashierAccount[])
           : [];
         setCashierAccounts(accounts);
       })
@@ -202,75 +248,7 @@ export default function ManualTransactionModal({ open, transaction, title, onClo
       .then((res) => res.json())
       .then((data) => setCustomerCodes(Array.isArray(data) ? data.map((c: string) => String(c).toUpperCase()) : []))
       .catch(() => setCustomerCodes([]));
-  }, [open]);
-
-  const getCashierNameFromAccount = useCallback((account: CashierAccount) => account.fullName || account.username, []);
-
-  const normalizeCashierName = useCallback(
-    (name?: string | null) => {
-      if (!name) return "";
-      const account = cashierAccounts.find((item) => item.fullName === name || item.username === name);
-      return account ? getCashierNameFromAccount(account) : name;
-    },
-    [cashierAccounts, getCashierNameFromAccount]
-  );
-
-  // Inisialisasi field & item — TIDAK boleh tergantung cashierAccounts,
-  // supaya tidak ter-reset (mengembalikan satuan/qty/harga) saat data akun
-  // selesai dimuat setelah modal terbuka.
-  useEffect(() => {
-    if (!open) return;
-    setRememberPrice(true); // default aktif tiap kali modal dibuka
-
-    if (transaction) {
-      setTanggal(parseISODateTimeLocal(transaction.tanggal));
-      setNamaPembeli(transaction.nama_pembeli || "");
-      setMetode(transaction.metode_pembayaran || "Tunai");
-      setPengiriman(transaction.status_pengiriman || "Selesai");
-      setItems(
-        transaction.items && transaction.items.length > 0
-          ? transaction.items.map((item) => {
-              const prodSatuan = item.product.satuanHarga || "pcs"; // satuan dasar produk
-              const satuanPesan = item.satuanHarga || "pcs";        // satuan yang dipesan
-              const hargaSatuan = Math.round(item.jumlah > 0 ? item.subtotal / item.jumlah : item.product.harga);
-              return {
-                rowId: newRowId(),
-                productId: String(item.product.id),
-                variantId: item.variantId != null ? String(item.variantId) : "",
-                quantity: String(item.jumlah),
-                harga: String(hargaSatuan),
-                satuan: satuanPesan,
-                satuanHarga: prodSatuan,
-                // Turunkan harga dasar (per satuan produk) dari data harga yang ada,
-                // agar ganti satuan pesan bisa menghitung ulang harga otomatis.
-                hargaBase: String(toHargaBase(hargaSatuan, prodSatuan, satuanPesan)),
-                label: item.label || "",
-                origVariantName: item.variantName || "",
-              };
-            })
-          : [createEmptyItem()]
-      );
-    } else {
-      setTanggal(formatDateTimeLocal(new Date()));
-      setNamaPembeli("");
-      setMetode("Tunai");
-      setPengiriman("Selesai");
-      setItems([createEmptyItem()]);
-    }
-  }, [open, transaction]);
-
-  // Nama kasir butuh data akun, jadi dipisah. Hanya menyetel saat modal
-  // pertama dibuka / akun dimuat — perubahan field lain tidak terpengaruh.
-  useEffect(() => {
-    if (!open) return;
-
-    if (transaction) {
-      setNamaKasir(normalizeCashierName(transaction.nama_kasir));
-    } else {
-      setNamaKasir(cashierAccounts[0] ? getCashierNameFromAccount(cashierAccounts[0]) : "");
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, transaction, cashierAccounts]);
+  }, []);
 
   const productsById = useMemo(() => {
     return products.reduce<Record<string, ManualProduct>>((result, product) => {
@@ -279,31 +257,9 @@ export default function ManualTransactionModal({ open, transaction, title, onClo
     }, {});
   }, [products]);
 
-  // Migrasi data lama: dulu kode pelanggan Aneka disimpan sebagai "variasi"
-  // (variantName), lalu variasi-kode dihapus saat migrasi. Saat produk sudah
-  // dimuat, pindahkan variantName yang BUKAN variasi asli produk ke kolom kode
-  // (label) agar tampil & tidak terhapus saat disimpan.
-  useEffect(() => {
-    if (!open || products.length === 0) return;
-    setItems((current) =>
-      current.map((it) => {
-        if (!it.origVariantName) return it;
-        const product = productsById[it.productId];
-        const isRealVariant = !!product?.variants?.some(
-          (v) => v.name === it.origVariantName || String(v.id) === it.variantId
-        );
-        if (isRealVariant) return it; // variasi ukuran asli → biarkan
-        if (it.label) return it.variantId ? { ...it, variantId: "" } : it;
-        return { ...it, label: it.origVariantName, variantId: "" };
-      })
-    );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, products]);
-
   // Muat harga khusus pelanggan (level produk) saat nama pelanggan berubah.
   // Dipakai otomatis sebagai harga default saat memilih produk (seperti di POS).
   useEffect(() => {
-    if (!open) return;
     let cancelled = false;
     const name = namaPembeli.trim().toUpperCase();
     if (name.length < 2) {
@@ -335,7 +291,7 @@ export default function ManualTransactionModal({ open, transaction, title, onClo
     return () => {
       cancelled = true;
     };
-  }, [open, namaPembeli, customerIdByName]);
+  }, [namaPembeli, customerIdByName]);
 
   // Harga dasar: harga khusus pelanggan untuk variasi itu → harga khusus level
   // produk → harga katalog. Urutannya sama persis dengan POS.
@@ -523,7 +479,6 @@ export default function ManualTransactionModal({ open, transaction, title, onClo
     }
   };
 
-  if (!open) return null;
 
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 p-4 overflow-y-auto flex items-start justify-center">
@@ -587,9 +542,12 @@ export default function ManualTransactionModal({ open, transaction, title, onClo
                 className="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-pink-500 text-sm"
               >
                 <option value="">Pilih kasir</option>
+                {namaKasir && !cashierAccounts.some(a => a.fullName === namaKasir) && (
+                  <option value={namaKasir}>{namaKasir}</option>
+                )}
                 {cashierAccounts.map((account) => (
-                  <option key={account.id} value={getCashierNameFromAccount(account)}>
-                    {getCashierNameFromAccount(account)}
+                  <option key={account.id} value={account.fullName}>
+                    {account.fullName}
                   </option>
                 ))}
               </select>

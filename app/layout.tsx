@@ -280,13 +280,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     }
   };
 
-  const handleLogout = () => {
-    void fetch("/api/login", { method: "DELETE" });
+  const handleLogout = async () => {
+    const response = await fetch("/api/login", { method: "DELETE" }).catch(() => null);
+    if (!response?.ok) {
+      alert("Gagal keluar. Periksa koneksi dan coba lagi sebelum menyerahkan perangkat.");
+      return;
+    }
     clearSavedUserSession();
     setUser(null);
     setIsAccountMenuOpen(false);
     setIsProfilePreviewOpen(false);
-    router.push("/login");
+    window.location.replace("/login");
   };
 
   const openMobileMenu = () => {

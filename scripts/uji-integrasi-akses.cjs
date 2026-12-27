@@ -1,0 +1,478 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- Skrip CommonJS dijalankan langsung oleh Node. */
+// node scripts/uji-integrasi-akses.cjs (PostgreSQL lokal, atur PG_BIN bila perlu).
+// Cluster sekali pakai dengan autentikasi acak, tanpa memakai koneksi dari proyek.
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const os = require("node:os");
+const { randomUUID } = require("node:crypto");
+const { execFileSync } = require("node:child_process");
+const bcrypt = require("bcryptjs");
+const bin = process.env.PG_BIN || (process.platform === "win32" ? "C:/Program Files/PostgreSQL/18/bin" : "");
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "lina-api-"));
+const dataDir = path.join(tmp, "data");
+const port = 52000 + Math.floor(Math.random() * 10000);
+const secret = randomUUID();
+const pwd = randomUUID();
+const url = `postgresql://lina_test:${secret}@127.0.0.1:${port}/postgres`;
+process.env.DATABASE_URL = process.env.DIRECT_URL = url;
+const { call, rules, setDatabase } = require("./uji-akses.cjs");
+const { PrismaClient } = require("../lib/generated/prisma");
+const db = new PrismaClient({ datasourceUrl: url });
+const run = (cmd, args) => execFileSync(cmd, args, { cwd: tmp, windowsHide: true, stdio: args.includes("start") ? "ignore" : "pipe", timeout: 60000 });
+const pg = (cmd,...args) => run(path.join(bin,cmd),args);
+let started = false;
+async function main() {
+  try {
+    fs.writeFileSync(path.join(tmp,"pw"), secret, { mode: 0o600 });
+    pg("initdb","-D",dataDir,"-U","lina_test","--pwfile=pw","--auth=scram-sha-256","--no-sync","-E","UTF8","--locale=C");
+    pg("pg_ctl","-D",dataDir,"-l",path.join(tmp,"server.log"),"-o",`-p ${port} -h 127.0.0.1`,"-w","start");
+    started = true;
+    fs.copyFileSync(path.join(__dirname,"../prisma/schema.prisma"), path.join(tmp,"schema.prisma"));
+    run(process.execPath, [require.resolve("prisma/build/index.js"),"db","push","--skip-generate","--schema","schema.prisma"]);
+    setDatabase(db);
+    const hash = await bcrypt.hash(pwd, 4);
+    for (const [i, role] of ["Owner","Admin","Tamu","Asing","Admin"].entries()) {
+      await db.user.create({data:{username:"uji"+(i+1),fullName:"Uji "+(i+1),role,password:hash}});
+    }
+    console.log("PostgreSQL sementara siap");
+    await suite();
+  } finally {
+    await db.$disconnect();
+    if (started) pg("pg_ctl","-D",dataDir,"-m","fast","-w","stop");
+    if (path.dirname(tmp) === path.resolve(os.tmpdir()) && path.basename(tmp).startsWith("lina-api-")) {
+      fs.rmSync(tmp,{recursive:true,force:true,maxRetries:3});
+    }
+  }
+}
+main().catch(e => {
+  console.error(String(e.stderr || e.stack).replaceAll(secret,"***").replaceAll(pwd,"***").slice(-1000));
+  process.exitCode = 1;
+});
+
+const seen = new Set();
+let checked = 0;
+async function request(route, method="GET", user=0, body, expected=200, params) {
+  const res = await call(route, method, user, body, params);
+  const result = await res.json();
+  const label = `${method} ${route} uji${user} -> ${res.status}`;
+  if (process.argv.includes("--detail")) console.log(label);
+  assert.equal(res.status, expected, label);
+  if (res.ok) seen.add(route.split("?")[0]+" "+method);
+  checked++;
+  return result;
+}
+const get = (route,user=0,status=200) => request(route,"GET",user,undefined,status);
+const post = (route,user,body,status) => request(route,"POST",user,body,status);
+const patch = (route,user,body,status) => request(route,"PATCH",user,body,status);
+const keys = (object,expected) => assert.deepEqual(Object.keys(object).sort(), expected.split(" ").sort());
+const noFinance = body => assert.doesNotMatch(JSON.stringify(body), /"[^"]*(?:harga|price|stok|subtotal|saldo|payment|customer|label)[^"]*":/i);
+async function suite() {
+  const login = { username:"uji2", password:pwd };
+  await post("login",0,login);
+  await post("login",0,{...login,username:"uji4"},401);
+  await request("login","DELETE");
+  for (const role of [2,3]) {
+    const profile = (await get("akun?profil=1",role));
+    assert.deepEqual(profile.map(a=>a.id), [role]);
+    const edit = {...profile[0],fullName:"Profil "+role};
+    await patch("akun",role,{...edit,role:"Owner"},403);
+    await patch("akun",role,{...edit,id:1},403);
+    await patch("akun",role,{...edit,password:pwd},400);
+    assert.equal((await patch("akun",role,edit)).role,role===2?"Admin":"Tamu");
+    assert.equal((await get("akun",role)).length,1);
+  }
+  await get("akun?kasir=1",3,403);
+  for(const role of [1,2]) {
+    const labels = await get("akun?kasir=1",role);
+    assert.equal(labels.length,3);
+    labels.forEach(label => keys(label,"id fullName"));
+  }
+  await post("akun",1,{...login,role:"Asing"},400);
+  await patch("akun",1,{id:2,role:"Asing"},400);
+  assert.equal((await get("akun",1)).length,5);
+  await request("akun","DELETE",1,{id:1},400);
+  for(const name of ["produk?public=1&arsip=1","produk?public=1&public=1","pengaturan?tampilan=1&ringkas=1",
+    "akun?profil=1&kasir=1","request-pesanan?orderan=A&status=Semua"]) await get(name,2,400);
+  for(const mode of ["tampilan","ringkas"]) {
+    keys(await get("pengaturan?"+mode+"=1"),mode==="tampilan"?"brand logo whatsapp":"brand whatsapp");
+    assert.equal(await db.storeSetting.count(),0);
+  }
+  await db.storeSetting.create({data:{brand:"Uji",address:"privat",footer:"privat",receiptLogo:"privat",whatsapp:"62000000000"}});
+  for(const mode of ["tampilan","ringkas"]) assert(!JSON.stringify(await get("pengaturan?"+mode+"=1")).includes("privat"));
+  assert.equal((await get("pengaturan",2)).footer,"privat");
+  const barang = {nama_produk:"Bando",harga:13000,stok:9876,barcode:"K001"};
+  const {id} = await post("produk",2,barang,201);
+  const lain = await post("produk",1,{...barang,nama_produk:"Produk Uji",barcode:"K002"},201);
+  const variants = "produk/[id]/variants";
+  const variant = await post(variants,2,{name:"Merah",price:15000},201);
+  await patch(variants,1,{id:variant.id,variantId:variant.id,name:"Merah",price:16000});
+  const umum = {id,nama_produk:"Bando Baru",stok:9876};
+  for(const field of ["harga","satuanHarga","barcode","variants"]) await patch("produk",2,{...umum,[field]:123},403);
+  assert.equal((await db.product.findUnique({where:{id}})).nama_produk.toLowerCase(),"bando");
+  const edited = await patch("produk",2,umum);
+  assert.equal(edited.barcode,barang.barcode);
+  assert.equal(edited.harga,barang.harga);
+  await patch("produk",2,{id:lain.id,action:"arsipkan"});
+  await get("produk?arsip=1",3,403);
+  await get("produk?tamu=1",0,401);
+  for(const role of [0,3]) {
+    const list = await get(role?"produk?tamu=1":"produk?public=1",role);
+    assert.equal(list.length,1);
+    noFinance(list);
+    assert.equal(list[0].tersedia,true);
+    keys(list[0].variants[0],"id name gambar");
+    assert.equal(list[0].barcode,role?barang.barcode:undefined);
+  }
+  await patch("produk",2,{id:lain.id,action:"batalkanArsip"});
+  const wholesale = await post("produk",1,{nama_produk:"Grosir",barcode:"G001",satuanHarga:"gross",harga:216000,stok:99999},201);
+  const units = ["pcs","lusin","setengah_gross","gross"];
+  const lines = units.map((satuanPesan,i)=>({productId:wholesale.id,satuanPesan,quantity:[5,2,3,1][i],label:" a "}));
+  lines.push({...lines[1],quantity:1,label:"B"});
+  await request("cart","PUT",5,{scope:"pos",items:lines});
+  const recovered = (await get("cart?scope=pos",5)).items;
+  assert.deepEqual(recovered.map(i=>i.harga*i.quantity),[7500,36000,324000,216000,18000]);
+  assert.equal(new Set(recovered.map(i=>i.id)).size,5);
+  assert.deepEqual(recovered.map(i=>i.label),["A","A","A","A","B"]);
+  await request("cart","DELETE",5,{scope:"pos"});
+  await patch("produk",2,{id:wholesale.id,action:"arsipkan"});
+  const guest = {scope:"produk",items:[{productId:lain.id,quantity:2}]};
+  const pos = {...guest,scope:"pos",customerName:"Uji POS",items:[{productId:id,variantId:variant.id,quantity:3,hargaBase:12000,hargaBaseAsli:16000}]};
+  await db.userCart.create({data:{userId:3,scope:"produk",customerName:"privat",items:{create:{...guest.items[0],priceOverride:9000,label:"privat"}}}});
+  noFinance(await get("cart?scope=produk",3));
+  noFinance(await request("cart","PUT",3,guest));
+  for(const method of ["GET","PUT","DELETE"]) {
+    for(const [scope,status] of [["pos",403],["asing",400]]) {
+      await request(method==="GET"?"cart?scope="+scope:"cart",method,3,method==="GET"?undefined:{scope},status);
+    }
+  }
+  await get("cart?scope=produk&scope=pos",3,400);
+  const excessive = [{ productId:lain.id, quantity:99999 }];
+  const fail = await request("cart","PUT",3,{...guest,items:excessive},400);
+  assert(!JSON.stringify(fail).includes("9876"));
+  await request("cart","PUT",3,{...guest,items:pos.items},400);
+  assert.equal((await get("cart?scope=produk",3)).items[0].quantity,2);
+  await request("cart","PUT",2,guest);
+  assert.equal((await request("cart","PUT",2,pos)).items[0].harga,12000);
+  assert.equal((await get("cart?scope=pos",5)).items.length,0);
+  await request("cart","DELETE",5,{userId:2,scope:"pos"},400);
+  await request("cart","DELETE",2,{scope:"produk"});
+  assert.equal((await get("cart?scope=produk",2)).items.length,0);
+  assert.equal((await get("cart?scope=pos",2)).items.length,1);
+  console.log("Akun, katalog, pengaturan, cart dan harga OK");
+  const secondOwner = await post("akun",1,{username:"owner2",password:pwd,role:"Owner",fullName:"Owner Uji"},201);
+  await request("akun","DELETE",secondOwner.id,{id:1},403);
+  await patch("akun",secondOwner.id,{id:1,role:"Admin"},403);
+  const route = "request-pesanan";
+  const phone = "08000000000";
+  const order = {customerName:"Simulasi",phone,items:guest.items};
+  const submit = async () => {
+    const created = await post(route,0,order,201);
+    keys(created,"code status");
+    return db.orderRequest.findUnique({where:{code:created.code},include:{items:true}});
+  };
+  const summary = async o => {
+    const value = await get(route+"?orderan="+o.code);
+    noFinance(value);
+    assert.doesNotMatch(JSON.stringify(value),/phone|rejection|transaction|trxNumber|privat/i);
+    return value;
+  };
+  const verify = (o,status=200) => post(route,0,{action:"verify",code:o.code,phone},status);
+  const decision = (o,action="accept") => ({
+    id:o.id, updatedAt:o.updatedAt.toISOString(), action,
+    ...(action==="reject"?{rejectionReason:"privat"}:{prices:o.items.map(i=>({itemId:i.id,unitPrice:7000}))}),
+  });
+  const revise = o => ({code:o.code,updatedAt:o.updatedAt.toISOString(),phone,items:[{productId:lain.id,quantity:4}]});
+  const zero = await post("produk",1,{nama_produk:"Nol",barcode:"G002",harga:13000,stok:0},201);
+  const unavailable = (await get("produk?public=1")).find(p=>p.id===zero.id);
+  assert.equal(unavailable.tersedia,false);
+  await post(route,0,{...order,items:[{productId:zero.id,quantity:1}]},400);
+  await patch("produk",2,{id:zero.id,action:"arsipkan"});
+  const original = await submit();
+  const notifications = await db.notification.findMany({where:{statusPengiriman:"Request Pesanan"}});
+  assert.deepEqual(notifications.map(n=>n.targetRole).sort(),["Admin","Owner"]);
+  assert(notifications.every(n=>n.senderRole==="Tamu"));
+  assert.equal((await summary(original)).status,"Menunggu");
+  noFinance(await verify(original));
+  const wrong = {...revise(original),phone:"08000000001"};
+  await request(route,"PUT",0,{code:original.code,items:guest.items},400);
+  await request(route,"PUT",0,wrong,404);
+  await request(route,"PUT",0,revise(original));
+  await patch(route,2,decision(original),409);
+  const revised = await db.orderRequest.findUnique({where:{id:original.id},include:{items:true}});
+  assert.equal(revised.totalPrice,52000);
+  assert.equal(revised.items.length,1);
+  const rejected = await patch(route,2,decision(revised,"reject"));
+  assert.notEqual(rejected.phone,phone);
+  assert.equal((await summary(revised)).status,"Ditolak");
+  noFinance(await verify(revised));
+  await request(route,"PUT",0,revise(revised),409);
+  const stale = await submit();
+  const startStock = (await db.product.findUnique({where:{id:lain.id}})).stok;
+  const races = await Promise.all([call(route,"PUT",0,revise(stale)),call(route,"PATCH",2,decision(stale))]);
+  assert.deepEqual(races.map(r=>r.status).sort(),[200,409]);
+  const winner = await db.orderRequest.findUnique({where:{id:stale.id},include:{items:true}});
+  const sold = winner.status==="Diterima";
+  assert.equal(winner.items[0].quantity,sold?2:4);
+  assert.equal(winner.totalPrice,sold?14000:52000);
+  assert.equal(await db.transaction.count(),sold?1:0);
+  assert.equal((await db.product.findUnique({where:{id:lain.id}})).stok,startStock-(sold?2:0));
+  const pending = await submit();
+  const responses = await Promise.all([2,5].map(user=>call(route,"PATCH",user,decision(pending))));
+  assert.deepEqual(responses.map(r=>r.status).sort(),[200,409]);
+  const accepted = await responses.find(r=>r.ok).json();
+  assert(!JSON.stringify(accepted).includes(phone));
+  assert.equal(await db.transaction.count(),sold?2:1);
+  assert.equal((await summary(pending)).status,"Diterima");
+  const final = await verify(pending);
+  assert.equal(final.totalPrice,14000);
+  assert.equal(final.items[0].unitPrice,7000);
+  const tracking = {action:"track",trx:"TRX-"+final.trxNumber,phone};
+  const tracked = await post(route,0,tracking);
+  noFinance(tracked);
+  assert(!JSON.stringify(tracked).includes(phone));
+  const failure = await post(route,0,{...tracking,phone:wrong.phone},404);
+  assert.deepEqual(await post(route,0,{...tracking,trx:"99999"},404),failure);
+  await verify(pending,429);
+  await get(route+"?trx=1&phone=0",0,400);
+  await post(route,0,{...order,trx:"1"},400);
+  await post(route,0,{...order,action:"verify"},400);
+  await post(route,0,{...order,action:"create",items:excessive},400).then(r=>assert(!JSON.stringify(r).includes("9876")));
+  assert.equal(await db.orderRequest.count(),3);
+  console.log("Ringkasan, verifikasi, revisi, dua balapan, harga final, pelacakan dan batas percobaan OK");
+
+  const tid = accepted.transaction.id;
+  const privateCheck = value => assert(!JSON.stringify(value).includes(phone));
+  for (const name of [route,"transaksi","status-pesanan"]) {
+    privateCheck(await get(name,2));
+    assert(JSON.stringify(await get(name,1)).includes(phone),name);
+  }
+  const line = await db.transactionItem.findFirst({where:{transactionId:tid}});
+  assert.equal(line.subtotal,14000);
+  assert((await patch("packing",2,{transactionItemId:line.id,checked:true})).packed);
+  privateCheck(await patch("status-pesanan",2,{id:tid,status:"Siap Dikirim"}));
+  privateCheck(await patch("transaksi",2,{id:tid,status_pengiriman:"Dikirim"}));
+  await patch("transaksi",2,{id:tid,nama_pembeli:"ubah"},403);
+  await post("pembayaran",2,{transactionId:tid,nominal:14000,metode:"Tunai"},201);
+  assert.equal((await db.transaction.findUnique({where:{id:tid}})).status,"Paid");
+  const notif = "notifikasi";
+  await get(notif+"?role=Owner",2,403);
+  await post(notif,2,{transactionId:tid,statusPengiriman:"Diproses",senderRole:"Owner"},403);
+  await post(notif,2,{transactionId:tid,statusPengiriman:"Dikirim",senderRole:"Owner",senderName:"palsu"});
+  const inbox = await get(notif,2);
+  assert(inbox.every(n=>n.targetRole==="Admin"));
+  assert.equal(inbox[0].senderRole,"Admin");
+  assert.equal(inbox[0].senderName,"Profil 2");
+  const a = inbox[0].id, b = (await get(notif,1))[0].id;
+  for (const method of ["PATCH","DELETE"]) {
+    for(const body of [{id:b},{ids:[a,b]},{role:"Owner",id:a}]) await request(notif,method,2,body,403);
+  }
+  assert((await get(notif,2)).some(n=>n.id===a && !n.isRead));
+  await patch(notif,2,{id:a});
+  assert((await get(notif,2))[0].isRead);
+  await patch(notif,2,{ids:[a,inbox[1].id],isRead:false});
+  await patch(notif,2,{readAll:true});
+  assert((await get(notif,2)).every(n=>n.isRead));
+  await request(notif,"DELETE",2,{id:a});
+  await request(notif,"DELETE",2,{deleteAll:true});
+  assert.equal((await get(notif,2)).length,0);
+  assert((await get(notif,1)).every(n=>!n.isRead));
+  privateCheck(await get("log-aktivitas",2));
+  console.log("Pemisahan notifikasi, kontak, pengiriman manual dan pelunasan OK");
+  const del = (route,user,body,params) => request(route,"DELETE",user,body,200,params);
+  const param = id => ({id:String(id)});
+  const admin = 2;
+  const kasir = { cart:[{productId:id,variantId:variant.id,variantName:"Merah",label:"ABC",harga:12000,quantity:3,satuanPesan:"pcs"}],
+    metode_pembayaran:"Belum Bayar",nama_pembeli:"TOKO UJI",nama_kasir:"Uji 1",actorId:1,actorRole:"Owner" };
+  const sale = await post("transaksi",admin,kasir,201);
+  assert.equal(sale.total_harga,36000);
+  assert.equal(sale.items[0].label,"ABC");
+  assert.equal(sale.items[0].variantName,"Merah");
+  assert(sale.notifications.every(n=>n.targetRole==="Admin" && n.senderName==="Profil 2"));
+  assert.equal((await get("log-aktivitas",2))[0].actorId,2);
+  const price = {customerName:"TOKO UJI",productId:id,variantId:variant.id,price:12000};
+  await post("harga-pelanggan",2,price);
+  assert((await get("harga-pelanggan?customerName=TOKO%20UJI",2)).some(v=>v.price===12000 && v.variantId===variant.id));
+  await del("harga-pelanggan",2,price);
+  const c = await post("pelanggan",2,{name:"UJI LEPAS"},201);
+  await patch("pelanggan",2,{id:c.id,name:"UJI BARU"});
+  await del("pelanggan",2,{id:c.id});
+  const expense = await post("pengeluaran",2,{nominal:3000,kategori:"Bahan Baku"},201);
+  await request("pengeluaran/[id]","PATCH",2,{nominal:4000},200,param(expense.id));
+  await del("pengeluaran/[id]",2,{},param(expense.id));
+
+  const itemId = sale.items[0].id;
+  const group = await post("kelompok",2,{nama:"Grup"},201);
+  await patch("kelompok",2,{id:group.id,nama:"Grup B"});
+  await del("kelompok?id="+group.id,2);
+  const worker = await post("pengrajin",2,{nama:"Pengrajin",satuanTarif:"pcs"},201);
+  await patch("pengrajin/[id]",2,{nama:"Pengrajin Uji"});
+  const tariff = "pengrajin/[id]/tarif";
+  await request(tariff,"PUT",2,{productId:id,tarif:1000});
+  const assignment = await post("penugasan",2,{pengrajinId:worker.id,transactionItemId:itemId,jumlahDitugaskan:3},201);
+  await patch("penugasan/[id]",2,{catatan:"simulasi"});
+  await post("setoran",2,{penugasanId:assignment.id,jumlah:3},201);
+  const withdrawal = await post("penarikan",2,{pengrajinId:worker.id,nominal:1},201);
+  const queries = {penugasan:"?transactionItemId="+itemId, pembayaran:"?transactionId="+tid,penarikan:"?pengrajinId="+worker.id};
+  for(const [key, level] of rules) {
+    const [name,method] = key.split(" ");
+    if (method!=="GET" || ["cart","akun"].includes(name)) continue;
+    for(const role of level==="owner"?[1]:[1,2]) await get(name+(queries[name]||""),role);
+  }
+  await del("penarikan/[id]",2,{},param(withdrawal.penarikan.id));
+  await del("setoran/[id]",2,{});
+  await del("penugasan/[id]",2,{});
+  await del(tariff+"?productId="+id,2);
+  await del("pengrajin/[id]",2,{});
+  await post("piutang/lunas-massal",2,{transactionIds:[sale.id],metode:"Tunai"});
+  const payment = await db.payment.findFirst({where:{transactionId:sale.id}});
+  await del("pembayaran/[id]",2,{},param(payment.id));
+  await post("pengaturan",1,{brand:"Uji"});
+  await del("log-aktivitas",1,{id:1});
+  await del("akun",1,{id:secondOwner.id});
+  // Penghapusan hanya atas objek uji terpisah tanpa relasi histori.
+  for (const path of ["produk","produk/[id]"]) {
+    const free = await post("produk",1,{...barang,barcode:"LEPAS"},201);
+    await del(path,1,{id:free.id},param(free.id));
+  }
+  const freeVariant = await post(variants,2,{name:"Lepas",price:1000},201);
+  await del(variants,1,{variantId:freeVariant.id});
+  const empty = {...kasir,cart:[{productId:lain.id,harga:5000,quantity:1}]};
+  const scratch = await post("transaksi",1,empty,201);
+  await del("transaksi",1,{id:scratch.id});
+  const scratch2 = await post("transaksi",1,empty,201);
+  await post("transaksi/bulk-delete",1,{ids:[scratch2.id]});
+  assert.equal(await db.transaction.count({where:{id:{in:[scratch.id,scratch2.id]}}}),0);
+  console.log("Operasi kasir, audit, pengrajin, upah, laporan dan koreksi OK");
+  const missing = [...rules.keys()].filter(k=>!seen.has(k) && !k.startsWith("upload/"));
+  assert.deepEqual(missing,[]);
+  console.log(checked,"pemeriksaan status, 82 operasi berhasil dengan PostgreSQL");
+  if (process.argv.includes("--browser")) await browserChecks({phone,code:pending.code,trx:tracking.trx,saleId:sale.id});
+}
+
+// Jalankan setelah build lokal. Playwright bersifat opsional, tanpa mengubah dependensi aplikasi.
+async function browserChecks({phone,code,trx,saleId}) {
+  const { chromium } = require(process.env.PLAYWRIGHT_CORE || "playwright-core");
+  const host = "127.0.0.1";
+  const baseURL = "http://"+host+":"+(port-10000);
+  const server = require("node:child_process").spawn(process.execPath,
+    [require.resolve("next/dist/bin/next"),"start","-H",host,"-p",String(port-10000)],
+    {cwd:path.join(__dirname,".."),stdio:"ignore",windowsHide:true,env:{...process.env,NEXT_TELEMETRY_DISABLED:"1"}});
+  let browser;
+  try {
+    browser = await chromium.launch({headless:true});
+    const context = await browser.newContext({baseURL,serviceWorkers:"block",viewport:{width:1440,height:900}});
+    const page = await context.newPage();
+    await context.route("**/*", route=>route.request().url().startsWith(baseURL+"/") ? route.continue() : route.abort());
+    page.setDefaultTimeout(6500);
+    const urls = [], errors = [];
+    page.on("request",r=>urls.push(r.url()));
+    page.on("pageerror",e=>errors.push(e.name));
+    await page.addInitScript(()=>{window.print=()=>{};window.open=url=>{window.intercepted=url;};});
+    for(let i=0;i<50;i++){
+      if(await fetch(baseURL+"/api/produk?public=1").then(r=>r.ok).catch(()=>false)) break;
+      await new Promise(done=>setTimeout(done,200));
+    }
+    const login = async user => {
+      await page.goto("/login");
+      await page.locator('input[type=text]').fill("uji"+user);
+      await page.locator('input[type=password]').fill(pwd);
+      await page.locator('button[type=submit]').click();
+      await page.waitForURL(user===3?"**/produk":"**/dashboard");
+    };
+    const visible = value => page.getByText(value).first().waitFor();
+    const submit = () => page.locator('button[type=submit]').click();
+    const fresh = await db.product.findFirst({where:{barcode:"K002"}});
+    const created = await context.request.post("/api/request-pesanan",{data:{
+      customerName:"Browser Uji",phone,action:"create",items:[{productId:fresh.id,quantity:1}]
+    }});
+    assert.equal(created.status(),201);
+    const editedCode = (await created.json()).code;
+    await page.goto("/orderan");
+    await page.getByPlaceholder("K7QMD4XP").fill(editedCode);
+    await submit();
+    await page.getByText("Ubah Orderan Ini").click();
+    await page.getByText("Lihat Pesanan").click();
+    await page.getByText("Lanjut Verifikasi").click();
+    await page.locator('input[type=tel]').fill(phone);
+    await page.getByText("Simpan Perubahan").click();
+    await visible("Perubahanmu tersimpan!");
+    assert(!await page.evaluate(p=>JSON.stringify([localStorage,sessionStorage]).includes(p),phone));
+    await login(2);
+    for(const type of ["struk","surat-jalan"]) {
+      await page.goto("/struk/"+saleId+"?type="+type);
+      await visible(/Merah.*ABC/i);
+    }
+    await page.goto("/orderan");
+    await page.getByPlaceholder("K7QMD4XP").fill(code);
+    await submit();
+    await visible("Diterima");
+    assert(!(await page.locator("body").innerText()).includes("14.000"));
+    const input = page.locator('input[type=tel]');
+    await input.fill("08000000001");
+    await submit();
+    await visible("Data pesanan tidak cocok.");
+    await input.fill(phone);
+    const result = page.waitForResponse(r=>r.url().endsWith("/api/request-pesanan"));
+    await submit();
+    assert.match((await result).headers()["cache-control"],/no-store/);
+    await visible(/14.000/);
+    await page.goto("/lacak");
+    await page.getByPlaceholder("TRX-0207").fill(trx);
+    await input.fill(phone);
+    await submit();
+    await visible("Kode Pesanan");
+    assert(!(await page.locator("body").innerText()).includes("14.000"));
+    assert(!urls.some(u=>u.includes(phone)||u.includes("phone=")));
+    assert(!await page.evaluate(p=>JSON.stringify([localStorage,sessionStorage]).includes(p),phone));
+    assert.equal(await page.evaluate(async()=> (await fetch("/api/dashboard")).status),200);
+    console.log("Browser: nota, label, surat jalan, verifikasi dan lacak OK");
+    await page.goto("/penjualan");
+    let release;
+    const paused = new Promise(resolve => { release = resolve; });
+    await page.route("**/api/akun?kasir=1", async route=>{
+      await paused;
+      await route.continue();
+    });
+    await page.getByRole("button",{name:"Manual",exact:true}).first().click();
+    const buyer = page.getByPlaceholder("Nama pelanggan",{exact:true});
+    await buyer.fill("DRAF");
+    release();
+    const picker = page.locator("select").filter({hasText:"Pilih kasir"});
+    await picker.selectOption({label:"Uji 1"});
+    assert.equal(await buyer.inputValue(),"DRAF");
+    assert.equal(await picker.inputValue(),"Uji 1");
+    assert.equal(await picker.locator("option").count(),4);
+    await page.goto("/pos");
+    await visible("Uji POS");
+    await page.locator("button:visible").filter({hasText:"Profil 2"}).first().click();
+    await page.getByText("Logout").first().click();
+    await page.waitForURL("**/login");
+    assert.equal(await page.evaluate(async()=> (await fetch("/api/dashboard")).status),401);
+    assert(!await page.evaluate(()=>localStorage.getItem("lina-cart-storage")||sessionStorage.getItem("user_lina")));
+    await login(3);
+    const saved = page.waitForResponse(r=>r.url().endsWith("/api/cart") && r.request().method()==="PUT");
+    await page.getByText("Masukkan Keranjang").first().click();
+    assert((await saved).ok());
+    await page.reload();
+    await page.getByTitle("Buka keranjang").filter({hasText:"3"}).first().click();
+    await page.getByText("Tanya & Pesan Lewat WhatsApp").click();
+    assert(await page.evaluate(()=>decodeURIComponent(window.intercepted).includes("Jumlah:")));
+    const writes = await db.userCartItem.count({where:{cart:{userId:3}}});
+    await page.route("**/api/cart?*",r=>r.fulfill({status:500,json:{error:"simulasi"}}));
+    await page.reload();
+    await visible(/Keranjang gagal dimuat/);
+    await page.waitForTimeout(500);
+    assert.equal(await db.userCartItem.count({where:{cart:{userId:3}}}),writes);
+    await page.unroute("**/api/cart?*");
+    await context.clearCookies();
+    await page.reload();
+    await page.waitForURL("**/login");
+    await login(2);
+    assert.deepEqual(errors,[]);
+    console.log("Browser: keluar, pergantian pengguna, cart Tamu, WhatsApp simulasi, gagal muat dan login ulang OK");
+  } finally {
+    await browser?.close();
+    server.kill();
+  }
+}

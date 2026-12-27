@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { getSavedUserSession } from "@/lib/userSession";
 import { persist } from "zustand/middleware";
 import { computeCartRowId, hitungHargaSatuan } from "@/lib/satuan";
 
@@ -197,6 +198,15 @@ export const useCartStore = create<CartState>()(
     }),
     {
       name: "lina-cart-storage",
+      // Abaikan draf lama tanpa identitas. Cart server tetap milik akun sesi.
+      partialize: state => ({ userId: getSavedUserSession<{id: number}>()?.id, cart: state.cart }),
+      merge: (saved, current) => {
+        const previous = saved as {userId?: number; cart?: CartItem[]} | undefined;
+        const user = getSavedUserSession<{id: number; role: string}>();
+        if (!user || !["Owner", "Admin"].includes(user.role) ||
+            previous?.userId !== user.id || !Array.isArray(previous.cart)) return current;
+        return { ...current, cart: previous.cart };
+      },
     }
   )
 );

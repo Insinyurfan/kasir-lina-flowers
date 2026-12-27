@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { requireUser } from "@/lib/apiAuth";
+import { requireStaff } from "@/lib/apiAuth";
 
 export async function GET(request: Request) {
   try {
-    const auth = await requireUser(request);
+    const auth = await requireStaff(request);
     if (!auth.ok) return auth.response;
 
     const { searchParams } = new URL(request.url);
@@ -46,7 +46,7 @@ export async function GET(request: Request) {
       totalTransaksi: aggregations._count.id || 0,
       pendapatan: aggregations._sum.total_harga || 0,
     });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: "Gagal mengambil data dashboard" },
       { status: 500 }

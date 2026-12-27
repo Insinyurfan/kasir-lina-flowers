@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 import { unggahGambarProduk } from "@/lib/r2Storage";
-import { requireUser } from "@/lib/apiAuth";
+import { requireStaff } from "@/lib/apiAuth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   try {
-    const auth = await requireUser(request);
+    const auth = await requireStaff(request);
     if (!auth.ok) return auth.response;
 
     const formData = await request.formData();

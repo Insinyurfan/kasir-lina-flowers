@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { recordActivityLog } from "@/lib/activityLog";
-import { actorFromUser, requireRole } from "@/lib/apiAuth";
+import { actorFromUser, requireRole, requireStaff, singleMode, invalidMode } from "@/lib/apiAuth";
 
 export const dynamic = "force-dynamic";
 
@@ -100,36 +100,24 @@ const getStoreSetting = async () => {
 // terbesar kuota egress Supabase jebol sampai Storage diblokir.
 export async function GET(request: Request) {
   try {
-    const params = new URL(request.url).searchParams;
-    const ringkas = params.get("ringkas") === "1";
-    const tampilan = params.get("tampilan") === "1";
-
-    const setting = await getStoreSetting();
-
-    if (ringkas || tampilan) {
-      return NextResponse.json(
-        {
-          id: setting.id,
-          brand: setting.brand,
-          address: setting.address,
-          footer: setting.footer,
-          // Dipakai katalog publik untuk memutuskan apakah tombol pesan
-          // ditampilkan; ringan (sekadar deretan angka), jadi ikut di keduanya.
-          whatsapp: setting.whatsapp,
-          // `tampilan` tetap membawa logo header; `ringkas` tidak membawa
-          // gambar sama sekali.
-          ...(tampilan ? { logo: setting.logo } : {}),
-        },
-        { headers: noStoreHeaders }
-      );
+    const mode = singleMode(new URL(request.url).searchParams, ["tampilan", "ringkas"]);
+    if (mode === false) return invalidMode();
+    if (mode) {
+      const store = await prisma.storeSetting.findFirst({
+        orderBy: { id: "asc" },
+        select: { brand: true, logo: mode === "tampilan", whatsapp: true },
+      });
+      return NextResponse.json({
+        brand: store?.brand || defaultStoreSetting.brand,
+        whatsapp: store?.whatsapp ?? null,
+        ...(mode === "tampilan" ? { logo: store?.logo ?? null } : {}),
+      }, { headers: noStoreHeaders });
     }
-
-    return NextResponse.json(setting, { headers: noStoreHeaders });
-  } catch (error) {
-    return NextResponse.json(
-      { error: "Gagal mengambil pengaturan", detail: getErrorMessage(error) },
-      { status: 500, headers: noStoreHeaders }
-    );
+    const auth = await requireStaff(request);
+    if (!auth.ok) return auth.response;
+    return NextResponse.json(await getStoreSetting(), { headers: noStoreHeaders });
+  } catch {
+    return NextResponse.json({ error: "Gagal memuat pengaturan." }, { status: 500, headers: noStoreHeaders });
   }
 }
 
@@ -139,6 +127,7 @@ export async function POST(request: Request) {
     if (!auth.ok) return auth.response;
     const actor = actorFromUser(auth.user);
 
+    if (new URL(request.url).search) return invalidMode();
     const body = (await request.json()) as StoreSettingRequestPayload;
     const current = await getStoreSetting();
     const next = {

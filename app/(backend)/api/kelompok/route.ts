@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { recordActivityLog } from "@/lib/activityLog";
-import { actorFromUser, requireRole, requireUser } from "@/lib/apiAuth";
+import { actorFromUser, requireRole, requireStaff } from "@/lib/apiAuth";
 import { normalisasiNama } from "@/lib/pengrajin";
 
 export const dynamic = "force-dynamic";
@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 // GET /api/kelompok
 export async function GET(request: NextRequest) {
   try {
-    const auth = await requireUser(request);
+    const auth = await requireStaff(request);
     if (!auth.ok) return auth.response;
 
     const kelompok = await prisma.kelompok.findMany({

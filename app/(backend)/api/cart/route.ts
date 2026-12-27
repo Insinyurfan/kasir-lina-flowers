@@ -20,8 +20,27 @@ type CartPayloadItem = {
   satuanPesan?: string;
 };
 
-const normalizeScope = (value: string | null | undefined): CartScope =>
-  value === "pos" ? "pos" : "produk";
+function checkScope(scope: unknown, role: string, mismatch: boolean) {
+  if (mismatch || (scope !== "produk" && scope !== "pos")) {
+    return NextResponse.json({ error: "Keranjang tidak valid." }, { status: 400 });
+  }
+  if (role === "Tamu" && scope !== "produk") {
+    return NextResponse.json({ error: "Akses ditolak." }, { status: 403 });
+  }
+}
+
+async function guestCart(userId: number) {
+  const rows = await prisma.userCartItem.findMany({
+    where: { cart: { userId, scope: "produk" }, product: { isArchived: false, stok: { gt: 0 } } },
+    select: { quantity: true, product: { select: { id: true, nama_produk: true, barcode: true, gambar: true } } },
+    orderBy: [{ updatedAt: "asc" }, { id: "asc" }],
+  });
+  return NextResponse.json({
+    items: rows.map(({ product, quantity }) => ({
+      ...product, productId: product.id, id: computeCartRowId(product.id, null, "pcs"), quantity, tersedia: true,
+    })),
+  });
+}
 
 type QueryClient = Pick<typeof prisma, "$queryRaw" | "$executeRaw">;
 
@@ -129,11 +148,14 @@ export async function GET(request: Request) {
   if (!auth.ok) return auth.response;
 
   const { searchParams } = new URL(request.url);
-  // Kepemilikan data: userId SELALU dari sesi, abaikan userId dari query.
   const userId = auth.user.id;
-  const scope = normalizeScope(searchParams.get("scope"));
+  const scope = searchParams.get("scope") as CartScope;
+  const invalid = checkScope(scope, auth.user.role, searchParams.getAll("scope").length !== 1 ||
+    searchParams.getAll("userId").some(id => id !== String(userId)));
+  if (invalid) return invalid;
 
   try {
+    if (auth.user.role === "Tamu") return await guestCart(userId);
     const items = await getCartItems(userId, scope);
     const meta = await getCartMeta(userId, scope);
     return NextResponse.json({ items, ...meta });
@@ -148,11 +170,29 @@ export async function PUT(request: Request) {
     if (!auth.ok) return auth.response;
 
     const payload = await request.json();
-    // Kepemilikan data: userId SELALU dari sesi, abaikan userId dari body.
     const userId = auth.user.id;
-    const scope = normalizeScope(payload.scope);
+    const scope = payload?.scope;
+    const invalid = checkScope(scope, auth.user.role, new URL(request.url).searchParams.size > 0 ||
+      (payload?.userId !== undefined && payload.userId !== userId));
+    if (invalid) return invalid;
 
-    const items = Array.isArray(payload.items) ? (payload.items as CartPayloadItem[]) : [];
+    if (!Array.isArray(payload.items)) return NextResponse.json({ error: "Item tidak valid." }, { status: 400 });
+    const items = payload.items as CartPayloadItem[];
+    const guest = auth.user.role === "Tamu";
+    if (guest) {
+      const invalidItems = () => NextResponse.json({ error: "Sesuaikan produk atau jumlah pesanan." }, { status: 400 });
+      const ids = items.map(item => Number(item?.productId));
+      if (new Set(ids).size !== ids.length || items.some(item =>
+        !Number.isSafeInteger(item?.productId) || Number(item.productId) < 1 ||
+        !Number.isSafeInteger(item.quantity) || Number(item.quantity) < 1 ||
+        Object.keys(item).some(key => !["productId", "quantity"].includes(key))
+      ) || Object.keys(payload).some(key => !["userId", "scope", "items"].includes(key))) return invalidItems();
+      const products = await prisma.product.findMany({
+        where: { id: { in: ids }, isArchived: false }, select: { id: true, stok: true },
+      });
+      const limits = new Map(products.map(p => [p.id, p.stok]));
+      if (items.some(item => Number(item.quantity) > (limits.get(Number(item.productId)) ?? 0))) return invalidItems();
+    }
     const customerName =
       typeof payload.customerName === "string" && payload.customerName.trim()
         ? payload.customerName.trim()
@@ -213,6 +253,7 @@ export async function PUT(request: Request) {
       `;
     });
 
+    if (guest) return await guestCart(userId);
     const savedItems = await getCartItems(userId, scope);
     const meta = await getCartMeta(userId, scope);
     return NextResponse.json({ items: savedItems, ...meta });
@@ -227,9 +268,11 @@ export async function DELETE(request: Request) {
     if (!auth.ok) return auth.response;
 
     const payload = await request.json().catch(() => ({}));
-    // Kepemilikan data: userId SELALU dari sesi, abaikan userId dari body.
     const userId = auth.user.id;
-    const scope = normalizeScope(payload.scope);
+    const scope = payload?.scope;
+    const invalid = checkScope(scope, auth.user.role, new URL(request.url).searchParams.size > 0 ||
+      (payload?.userId !== undefined && payload.userId !== userId));
+    if (invalid) return invalid;
 
     const existing = await prisma.$queryRaw<Array<{ id: number }>>`
       SELECT "id" FROM "UserCart" WHERE "userId" = ${userId} AND "scope" = ${scope} LIMIT 1

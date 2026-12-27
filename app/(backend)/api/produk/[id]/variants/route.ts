@@ -11,6 +11,8 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const auth = await requireRole(request, ["Owner", "Admin"]);
+    if (!auth.ok) return auth.response;
     const { id } = await params;
     const variants = await prisma.productVariant.findMany({
       where: { productId: Number(id) },
@@ -93,7 +95,7 @@ export async function PATCH(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const auth = await requireRole(request, ["Owner", "Admin"]);
+    const auth = await requireRole(request, ["Owner"]);
     if (!auth.ok) return auth.response;
 
     const { id } = await params;
@@ -140,7 +142,7 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const auth = await requireRole(request, ["Owner", "Admin"]);
+    const auth = await requireRole(request, ["Owner"]);
     if (!auth.ok) return auth.response;
     const actor = actorFromUser(auth.user);
 

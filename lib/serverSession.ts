@@ -4,15 +4,14 @@ import prisma from "@/lib/prisma";
 const SESSION_COOKIE = "lina_session";
 const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 30;
 
+export const isKnownRole = (role: unknown): role is "Owner" | "Admin" | "Tamu" =>
+  role === "Owner" || role === "Admin" || role === "Tamu";
+
+export const sessionConfigured = () => Boolean(process.env.SESSION_SECRET?.trim());
+
 const getSessionSecret = () => {
-  // Utamakan secret khusus SESSION_SECRET (paling aman & terpisah dari kredensial lain).
-  // Transisi: bila belum diset, jatuh ke SUPABASE_SERVICE_ROLE_KEY — kunci yang sama
-  // dipakai versi sebelumnya, sehingga sesi lama tetap valid & tak ada yang ter-logout,
-  // dan deploy tak butuh perubahan env di Vercel. Set SESSION_SECRET untuk pengamanan
-  // penuh. Tetap gagal-tertutup: bila keduanya kosong, tolak (jangan pakai DATABASE_URL).
-  const secret = process.env.SESSION_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!secret) throw new Error("SESSION_SECRET / SUPABASE_SERVICE_ROLE_KEY belum dikonfigurasi.");
-  return secret;
+  if (!sessionConfigured()) throw new Error("Konfigurasi sesi tidak tersedia.");
+  return process.env.SESSION_SECRET!;
 };
 
 const sign = (value: string) =>
@@ -49,12 +48,19 @@ const getSessionUserId = (request: Request) => {
 };
 
 export const getServerSessionUser = async (request: Request) => {
-  const userId = getSessionUserId(request);
+  if (!sessionConfigured()) return null;
+  let userId;
+  try {
+    userId = getSessionUserId(request);
+  } catch {
+    return null;
+  }
   if (!userId) return null;
-  return prisma.user.findUnique({
+  const user = await prisma.user.findUnique({
     where: { id: userId },
     select: { id: true, username: true, fullName: true, role: true },
   });
+  return user && isKnownRole(user.role) ? user : null;
 };
 
 export const serverSessionCookie = {

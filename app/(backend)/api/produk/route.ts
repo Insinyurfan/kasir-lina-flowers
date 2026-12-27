@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { recordActivityLog } from "@/lib/activityLog";
 import { bacaFoto, bacaGaleri, bersihkanFoto, DataProdukError, semuaFoto } from "@/lib/fotoProdukServer";
-import { actorFromUser, requireRole } from "@/lib/apiAuth";
+import { actorFromUser, requireRole, requireUser, singleMode, invalidMode } from "@/lib/apiAuth";
 import { normalisasiNamaProduk } from "@/lib/namaProduk";
 
 export const dynamic = 'force-dynamic';
@@ -38,11 +38,14 @@ function bacaVarian(input: unknown, lama: VarianLama[] = [], fotoLama: string[] 
 
 export async function GET(request: Request) {
   try {
-    const url = new URL(request.url);
-    const isPublicCatalog = url.searchParams.get("public") === "1";
-    const showArsip = url.searchParams.get("arsip") === "1";
-
-    if (isPublicCatalog) {
+    const mode = singleMode(new URL(request.url).searchParams, ["public", "arsip", "tamu"]);
+    if (mode === false) return invalidMode();
+    const showArsip = mode === "arsip";
+    if (mode !== "public") {
+      const auth = mode === "tamu" ? await requireUser(request) : await requireRole(request, ["Owner", "Admin"]);
+      if (!auth.ok) return auth.response;
+    }
+    if (mode === "public" || mode === "tamu") {
       const products = await prisma.product.findMany({
         where: { isArchived: false },
         orderBy: { id: "desc" },
@@ -50,6 +53,7 @@ export async function GET(request: Request) {
           id: true,
           nama_produk: true,
           stok: true,
+          barcode: mode === "tamu",
           gambar: true,
           gambarTambahan: true,
           gambarPosX: true,
@@ -93,6 +97,7 @@ export async function POST(request: Request) {
     if (!auth.ok) return auth.response;
     const actor = actorFromUser(auth.user);
 
+    if (new URL(request.url).search) return invalidMode();
     const data = await request.json();
 
     let finalBarcode = data.barcode;
@@ -145,8 +150,13 @@ export async function PATCH(request: Request) {
     const actor = actorFromUser(auth.user);
     const isOwner = auth.user.role === "Owner";
 
+    if (new URL(request.url).search) return invalidMode();
     const data = await request.json();
 
+    if (data.action !== undefined && !["arsipkan", "batalkanArsip"].includes(data.action)) return invalidMode();
+    if (!isOwner && ["harga", "satuanHarga", "barcode", "variants"].some(key => key in data)) {
+      return NextResponse.json({ error: "Kolom ini hanya dapat diubah Owner." }, { status: 403 });
+    }
     if (data.action === "arsipkan" || data.action === "batalkanArsip") {
       const isArchived = data.action === "arsipkan";
       const updated = await prisma.product.update({
@@ -176,20 +186,21 @@ export async function PATCH(request: Request) {
       ? bacaVarian(data.variants, before.variants, fotoLama)
       : undefined;
 
-    let finalBarcode = data.barcode;
-    if (!finalBarcode || finalBarcode.trim() === "") {
-      finalBarcode = `LINA-${Date.now().toString().slice(-6)}`;
-    }
+    const finalBarcode = isOwner && data.barcode !== undefined
+      ? data.barcode?.trim() || `LINA-${Date.now().toString().slice(-6)}`
+      : before.barcode;
 
     const updatedProduct = await prisma.product.update({
       where: { id: Number(data.id) },
       data: {
         nama_produk: normalisasiNamaProduk(data.nama_produk),
-        // Non-Owner: harga & satuan dipertahankan dari data lama (tidak boleh diubah).
-        harga: isOwner ? Number(data.harga) : (before?.harga ?? Number(data.harga)),
-        satuanHarga: isOwner ? (data.satuanHarga || before?.satuanHarga || "pcs") : (before?.satuanHarga || "pcs"),
+        // Hindari menimpa perubahan paralel Owner dengan nilai sebelum edit Admin.
+        ...(isOwner && {
+          harga: Number(data.harga),
+          satuanHarga: data.satuanHarga || before.satuanHarga || "pcs",
+          barcode: finalBarcode,
+        }),
         stok: Number(data.stok),
-        barcode: finalBarcode,
         ...bacaGaleri(data, before),
         gambarPosX: data.gambarPosX != null ? Math.max(0, Math.min(100, Number(data.gambarPosX))) : (before?.gambarPosX ?? 50),
         gambarPosY: data.gambarPosY != null ? Math.max(0, Math.min(100, Number(data.gambarPosY))) : (before?.gambarPosY ?? 50),
@@ -245,6 +256,7 @@ export async function DELETE(request: Request) {
     if (!auth.ok) return auth.response;
     const actor = actorFromUser(auth.user);
 
+    if (new URL(request.url).search) return invalidMode();
     const data = await request.json();
     const { id } = data;
     const product = await prisma.product.findUnique({ where: { id: Number(id) }, include: { variants: varianProduk } });

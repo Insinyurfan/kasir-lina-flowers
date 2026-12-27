@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { Prisma } from "@/lib/generated/prisma";
 import prisma from "@/lib/prisma";
 import { recordActivityLog } from "@/lib/activityLog";
-import { actorFromUser, requireRole, requireUser } from "@/lib/apiAuth";
+import { actorFromUser, requireRole, requireStaff } from "@/lib/apiAuth";
 import { diffTransactionItems } from "@/lib/transactionItems";
 import {
   jumlahkanPembayaran,
@@ -22,7 +22,11 @@ const maskPhone = (value: string) => {
 };
 const pengirimanOrder = ["Diproses", "Siap Kirim", "Dikirim", "Selesai"];
 
+const validShipping = (value: unknown) =>
+  typeof value === "string" && [...pengirimanOrder, "Sedang Disiapkan", "Siap Dikirim"].includes(value);
+
 const getPengirimanLevel = (status?: string) => {
+  if (status === "Siap Dikirim") return 1;
   const index = pengirimanOrder.indexOf(status || "");
   return index === -1 ? 0 : index;
 };
@@ -161,8 +165,7 @@ const getNotificationTargetRoles = async () => {
     const rows = await prisma.$queryRaw<Array<{ role: string }>>`
       SELECT DISTINCT role
       FROM "User"
-      WHERE role IS NOT NULL
-        AND role <> 'Tamu'
+      WHERE role IN ('Admin', 'Owner')
     `;
     const roles = rows.map((row) => row.role).filter(Boolean);
     return roles.length > 0 ? roles : ["Admin", "Owner"];
@@ -199,11 +202,12 @@ const transactionInclude = (includeProductImage = false) => ({
   },
 });
 
-const attachNotifications = async <T extends { id: number }>(transactions: T[]) => {
+const attachNotifications = async <T extends { id: number }>(transactions: T[], targetRole: string) => {
   if (transactions.length === 0) return transactions.map((transaction) => ({ ...transaction, notifications: [] }));
 
   const rows = await prisma.notification.findMany({
     where: {
+      targetRole, hidden: false,
       transactionId: {
         in: transactions.map((transaction) => transaction.id),
       },
@@ -254,7 +258,7 @@ const createNewOrderNotifications = async (transaction: {
 };
 
 export async function GET(request: Request) {
-  const auth = await requireUser(request);
+  const auth = await requireStaff(request);
   if (!auth.ok) return auth.response;
 
   const { searchParams } = new URL(request.url);
@@ -300,7 +304,7 @@ export async function GET(request: Request) {
       orderBy: { tanggal: sort === "asc" ? "asc" : "desc" },
     });
     const canSeePhone = auth.user.role === "Owner";
-    const withNotifications = await attachNotifications(transaksi);
+    const withNotifications = await attachNotifications(transaksi, auth.user.role);
     return NextResponse.json(
       withNotifications.map((transaction) => ({
         ...transaction,
@@ -326,6 +330,9 @@ export async function POST(request: Request) {
     const body = (await request.json()) as TransactionPayload;
     const { cart, metode_pembayaran, nama_pembeli, nama_kasir, status_pengiriman, tanggal, adjustStock } = body;
 
+    if (status_pengiriman !== undefined && !validShipping(status_pengiriman)) {
+      return NextResponse.json({ error: "Status pengiriman tidak valid." }, { status: 400 });
+    }
     const total_harga = calculateTotal(cart || []);
 
     // `status` dari body SENGAJA DIABAIKAN. Pelunasan sekarang diturunkan dari
@@ -407,7 +414,7 @@ export async function POST(request: Request) {
       },
     });
 
-    const [transactionWithNotifications] = await attachNotifications([newTransaction]);
+    const [transactionWithNotifications] = await attachNotifications([newTransaction], auth.user.role);
     return NextResponse.json(transactionWithNotifications, { status: 201 });
   } catch {
     return NextResponse.json({ error: "Gagal membuat transaksi" }, { status: 500 });
@@ -428,15 +435,16 @@ export async function PATCH(request: Request) {
     const { id, status_pengiriman, metode_pembayaran, tanggal, nama_pembeli, nama_kasir, cart } = payload;
 
     if (viewer.role !== "Owner") {
-      const mengubahIsi =
-        Array.isArray(cart) || tanggal !== undefined || nama_pembeli !== undefined ||
-        nama_kasir !== undefined || metode_pembayaran !== undefined;
-      if (mengubahIsi) {
+      const allowed = ["id", "status_pengiriman", "actorId", "actorName", "actorRole"];
+      if (Object.keys(payload).some(key => !allowed.includes(key))) {
         return NextResponse.json(
           { error: "Hanya Owner yang dapat mengubah isi riwayat transaksi." },
           { status: 403 }
         );
       }
+    }
+    if ((viewer.role === "Admin" || status_pengiriman !== undefined) && !validShipping(status_pengiriman)) {
+      return NextResponse.json({ error: "Status pengiriman tidak valid." }, { status: 400 });
     }
     const before = await prisma.transaction.findUnique({
       where: { id: Number(id) },
@@ -543,7 +551,10 @@ export async function PATCH(request: Request) {
         },
       },
     });
-    const [transactionWithNotifications] = await attachNotifications([updated]);
+    const [transactionWithNotifications] = await attachNotifications([updated], auth.user.role);
+    if (viewer.role !== "Owner" && transactionWithNotifications.orderRequest) {
+      transactionWithNotifications.orderRequest.phone = maskPhone(transactionWithNotifications.orderRequest.phone);
+    }
     return NextResponse.json(transactionWithNotifications);
   } catch {
     return NextResponse.json({ error: "Gagal update status" }, { status: 500 });

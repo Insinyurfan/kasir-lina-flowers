@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { recordActivityLog } from "@/lib/activityLog";
-import { actorFromUser, requireRole, requireUser } from "@/lib/apiAuth";
+import { actorFromUser, requireRole, requireStaff } from "@/lib/apiAuth";
 import { PCS_PER_UNIT } from "@/lib/satuan";
 import {
   hitungSaldo,
@@ -39,7 +39,7 @@ const pengrajinInclude = {
 // GET /api/pengrajin — daftar pengrajin + beban kerja aktif + saldo.
 export async function GET(request: NextRequest) {
   try {
-    const auth = await requireUser(request);
+    const auth = await requireStaff(request);
     if (!auth.ok) return auth.response;
 
     const sertakanTidakAktif = request.nextUrl.searchParams.get("semua") === "1";

@@ -14,19 +14,18 @@ type SavedItem = {
   variantName: string | null;
   gambar: string | null;
   quantity: number;
-  // null selama pemilik belum menetapkan harga untuk pembeli ini.
-  unitPrice: number | null;
-  subtotal: number | null;
+  unitPrice?: number;
+  subtotal?: number;
 };
 
 type SavedOrder = {
   code: string;
   status: string;
-  rejectionReason: string | null;
+  updatedAt?: string;
   createdAt: string;
   bisaDiubah: boolean;
-  trxNumber: number | null;
-  totalPrice: number | null;
+  trxNumber?: number;
+  totalPrice?: number;
   items: SavedItem[];
 };
 
@@ -55,6 +54,7 @@ const statusStyle = (status: string) => {
 export default function OrderanPage() {
   const router = useRouter();
   const [code, setCode] = useState("");
+  const [phone, setPhone] = useState("");
   const [order, setOrder] = useState<SavedOrder | null>(null);
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -72,9 +72,13 @@ export default function OrderanPage() {
     setError("");
     setOrder(null);
     try {
-      const res = await fetch(`/api/request-pesanan?orderan=${encodeURIComponent(cleanCode)}`, {
-        cache: "no-store",
-      });
+      const res = phone.trim()
+        ? await fetch("/api/request-pesanan", {
+            method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "verify", phone, code: cleanCode }),
+          })
+        : await fetch(`/api/request-pesanan?orderan=${encodeURIComponent(cleanCode)}`, { cache: "no-store" });
+      setPhone("");
       const data = await res.json();
       if (!res.ok) {
         setError(data?.error || "Kode orderan tidak ditemukan.");
@@ -93,7 +97,7 @@ export default function OrderanPage() {
   // berbeda. Tanpa penanda ini, tiap penyuntingan akan melahirkan kode baru dan
   // pembeli kehilangan jejak yang mana yang berlaku.
   const handleEdit = () => {
-    if (!order) return;
+    if (!order?.updatedAt) return;
     const keranjang = order.items.map((item) => ({
       productId: item.productId,
       variantId: item.variantId,
@@ -105,6 +109,7 @@ export default function OrderanPage() {
     try {
       window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(keranjang));
       window.localStorage.setItem(EDIT_CODE_KEY, order.code);
+      window.localStorage.setItem(EDIT_CODE_KEY + "_version", order.updatedAt);
     } catch {
       setError("Peramban menolak menyimpan keranjang. Coba matikan mode penyamaran.");
       return;
@@ -158,6 +163,13 @@ export default function OrderanPage() {
             </span>
           </label>
 
+          <label className="mt-4 block text-xs font-black text-slate-600">
+            Nomor WhatsApp terdaftar (opsional)
+            <input type="tel" autoComplete="off" maxLength={20} value={phone}
+              onChange={e => setPhone(e.target.value)}
+              placeholder="Isi untuk melihat harga final dan nomor TRX"
+              className="mt-1.5 w-full rounded-xl border border-pink-100 px-4 py-3 font-medium" />
+          </label>
           <button
             type="submit"
             disabled={isLoading}
@@ -196,13 +208,7 @@ export default function OrderanPage() {
                 </span>
               </div>
 
-              {order.status === "Ditolak" && order.rejectionReason && (
-                <p className="mt-3 rounded-xl border border-rose-100 bg-rose-50 px-3 py-2.5 text-xs font-semibold text-rose-700">
-                  Alasan: {order.rejectionReason}
-                </p>
-              )}
-
-              {order.trxNumber !== null && (
+              {order.trxNumber != null && (
                 <div className="mt-3 rounded-xl border border-green-100 bg-green-50 px-3 py-3">
                   <p className="text-xs font-semibold text-green-700">
                     Orderanmu sudah diterima dengan nomor transaksi{" "}
@@ -237,10 +243,10 @@ export default function OrderanPage() {
                         <span className="text-xs font-black text-slate-500">×{item.quantity}</span>
                       </div>
                     </div>
-                    {item.subtotal !== null && (
+                    {item.subtotal != null && (
                       <div className="shrink-0 text-right">
                         <p className="text-sm font-black text-slate-700">{formatRupiah(item.subtotal)}</p>
-                        {item.unitPrice !== null && (
+                        {item.unitPrice != null && (
                           <p className="text-[11px] font-semibold text-slate-400">@{formatRupiah(item.unitPrice)}</p>
                         )}
                       </div>
@@ -249,15 +255,16 @@ export default function OrderanPage() {
                 ))}
               </ul>
 
-              {order.totalPrice !== null ? (
+              {order.totalPrice != null ? (
                 <div className="mt-3 flex items-center justify-between border-t border-pink-100 pt-3">
                   <span className="text-xs font-black uppercase tracking-wide text-slate-400">Total</span>
                   <span className="text-lg font-black text-rose-950">{formatRupiah(order.totalPrice)}</span>
                 </div>
               ) : (
                 <p className="mt-3 rounded-xl bg-amber-50 border border-amber-100 px-3 py-2.5 text-[11px] font-semibold text-amber-700">
-                  Total belum muncul karena pemilik belum menetapkan harganya. Rinciannya dikirim lewat WhatsApp, dan
-                  akan tampil di sini setelah orderanmu diterima.
+                  {order.status === "Diterima"
+                    ? "Isi nomor WhatsApp terdaftar di atas dan buka kembali untuk melihat harga final."
+                    : order.bisaDiubah ? "Harga tersedia setelah orderan diterima." : "Hubungi pemilik untuk informasi lebih lanjut."}
                 </p>
               )}
             </div>

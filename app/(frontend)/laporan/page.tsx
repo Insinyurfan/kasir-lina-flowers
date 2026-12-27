@@ -34,8 +34,8 @@ type Product = {
 };
 
 type Account = {
-  username: string;
-  fullName?: string | null;
+  id: number;
+  fullName: string;
 };
 
 type TransactionItem = {
@@ -242,7 +242,7 @@ export default function LaporanPage() {
   const [manualModalOpen, setManualModalOpen] = useState(false);
   const [editingTransaction, setEditingTransaction] = useState<Transaction | null>(null);
   const [detailTransaction, setDetailTransaction] = useState<Transaction | null>(null);
-  const [cashierNameByUsername, setCashierNameByUsername] = useState<Record<string, string>>({});
+  const [cashierLabels, setCashierLabels] = useState<Record<string, string>>({});
   const [isDesktopChart, setIsDesktopChart] = useState(false);
   const [orderSort, setOrderSort] = useState<{ key: OrderSortKey; direction: SortDirection }>({
     key: "tanggal",
@@ -275,18 +275,18 @@ export default function LaporanPage() {
   useEffect(() => {
     const fetchAccounts = async () => {
       try {
-        const res = await fetch("/api/akun", { cache: "no-store" });
+        const res = await fetch("/api/akun?kasir=1", { cache: "no-store" });
         const data = (await res.json()) as Account[];
         if (!Array.isArray(data)) return;
 
-        setCashierNameByUsername(
+        setCashierLabels(
           data.reduce<Record<string, string>>((map, account) => {
-            if (account.username) map[account.username] = account.fullName || account.username;
+            map[account.fullName.toUpperCase()] = account.fullName;
             return map;
           }, {})
         );
       } catch {
-        setCashierNameByUsername({});
+        setCashierLabels({});
       }
     };
 
@@ -317,9 +317,9 @@ export default function LaporanPage() {
   const getCashierDisplayName = useCallback(
     (name?: string | null) => {
       if (!name) return "-";
-      return cashierNameByUsername[name] || name;
+      return cashierLabels[name.toUpperCase()] || name;
     },
-    [cashierNameByUsername]
+    [cashierLabels]
   );
 
   const periodRange = useMemo(() => {

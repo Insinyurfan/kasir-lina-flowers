@@ -1,14 +1,12 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { getServerSessionUser } from "@/lib/serverSession";
+import { requireRole } from "@/lib/apiAuth";
 
 export async function GET(request: Request) {
   try {
     // Rekap laporan keuangan hanya untuk Owner (dicek di server, bukan cuma UI).
-    const viewer = await getServerSessionUser(request);
-    if (!viewer || viewer.role !== "Owner") {
-      return NextResponse.json({ error: "Hanya Owner yang dapat melihat laporan." }, { status: 403 });
-    }
+    const auth = await requireRole(request, ["Owner"]);
+    if (!auth.ok) return auth.response;
 
     const { searchParams } = new URL(request.url);
     const dateParam = searchParams.get("date"); 
@@ -39,7 +37,12 @@ export async function GET(request: Request) {
     });
 
     // Mengelompokkan data (Misal: 2 struk berbeda beli mawar, kita gabungkan jumlahnya)
-    const rekapLaporan: Record<number, any> = {};
+    const rekapLaporan: Record<number, {
+      id: number;
+      nama_produk: string;
+      jumlah_terjual: number;
+      total_pendapatan: number;
+    }> = {};
 
     terjual.forEach((item) => {
       const pId = item.productId;
@@ -56,10 +59,10 @@ export async function GET(request: Request) {
     });
 
     // Ubah format objek menjadi array agar mudah ditampilkan di tabel frontend
-    const hasilAkhir = Object.values(rekapLaporan).sort((a: any, b: any) => b.jumlah_terjual - a.jumlah_terjual); // Urutkan dari yang paling laris
+    const hasilAkhir = Object.values(rekapLaporan).sort((a, b) => b.jumlah_terjual - a.jumlah_terjual); // Urutkan dari yang paling laris
 
     return NextResponse.json(hasilAkhir);
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: "Gagal mengambil data laporan" },
       { status: 500 }

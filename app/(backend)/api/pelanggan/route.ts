@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { requireRole, requireUser } from "@/lib/apiAuth";
+import { requireRole, requireStaff } from "@/lib/apiAuth";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +12,7 @@ const normalizeName = (value: unknown): string =>
 //   ?master=1      → array objek Customer master [{ id, name, phone, note }].
 //   ?q=...         → filter (contains) di kedua mode.
 export async function GET(request: Request) {
-  const auth = await requireUser(request);
+  const auth = await requireStaff(request);
   if (!auth.ok) return auth.response;
 
   const { searchParams } = new URL(request.url);

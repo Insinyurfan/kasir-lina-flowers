@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { recordActivityLog } from "@/lib/activityLog";
-import { actorFromUser, requireRole, requireUser } from "@/lib/apiAuth";
+import { actorFromUser, requireRole, requireStaff } from "@/lib/apiAuth";
 import {
   hitungSaldo,
   isPenerimaUpah,
@@ -25,7 +25,7 @@ const ambilId = async (params: Promise<{ id: string }>) => {
 // GET /api/pengrajin/[id] — rinci + riwayat setoran & penarikan.
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const auth = await requireUser(request);
+    const auth = await requireStaff(request);
     if (!auth.ok) return auth.response;
 
     const id = await ambilId(params);

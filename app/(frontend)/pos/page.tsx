@@ -195,6 +195,7 @@ export default function PosPage() {
   const [rememberedPrices, setRememberedPrices] = useState<Record<string, number>>({});
   const [rememberForCustomer, setRememberForCustomer] = useState(true);
   const [qtyDraft, setQtyDraft] = useState<Record<string, string>>({});
+  const [cartLoadFailed, setCartLoadFailed] = useState(false);
   const [isPosCartLoaded, setIsPosCartLoaded] = useState(false);
 
   // Edit nama pelanggan langsung dari dalam keranjang (tanpa menutup sesi).
@@ -343,24 +344,12 @@ export default function PosPage() {
       const savedUser = getSavedUserSession<UserSession>();
       if (savedUser) setUser(savedUser);
 
-      const savedCustomer = localStorage.getItem("pos_customer_name");
-      const savedSession = localStorage.getItem("pos_session_active");
-      if (savedSession === "true" && savedCustomer) {
-        setNamaPembeli(savedCustomer);
-        setIsSessionStarted(true);
-      }
       fetchProduk();
     }, 0);
 
     return () => window.clearTimeout(timeoutId);
   }, [fetchProduk]);
 
-  useEffect(() => {
-    if (isSessionStarted) {
-      localStorage.setItem("pos_customer_name", namaPembeli);
-      localStorage.setItem("pos_session_active", "true");
-    }
-  }, [namaPembeli, isSessionStarted]);
 
   // Harga khusus pelanggan: kunci & resolusi (varian spesifik → level produk → harga default).
   const priceKey = (productId: number, variantId: number) => `${productId}-${variantId}`;
@@ -452,7 +441,7 @@ export default function PosPage() {
     try {
       const res = await fetch(`/api/cart?userId=${user.id}&scope=pos`, { cache: "no-store" });
       const data = await res.json();
-      if (Array.isArray(data.items)) {
+      if (res.ok && Array.isArray(data.items)) {
         // Gabungkan dengan keranjang lokal: server jadi acuan lintas-perangkat, TAPI info
         // varian/harga dari lokal dipertahankan bila server kehilangannya (mis. JOIN varian
         // stale / belum tersinkron). Ini mencegah nama varian hilang dari struk/nota/surat jalan.
@@ -482,6 +471,7 @@ export default function PosPage() {
         setNamaPembeli((prev) => data.customerName || prev || "");
         setMetodePembayaran(data.paymentMethod || "Tunai");
         setIsSessionStarted(Boolean(data.sessionActive || data.customerName || merged.length > 0));
+        return true;
       }
     } catch {
       /* abaikan kegagalan jaringan */
@@ -489,15 +479,14 @@ export default function PosPage() {
   }, [setCart, user]);
 
   useEffect(() => {
-    if (!user?.id) {
-      const timeoutId = window.setTimeout(() => setIsPosCartLoaded(true), 0);
-      return () => window.clearTimeout(timeoutId);
-    }
+    if (!user?.id) return;
 
     let isCancelled = false;
     (async () => {
-      await refreshSavedCart(true);
-      if (!isCancelled) setIsPosCartLoaded(true);
+      const loaded = await refreshSavedCart(true);
+      if (isCancelled) return;
+      if (loaded) setIsPosCartLoaded(true);
+      else setCartLoadFailed(true);
     })();
 
     return () => {
@@ -545,7 +534,8 @@ export default function PosPage() {
           sessionActive: isSessionStarted,
         }),
       })
-        .then(() => {
+        .then((res) => {
+          if (!res.ok) throw new Error();
           // Tersimpan → aman untuk disinkron ulang dari server.
           cartDirtyRef.current = false;
         })
@@ -827,6 +817,18 @@ export default function PosPage() {
   // grid ini hidup di dalam panel yang bisa digulung sendiri.
   const { tampil: produkTampil, adaLagi: adaProdukLagi, penandaRef: penandaProdukRef } =
     useTampilBertahap(filteredProduk, 24);
+
+  if (!isPosCartLoaded) {
+    return (
+      <div className="p-8 text-center text-sm font-bold text-slate-600" role="status">
+        {cartLoadFailed ? (
+          <button type="button" onClick={() => window.location.reload()}>
+            Keranjang gagal dimuat. Ketuk untuk mencoba lagi.
+          </button>
+        ) : "Memuat keranjang…"}
+      </div>
+    );
+  }
 
   // TAMPILAN AWAL: INPUT NAMA PELANGGAN
   if (!isSessionStarted) {

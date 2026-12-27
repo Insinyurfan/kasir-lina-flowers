@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 import { recordActivityLog } from "@/lib/activityLog";
-import { createServerSessionToken, serverSessionCookie } from "@/lib/serverSession";
+import { isKnownRole, sessionConfigured, createServerSessionToken, serverSessionCookie } from "@/lib/serverSession";
 import {
   checkRateLimit,
   clearRateLimit,
@@ -43,6 +43,7 @@ type LoginUserRow = {
 
 export async function POST(request: Request) {
   try {
+    if (!sessionConfigured()) return NextResponse.json({ error: "Login sementara tidak tersedia." }, { status: 503 });
     const { username, password, rememberMe } = await request.json();
     const cleanUsername = String(username || "").trim();
 
@@ -105,7 +106,7 @@ export async function POST(request: Request) {
 
     const isPasswordValid = await bcrypt.compare(password, user.password);
 
-    if (!isPasswordValid) {
+    if (!isPasswordValid || !isKnownRole(user.role)) {
       recordHit(ipKey, LOGIN_IP_RULE);
       recordHit(usernameKey, LOGIN_USERNAME_RULE);
       return invalidCredentials();
@@ -144,8 +145,8 @@ export async function POST(request: Request) {
       ...(rememberMe ? { maxAge: serverSessionCookie.maxAge } : {}),
     });
     return response;
-  } catch (error) {
-    console.error("Login error:", error);
+  } catch {
+    console.error("Login gagal diproses.");
     return NextResponse.json({ error: "Terjadi kesalahan server" }, { status: 500 });
   }
 }

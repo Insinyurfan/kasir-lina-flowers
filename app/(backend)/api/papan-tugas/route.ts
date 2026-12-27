@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { requireUser } from "@/lib/apiAuth";
+import { requireStaff } from "@/lib/apiAuth";
 import {
   hariKeTenggat,
   jumlahkanSetoran,
@@ -25,7 +25,7 @@ const PENGIRIMAN_SELESAI = "Selesai";
 // hari: apa yang belum dibagi, siapa mengerjakan apa, dan siapa masih kosong.
 export async function GET(request: NextRequest) {
   try {
-    const auth = await requireUser(request);
+    const auth = await requireStaff(request);
     if (!auth.ok) return auth.response;
 
     const sekarang = new Date();

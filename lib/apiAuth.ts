@@ -13,22 +13,15 @@ export type AuthResult =
   | { ok: true; user: SessionUser }
   | { ok: false; response: NextResponse };
 
-// Daftar endpoint PUBLIK eksplisit — satu-satunya rute yang boleh diakses tanpa sesi.
-// Semua endpoint lain diperlakukan TERPROTEKSI secara default (fail-safe).
-//   - POST   /api/login              → autentikasi
-//   - DELETE /api/login              → logout
-//   - GET    /api/produk?public=1    → katalog produk untuk pelanggan
-//   - POST   /api/request-pesanan    → pelanggan menaruh pesanan
-//   - GET    /api/request-pesanan    → hanya varian lacak (butuh code + phone yang cocok)
-// Catatan: GET /api/produk tanpa `public=1`, GET /api/request-pesanan tanpa code,
-// dan GET /api/status-pesanan tetap TERPROTEKSI (butuh sesi Owner/Admin).
-export const PUBLIC_ENDPOINTS = [
-  { method: "POST", path: "/api/login" },
-  { method: "DELETE", path: "/api/login" },
-  { method: "GET", path: "/api/produk", note: "hanya bila ?public=1" },
-  { method: "POST", path: "/api/request-pesanan" },
-  { method: "GET", path: "/api/request-pesanan", note: "hanya lacak dengan code + phone" },
-] as const;
+// Hanya satu mode yang boleh dipilih. Ketiadaan mode berarti jalur internal.
+export const singleMode = (params: URLSearchParams, choices: string[]) => {
+  if (params.size === 0) return null;
+  const [mode] = params.keys();
+  return params.size === 1 && choices.includes(mode) && params.get(mode) === "1" ? mode : false;
+};
+
+export const invalidMode = () =>
+  NextResponse.json({ error: "Pilihan operasi tidak valid." }, { status: 400 });
 
 // Ambil user sesi terverifikasi. Bila secret tidak dikonfigurasi atau sesi tidak valid,
 // gagal-tertutup: kembalikan null (tidak pernah melempar ke pemanggil).
@@ -65,6 +58,8 @@ export const requireRole = async (request: Request, roles: string[]): Promise<Au
   }
   return result;
 };
+
+export const requireStaff = (request: Request) => requireRole(request, ["Owner", "Admin"]);
 
 // Bentuk aktor untuk log aktivitas dari user sesi (bukan dari body request).
 export const actorFromUser = (user: SessionUser) => ({

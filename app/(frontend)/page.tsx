@@ -158,6 +158,7 @@ export default function KatalogPage() {
   const [orderCode, setOrderCode] = useState("");
   const [toast, setToast] = useState("");
   // Kode orderan yang sedang disunting. Kosong = keranjang baru.
+  const [editVersion, setEditVersion] = useState("");
   const [kodeEdit, setKodeEdit] = useState("");
   const [modeBelanja, setModeBelanja] = useState(false);
   const [fotoAwal, setFotoAwal] = useState(0);
@@ -195,6 +196,7 @@ export default function KatalogPage() {
       let kode = "";
       let modeTersimpan = false;
       try {
+        setEditVersion(window.localStorage.getItem(EDIT_CODE_KEY + "_version") || "");
         kode = window.localStorage.getItem(EDIT_CODE_KEY) || "";
         modeTersimpan = window.localStorage.getItem(MODE_BELANJA_KEY) === "1";
       } catch {
@@ -393,22 +395,17 @@ export default function KatalogPage() {
     }));
 
   const handleSubmitOrder = async () => {
-    // Saat menyunting, nama & nomor HP sudah tersimpan sejak orderan dibuat —
-    // pembeli tidak perlu (dan tidak boleh) mengisinya ulang, jadi langkah
-    // identitas dilewati sepenuhnya.
     const sedangEdit = Boolean(kodeEdit);
     const cleanName = customerName.trim();
     const cleanPhoneNumber = phone.replace(/[^\d+]/g, "");
 
-    if (!sedangEdit) {
-      if (cleanName.length < 2) {
-        setFormError("Nama wajib diisi minimal 2 karakter.");
-        return;
-      }
-      if (cleanPhoneNumber.length < 8) {
-        setFormError("Nomor HP belum valid.");
-        return;
-      }
+    if (!sedangEdit && cleanName.length < 2) {
+      setFormError("Nama wajib diisi minimal 2 karakter.");
+      return;
+    }
+    if (cleanPhoneNumber.length < 8) {
+      setFormError("Nomor HP belum valid.");
+      return;
     }
 
     setIsSubmitting(true);
@@ -419,8 +416,8 @@ export default function KatalogPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(
           sedangEdit
-            ? { code: kodeEdit, items: itemsUntukApi() }
-            : { customerName: cleanName, phone: cleanPhoneNumber, items: itemsUntukApi() }
+            ? { code: kodeEdit, phone: cleanPhoneNumber, updatedAt: editVersion, items: itemsUntukApi() }
+            : { action: "create", customerName: cleanName, phone: cleanPhoneNumber, items: itemsUntukApi() }
         ),
       });
       const data = await res.json();
@@ -431,6 +428,7 @@ export default function KatalogPage() {
       // Orderan sudah tersimpan di sistem SEBELUM WhatsApp dibuka. Kalau
       // pembeli batal mengirim chatnya, orderan tetap masuk ke pemilik lengkap
       // dengan nama & nomor HP — tidak ada calon pembeli yang hilang.
+      setPhone("");
       setOrderCode(data.code);
       setStep("selesai");
     } catch {
@@ -443,6 +441,7 @@ export default function KatalogPage() {
   const hapusPenandaEdit = () => {
     try {
       window.localStorage.removeItem(EDIT_CODE_KEY);
+      window.localStorage.removeItem(EDIT_CODE_KEY + "_version");
     } catch {
       // Tidak apa-apa: state di memori sudah dibersihkan, dan penandanya
       // hanya berumur satu sesi kalau penyimpanan memang tidak bisa ditulis.
@@ -1030,7 +1029,7 @@ export default function KatalogPage() {
                 </h2>
                 <p className="text-[11px] text-pink-500 font-semibold">
                   {step === "keranjang" && (kodeEdit ? kodeEdit : `${totalItems} barang dipilih`)}
-                  {step === "identitas" && "Supaya pemilik bisa menghubungimu"}
+                  {step === "identitas" && (kodeEdit ? "Verifikasi nomor terdaftar" : "Supaya pemilik bisa menghubungimu")}
                   {step === "selesai" && "Simpan kode orderanmu"}
                 </p>
               </div>
@@ -1126,18 +1125,12 @@ export default function KatalogPage() {
                     type="button"
                     onClick={() => {
                       setFormError("");
-                      // Saat menyunting, data pemesan sudah ada sejak orderan
-                      // dibuat — langsung simpan tanpa menanyakannya lagi.
-                      if (kodeEdit) {
-                        void handleSubmitOrder();
-                        return;
-                      }
                       setStep("identitas");
                     }}
                     disabled={cart.length === 0 || isSubmitting}
                     className="w-full rounded-xl bg-pink-600 py-3.5 text-sm font-black text-white transition-colors hover:bg-pink-700 disabled:bg-slate-200 disabled:text-slate-400"
                   >
-                    {kodeEdit ? (isSubmitting ? "Menyimpan..." : "Simpan Perubahan") : "Lanjut Isi Data"}
+                    {kodeEdit ? "Lanjut Verifikasi" : "Lanjut Isi Data"}
                   </button>
                   {kodeEdit && (
                     <button
@@ -1155,7 +1148,7 @@ export default function KatalogPage() {
             {step === "identitas" && (
               <>
                 <div className="flex-1 overflow-y-auto px-5 py-4">
-                  <label className="block">
+                  {!kodeEdit && <label className="block">
                     <span className="text-xs font-black text-slate-600">Nama</span>
                     <input
                       type="text"
@@ -1165,20 +1158,20 @@ export default function KatalogPage() {
                       maxLength={100}
                       className="mt-1.5 w-full rounded-xl border border-pink-100 px-4 py-3 text-sm outline-none transition-colors focus:border-pink-400"
                     />
-                  </label>
+                  </label>}
                   <label className="mt-4 block">
                     <span className="text-xs font-black text-slate-600">Nomor HP / WhatsApp</span>
                     <input
                       type="tel"
                       inputMode="tel"
-                      value={phone}
+                      autoComplete="off" value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="08xxxxxxxxxx"
                       maxLength={20}
                       className="mt-1.5 w-full rounded-xl border border-pink-100 px-4 py-3 text-sm outline-none transition-colors focus:border-pink-400"
                     />
                     <span className="mt-1.5 block text-[11px] text-slate-400 font-medium">
-                      Dipakai pemilik untuk menghubungimu, dan untuk melacak pesanan nanti.
+                      {kodeEdit ? "Masukkan nomor terdaftar untuk menyimpan perubahan." : "Dipakai pemilik untuk menghubungimu dan untuk melacak pesanan nanti."}
                     </span>
                   </label>
 
@@ -1210,7 +1203,7 @@ export default function KatalogPage() {
                     disabled={isSubmitting}
                     className="w-full rounded-xl bg-pink-600 py-3.5 text-sm font-black text-white transition-colors hover:bg-pink-700 disabled:bg-slate-300"
                   >
-                    {isSubmitting ? "Mengirim..." : "Kirim Pesanan"}
+                    {isSubmitting ? "Mengirim..." : kodeEdit ? "Simpan Perubahan" : "Kirim Pesanan"}
                   </button>
                 </div>
               </>
@@ -1226,7 +1219,7 @@ export default function KatalogPage() {
                     {kodeEdit ? "Perubahanmu tersimpan!" : "Orderanmu sudah masuk!"}
                   </h3>
                   <p className="mt-1.5 text-xs text-slate-500 font-medium">
-                    Simpan kode ini — dengan kode ini kamu bisa membuka dan mengubah orderanmu kapan saja.
+                    Simpan kode ini untuk membuka ringkasan. Gunakan nomor WhatsApp terdaftar untuk mengubah pesanan yang masih menunggu atau melihat harga setelah diterima.
                   </p>
 
                   <div className="mt-4 rounded-2xl border-2 border-dashed border-pink-200 bg-pink-50 px-4 py-4">

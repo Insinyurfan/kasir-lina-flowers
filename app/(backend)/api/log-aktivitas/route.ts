@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { ensureActivityLogTable, type ActivityLogRow } from "@/lib/activityLog";
-import { requireRole, requireUser } from "@/lib/apiAuth";
+import { requireRole, requireStaff } from "@/lib/apiAuth";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +15,7 @@ const normalizeLimit = (value: string | null) => {
 
 export async function GET(request: Request) {
   try {
-    const auth = await requireUser(request);
+    const auth = await requireStaff(request);
     if (!auth.ok) return auth.response;
 
     await ensureActivityLogTable();
@@ -58,7 +58,7 @@ export async function GET(request: Request) {
                 LIMIT ${limit}
               `;
 
-    return NextResponse.json(logs, { headers: noStoreHeaders });
+    return NextResponse.json(auth.user.role === "Owner" ? logs : logs.map(log => ({ ...log, metadata: null })), { headers: noStoreHeaders });
   } catch {
     return NextResponse.json({ error: "Gagal memuat log aktivitas" }, { status: 500, headers: noStoreHeaders });
   }

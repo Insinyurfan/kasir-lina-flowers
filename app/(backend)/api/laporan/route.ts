@@ -1,3 +1,4 @@
+import { namaHistoris, satuanHistoris, variasiHistoris } from "@/lib/historiPenjualan";
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { requireRole } from "@/lib/apiAuth";
@@ -32,7 +33,7 @@ export async function GET(request: Request) {
         },
       },
       include: {
-        product: true, // Ambil juga detail produknya (nama bunga)
+        product: { select: { nama_produk: true } },
       },
     });
 
@@ -42,6 +43,10 @@ export async function GET(request: Request) {
       nama_produk: string;
       jumlah_terjual: number;
       total_pendapatan: number;
+      rincian: {
+        transactionId: number; itemId: number; nama_produk: string; variasi: string | null;
+        label: string | null; jumlah: number; satuan: string; subtotal: number; harga: number | null;
+      }[];
     }> = {};
 
     terjual.forEach((item) => {
@@ -49,11 +54,17 @@ export async function GET(request: Request) {
       if (!rekapLaporan[pId]) {
         rekapLaporan[pId] = {
           id: pId,
-          nama_produk: item.product.nama_produk,
+          nama_produk: namaHistoris(item),
+          rincian: [],
           jumlah_terjual: 0,
           total_pendapatan: 0,
         };
       }
+      rekapLaporan[pId].rincian.push({
+        transactionId: item.transactionId, itemId: item.id, nama_produk: namaHistoris(item),
+        variasi: variasiHistoris(item), label: item.label, jumlah: item.jumlah, satuan: satuanHistoris(item),
+        subtotal: item.subtotal, harga: item.jumlah > 0 ? item.subtotal / item.jumlah : null,
+      });
       rekapLaporan[pId].jumlah_terjual += item.jumlah;
       rekapLaporan[pId].total_pendapatan += item.subtotal;
     });
@@ -61,6 +72,9 @@ export async function GET(request: Request) {
     // Ubah format objek menjadi array agar mudah ditampilkan di tabel frontend
     const hasilAkhir = Object.values(rekapLaporan).sort((a, b) => b.jumlah_terjual - a.jumlah_terjual); // Urutkan dari yang paling laris
 
+    for (const row of hasilAkhir) {
+      row.nama_produk = [...new Set(row.rincian.map(i => i.nama_produk))].join(" / ");
+    }
     return NextResponse.json(hasilAkhir);
   } catch {
     return NextResponse.json(

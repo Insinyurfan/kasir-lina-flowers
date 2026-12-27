@@ -1,3 +1,5 @@
+import { histori } from "@/lib/historiPenjualan";
+import { lockProducts, productError, ProductConflict } from "@/lib/integritasProduk";
 import { NextResponse } from "next/server";
 import { Prisma } from "@/lib/generated/prisma";
 import prisma from "@/lib/prisma";
@@ -73,8 +75,8 @@ type NotificationRow = {
 const calculateTotal = (cart: CartItem[]) =>
   cart.reduce((total: number, item: CartItem) => total + Number(item.harga) * Number(item.quantity), 0);
 
-const getNextTrxNumber = async (): Promise<number> => {
-  const transactions = await prisma.transaction.findMany({
+const getNextTrxNumber = async (tx: Prisma.TransactionClient): Promise<number> => {
+  const transactions = await tx.transaction.findMany({
     select: { id: true, trxNumber: true },
   });
   const usedNumbers = new Set(
@@ -90,33 +92,40 @@ const resolveProductId = (item: CartItem) => Number(item.productId ?? item.id);
 const mapCartToItems = (cart: CartItem[]) =>
   cart.map((item: CartItem) => ({
     productId: resolveProductId(item),
-    variantId: item.variantId != null ? Number(item.variantId) : null,
+    variantId: item.variantId == null || Number(item.variantId) === 0 ? null : Number(item.variantId),
     variantName: item.variantName ?? null,
     label: item.label ?? null,
     basePrice: Number(item.harga),
     jumlah: Number(item.quantity),
     subtotal: Number(item.harga) * Number(item.quantity),
     satuanHarga: item.satuanPesan || "pcs",
+    unitSource: item.satuanPesan ? "sale" : "default",
   }));
 
-// Simpan harga dasar tiap baris sebagai "patokan" harga pelanggan (level produk),
-// diambil dari CO terakhir. Dipakai otomatis saat pelanggan yang sama order lagi.
-// Pastikan nama pembeli tercatat sebagai master Customer (nama kanonik UPPERCASE),
-// lalu kembalikan id-nya. Best-effort: bila gagal, transaksi tetap jalan (customerId null).
-const resolveCustomerId = async (namaPembeli: string | undefined | null): Promise<number | null> => {
+type Row = ReturnType<typeof mapCartToItems>[number];
+
+function snapshotRow(row: Row, catalog: Awaited<ReturnType<typeof lockProducts>>) {
+  if (!Number.isInteger(row.jumlah) || row.jumlah <= 0 || !Number.isInteger(row.basePrice)) {
+    throw new ProductConflict(400, "Jumlah atau harga produk tidak valid.");
+  }
+  return {
+    ...row,
+    productName: catalog.products.get(row.productId)!.nama_produk,
+    nameSource: "sale",
+    variantName: row.variantId ? catalog.variants.get(row.variantId)!.name : null,
+  };
+}
+
+const resolveCustomerId = async (tx: Prisma.TransactionClient, namaPembeli?: string | null) => {
   const name = String(namaPembeli || "").trim().toUpperCase();
   if (name.length < 2 || name === "-") return null;
-  try {
-    const customer = await prisma.customer.upsert({
-      where: { name },
-      update: {},
-      create: { name },
-      select: { id: true },
-    });
-    return customer.id;
-  } catch {
-    return null;
-  }
+  const customer = await tx.customer.upsert({
+    where: { name },
+    update: {},
+    create: { name },
+    select: { id: true },
+  });
+  return customer.id;
 };
 
 const rememberCustomerPrices = async (
@@ -133,10 +142,13 @@ const rememberCustomerPrices = async (
     if (!Number.isInteger(productId) || productId <= 0) continue;
     const price = Math.max(0, Math.round(base));
     try {
-      await prisma.customerPrice.upsert({
-        where: { customerName_productId_variantId: { customerName, productId, variantId: 0 } },
-        update: { price, ...(customerId ? { customerId } : {}) },
-        create: { customerName, productId, variantId: 0, price, ...(customerId ? { customerId } : {}) },
+      await prisma.$transaction(async tx => {
+        await lockProducts(tx, [{ productId }]);
+        await tx.customerPrice.upsert({
+          where: { customerName_productId_variantId: { customerName, productId, variantId: 0 } },
+          update: { price, ...(customerId ? { customerId } : {}) },
+          create: { customerName, productId, variantId: 0, price, ...(customerId ? { customerId } : {}) },
+        });
       });
     } catch {
       /* patokan harga best-effort; jangan gagalkan transaksi */
@@ -176,6 +188,7 @@ const getNotificationTargetRoles = async () => {
 
 const transactionInclude = (includeProductImage = false) => ({
   items: {
+    orderBy: { id: "asc" as const },
     include: {
       product: {
         select: {
@@ -307,7 +320,7 @@ export async function GET(request: Request) {
     const withNotifications = await attachNotifications(transaksi, auth.user.role);
     return NextResponse.json(
       withNotifications.map((transaction) => ({
-        ...transaction,
+        ...histori(transaction),
         orderRequest: transaction.orderRequest
           ? {
               ...transaction.orderRequest,
@@ -341,49 +354,54 @@ export async function POST(request: Request) {
     const metode = metode_pembayaran || "Tunai";
     const dibayarLunas = metode !== "Belum Bayar";
 
-    // Catat pembeli ke master Customer (bila ada namanya) & tautkan transaksinya.
-    const customerId = await resolveCustomerId(nama_pembeli);
+    if (!cart?.length) throw new ProductConflict(400, "Keranjang kosong.");
+    const { newTransaction, customerId } = await prisma.$transaction(async tx => {
+      const rows = mapCartToItems(cart);
+      const catalog = await lockProducts(tx, rows);
+      const customerId = await resolveCustomerId(tx, nama_pembeli);
 
-    const nextTrxNumber = await getNextTrxNumber();
-    const newTransaction = await prisma.transaction.create({
-      data: {
-        ...(tanggal ? { tanggal: new Date(tanggal) } : {}),
-        trxNumber: nextTrxNumber,
-        total_harga,
-        metode_pembayaran: metode,
-        nama_pembeli,
-        ...(customerId ? { customerId } : {}),
-        nama_kasir,
-        status: dibayarLunas ? STATUS_LUNAS : STATUS_BELUM_LUNAS,
-        status_pengiriman: status_pengiriman || "Sedang Disiapkan",
-        items: {
-          create: mapCartToItems(cart || []),
-        },
-      },
-      include: transactionInclude(),
-    });
-
-    // Transaksi yang dibayar di tempat langsung punya bukti pembayarannya, supaya
-    // laporan posisi kas memakai sumber yang sama dengan pelunasan piutang.
-    if (dibayarLunas && total_harga > 0) {
-      await prisma.payment.create({
+      const nextTrxNumber = await getNextTrxNumber(tx);
+      const newTransaction = await tx.transaction.create({
         data: {
-          transactionId: newTransaction.id,
-          tanggal: newTransaction.tanggal,
-          nominal: total_harga,
-          metode,
-          pencatatId: auth.user.id,
-          pencatatNama: actor.name,
+          ...(tanggal ? { tanggal: new Date(tanggal) } : {}),
+          trxNumber: nextTrxNumber,
+          total_harga,
+          metode_pembayaran: metode,
+          nama_pembeli,
+          ...(customerId ? { customerId } : {}),
+          nama_kasir,
+          status: dibayarLunas ? STATUS_LUNAS : STATUS_BELUM_LUNAS,
+          status_pengiriman: status_pengiriman || "Sedang Disiapkan",
+          items: {
+            create: rows.map(row => snapshotRow(row, catalog)),
+          },
         },
+        include: transactionInclude(),
       });
-    }
 
-    if (adjustStock !== false) for (const item of cart || []) {
-      await prisma.product.update({
-        where: { id: resolveProductId(item) },
-        data: { stok: { decrement: Number(item.quantity) } },
-      });
-    }
+      // Transaksi yang dibayar di tempat langsung punya bukti pembayarannya, supaya
+      // laporan posisi kas memakai sumber yang sama dengan pelunasan piutang.
+      if (dibayarLunas && total_harga > 0) {
+        await tx.payment.create({
+          data: {
+            transactionId: newTransaction.id,
+            tanggal: newTransaction.tanggal,
+            nominal: total_harga,
+            metode,
+            pencatatId: auth.user.id,
+            pencatatNama: actor.name,
+          },
+        });
+      }
+
+      if (adjustStock !== false) for (const item of cart) {
+        await tx.product.update({
+          where: { id: resolveProductId(item) },
+          data: { stok: { decrement: Number(item.quantity) } },
+        });
+      }
+      return { newTransaction, customerId };
+    });
 
     // Jadikan harga transaksi ini sebagai patokan harga pelanggan berikutnya.
     await rememberCustomerPrices(nama_pembeli, cart || [], customerId);
@@ -415,9 +433,9 @@ export async function POST(request: Request) {
     });
 
     const [transactionWithNotifications] = await attachNotifications([newTransaction], auth.user.role);
-    return NextResponse.json(transactionWithNotifications, { status: 201 });
-  } catch {
-    return NextResponse.json({ error: "Gagal membuat transaksi" }, { status: 500 });
+    return NextResponse.json(histori(transactionWithNotifications), { status: 201 });
+  } catch (error) {
+    return productError(error) ?? NextResponse.json({ error: "Gagal membuat transaksi" }, { status: 500 });
   }
 }
 
@@ -446,80 +464,96 @@ export async function PATCH(request: Request) {
     if ((viewer.role === "Admin" || status_pengiriman !== undefined) && !validShipping(status_pengiriman)) {
       return NextResponse.json({ error: "Status pengiriman tidak valid." }, { status: 400 });
     }
-    const before = await prisma.transaction.findUnique({
-      where: { id: Number(id) },
-      include: transactionInclude(),
-    });
-    
-    const dataToUpdate: Prisma.TransactionUpdateInput = {};
-    // `status` dari body TIDAK dipakai — ia diturunkan dari pembayaran di bawah,
-    // setelah kemungkinan perubahan total_harga akibat penyuntingan item.
-    if (status_pengiriman) {
-      if (viewer.role === "Admin") {
-        const sentNotifications = await prisma.$queryRaw<Array<{ statusPengiriman: string }>>`
-          SELECT "statusPengiriman"
-          FROM "Notification"
-          WHERE "transactionId" = ${Number(id)} AND "senderRole" = 'Admin'
-        `;
-        const lockedLevel = sentNotifications.reduce(
-          (highest, notification) => Math.max(highest, getPengirimanLevel(notification.statusPengiriman)),
-          0
-        );
-
-        if (getPengirimanLevel(status_pengiriman) < lockedLevel) {
-          return NextResponse.json(
-            { error: "Status sudah dikunci karena notifikasi untuk tahap lebih lanjut sudah dikirim." },
-            { status: 403 }
-          );
-        }
-      }
-
-      dataToUpdate.status_pengiriman = status_pengiriman;
-    }
-    if (metode_pembayaran) dataToUpdate.metode_pembayaran = metode_pembayaran; 
-    if (tanggal) dataToUpdate.tanggal = new Date(tanggal);
-    if (nama_pembeli !== undefined) dataToUpdate.nama_pembeli = nama_pembeli;
-    if (nama_kasir !== undefined) dataToUpdate.nama_kasir = nama_kasir;
-    if (Array.isArray(cart)) {
-      dataToUpdate.total_harga = calculateTotal(cart);
-      // Sinkronkan item TANPA membuang centang packing. Dulu semua item dihapus lalu
-      // dibuat ulang, jadi setiap edit orderan (tambah/kurang produk) mereset checklist.
-      // Sekarang baris lama yang masih ada dipakai ulang: id, packed, dan packedAt lestari.
-      const { update, create, removedIds } = diffTransactionItems(
-        before?.items ?? [],
-        mapCartToItems(cart)
-      );
-      dataToUpdate.items = {
-        ...(removedIds.length ? { deleteMany: { id: { in: removedIds } } } : {}),
-        ...(update.length ? { update } : {}),
-        ...(create.length ? { create } : {}),
-      };
-    }
-
-    let updated = await prisma.transaction.update({
-      where: { id: Number(id) },
-      data: dataToUpdate,
-      include: transactionInclude(),
-    });
-
-    // Menyunting item bisa mengubah total_harga, sehingga transaksi yang tadinya
-    // lunas jadi kurang bayar (atau sebaliknya). Status selalu diselaraskan ulang
-    // dengan pembayaran yang benar-benar tercatat.
-    //
-    // Catatan: mengubah metode_pembayaran saja TIDAK membuat/menghapus pembayaran.
-    // Untuk membatalkan pelunasan, hapus pembayarannya lewat /api/pembayaran/[id].
-    const pembayaran = await prisma.payment.findMany({
-      where: { transactionId: updated.id },
-      select: { nominal: true },
-    });
-    const statusSeharusnya = turunkanStatus(updated.total_harga, jumlahkanPembayaran(pembayaran));
-    if (statusSeharusnya !== updated.status) {
-      updated = await prisma.transaction.update({
-        where: { id: updated.id },
-        data: { status: statusSeharusnya },
+    const result = await prisma.$transaction(async tx => {
+      await tx.$queryRaw`SELECT id FROM "Transaction" WHERE id = ${Number(id)} FOR UPDATE`;
+      const before = await tx.transaction.findUnique({
+        where: { id: Number(id) },
         include: transactionInclude(),
       });
-    }
+
+      const dataToUpdate: Prisma.TransactionUpdateInput = {};
+      // `status` dari body TIDAK dipakai — ia diturunkan dari pembayaran di bawah,
+      // setelah kemungkinan perubahan total_harga akibat penyuntingan item.
+      if (status_pengiriman) {
+        if (viewer.role === "Admin") {
+          const sentNotifications = await tx.$queryRaw<Array<{ statusPengiriman: string }>>`
+            SELECT "statusPengiriman"
+            FROM "Notification"
+            WHERE "transactionId" = ${Number(id)} AND "senderRole" = 'Admin'
+          `;
+          const lockedLevel = sentNotifications.reduce(
+            (highest, notification) => Math.max(highest, getPengirimanLevel(notification.statusPengiriman)),
+            0
+          );
+
+          if (getPengirimanLevel(status_pengiriman) < lockedLevel) {
+            return NextResponse.json(
+              { error: "Status sudah dikunci karena notifikasi untuk tahap lebih lanjut sudah dikirim." },
+              { status: 403 }
+            );
+          }
+        }
+
+        dataToUpdate.status_pengiriman = status_pengiriman;
+      }
+      if (metode_pembayaran) dataToUpdate.metode_pembayaran = metode_pembayaran;
+      if (tanggal) dataToUpdate.tanggal = new Date(tanggal);
+      if (nama_pembeli !== undefined) dataToUpdate.nama_pembeli = nama_pembeli;
+      if (nama_kasir !== undefined) dataToUpdate.nama_kasir = nama_kasir;
+      if (Array.isArray(cart)) {
+        dataToUpdate.total_harga = calculateTotal(cart);
+        // Sinkronkan item TANPA membuang centang packing. Dulu semua item dihapus lalu
+        // dibuat ulang, jadi setiap edit orderan (tambah/kurang produk) mereset checklist.
+        // Sekarang baris lama yang masih ada dipakai ulang: id, packed, dan packedAt lestari.
+        const { update, create, removedIds } = diffTransactionItems(
+          before?.items ?? [],
+          mapCartToItems(cart)
+        );
+        const catalog = await lockProducts(tx, [...create, ...update.map(u => u.data)]);
+        const originals = new Map(before?.items.map(i => [i.id, i]));
+        const corrections = update.flatMap(({ where, data }) => {
+          const old = originals.get(where.id)!;
+          // Harga cetak mengikuti subtotal. Jangan tulis ulang angka lama karena pembulatan.
+          const samePrice = old.jumlah > 0 && Math.round(old.subtotal / old.jumlah) === data.basePrice;
+          if (samePrice && data.jumlah === old.jumlah) return [];
+          const { jumlah, subtotal, basePrice } = snapshotRow(data, catalog);
+          return [{ where, data: { jumlah, subtotal, basePrice, priceModifier: null } }];
+        });
+        dataToUpdate.items = {
+          ...(removedIds.length ? { deleteMany: { id: { in: removedIds } } } : {}),
+          ...(corrections.length ? { update: corrections } : {}),
+          ...(create.length ? { create: create.map(row => snapshotRow(row, catalog)) } : {}),
+        };
+      }
+
+      let updated = await tx.transaction.update({
+        where: { id: Number(id) },
+        data: dataToUpdate,
+        include: transactionInclude(),
+      });
+
+      // Menyunting item bisa mengubah total_harga, sehingga transaksi yang tadinya
+      // lunas jadi kurang bayar (atau sebaliknya). Status selalu diselaraskan ulang
+      // dengan pembayaran yang benar-benar tercatat.
+      //
+      // Catatan: mengubah metode_pembayaran saja TIDAK membuat/menghapus pembayaran.
+      // Untuk membatalkan pelunasan, hapus pembayarannya lewat /api/pembayaran/[id].
+      const pembayaran = await tx.payment.findMany({
+        where: { transactionId: updated.id },
+        select: { nominal: true },
+      });
+      const statusSeharusnya = turunkanStatus(updated.total_harga, jumlahkanPembayaran(pembayaran));
+      if (statusSeharusnya !== updated.status) {
+        updated = await tx.transaction.update({
+          where: { id: updated.id },
+          data: { status: statusSeharusnya },
+          include: transactionInclude(),
+        });
+      }
+      return { before, updated };
+    });
+    if (result instanceof NextResponse) return result;
+    const { before, updated } = result;
 
     await recordActivityLog({
       action: "UPDATE",
@@ -555,9 +589,9 @@ export async function PATCH(request: Request) {
     if (viewer.role !== "Owner" && transactionWithNotifications.orderRequest) {
       transactionWithNotifications.orderRequest.phone = maskPhone(transactionWithNotifications.orderRequest.phone);
     }
-    return NextResponse.json(transactionWithNotifications);
-  } catch {
-    return NextResponse.json({ error: "Gagal update status" }, { status: 500 });
+    return NextResponse.json(histori(transactionWithNotifications));
+  } catch (error) {
+    return productError(error) ?? NextResponse.json({ error: "Gagal update status" }, { status: 500 });
   }
 }
 

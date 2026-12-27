@@ -10556,6 +10556,9 @@ export namespace Prisma {
     id: number | null
     transactionId: number | null
     productId: number | null
+    productName: string | null
+    nameSource: string | null
+    unitSource: string | null
     variantId: number | null
     variantName: string | null
     label: string | null
@@ -10572,6 +10575,9 @@ export namespace Prisma {
     id: number | null
     transactionId: number | null
     productId: number | null
+    productName: string | null
+    nameSource: string | null
+    unitSource: string | null
     variantId: number | null
     variantName: string | null
     label: string | null
@@ -10588,6 +10594,9 @@ export namespace Prisma {
     id: number
     transactionId: number
     productId: number
+    productName: number
+    nameSource: number
+    unitSource: number
     variantId: number
     variantName: number
     label: number
@@ -10628,6 +10637,9 @@ export namespace Prisma {
     id?: true
     transactionId?: true
     productId?: true
+    productName?: true
+    nameSource?: true
+    unitSource?: true
     variantId?: true
     variantName?: true
     label?: true
@@ -10644,6 +10656,9 @@ export namespace Prisma {
     id?: true
     transactionId?: true
     productId?: true
+    productName?: true
+    nameSource?: true
+    unitSource?: true
     variantId?: true
     variantName?: true
     label?: true
@@ -10660,6 +10675,9 @@ export namespace Prisma {
     id?: true
     transactionId?: true
     productId?: true
+    productName?: true
+    nameSource?: true
+    unitSource?: true
     variantId?: true
     variantName?: true
     label?: true
@@ -10763,6 +10781,9 @@ export namespace Prisma {
     id: number
     transactionId: number
     productId: number
+    productName: string | null
+    nameSource: string | null
+    unitSource: string | null
     variantId: number | null
     variantName: string | null
     label: string | null
@@ -10798,6 +10819,9 @@ export namespace Prisma {
     id?: boolean
     transactionId?: boolean
     productId?: boolean
+    productName?: boolean
+    nameSource?: boolean
+    unitSource?: boolean
     variantId?: boolean
     variantName?: boolean
     label?: boolean
@@ -10818,6 +10842,9 @@ export namespace Prisma {
     id?: boolean
     transactionId?: boolean
     productId?: boolean
+    productName?: boolean
+    nameSource?: boolean
+    unitSource?: boolean
     variantId?: boolean
     variantName?: boolean
     label?: boolean
@@ -10836,6 +10863,9 @@ export namespace Prisma {
     id?: boolean
     transactionId?: boolean
     productId?: boolean
+    productName?: boolean
+    nameSource?: boolean
+    unitSource?: boolean
     variantId?: boolean
     variantName?: boolean
     label?: boolean
@@ -10854,6 +10884,9 @@ export namespace Prisma {
     id?: boolean
     transactionId?: boolean
     productId?: boolean
+    productName?: boolean
+    nameSource?: boolean
+    unitSource?: boolean
     variantId?: boolean
     variantName?: boolean
     label?: boolean
@@ -10866,7 +10899,7 @@ export namespace Prisma {
     packedAt?: boolean
   }
 
-  export type TransactionItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "transactionId" | "productId" | "variantId" | "variantName" | "label" | "basePrice" | "priceModifier" | "jumlah" | "subtotal" | "satuanHarga" | "packed" | "packedAt", ExtArgs["result"]["transactionItem"]>
+  export type TransactionItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "transactionId" | "productId" | "productName" | "nameSource" | "unitSource" | "variantId" | "variantName" | "label" | "basePrice" | "priceModifier" | "jumlah" | "subtotal" | "satuanHarga" | "packed" | "packedAt", ExtArgs["result"]["transactionItem"]>
   export type TransactionItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     transaction?: boolean | TransactionDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
@@ -10893,6 +10926,9 @@ export namespace Prisma {
       id: number
       transactionId: number
       productId: number
+      productName: string | null
+      nameSource: string | null
+      unitSource: string | null
       variantId: number | null
       variantName: string | null
       label: string | null
@@ -11332,6 +11368,9 @@ export namespace Prisma {
     readonly id: FieldRef<"TransactionItem", 'Int'>
     readonly transactionId: FieldRef<"TransactionItem", 'Int'>
     readonly productId: FieldRef<"TransactionItem", 'Int'>
+    readonly productName: FieldRef<"TransactionItem", 'String'>
+    readonly nameSource: FieldRef<"TransactionItem", 'String'>
+    readonly unitSource: FieldRef<"TransactionItem", 'String'>
     readonly variantId: FieldRef<"TransactionItem", 'Int'>
     readonly variantName: FieldRef<"TransactionItem", 'String'>
     readonly label: FieldRef<"TransactionItem", 'String'>
@@ -30380,6 +30419,7 @@ export namespace Prisma {
     productName: string | null
     variantId: number | null
     variantName: string | null
+    unitSnapshot: string | null
     quantity: number | null
     unitPrice: number | null
     subtotal: number | null
@@ -30392,6 +30432,7 @@ export namespace Prisma {
     productName: string | null
     variantId: number | null
     variantName: string | null
+    unitSnapshot: string | null
     quantity: number | null
     unitPrice: number | null
     subtotal: number | null
@@ -30404,6 +30445,7 @@ export namespace Prisma {
     productName: number
     variantId: number
     variantName: number
+    unitSnapshot: number
     quantity: number
     unitPrice: number
     subtotal: number
@@ -30438,6 +30480,7 @@ export namespace Prisma {
     productName?: true
     variantId?: true
     variantName?: true
+    unitSnapshot?: true
     quantity?: true
     unitPrice?: true
     subtotal?: true
@@ -30450,6 +30493,7 @@ export namespace Prisma {
     productName?: true
     variantId?: true
     variantName?: true
+    unitSnapshot?: true
     quantity?: true
     unitPrice?: true
     subtotal?: true
@@ -30462,6 +30506,7 @@ export namespace Prisma {
     productName?: true
     variantId?: true
     variantName?: true
+    unitSnapshot?: true
     quantity?: true
     unitPrice?: true
     subtotal?: true
@@ -30561,6 +30606,7 @@ export namespace Prisma {
     productName: string
     variantId: number
     variantName: string | null
+    unitSnapshot: string | null
     quantity: number
     unitPrice: number
     subtotal: number
@@ -30592,6 +30638,7 @@ export namespace Prisma {
     productName?: boolean
     variantId?: boolean
     variantName?: boolean
+    unitSnapshot?: boolean
     quantity?: boolean
     unitPrice?: boolean
     subtotal?: boolean
@@ -30606,6 +30653,7 @@ export namespace Prisma {
     productName?: boolean
     variantId?: boolean
     variantName?: boolean
+    unitSnapshot?: boolean
     quantity?: boolean
     unitPrice?: boolean
     subtotal?: boolean
@@ -30620,6 +30668,7 @@ export namespace Prisma {
     productName?: boolean
     variantId?: boolean
     variantName?: boolean
+    unitSnapshot?: boolean
     quantity?: boolean
     unitPrice?: boolean
     subtotal?: boolean
@@ -30634,12 +30683,13 @@ export namespace Prisma {
     productName?: boolean
     variantId?: boolean
     variantName?: boolean
+    unitSnapshot?: boolean
     quantity?: boolean
     unitPrice?: boolean
     subtotal?: boolean
   }
 
-  export type OrderRequestItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "orderRequestId" | "productId" | "productName" | "variantId" | "variantName" | "quantity" | "unitPrice" | "subtotal", ExtArgs["result"]["orderRequestItem"]>
+  export type OrderRequestItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "orderRequestId" | "productId" | "productName" | "variantId" | "variantName" | "unitSnapshot" | "quantity" | "unitPrice" | "subtotal", ExtArgs["result"]["orderRequestItem"]>
   export type OrderRequestItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     orderRequest?: boolean | OrderRequestDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
@@ -30666,6 +30716,7 @@ export namespace Prisma {
       productName: string
       variantId: number
       variantName: string | null
+      unitSnapshot: string | null
       quantity: number
       unitPrice: number
       subtotal: number
@@ -31100,6 +31151,7 @@ export namespace Prisma {
     readonly productName: FieldRef<"OrderRequestItem", 'String'>
     readonly variantId: FieldRef<"OrderRequestItem", 'Int'>
     readonly variantName: FieldRef<"OrderRequestItem", 'String'>
+    readonly unitSnapshot: FieldRef<"OrderRequestItem", 'String'>
     readonly quantity: FieldRef<"OrderRequestItem", 'Int'>
     readonly unitPrice: FieldRef<"OrderRequestItem", 'Int'>
     readonly subtotal: FieldRef<"OrderRequestItem", 'Int'>
@@ -31627,6 +31679,9 @@ export namespace Prisma {
     id: 'id',
     transactionId: 'transactionId',
     productId: 'productId',
+    productName: 'productName',
+    nameSource: 'nameSource',
+    unitSource: 'unitSource',
     variantId: 'variantId',
     variantName: 'variantName',
     label: 'label',
@@ -31875,6 +31930,7 @@ export namespace Prisma {
     productName: 'productName',
     variantId: 'variantId',
     variantName: 'variantName',
+    unitSnapshot: 'unitSnapshot',
     quantity: 'quantity',
     unitPrice: 'unitPrice',
     subtotal: 'subtotal'
@@ -32510,6 +32566,9 @@ export namespace Prisma {
     id?: IntFilter<"TransactionItem"> | number
     transactionId?: IntFilter<"TransactionItem"> | number
     productId?: IntFilter<"TransactionItem"> | number
+    productName?: StringNullableFilter<"TransactionItem"> | string | null
+    nameSource?: StringNullableFilter<"TransactionItem"> | string | null
+    unitSource?: StringNullableFilter<"TransactionItem"> | string | null
     variantId?: IntNullableFilter<"TransactionItem"> | number | null
     variantName?: StringNullableFilter<"TransactionItem"> | string | null
     label?: StringNullableFilter<"TransactionItem"> | string | null
@@ -32529,6 +32588,9 @@ export namespace Prisma {
     id?: SortOrder
     transactionId?: SortOrder
     productId?: SortOrder
+    productName?: SortOrderInput | SortOrder
+    nameSource?: SortOrderInput | SortOrder
+    unitSource?: SortOrderInput | SortOrder
     variantId?: SortOrderInput | SortOrder
     variantName?: SortOrderInput | SortOrder
     label?: SortOrderInput | SortOrder
@@ -32551,6 +32613,9 @@ export namespace Prisma {
     NOT?: TransactionItemWhereInput | TransactionItemWhereInput[]
     transactionId?: IntFilter<"TransactionItem"> | number
     productId?: IntFilter<"TransactionItem"> | number
+    productName?: StringNullableFilter<"TransactionItem"> | string | null
+    nameSource?: StringNullableFilter<"TransactionItem"> | string | null
+    unitSource?: StringNullableFilter<"TransactionItem"> | string | null
     variantId?: IntNullableFilter<"TransactionItem"> | number | null
     variantName?: StringNullableFilter<"TransactionItem"> | string | null
     label?: StringNullableFilter<"TransactionItem"> | string | null
@@ -32570,6 +32635,9 @@ export namespace Prisma {
     id?: SortOrder
     transactionId?: SortOrder
     productId?: SortOrder
+    productName?: SortOrderInput | SortOrder
+    nameSource?: SortOrderInput | SortOrder
+    unitSource?: SortOrderInput | SortOrder
     variantId?: SortOrderInput | SortOrder
     variantName?: SortOrderInput | SortOrder
     label?: SortOrderInput | SortOrder
@@ -32594,6 +32662,9 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"TransactionItem"> | number
     transactionId?: IntWithAggregatesFilter<"TransactionItem"> | number
     productId?: IntWithAggregatesFilter<"TransactionItem"> | number
+    productName?: StringNullableWithAggregatesFilter<"TransactionItem"> | string | null
+    nameSource?: StringNullableWithAggregatesFilter<"TransactionItem"> | string | null
+    unitSource?: StringNullableWithAggregatesFilter<"TransactionItem"> | string | null
     variantId?: IntNullableWithAggregatesFilter<"TransactionItem"> | number | null
     variantName?: StringNullableWithAggregatesFilter<"TransactionItem"> | string | null
     label?: StringNullableWithAggregatesFilter<"TransactionItem"> | string | null
@@ -33824,6 +33895,7 @@ export namespace Prisma {
     productName?: StringFilter<"OrderRequestItem"> | string
     variantId?: IntFilter<"OrderRequestItem"> | number
     variantName?: StringNullableFilter<"OrderRequestItem"> | string | null
+    unitSnapshot?: StringNullableFilter<"OrderRequestItem"> | string | null
     quantity?: IntFilter<"OrderRequestItem"> | number
     unitPrice?: IntFilter<"OrderRequestItem"> | number
     subtotal?: IntFilter<"OrderRequestItem"> | number
@@ -33838,6 +33910,7 @@ export namespace Prisma {
     productName?: SortOrder
     variantId?: SortOrder
     variantName?: SortOrderInput | SortOrder
+    unitSnapshot?: SortOrderInput | SortOrder
     quantity?: SortOrder
     unitPrice?: SortOrder
     subtotal?: SortOrder
@@ -33855,6 +33928,7 @@ export namespace Prisma {
     productName?: StringFilter<"OrderRequestItem"> | string
     variantId?: IntFilter<"OrderRequestItem"> | number
     variantName?: StringNullableFilter<"OrderRequestItem"> | string | null
+    unitSnapshot?: StringNullableFilter<"OrderRequestItem"> | string | null
     quantity?: IntFilter<"OrderRequestItem"> | number
     unitPrice?: IntFilter<"OrderRequestItem"> | number
     subtotal?: IntFilter<"OrderRequestItem"> | number
@@ -33869,6 +33943,7 @@ export namespace Prisma {
     productName?: SortOrder
     variantId?: SortOrder
     variantName?: SortOrderInput | SortOrder
+    unitSnapshot?: SortOrderInput | SortOrder
     quantity?: SortOrder
     unitPrice?: SortOrder
     subtotal?: SortOrder
@@ -33889,6 +33964,7 @@ export namespace Prisma {
     productName?: StringWithAggregatesFilter<"OrderRequestItem"> | string
     variantId?: IntWithAggregatesFilter<"OrderRequestItem"> | number
     variantName?: StringNullableWithAggregatesFilter<"OrderRequestItem"> | string | null
+    unitSnapshot?: StringNullableWithAggregatesFilter<"OrderRequestItem"> | string | null
     quantity?: IntWithAggregatesFilter<"OrderRequestItem"> | number
     unitPrice?: IntWithAggregatesFilter<"OrderRequestItem"> | number
     subtotal?: IntWithAggregatesFilter<"OrderRequestItem"> | number
@@ -34432,6 +34508,9 @@ export namespace Prisma {
   }
 
   export type TransactionItemCreateInput = {
+    productName?: string | null
+    nameSource?: string | null
+    unitSource?: string | null
     variantId?: number | null
     variantName?: string | null
     label?: string | null
@@ -34451,6 +34530,9 @@ export namespace Prisma {
     id?: number
     transactionId: number
     productId: number
+    productName?: string | null
+    nameSource?: string | null
+    unitSource?: string | null
     variantId?: number | null
     variantName?: string | null
     label?: string | null
@@ -34465,6 +34547,9 @@ export namespace Prisma {
   }
 
   export type TransactionItemUpdateInput = {
+    productName?: NullableStringFieldUpdateOperationsInput | string | null
+    nameSource?: NullableStringFieldUpdateOperationsInput | string | null
+    unitSource?: NullableStringFieldUpdateOperationsInput | string | null
     variantId?: NullableIntFieldUpdateOperationsInput | number | null
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
     label?: NullableStringFieldUpdateOperationsInput | string | null
@@ -34484,6 +34569,9 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     transactionId?: IntFieldUpdateOperationsInput | number
     productId?: IntFieldUpdateOperationsInput | number
+    productName?: NullableStringFieldUpdateOperationsInput | string | null
+    nameSource?: NullableStringFieldUpdateOperationsInput | string | null
+    unitSource?: NullableStringFieldUpdateOperationsInput | string | null
     variantId?: NullableIntFieldUpdateOperationsInput | number | null
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
     label?: NullableStringFieldUpdateOperationsInput | string | null
@@ -34501,6 +34589,9 @@ export namespace Prisma {
     id?: number
     transactionId: number
     productId: number
+    productName?: string | null
+    nameSource?: string | null
+    unitSource?: string | null
     variantId?: number | null
     variantName?: string | null
     label?: string | null
@@ -34514,6 +34605,9 @@ export namespace Prisma {
   }
 
   export type TransactionItemUpdateManyMutationInput = {
+    productName?: NullableStringFieldUpdateOperationsInput | string | null
+    nameSource?: NullableStringFieldUpdateOperationsInput | string | null
+    unitSource?: NullableStringFieldUpdateOperationsInput | string | null
     variantId?: NullableIntFieldUpdateOperationsInput | number | null
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
     label?: NullableStringFieldUpdateOperationsInput | string | null
@@ -34530,6 +34624,9 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     transactionId?: IntFieldUpdateOperationsInput | number
     productId?: IntFieldUpdateOperationsInput | number
+    productName?: NullableStringFieldUpdateOperationsInput | string | null
+    nameSource?: NullableStringFieldUpdateOperationsInput | string | null
+    unitSource?: NullableStringFieldUpdateOperationsInput | string | null
     variantId?: NullableIntFieldUpdateOperationsInput | number | null
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
     label?: NullableStringFieldUpdateOperationsInput | string | null
@@ -35782,6 +35879,7 @@ export namespace Prisma {
     productName: string
     variantId?: number
     variantName?: string | null
+    unitSnapshot?: string | null
     quantity: number
     unitPrice: number
     subtotal: number
@@ -35796,6 +35894,7 @@ export namespace Prisma {
     productName: string
     variantId?: number
     variantName?: string | null
+    unitSnapshot?: string | null
     quantity: number
     unitPrice: number
     subtotal: number
@@ -35805,6 +35904,7 @@ export namespace Prisma {
     productName?: StringFieldUpdateOperationsInput | string
     variantId?: IntFieldUpdateOperationsInput | number
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
+    unitSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     unitPrice?: IntFieldUpdateOperationsInput | number
     subtotal?: IntFieldUpdateOperationsInput | number
@@ -35819,6 +35919,7 @@ export namespace Prisma {
     productName?: StringFieldUpdateOperationsInput | string
     variantId?: IntFieldUpdateOperationsInput | number
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
+    unitSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     unitPrice?: IntFieldUpdateOperationsInput | number
     subtotal?: IntFieldUpdateOperationsInput | number
@@ -35831,6 +35932,7 @@ export namespace Prisma {
     productName: string
     variantId?: number
     variantName?: string | null
+    unitSnapshot?: string | null
     quantity: number
     unitPrice: number
     subtotal: number
@@ -35840,6 +35942,7 @@ export namespace Prisma {
     productName?: StringFieldUpdateOperationsInput | string
     variantId?: IntFieldUpdateOperationsInput | number
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
+    unitSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     unitPrice?: IntFieldUpdateOperationsInput | number
     subtotal?: IntFieldUpdateOperationsInput | number
@@ -35852,6 +35955,7 @@ export namespace Prisma {
     productName?: StringFieldUpdateOperationsInput | string
     variantId?: IntFieldUpdateOperationsInput | number
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
+    unitSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     unitPrice?: IntFieldUpdateOperationsInput | number
     subtotal?: IntFieldUpdateOperationsInput | number
@@ -36456,6 +36560,9 @@ export namespace Prisma {
     id?: SortOrder
     transactionId?: SortOrder
     productId?: SortOrder
+    productName?: SortOrder
+    nameSource?: SortOrder
+    unitSource?: SortOrder
     variantId?: SortOrder
     variantName?: SortOrder
     label?: SortOrder
@@ -36483,6 +36590,9 @@ export namespace Prisma {
     id?: SortOrder
     transactionId?: SortOrder
     productId?: SortOrder
+    productName?: SortOrder
+    nameSource?: SortOrder
+    unitSource?: SortOrder
     variantId?: SortOrder
     variantName?: SortOrder
     label?: SortOrder
@@ -36499,6 +36609,9 @@ export namespace Prisma {
     id?: SortOrder
     transactionId?: SortOrder
     productId?: SortOrder
+    productName?: SortOrder
+    nameSource?: SortOrder
+    unitSource?: SortOrder
     variantId?: SortOrder
     variantName?: SortOrder
     label?: SortOrder
@@ -37452,6 +37565,7 @@ export namespace Prisma {
     productName?: SortOrder
     variantId?: SortOrder
     variantName?: SortOrder
+    unitSnapshot?: SortOrder
     quantity?: SortOrder
     unitPrice?: SortOrder
     subtotal?: SortOrder
@@ -37474,6 +37588,7 @@ export namespace Prisma {
     productName?: SortOrder
     variantId?: SortOrder
     variantName?: SortOrder
+    unitSnapshot?: SortOrder
     quantity?: SortOrder
     unitPrice?: SortOrder
     subtotal?: SortOrder
@@ -37486,6 +37601,7 @@ export namespace Prisma {
     productName?: SortOrder
     variantId?: SortOrder
     variantName?: SortOrder
+    unitSnapshot?: SortOrder
     quantity?: SortOrder
     unitPrice?: SortOrder
     subtotal?: SortOrder
@@ -39168,6 +39284,9 @@ export namespace Prisma {
   }
 
   export type TransactionItemCreateWithoutProductInput = {
+    productName?: string | null
+    nameSource?: string | null
+    unitSource?: string | null
     variantId?: number | null
     variantName?: string | null
     label?: string | null
@@ -39185,6 +39304,9 @@ export namespace Prisma {
   export type TransactionItemUncheckedCreateWithoutProductInput = {
     id?: number
     transactionId: number
+    productName?: string | null
+    nameSource?: string | null
+    unitSource?: string | null
     variantId?: number | null
     variantName?: string | null
     label?: string | null
@@ -39245,6 +39367,7 @@ export namespace Prisma {
     productName: string
     variantId?: number
     variantName?: string | null
+    unitSnapshot?: string | null
     quantity: number
     unitPrice: number
     subtotal: number
@@ -39257,6 +39380,7 @@ export namespace Prisma {
     productName: string
     variantId?: number
     variantName?: string | null
+    unitSnapshot?: string | null
     quantity: number
     unitPrice: number
     subtotal: number
@@ -39349,6 +39473,9 @@ export namespace Prisma {
     id?: IntFilter<"TransactionItem"> | number
     transactionId?: IntFilter<"TransactionItem"> | number
     productId?: IntFilter<"TransactionItem"> | number
+    productName?: StringNullableFilter<"TransactionItem"> | string | null
+    nameSource?: StringNullableFilter<"TransactionItem"> | string | null
+    unitSource?: StringNullableFilter<"TransactionItem"> | string | null
     variantId?: IntNullableFilter<"TransactionItem"> | number | null
     variantName?: StringNullableFilter<"TransactionItem"> | string | null
     label?: StringNullableFilter<"TransactionItem"> | string | null
@@ -39419,6 +39546,7 @@ export namespace Prisma {
     productName?: StringFilter<"OrderRequestItem"> | string
     variantId?: IntFilter<"OrderRequestItem"> | number
     variantName?: StringNullableFilter<"OrderRequestItem"> | string | null
+    unitSnapshot?: StringNullableFilter<"OrderRequestItem"> | string | null
     quantity?: IntFilter<"OrderRequestItem"> | number
     unitPrice?: IntFilter<"OrderRequestItem"> | number
     subtotal?: IntFilter<"OrderRequestItem"> | number
@@ -39593,6 +39721,9 @@ export namespace Prisma {
   }
 
   export type TransactionItemCreateWithoutTransactionInput = {
+    productName?: string | null
+    nameSource?: string | null
+    unitSource?: string | null
     variantId?: number | null
     variantName?: string | null
     label?: string | null
@@ -39610,6 +39741,9 @@ export namespace Prisma {
   export type TransactionItemUncheckedCreateWithoutTransactionInput = {
     id?: number
     productId: number
+    productName?: string | null
+    nameSource?: string | null
+    unitSource?: string | null
     variantId?: number | null
     variantName?: string | null
     label?: string | null
@@ -40893,6 +41027,9 @@ export namespace Prisma {
   }
 
   export type TransactionItemCreateWithoutPenugasanInput = {
+    productName?: string | null
+    nameSource?: string | null
+    unitSource?: string | null
     variantId?: number | null
     variantName?: string | null
     label?: string | null
@@ -40911,6 +41048,9 @@ export namespace Prisma {
     id?: number
     transactionId: number
     productId: number
+    productName?: string | null
+    nameSource?: string | null
+    unitSource?: string | null
     variantId?: number | null
     variantName?: string | null
     label?: string | null
@@ -41017,6 +41157,9 @@ export namespace Prisma {
   }
 
   export type TransactionItemUpdateWithoutPenugasanInput = {
+    productName?: NullableStringFieldUpdateOperationsInput | string | null
+    nameSource?: NullableStringFieldUpdateOperationsInput | string | null
+    unitSource?: NullableStringFieldUpdateOperationsInput | string | null
     variantId?: NullableIntFieldUpdateOperationsInput | number | null
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
     label?: NullableStringFieldUpdateOperationsInput | string | null
@@ -41035,6 +41178,9 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     transactionId?: IntFieldUpdateOperationsInput | number
     productId?: IntFieldUpdateOperationsInput | number
+    productName?: NullableStringFieldUpdateOperationsInput | string | null
+    nameSource?: NullableStringFieldUpdateOperationsInput | string | null
+    unitSource?: NullableStringFieldUpdateOperationsInput | string | null
     variantId?: NullableIntFieldUpdateOperationsInput | number | null
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
     label?: NullableStringFieldUpdateOperationsInput | string | null
@@ -41975,6 +42121,7 @@ export namespace Prisma {
     productName: string
     variantId?: number
     variantName?: string | null
+    unitSnapshot?: string | null
     quantity: number
     unitPrice: number
     subtotal: number
@@ -41987,6 +42134,7 @@ export namespace Prisma {
     productName: string
     variantId?: number
     variantName?: string | null
+    unitSnapshot?: string | null
     quantity: number
     unitPrice: number
     subtotal: number
@@ -42382,6 +42530,9 @@ export namespace Prisma {
   export type TransactionItemCreateManyProductInput = {
     id?: number
     transactionId: number
+    productName?: string | null
+    nameSource?: string | null
+    unitSource?: string | null
     variantId?: number | null
     variantName?: string | null
     label?: string | null
@@ -42412,6 +42563,7 @@ export namespace Prisma {
     productName: string
     variantId?: number
     variantName?: string | null
+    unitSnapshot?: string | null
     quantity: number
     unitPrice: number
     subtotal: number
@@ -42436,6 +42588,9 @@ export namespace Prisma {
   }
 
   export type TransactionItemUpdateWithoutProductInput = {
+    productName?: NullableStringFieldUpdateOperationsInput | string | null
+    nameSource?: NullableStringFieldUpdateOperationsInput | string | null
+    unitSource?: NullableStringFieldUpdateOperationsInput | string | null
     variantId?: NullableIntFieldUpdateOperationsInput | number | null
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
     label?: NullableStringFieldUpdateOperationsInput | string | null
@@ -42453,6 +42608,9 @@ export namespace Prisma {
   export type TransactionItemUncheckedUpdateWithoutProductInput = {
     id?: IntFieldUpdateOperationsInput | number
     transactionId?: IntFieldUpdateOperationsInput | number
+    productName?: NullableStringFieldUpdateOperationsInput | string | null
+    nameSource?: NullableStringFieldUpdateOperationsInput | string | null
+    unitSource?: NullableStringFieldUpdateOperationsInput | string | null
     variantId?: NullableIntFieldUpdateOperationsInput | number | null
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
     label?: NullableStringFieldUpdateOperationsInput | string | null
@@ -42469,6 +42627,9 @@ export namespace Prisma {
   export type TransactionItemUncheckedUpdateManyWithoutProductInput = {
     id?: IntFieldUpdateOperationsInput | number
     transactionId?: IntFieldUpdateOperationsInput | number
+    productName?: NullableStringFieldUpdateOperationsInput | string | null
+    nameSource?: NullableStringFieldUpdateOperationsInput | string | null
+    unitSource?: NullableStringFieldUpdateOperationsInput | string | null
     variantId?: NullableIntFieldUpdateOperationsInput | number | null
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
     label?: NullableStringFieldUpdateOperationsInput | string | null
@@ -42520,6 +42681,7 @@ export namespace Prisma {
     productName?: StringFieldUpdateOperationsInput | string
     variantId?: IntFieldUpdateOperationsInput | number
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
+    unitSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     unitPrice?: IntFieldUpdateOperationsInput | number
     subtotal?: IntFieldUpdateOperationsInput | number
@@ -42532,6 +42694,7 @@ export namespace Prisma {
     productName?: StringFieldUpdateOperationsInput | string
     variantId?: IntFieldUpdateOperationsInput | number
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
+    unitSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     unitPrice?: IntFieldUpdateOperationsInput | number
     subtotal?: IntFieldUpdateOperationsInput | number
@@ -42543,6 +42706,7 @@ export namespace Prisma {
     productName?: StringFieldUpdateOperationsInput | string
     variantId?: IntFieldUpdateOperationsInput | number
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
+    unitSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     unitPrice?: IntFieldUpdateOperationsInput | number
     subtotal?: IntFieldUpdateOperationsInput | number
@@ -42603,6 +42767,9 @@ export namespace Prisma {
   export type TransactionItemCreateManyTransactionInput = {
     id?: number
     productId: number
+    productName?: string | null
+    nameSource?: string | null
+    unitSource?: string | null
     variantId?: number | null
     variantName?: string | null
     label?: string | null
@@ -42639,6 +42806,9 @@ export namespace Prisma {
   }
 
   export type TransactionItemUpdateWithoutTransactionInput = {
+    productName?: NullableStringFieldUpdateOperationsInput | string | null
+    nameSource?: NullableStringFieldUpdateOperationsInput | string | null
+    unitSource?: NullableStringFieldUpdateOperationsInput | string | null
     variantId?: NullableIntFieldUpdateOperationsInput | number | null
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
     label?: NullableStringFieldUpdateOperationsInput | string | null
@@ -42656,6 +42826,9 @@ export namespace Prisma {
   export type TransactionItemUncheckedUpdateWithoutTransactionInput = {
     id?: IntFieldUpdateOperationsInput | number
     productId?: IntFieldUpdateOperationsInput | number
+    productName?: NullableStringFieldUpdateOperationsInput | string | null
+    nameSource?: NullableStringFieldUpdateOperationsInput | string | null
+    unitSource?: NullableStringFieldUpdateOperationsInput | string | null
     variantId?: NullableIntFieldUpdateOperationsInput | number | null
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
     label?: NullableStringFieldUpdateOperationsInput | string | null
@@ -42672,6 +42845,9 @@ export namespace Prisma {
   export type TransactionItemUncheckedUpdateManyWithoutTransactionInput = {
     id?: IntFieldUpdateOperationsInput | number
     productId?: IntFieldUpdateOperationsInput | number
+    productName?: NullableStringFieldUpdateOperationsInput | string | null
+    nameSource?: NullableStringFieldUpdateOperationsInput | string | null
+    unitSource?: NullableStringFieldUpdateOperationsInput | string | null
     variantId?: NullableIntFieldUpdateOperationsInput | number | null
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
     label?: NullableStringFieldUpdateOperationsInput | string | null
@@ -43306,6 +43482,7 @@ export namespace Prisma {
     productName: string
     variantId?: number
     variantName?: string | null
+    unitSnapshot?: string | null
     quantity: number
     unitPrice: number
     subtotal: number
@@ -43322,6 +43499,7 @@ export namespace Prisma {
     productName?: StringFieldUpdateOperationsInput | string
     variantId?: IntFieldUpdateOperationsInput | number
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
+    unitSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     unitPrice?: IntFieldUpdateOperationsInput | number
     subtotal?: IntFieldUpdateOperationsInput | number
@@ -43334,6 +43512,7 @@ export namespace Prisma {
     productName?: StringFieldUpdateOperationsInput | string
     variantId?: IntFieldUpdateOperationsInput | number
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
+    unitSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     unitPrice?: IntFieldUpdateOperationsInput | number
     subtotal?: IntFieldUpdateOperationsInput | number
@@ -43345,6 +43524,7 @@ export namespace Prisma {
     productName?: StringFieldUpdateOperationsInput | string
     variantId?: IntFieldUpdateOperationsInput | number
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
+    unitSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     unitPrice?: IntFieldUpdateOperationsInput | number
     subtotal?: IntFieldUpdateOperationsInput | number

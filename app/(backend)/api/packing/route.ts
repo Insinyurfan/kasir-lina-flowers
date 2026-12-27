@@ -1,3 +1,4 @@
+import { namaHistoris, satuanHistoris, variasiHistoris } from "@/lib/historiPenjualan";
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { requireRole } from "@/lib/apiAuth";
@@ -57,11 +58,11 @@ export async function GET(request: Request) {
 
         return {
           id: item.id,
-          nama_produk: item.product?.nama_produk ?? "-",
-          variantName: item.variantName,
+          nama_produk: namaHistoris(item),
+          variantName: variasiHistoris(item),
           label: item.label,
           jumlah: item.jumlah,
-          satuan: item.satuanHarga,
+          satuan: satuanHistoris(item),
           gambar: item.product?.gambar ?? null,
           gambarPosX: item.product?.gambarPosX ?? 50,
           gambarPosY: item.product?.gambarPosY ?? 50,

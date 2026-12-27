@@ -13,9 +13,13 @@ const effects = [];
 let database;
 const forbidden = () => { effects.push("data"); throw Error("Akses data di luar izin"); };
 const media = async () => { effects.push("media"); return { url: "/simulasi" }; };
+const removed = [];
 const fake = {
+  "@/lib/supabaseStorage": { getProductImagePathFromUrl: () => null, deleteProductImageFromStorage: forbidden },
   "@/lib/prisma": { __esModule: true, get default() { return database; } },
-  "@/lib/r2Storage": { unggahGambarStruk: media, unggahGambarProduk: media, hapusGambar: forbidden },
+  "@/lib/r2Storage": { unggahGambarStruk: media, unggahGambarProduk: media, hapusGambar: forbidden,
+    pathDariUrlR2: url => url.startsWith("https://uji.invalid/") ? url.slice(20) : null,
+    hapusGambarR2: async url => { removed.push(url); if(url.includes("gagal")) throw Error("Simulasi"); } },
 };
 const files = new Map();
 function load(name) {
@@ -177,4 +181,4 @@ async function denyChecks() {
   console.log("Sesi dan unggahan simulasi OK");
 }
 if (require.main === module) denyChecks().catch(err=>{ console.error(err); process.exitCode=1; });
-module.exports={call, rules, load, setDatabase(value){database=value;}};
+module.exports={removed,call, rules, load, setDatabase(value){database=value;}};

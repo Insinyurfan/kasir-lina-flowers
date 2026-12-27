@@ -294,7 +294,7 @@ export default function ManajemenProdukPage() {
 
   const handleHapus = async (id: number) => {
     if (isAdmin) return;
-    if (!confirm("Hapus produk ini secara permanen? Semua data pesanan terkait juga akan ikut terhapus dan tidak dapat dipulihkan.")) return;
+    if (!confirm("Hapus produk ini secara permanen? Hanya produk yang tidak memiliki riwayat atau rujukan lain yang bisa dihapus. Tindakan ini tidak dapat dibatalkan.")) return;
     setIsLoading(true);
     try {
       const res = await fetch("/api/produk", {
@@ -308,7 +308,11 @@ export default function ManajemenProdukPage() {
         toast.success("Produk berhasil dihapus permanen.");
       } else {
         const result = await res.json();
-        toast.error(result.error || "Gagal menghapus produk.");
+        if (res.status === 409 && result.code === "PRODUCT_IN_USE" && result.isArchived === false) {
+          await handleArsipkan(id, result.error);
+        } else {
+          toast.error(result.error || "Gagal menghapus produk.");
+        }
       }
     } catch {
       toast.error("Gagal menghapus produk: koneksi jaringan bermasalah.");
@@ -317,9 +321,9 @@ export default function ManajemenProdukPage() {
     }
   };
 
-  const handleArsipkan = async (id: number) => {
+  const handleArsipkan = async (id: number, reason?: string) => {
     // Admin BOLEH mengarsipkan (aman/bisa dipulihkan); hapus permanen tetap Owner.
-    if (!confirm("Arsipkan produk ini? Produk akan disembunyikan dari katalog aktif dan tidak bisa dipilih di kasir.")) return;
+    if (!confirm((reason ? reason + "\n\n" : "") + "Arsipkan produk ini? Produk akan disembunyikan dari katalog aktif dan tidak bisa dipilih di kasir.")) return;
     setIsLoading(true);
     try {
       const res = await fetch("/api/produk", {
@@ -922,7 +926,7 @@ export default function ManajemenProdukPage() {
                 <Archive size={18} className="mt-0.5 shrink-0 text-amber-500" />
                 <p className="text-sm text-amber-700">
                   Produk yang diarsipkan tidak muncul di kasir dan katalog aktif.
-                  {" Klik Pulihkan untuk mengaktifkan kembali"}{!isAdmin ? ", atau Hapus Permanen untuk menghapus selamanya." : "."}
+                  {" Klik Pulihkan untuk mengaktifkan kembali"}{!isAdmin ? ". Hapus Permanen hanya tersedia untuk produk tanpa riwayat atau rujukan lain." : "."}
                 </p>
               </div>
 

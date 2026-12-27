@@ -1,3 +1,4 @@
+import { histori } from "@/lib/historiPenjualan";
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getActorFromPayload, recordActivityLog } from "@/lib/activityLog";
@@ -52,7 +53,7 @@ export async function GET(request: Request) {
     });
     return NextResponse.json(
       transactions.map((transaction) => ({
-        ...transaction,
+        ...histori(transaction),
         orderRequest: transaction.orderRequest
           ? {
               ...transaction.orderRequest,
@@ -150,7 +151,7 @@ export async function PATCH(request: Request) {
     if (authorizedUser.role !== "Owner" && updated.orderRequest) {
       updated.orderRequest.phone = maskPhone(updated.orderRequest.phone);
     }
-    return NextResponse.json(updated);
+    return NextResponse.json(histori(updated));
   } catch {
     return NextResponse.json({ error: "Gagal memperbarui status pesanan." }, { status: 500 });
   }

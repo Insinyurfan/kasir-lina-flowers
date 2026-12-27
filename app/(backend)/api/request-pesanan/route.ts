@@ -1,3 +1,4 @@
+import { lockProducts, productError } from "@/lib/integritasProduk";
 import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import type { Prisma } from "@/lib/generated/prisma";
@@ -328,12 +329,12 @@ export async function GET(request: Request) {
 // tersimpan). Disatukan dengan sengaja: kalau aturan varian dan stok ditulis
 // dua kali, cepat atau lambat salah satunya tertinggal saat aturannya berubah —
 // dan yang bocor justru jalur edit yang lebih jarang diuji.
-const siapkanItemPesanan = async (items: RequestItemPayload[] | undefined) => {
+const siapkanItemPesanan = async (tx: Prisma.TransactionClient, items: RequestItemPayload[] | undefined) => {
   const rawItems = (items || [])
     .map((item) => ({
       productId: Number(item.productId),
       // 0 = produk tanpa varian, mengikuti konvensi CustomerPrice di skema.
-      variantId: Math.max(0, Math.floor(Number(item.variantId) || 0)),
+      variantId: Number(item.variantId ?? 0),
       quantity: Math.max(0, Math.floor(Number(item.quantity))),
     }))
     .filter((item) => Number.isInteger(item.productId) && item.productId > 0 && item.quantity > 0);
@@ -357,7 +358,9 @@ const siapkanItemPesanan = async (items: RequestItemPayload[] | undefined) => {
   }
 
   const productIds = [...new Set(requestedItems.map((item) => item.productId))];
-  const products = await prisma.product.findMany({
+  if (rawItems.length !== items?.length) throw new ValidationError("Item pesanan tidak valid.");
+  await lockProducts(tx, requestedItems);
+  const products = await tx.product.findMany({
     where: { id: { in: productIds }, isArchived: false },
     select: {
       id: true,
@@ -409,6 +412,7 @@ const siapkanItemPesanan = async (items: RequestItemPayload[] | undefined) => {
     return {
       productId: product.id,
       productName: product.nama_produk,
+      unitSnapshot: "pcs",
       variantId: variant ? variant.id : 0,
       variantName: variant ? variant.name : null,
       quantity: item.quantity,
@@ -460,31 +464,32 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Nomor HP belum valid." }, { status: 400 });
     }
 
-    const normalizedItems = await siapkanItemPesanan(payload.items);
-    const totalPrice = normalizedItems.reduce((total, item) => total + item.subtotal, 0);
-
     let created;
     for (let attempt = 0; attempt < 3; attempt += 1) {
       try {
-        created = await prisma.orderRequest.create({
-          data: {
-            code: makeRequestCode(),
-            customerName,
-            phone,
-            totalPrice,
-            items: { create: normalizedItems },
-            statusHistory: {
-              create: {
-                status: "Menunggu",
-                description: "Request pesanan berhasil dikirim.",
+        created = await prisma.$transaction(async tx => {
+          const normalizedItems = await siapkanItemPesanan(tx, payload.items);
+          const totalPrice = normalizedItems.reduce((total, item) => total + item.subtotal, 0);
+          return tx.orderRequest.create({
+            data: {
+              code: makeRequestCode(),
+              customerName,
+              phone,
+              totalPrice,
+              items: { create: normalizedItems },
+              statusHistory: {
+                create: {
+                  status: "Menunggu",
+                  description: "Request pesanan berhasil dikirim.",
+                },
               },
             },
-          },
-          include: { items: true },
+            include: { items: true },
+          });
         });
         break;
       } catch (error) {
-        if (attempt === 2) throw error;
+        if (attempt === 2 || (error as { code?: string })?.code !== "P2002") throw error;
       }
     }
 
@@ -501,6 +506,8 @@ export async function POST(request: Request) {
       { status: 201 }
     );
   } catch (error) {
+    const conflictResponse = productError(error);
+    if (conflictResponse) return conflictResponse;
     if (error instanceof ValidationError) {
       return NextResponse.json({ error: error.message }, { status: 400 });
     }
@@ -539,11 +546,10 @@ export async function PUT(request: Request) {
     if (phone.length < 8 || !tersimpan || cleanPhone(tersimpan.phone) !== phone) return mismatch();
     if (tersimpan.status !== "Menunggu" || tersimpan.updatedAt.toISOString() !== payload.updatedAt) return conflict();
 
-    const normalizedItems = await siapkanItemPesanan(payload.items);
-    const totalPrice = normalizedItems.reduce((total, item) => total + item.subtotal, 0);
-
     const diperbarui = await prisma.$transaction(async (tx) => {
       const updatedAt = await claimOrder(tx, tersimpan);
+      const normalizedItems = await siapkanItemPesanan(tx, payload.items);
+      const totalPrice = normalizedItems.reduce((total, item) => total + item.subtotal, 0);
       // Baris lama dihapus lalu ditulis ulang, bukan dicocokkan satu per satu.
       // Kombinasi produk+varian bisa berubah bebas (varian diganti, produk
       // dibuang, produk baru masuk), jadi mencocokkan per baris justru lebih
@@ -575,6 +581,8 @@ export async function PUT(request: Request) {
 
     return NextResponse.json({ code: diperbarui.code, status: diperbarui.status });
   } catch (error) {
+    const conflictResponse = productError(error);
+    if (conflictResponse) return conflictResponse;
     if (error instanceof ValidationError) {
       return NextResponse.json({ error: error.message }, { status: 400 });
     }
@@ -668,6 +676,7 @@ export async function PATCH(request: Request) {
 
     const accepted = await prisma.$transaction(async (tx) => {
       await claimOrder(tx, orderRequest);
+      await lockProducts(tx, orderRequest.items);
       const products = await tx.product.findMany({
         where: { id: { in: orderRequest.items.map((item) => item.productId) } },
         select: { id: true, nama_produk: true, stok: true },
@@ -725,6 +734,10 @@ export async function PATCH(request: Request) {
               // nama produknya saja.
               variantId: item.variantId > 0 ? item.variantId : null,
               variantName: item.variantName,
+              productName: item.productName,
+              nameSource: "request",
+              satuanHarga: item.unitSnapshot || "pcs",
+              unitSource: item.unitSnapshot ? "request" : "default",
               // Harga yang dikonfirmasi pemilik sudah harga akhir per satuan,
               // jadi disimpan sebagai basePrice tanpa modifier. Ini menjaga
               // invarian skema `subtotal = (basePrice + priceModifier) × jumlah`
@@ -790,6 +803,8 @@ export async function PATCH(request: Request) {
     if (authorizedUser.role !== "Owner") accepted.request.phone = maskPhone(accepted.request.phone);
     return NextResponse.json(accepted);
   } catch (error) {
+    const conflictResponse = productError(error);
+    if (conflictResponse) return conflictResponse;
     if (error instanceof OrderConflict) return conflict();
     return NextResponse.json({ error: "Gagal memproses request pesanan." }, { status: 500 });
   }

@@ -1,3 +1,4 @@
+import { namaHistoris } from "@/lib/historiPenjualan";
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { recordActivityLog } from "@/lib/activityLog";
@@ -51,7 +52,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
               select: {
                 transactionItem: {
                   select: {
-                    product: { select: { nama_produk: true } },
+                    productName: true, nameSource: true, product: { select: { nama_produk: true } },
                     transaction: { select: { trxNumber: true, nama_pembeli: true } },
                   },
                 },
@@ -77,7 +78,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
             transactionItem: {
               select: {
                 satuanHarga: true,
-                product: { select: { nama_produk: true } },
+                productName: true, nameSource: true, product: { select: { nama_produk: true } },
                 transaction: { select: { trxNumber: true, nama_pembeli: true } },
               },
             },
@@ -90,6 +91,13 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       return NextResponse.json({ error: "Pengrajin tidak ditemukan." }, { status: 404 });
     }
 
+    for (const { transactionItem } of pengrajin.penugasan) {
+      transactionItem.product.nama_produk = namaHistoris(transactionItem);
+    }
+    for (const { penugasan } of pengrajin.setoranKerja) {
+      const item = penugasan.transactionItem;
+      item.product.nama_produk = namaHistoris(item);
+    }
     const saldo = hitungSaldo(pengrajin.setoranTerima, pengrajin.penarikan);
     const pekerjaanAktif = pengrajin.penugasan.filter(
       (tugas) => sisaPenugasan(tugas.jumlahDitugaskan, tugas.setoran) > 0

@@ -1,3 +1,4 @@
+import { namaHistoris } from "@/lib/historiPenjualan";
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { recordActivityLog } from "@/lib/activityLog";
@@ -34,7 +35,7 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
             id: true,
             jumlahDitugaskan: true,
             transactionItem: {
-              select: { satuanHarga: true, product: { select: { nama_produk: true } } },
+              select: { satuanHarga: true, productName: true, nameSource: true, product: { select: { nama_produk: true } } },
             },
           },
         },
@@ -65,7 +66,7 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
     await prisma.setoran.delete({ where: { id } });
 
     const bedaPenerima = setoran.penerimaId !== setoran.pengrajinId;
-    const produk = setoran.penugasan.transactionItem.product.nama_produk;
+    const produk = namaHistoris(setoran.penugasan.transactionItem);
     const satuan = setoran.penugasan.transactionItem.satuanHarga;
 
     await recordActivityLog({

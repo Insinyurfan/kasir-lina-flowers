@@ -62,7 +62,6 @@ type ManualItem = {
   satuanHarga: string;  // satuan dasar produk (patokan harga) — untuk hitung ulang saat ganti satuan
   hargaBase: string;    // harga dasar per satuanHarga — tetap saat ganti satuan pesan
   label: string; // kode pelanggan per baris (Aneka), terpisah dari variasi
-  origVariantName: string; // snapshot variantName asli dari transaksi (untuk migrasi kode lama)
 };
 
 // Ubah harga per-satuan-pesan menjadi harga dasar (per satuanHarga produk).
@@ -126,7 +125,6 @@ const createEmptyItem = (): ManualItem => ({
   satuanHarga: "pcs",
   hargaBase: "0",
   label: "",
-  origVariantName: "",
 });
 
 // Formulir baru untuk setiap pembukaan. Daftar kasir dan produk dimuat
@@ -141,7 +139,7 @@ function initialItems(transaction: Props["transaction"]): ManualItem[] {
   return transaction.items.map((item) => {
     const prodSatuan = item.product.satuanHarga || "pcs"; // satuan dasar produk
     const satuanPesan = item.satuanHarga || "pcs";        // satuan yang dipesan
-    const hargaSatuan = Math.round(item.jumlah > 0 ? item.subtotal / item.jumlah : item.product.harga);
+    const hargaSatuan = Math.round(item.jumlah > 0 ? item.subtotal / item.jumlah : 0);
     return {
       rowId: newRowId(),
       productId: String(item.product.id),
@@ -154,7 +152,6 @@ function initialItems(transaction: Props["transaction"]): ManualItem[] {
       // agar ganti satuan pesan bisa menghitung ulang harga otomatis.
       hargaBase: String(toHargaBase(hargaSatuan, prodSatuan, satuanPesan)),
       label: item.label || "",
-      origVariantName: item.variantName || "",
     };
   });
 }
@@ -197,21 +194,7 @@ function ManualForm({ transaction, title, onClose, onSaved }: Props) {
       .then((data: ManualProduct[]) => {
         if (!Array.isArray(data) || !data.length) return;
         setProducts(data);
-        // Kode Aneka lama disimpan sebagai nama variasi. Pindahkan ke label
-        // setelah bisa dibedakan dari varian asli menggunakan katalog.
-        const byId = new Map(data.map(p => [p.id, p]));
-        setItems((current) =>
-          current.map((it) => {
-            if (!it.origVariantName) return it;
-            const product = byId.get(Number(it.productId));
-            const isRealVariant = !!product?.variants?.some(
-              (v) => v.name === it.origVariantName || String(v.id) === it.variantId
-            );
-            if (isRealVariant) return it; // variasi ukuran asli → biarkan
-            if (it.label) return it.variantId ? { ...it, variantId: "" } : it;
-            return { ...it, label: it.origVariantName, variantId: "" };
-          })
-        );
+        // Identitas dan label lama tetap mengikuti nota, termasuk saat produk diarsipkan.
       });
 
     fetch("/api/akun?kasir=1", { cache: "no-store" })
@@ -394,7 +377,7 @@ function ManualForm({ transaction, title, onClose, onSaved }: Props) {
           quantity: Number(item.quantity),
           harga: Number(item.harga),
           satuanPesan: item.satuan || "pcs",
-          variantId: variant ? variant.id : null,
+          variantId: item.variantId ? Number(item.variantId) : null,
           variantName: variant ? variant.name : null,
           label: item.label.trim() ? item.label.trim().toUpperCase() : null,
         };

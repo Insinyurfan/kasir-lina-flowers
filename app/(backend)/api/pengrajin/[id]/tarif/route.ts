@@ -1,3 +1,4 @@
+import { lockProducts, productError } from "@/lib/integritasProduk";
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { recordActivityLog } from "@/lib/activityLog";
@@ -106,10 +107,13 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
       return NextResponse.json({ error: "Produk tidak ditemukan." }, { status: 404 });
     }
 
-    const hasil = await prisma.tarifPengrajin.upsert({
-      where: { pengrajinId_productId: { pengrajinId, productId } },
-      create: { pengrajinId, productId, tarif },
-      update: { tarif },
+    const hasil = await prisma.$transaction(async tx => {
+      await lockProducts(tx, [{ productId }]);
+      return tx.tarifPengrajin.upsert({
+        where: { pengrajinId_productId: { pengrajinId, productId } },
+        create: { pengrajinId, productId, tarif },
+        update: { tarif },
+      });
     });
 
     await recordActivityLog({
@@ -124,6 +128,8 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
 
     return NextResponse.json(hasil);
   } catch (error) {
+    const response = productError(error);
+    if (response) return response;
     console.error("Gagal menyimpan tarif:", error);
     return NextResponse.json({ error: "Gagal menyimpan tarif." }, { status: 500 });
   }

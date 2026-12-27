@@ -1,3 +1,4 @@
+import { namaHistoris } from "@/lib/historiPenjualan";
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { recordActivityLog } from "@/lib/activityLog";
@@ -57,7 +58,7 @@ export async function POST(request: NextRequest) {
           id: true,
           jumlah: true,
           satuanHarga: true,
-          product: { select: { nama_produk: true } },
+          productName: true, nameSource: true, product: { select: { nama_produk: true } },
           transaction: { select: { trxNumber: true, nama_pembeli: true } },
           penugasan: { select: { jumlahDitugaskan: true } },
         },
@@ -116,8 +117,8 @@ export async function POST(request: NextRequest) {
       action: "TAMBAH",
       entity: "Penugasan",
       entityId: hasil.penugasan.id,
-      title: `${hasil.pengrajin.nama} ditugaskan ${jumlahDitugaskan} ${hasil.baris.satuanHarga} ${hasil.baris.product.nama_produk}`,
-      description: `${actor.name} menugaskan ${jumlahDitugaskan} ${hasil.baris.satuanHarga} ${hasil.baris.product.nama_produk} untuk ${hasil.baris.transaction.nama_pembeli || "pelanggan"} (nota ${nomor}) kepada ${hasil.pengrajin.nama}.`,
+      title: `${hasil.pengrajin.nama} ditugaskan ${jumlahDitugaskan} ${hasil.baris.satuanHarga} ${namaHistoris(hasil.baris)}`,
+      description: `${actor.name} menugaskan ${jumlahDitugaskan} ${hasil.baris.satuanHarga} ${namaHistoris(hasil.baris)} untuk ${hasil.baris.transaction.nama_pembeli || "pelanggan"} (nota ${nomor}) kepada ${hasil.pengrajin.nama}.`,
       actor,
       metadata: {
         transactionItemId,

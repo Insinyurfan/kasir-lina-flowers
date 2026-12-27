@@ -1,3 +1,4 @@
+import { lockProducts, productError } from "@/lib/integritasProduk";
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { requireRole, requireStaff } from "@/lib/apiAuth";
@@ -11,16 +12,17 @@ const normalizeName = (value: unknown): string =>
 // Customer berdasarkan nama kanonik (UPPERCASE). Mengembalikan { id, name } atau null.
 const resolveCustomer = async (
   customerId: unknown,
-  customerName: unknown
+  customerName: unknown,
+  client: Pick<typeof prisma, "customer"> = prisma
 ): Promise<{ id: number; name: string } | null> => {
   const id = Number(customerId);
   if (Number.isInteger(id) && id > 0) {
-    const existing = await prisma.customer.findUnique({ where: { id }, select: { id: true, name: true } });
+    const existing = await client.customer.findUnique({ where: { id }, select: { id: true, name: true } });
     if (existing) return existing;
   }
   const name = normalizeName(customerName);
   if (!name) return null;
-  return prisma.customer.upsert({
+  return client.customer.upsert({
     where: { name },
     update: {},
     create: { name },
@@ -68,34 +70,37 @@ export async function POST(request: NextRequest) {
 
     const data = await request.json();
     const productId = Number(data.productId);
-    const variantId = Number(data.variantId) || 0;
+    const variantId = Number(data.variantId ?? 0);
     const price = Math.max(0, Math.round(Number(data.price)));
 
-    const customer = await resolveCustomer(data.customerId, data.customerName);
-    if (!customer || !Number.isInteger(productId) || productId <= 0 || !Number.isFinite(price)) {
-      return NextResponse.json({ error: "Data harga pelanggan tidak valid." }, { status: 400 });
-    }
+    return await prisma.$transaction(async tx => {
+      await lockProducts(tx, [{ productId, variantId }]);
+      const customer = await resolveCustomer(data.customerId, data.customerName, tx);
+      if (!customer || !Number.isInteger(productId) || productId <= 0 || !Number.isFinite(price)) {
+        return NextResponse.json({ error: "Data harga pelanggan tidak valid." }, { status: 400 });
+      }
 
-    // Key by customerName kanonik (reuse baris lama) sambil selalu mengisi customerId.
-    const saved = await prisma.customerPrice.upsert({
-      where: {
-        customerName_productId_variantId: { customerName: customer.name, productId, variantId },
-      },
-      update: { price, customerId: customer.id },
-      create: { customerName: customer.name, customerId: customer.id, productId, variantId, price },
-    });
-
-    // Harga level produk (variantId 0) menjadi acuan tunggal: hapus harga per-varian lama
-    // untuk produk ini agar SEMUA varian/kode mengikuti harga produk.
-    if (variantId === 0) {
-      await prisma.customerPrice.deleteMany({
-        where: { customerId: customer.id, productId, NOT: { variantId: 0 } },
+      // Key by customerName kanonik (reuse baris lama) sambil selalu mengisi customerId.
+      const saved = await tx.customerPrice.upsert({
+        where: {
+          customerName_productId_variantId: { customerName: customer.name, productId, variantId },
+        },
+        update: { price, customerId: customer.id },
+        create: { customerName: customer.name, customerId: customer.id, productId, variantId, price },
       });
-    }
 
-    return NextResponse.json(saved);
-  } catch {
-    return NextResponse.json({ error: "Gagal menyimpan harga pelanggan." }, { status: 500 });
+      // Harga level produk (variantId 0) menjadi acuan tunggal: hapus harga per-varian lama
+      // untuk produk ini agar SEMUA varian/kode mengikuti harga produk.
+      if (variantId === 0) {
+        await tx.customerPrice.deleteMany({
+          where: { customerId: customer.id, productId, NOT: { variantId: 0 } },
+        });
+      }
+
+      return NextResponse.json(saved);
+    });
+  } catch (error) {
+    return productError(error) ?? NextResponse.json({ error: "Gagal menyimpan harga pelanggan." }, { status: 500 });
   }
 }
 

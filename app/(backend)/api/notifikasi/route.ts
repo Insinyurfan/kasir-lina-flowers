@@ -1,3 +1,4 @@
+import { histori } from "@/lib/historiPenjualan";
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { recordActivityLog } from "@/lib/activityLog";
@@ -68,7 +69,7 @@ export async function GET(request: Request) {
         })
       : [];
     const transactionsById = transactions.reduce<Record<number, (typeof transactions)[number]>>((result, transaction) => {
-      result[transaction.id] = transaction;
+      result[transaction.id] = histori(transaction);
       return result;
     }, {});
 

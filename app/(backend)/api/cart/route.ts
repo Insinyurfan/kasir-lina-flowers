@@ -1,3 +1,4 @@
+import { lockProducts, productError } from "@/lib/integritasProduk";
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { computeCartRowId, hitungHargaSatuan } from "@/lib/satuan";
@@ -187,11 +188,6 @@ export async function PUT(request: Request) {
         !Number.isSafeInteger(item.quantity) || Number(item.quantity) < 1 ||
         Object.keys(item).some(key => !["productId", "quantity"].includes(key))
       ) || Object.keys(payload).some(key => !["userId", "scope", "items"].includes(key))) return invalidItems();
-      const products = await prisma.product.findMany({
-        where: { id: { in: ids }, isArchived: false }, select: { id: true, stok: true },
-      });
-      const limits = new Map(products.map(p => [p.id, p.stok]));
-      if (items.some(item => Number(item.quantity) > (limits.get(Number(item.productId)) ?? 0))) return invalidItems();
     }
     const customerName =
       typeof payload.customerName === "string" && payload.customerName.trim()
@@ -215,7 +211,7 @@ export async function PUT(request: Request) {
 
         return {
           productId,
-          variantId: variantId && Number.isInteger(variantId) && variantId > 0 ? variantId : null,
+          variantId: variantId === 0 ? null : variantId,
           label,
           quantity,
           satuanPesan,
@@ -227,7 +223,20 @@ export async function PUT(request: Request) {
       })
       .filter((item) => Number.isInteger(item.productId) && item.productId > 0 && item.quantity > 0);
 
-    await prisma.$transaction(async (tx) => {
+    if (normalizedItems.length !== items.length) {
+      return NextResponse.json({ error: "Isi keranjang tidak valid." }, { status: 400 });
+    }
+    const rejected = await prisma.$transaction(async (tx) => {
+      await lockProducts(tx, normalizedItems);
+      if (guest) {
+        const products = await tx.product.findMany({
+          where: { id: { in: normalizedItems.map(i => i.productId) }, isArchived: false }, select: { id: true, stok: true },
+        });
+        const limits = new Map(products.map(p => [p.id, p.stok]));
+        if (normalizedItems.some(i => i.quantity > (limits.get(i.productId) ?? 0))) {
+          return NextResponse.json({ error: "Sesuaikan produk atau jumlah pesanan." }, { status: 400 });
+        }
+      }
       const cartId = await getOrCreateCartId(tx, userId, scope);
 
       await tx.$executeRaw`DELETE FROM "UserCartItem" WHERE "cartId" = ${cartId}`;
@@ -253,12 +262,13 @@ export async function PUT(request: Request) {
       `;
     });
 
+    if (rejected) return rejected;
     if (guest) return await guestCart(userId);
     const savedItems = await getCartItems(userId, scope);
     const meta = await getCartMeta(userId, scope);
     return NextResponse.json({ items: savedItems, ...meta });
-  } catch {
-    return NextResponse.json({ error: "Gagal menyimpan keranjang." }, { status: 500 });
+  } catch (error) {
+    return productError(error) ?? NextResponse.json({ error: "Gagal menyimpan keranjang." }, { status: 500 });
   }
 }
 

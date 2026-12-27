@@ -1,3 +1,4 @@
+import { assertRemovable, lockProducts, productError, productIdOf } from "@/lib/integritasProduk";
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { bacaFoto, bersihkanFoto, DataProdukError } from "@/lib/fotoProdukServer";
@@ -58,14 +59,17 @@ export async function POST(
     });
     const nextOrder = (lastVariant?.order ?? -1) + 1;
 
-    const newVariant = await prisma.productVariant.create({
-      data: {
-        productId,
-        name: data.name?.trim(),
-        gambar: bacaFoto(data.gambar),
-        priceModifier: Number(data.price) || 0,
-        order: nextOrder,
-      },
+    const newVariant = await prisma.$transaction(async tx => {
+      await lockProducts(tx, [{ productId }], true);
+      return tx.productVariant.create({
+        data: {
+          productId,
+          name: data.name?.trim(),
+          gambar: bacaFoto(data.gambar),
+          priceModifier: Number(data.price) || 0,
+          order: nextOrder,
+        },
+      });
     });
 
     await recordActivityLog({
@@ -84,6 +88,8 @@ export async function POST(
 
     return NextResponse.json(newVariant, { status: 201 });
   } catch (error) {
+    const response = productError(error);
+    if (response) return response;
     if (error instanceof DataProdukError) return NextResponse.json({ error: error.message }, { status: 400 });
     console.error("Error creating variant:", error);
     return NextResponse.json({ error: "Gagal membuat varian produk" }, { status: 500 });
@@ -117,20 +123,25 @@ export async function PATCH(
     }
 
     const where = { id: Number(data.variantId), productId };
-    const before = await prisma.productVariant.findUnique({ where });
-    if (!before) return NextResponse.json({ error: "Varian tidak ditemukan" }, { status: 404 });
-    const updatedVariant = await prisma.productVariant.update({
-      where,
-      data: {
-        name: data.name?.trim(),
-        gambar: data.gambar === undefined ? undefined : bacaFoto(data.gambar, before.gambar ? [before.gambar] : []),
-        priceModifier: data.price === undefined ? undefined : Number(data.price) || 0,
-      },
+    const { before, updatedVariant } = await prisma.$transaction(async tx => {
+      await lockProducts(tx, [{ productId, variantId: productIdOf(data.variantId) }], true);
+      const before = await tx.productVariant.findUniqueOrThrow({ where });
+      const updatedVariant = await tx.productVariant.update({
+        where,
+        data: {
+          name: data.name?.trim(),
+          gambar: data.gambar === undefined ? undefined : bacaFoto(data.gambar, before.gambar ? [before.gambar] : []),
+          priceModifier: data.price === undefined ? undefined : Number(data.price) || 0,
+        },
+      });
+      return { before, updatedVariant };
     });
     if (before.gambar && before.gambar !== updatedVariant.gambar) await bersihkanFoto([before.gambar]);
 
     return NextResponse.json(updatedVariant);
   } catch (error) {
+    const response = productError(error);
+    if (response) return response;
     if (error instanceof DataProdukError) return NextResponse.json({ error: error.message }, { status: 400 });
     console.error("Error updating variant:", error);
     return NextResponse.json({ error: "Gagal memperbarui varian produk" }, { status: 500 });
@@ -147,21 +158,15 @@ export async function DELETE(
     const actor = actorFromUser(auth.user);
 
     const { id } = await params;
-    const data = await request.json();
-    const productId = Number(id);
-
-    const variant = await prisma.productVariant.findUnique({
-      where: { id: Number(data.variantId) },
-    });
-
-    if (!variant || variant.productId !== productId) {
-      return NextResponse.json({ error: "Varian tidak ditemukan" }, { status: 404 });
-    }
-
-    const product = await prisma.product.findUnique({ where: { id: productId } });
-
-    await prisma.productVariant.delete({
-      where: { id: Number(data.variantId) },
+    const data = await request.json().catch(() => null);
+    const productId = productIdOf(id);
+    const variantId = productIdOf(data?.variantId);
+    const { product, variant } = await prisma.$transaction(async tx => {
+      const { products } = await lockProducts(tx, [{ productId, variantId }], true);
+      const product = products.get(productId)!;
+      await assertRemovable(tx, product, [variantId]);
+      const variant = await tx.productVariant.delete({ where: { id: variantId, productId } });
+      return { product, variant };
     });
     if (variant.gambar) await bersihkanFoto([variant.gambar]);
 
@@ -181,7 +186,6 @@ export async function DELETE(
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error("Error deleting variant:", error);
-    return NextResponse.json({ error: "Gagal menghapus varian produk" }, { status: 500 });
+    return productError(error) ?? NextResponse.json({ error: "Gagal menghapus varian produk" }, { status: 500 });
   }
 }

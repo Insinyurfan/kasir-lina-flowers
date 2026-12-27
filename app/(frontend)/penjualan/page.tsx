@@ -1853,6 +1853,13 @@ export default function RiwayatPenjualanPage() {
                 </div>
               )}
 
+              {selectedTrx.items?.some((item: { catatanHistori?: string }) => item.catatanHistori) && (
+                <div className="px-6 py-2 text-xs text-amber-900 bg-amber-50 print:hidden">
+                  {selectedTrx.items.map((item: { id: number; product: { nama_produk: string }; catatanHistori?: string }) =>
+                    item.catatanHistori && <p key={item.id}>{item.product.nama_produk} — {item.catatanHistori}</p>
+                  )}
+                </div>
+              )}
               {/* AREA PREVIEW DOKUMEN — hanya bagian ini yang scroll di desktop */}
               <div className="flex-1 p-6 md:p-8 flex justify-center items-start min-h-[50vh] md:min-h-0 md:overflow-y-auto">
                 {printType === "struk" ? (
@@ -1886,12 +1893,12 @@ export default function RiwayatPenjualanPage() {
 
                     <div style={{ borderTop: "1.5px dashed #000", margin: "12px 0" }}></div>
                     <div className="space-y-3">
-                      {selectedTrx.items.map((item: { id: number; jumlah: number; subtotal: number; satuanHarga?: string | null; variantName?: string | null; product: { nama_produk: string } }) => {
+                      {selectedTrx.items.map((item: { id: number; jumlah: number; subtotal: number; satuanHarga?: string | null; variantName?: string | null; label?: string | null; product: { nama_produk: string } }) => {
                         const qtySatuan = formatQtySatuan(item.jumlah, item.satuanHarga);
                         const unitDisplay = formatUnitPriceSatuan(item.jumlah > 0 ? item.subtotal / item.jumlah : 0, item.satuanHarga);
                         return (
                           <div key={item.id}>
-                            <div className="font-bold uppercase">{item.product.nama_produk}{item.variantName ? ` (${item.variantName})` : ""}</div>
+                            <div className="font-bold uppercase">{item.product.nama_produk}{item.variantName ? ` (${item.variantName})` : ""}{item.label ? ` — ${item.label}` : ""}</div>
                             <div className="receipt-row flex justify-between mt-0.5">
                               <span>
                                 {printType === "struk"

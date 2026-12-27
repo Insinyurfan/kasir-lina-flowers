@@ -28,8 +28,33 @@ async function main() {
     pg("initdb","-D",dataDir,"-U","lina_test","--pwfile=pw","--auth=scram-sha-256","--no-sync","-E","UTF8","--locale=C");
     pg("pg_ctl","-D",dataDir,"-l",path.join(tmp,"server.log"),"-o",`-p ${port} -h 127.0.0.1`,"-w","start");
     started = true;
-    fs.copyFileSync(path.join(__dirname,"../prisma/schema.prisma"), path.join(tmp,"schema.prisma"));
+    assert.equal(process.env.DATABASE_URL,url);
+    assert.equal(process.env.DIRECT_URL,url);
+    const [server] = await db.$queryRaw`SELECT current_setting('data_directory') AS dir, inet_server_port() AS port`;
+    assert.equal(path.resolve(server.dir),path.resolve(dataDir));
+    assert.equal(server.port,port);
+    // Bangun skema sebelum H1 dan jalankan SQL transisi persis seperti yang disertakan.
+    const schema = fs.readFileSync(path.join(__dirname,"../prisma/schema.prisma"),"utf8");
+    const legacy = schema.replace(/^ +(?:productName|nameSource|unitSource|unitSnapshot) +String\?.*$/gm,"");
+    assert.notEqual(legacy,schema);
+    fs.writeFileSync(path.join(tmp,"schema.prisma"),legacy);
     run(process.execPath, [require.resolve("prisma/build/index.js"),"db","push","--skip-generate","--schema","schema.prisma"]);
+    const fk = () => db.$queryRaw`SELECT conname FROM pg_constraint WHERE contype='f' ORDER BY conname`;
+    const oldFK = await fk();
+    const migrate = () => execFileSync(path.join(bin,"psql"),["-X","-h","127.0.0.1","-p",String(port),
+      "-U","lina_test","-d","postgres","-v","ON_ERROR_STOP=1","-f",path.join(__dirname,"../prisma/scripts/histori-penjualan.sql")],
+      {windowsHide:true,stdio:"pipe",env:{...process.env,PGPASSWORD:secret}});
+    const oldReader = () => db.$queryRaw`SELECT id, "productId", jumlah, subtotal FROM "TransactionItem" ORDER BY id`;
+    await db.$executeRaw`INSERT INTO "Product" (id,nama_produk,harga,stok) VALUES (-1,'Migrasi',1,1)`;
+    await db.$executeRaw`INSERT INTO "Transaction" (id,total_harga,metode_pembayaran) VALUES (-1,1,'Tunai')`;
+    await db.$executeRaw`INSERT INTO "TransactionItem" (id,"transactionId","productId",jumlah,subtotal) VALUES (-1,-1,-1,1,1)`;
+    const oldRows = await oldReader();
+    migrate();
+    migrate();
+    assert.deepEqual(await oldReader(),oldRows);
+    assert.deepEqual(await fk(),oldFK);
+    await db.transaction.delete({where:{id:-1}});
+    await db.product.delete({where:{id:-1}});
     setDatabase(db);
     const hash = await bcrypt.hash(pwd, 4);
     for (const [i, role] of ["Owner","Admin","Tamu","Asing","Admin"].entries()) {
@@ -37,6 +62,7 @@ async function main() {
     }
     console.log("PostgreSQL sementara siap");
     await suite();
+    await restoreCheck();
   } finally {
     await db.$disconnect();
     if (started) pg("pg_ctl","-D",dataDir,"-m","fast","-w","stop");
@@ -49,6 +75,43 @@ main().catch(e => {
   console.error(String(e.stderr || e.stack).replaceAll(secret,"***").replaceAll(pwd,"***").slice(-1000));
   process.exitCode = 1;
 });
+
+// Pemulihan selalu ke DB kedua pada klaster sementara yang sudah dibuktikan di main.
+async function restoreCheck() {
+  const local = ["-h","127.0.0.1","-p",String(port),"-U","lina_test"];
+  const tool = (exe,...args) => execFileSync(path.join(bin,exe),[...local,...args],{
+    cwd:tmp,stdio:"pipe",windowsHide:true,timeout:30000,env:{...process.env,PGPASSWORD:secret}
+  });
+  const snapshot = async client => ({
+    sales:await client.transaction.findMany({orderBy:{id:"asc"},include:{
+      items:{orderBy:{id:"asc"}},payments:{orderBy:{id:"asc"}}
+    }}),
+    fk:await client.$queryRaw`SELECT conname FROM pg_constraint WHERE contype='f' ORDER BY conname`,
+    indexes:await client.$queryRaw`SELECT indexdef FROM pg_indexes WHERE schemaname='public' ORDER BY indexname`,
+    work:await client.penugasan.findMany({orderBy:{id:"asc"}}),
+    report:await request("laporan","GET",1),
+  });
+  const t0=await snapshot(db);
+  tool("pg_dump","-Fc","-f","t0.dump","postgres");
+  const row=t0.sales.find(r=>r.nama_pembeli==="POS08").items[0];
+  const added=await request("transaksi","POST",1,{cart:[{productId:row.productId,quantity:1,harga:5000}]},201);
+  tool("createdb","pemulihan");
+  tool("pg_restore","-d","pemulihan","--exit-on-error","t0.dump");
+  const copy=new PrismaClient({datasourceUrl:url.replace(/postgres$/,"pemulihan")});
+  try {
+    setDatabase(copy);
+    assert.deepEqual(await snapshot(copy),t0);
+    await request("produk","DELETE",1,{id:row.productId},409);
+    const restored = (await request("transaksi","GET",1)).find(r=>r.nama_pembeli==="POS08");
+    assert.deepEqual(restored.items.map(r=>[r.product.nama_produk,r.subtotal]),[["Alfa",8000],["Beta",36000]]);
+    const gap=await db.transaction.findMany({where:{id:{notIn:t0.sales.map(t=>t.id)}},select:{id:true}});
+    assert.deepEqual(gap,[{id:added.id}]);
+    console.log("H1 pg_dump/restore, FK, indeks, laporan, pembaca aman dan rekonsiliasi T0–T2 OK");
+  } finally {
+    setDatabase(db);
+    await copy.$disconnect();
+  }
+}
 
 const seen = new Set();
 let checked = 0;
@@ -200,6 +263,7 @@ async function suite() {
   await request(route,"PUT",0,revise(original));
   await patch(route,2,decision(original),409);
   const revised = await db.orderRequest.findUnique({where:{id:original.id},include:{items:true}});
+  assert.equal(revised.items[0].unitSnapshot,"pcs");
   assert.equal(revised.totalPrice,52000);
   assert.equal(revised.items.length,1);
   const rejected = await patch(route,2,decision(revised,"reject"));
@@ -218,6 +282,8 @@ async function suite() {
   assert.equal(await db.transaction.count(),sold?1:0);
   assert.equal((await db.product.findUnique({where:{id:lain.id}})).stok,startStock-(sold?2:0));
   const pending = await submit();
+  assert.equal(pending.items[0].unitSnapshot,"pcs");
+  await db.product.update({where:{id:lain.id},data:{nama_produk:"Nama setelah ditinjau"}});
   const responses = await Promise.all([2,5].map(user=>call(route,"PATCH",user,decision(pending))));
   assert.deepEqual(responses.map(r=>r.status).sort(),[200,409]);
   const accepted = await responses.find(r=>r.ok).json();
@@ -248,7 +314,10 @@ async function suite() {
     assert(JSON.stringify(await get(name,1)).includes(phone),name);
   }
   const line = await db.transactionItem.findFirst({where:{transactionId:tid}});
-  assert.equal(line.subtotal,14000);
+  assert.deepEqual([line.productName,line.nameSource,line.satuanHarga,line.unitSource,line.basePrice,line.subtotal],
+    [pending.items[0].productName,"request","pcs","request",7000,14000]);
+  assert.doesNotMatch(JSON.stringify(final),/unitSnapshot|nameSource|unitSource/);
+  await db.product.update({where:{id:lain.id},data:{nama_produk:lain.nama_produk}});
   assert((await patch("packing",2,{transactionItemId:line.id,checked:true})).packed);
   privateCheck(await patch("status-pesanan",2,{id:tid,status:"Siap Dikirim"}));
   privateCheck(await patch("transaksi",2,{id:tid,status_pengiriman:"Dikirim"}));
@@ -311,8 +380,20 @@ async function suite() {
   await request(tariff,"PUT",2,{productId:id,tarif:1000});
   const assignment = await post("penugasan",2,{pengrajinId:worker.id,transactionItemId:itemId,jumlahDitugaskan:3},201);
   await patch("penugasan/[id]",2,{catatan:"simulasi"});
+  const verifyJobs = async () => {
+    const capture = () => Promise.all(["transactionItem","penugasan","setoran","penarikan","expense","payment","pengrajin"]
+      .map(table=>db[table].findMany({orderBy:{id:"asc"}})));
+    const state = await capture();
+    await request("produk","DELETE",1,{id},409);
+    await patch("produk",2,{id,action:"arsipkan"});
+    await request("produk/[id]","DELETE",1,{},409,param(id));
+    await patch("produk",2,{id,action:"batalkanArsip"});
+    assert.deepEqual(await capture(),state);
+  };
+  await verifyJobs();
   await post("setoran",2,{penugasanId:assignment.id,jumlah:3},201);
   const withdrawal = await post("penarikan",2,{pengrajinId:worker.id,nominal:1},201);
+  await verifyJobs();
   const queries = {penugasan:"?transactionItemId="+itemId, pembayaran:"?transactionId="+tid,penarikan:"?pengrajinId="+worker.id};
   for(const [key, level] of rules) {
     const [name,method] = key.split(" ");
@@ -347,6 +428,7 @@ async function suite() {
   const missing = [...rules.keys()].filter(k=>!seen.has(k) && !k.startsWith("upload/"));
   assert.deepEqual(missing,[]);
   console.log(checked,"pemeriksaan status, 82 operasi berhasil dengan PostgreSQL");
+  await require("./uji-histori.cjs")({db,call,request,assert});
   if (process.argv.includes("--browser")) await browserChecks({phone,code:pending.code,trx:tracking.trx,saleId:sale.id});
 }
 
@@ -469,6 +551,62 @@ async function browserChecks({phone,code,trx,saleId}) {
     await page.reload();
     await page.waitForURL("**/login");
     await login(2);
+    const h1 = await db.transaction.findFirst({where:{nama_pembeli:"POS08"}});
+    for(const type of ["struk","surat-jalan"]){
+      await page.goto("/struk/"+h1.id+"?type="+type);
+      await visible(/Beta.*Merah.*AB/i);
+      const body=await page.locator("body").innerText();
+      assert.match(body,/Alfa/i);
+      assert.doesNotMatch(body,/Baru|Biru/i);
+      if(type==="struk") for(const price of ["8.000","36.000","44.000"]) assert(body.includes(price),body);
+      else assert.doesNotMatch(body,/8\.000|36\.000|44\.000/);
+    }
+    const selectProduct = async () => {
+      await page.goto("/produk");
+      await page.getByPlaceholder("Cari nama atau barcode...").first().fill("ALFA BARU");
+      await page.locator("tr:visible").filter({hasText:"ALFA BARU"}).getByTitle("Arsipkan Produk").waitFor();
+    };
+    await selectProduct();
+    assert.equal(await page.getByTitle("Hapus Produk").count(),0);
+    await context.clearCookies();
+    await page.reload();
+    await page.waitForURL("**/login");
+    await login(1);
+    await selectProduct();
+    const active = page.locator("tr:visible").filter({hasText:"ALFA BARU"});
+    const remove = active.getByTitle("Hapus Produk");
+    const original = await db.product.findFirst({where:{nama_produk:"ALFA BARU"}});
+    const archived = async () => (await db.product.findUniqueOrThrow({where:{id:original.id}})).isArchived;
+    const dialogs=[];
+    const answers=[false,true,false,true,true,true];
+    page.on("dialog",async dialog=>{
+      dialogs.push(dialog.message());
+      if(answers.shift()) await dialog.accept(); else await dialog.dismiss();
+    });
+    await remove.click();
+    assert.equal(dialogs.length,1);
+    const waitFor = method => page.waitForResponse(r=>r.url().includes("/api/produk") && r.request().method()===method);
+    const refusal = waitFor("DELETE");
+    await remove.click();
+    assert.equal((await refusal).status(),409);
+    for(let n=0;n<100 && dialogs.length<3;n++) await page.waitForTimeout(30);
+    assert.match(dialogs[2],/Arsipkan produk ini/i);
+    assert.equal(await archived(),false);
+    const archive = waitFor("PATCH");
+    await remove.click();
+    assert.equal((await archive).status(),200);
+    await page.getByRole("button",{name:/Diarsipkan/}).first().click();
+    assert.equal(await archived(),true);
+    const retry = waitFor("DELETE");
+    await active.getByTitle("Hapus Permanen").click();
+    assert.equal((await retry).status(),409);
+    await visible(/sudah diarsipkan/i);
+    assert.equal(dialogs.length,6);
+    const restore=waitFor("PATCH");
+    await active.getByTitle("Pulihkan Produk").click();
+    assert.equal((await restore).status(),200);
+    assert.equal(await archived(),false);
+    console.log("Browser H1 Admin, Owner, batal, arsip eksplisit, pemulihan, struk dan surat jalan OK");
     assert.deepEqual(errors,[]);
     console.log("Browser: keluar, pergantian pengguna, cart Tamu, WhatsApp simulasi, gagal muat dan login ulang OK");
   } finally {

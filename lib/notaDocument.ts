@@ -20,6 +20,7 @@ export type NotaTransactionItem = {
   jumlah: number;
   subtotal: number;
   satuanHarga?: string | null;
+  variantId?: number | null;
   variantName?: string | null;
   label?: string | null;
   product?: { nama_produk?: string | null } | null;
@@ -42,6 +43,7 @@ export const formatTransactionCode = (id: number) => `TRX-${String(id).padStart(
 // ===== MODE ANEKA (nota grup bernomor + kode produk) =====
 // Aktif lewat toggle saat cetak. Saat NONAKTIF, dokumen dirender persis seperti semula.
 export type DocItemLike = {
+  variantId?: number | null;
   variantName?: string | null;
   label?: string | null;
   product?: { nama_produk?: string | null } | null;
@@ -61,12 +63,12 @@ const extractKode = (nama?: string | null): string => {
 // yang menyimpan kode sebagai variasi). Ini yang menentukan pengelompokan nomor nota.
 export const anekaCode = (item: DocItemLike): string => {
   const l = (item.label || "").trim();
-  return l || (item.variantName || "").trim();
+  return l || (item.variantId ? "" : (item.variantName || "").trim());
 };
 
-// Ukuran/variasi asli untuk ditampilkan — hanya bila kode ada di `label`
-// (kalau kode berada di variantName/data lama, tidak ada ukuran terpisah).
-const anekaSize = (item: DocItemLike): string => ((item.label || "").trim() ? (item.variantName || "").trim() : "");
+// ID varian membuktikan variasi asli walaupun baris tidak punya kode pelanggan.
+const anekaSize = (item: DocItemLike): string =>
+  item.variantId || item.label?.trim() ? (item.variantName || "").trim() : "";
 
 // Peta kode pelanggan -> nomor nota, urut kemunculan pertama.
 // startNo = nomor awal (default 1). Untuk nota lanjutan pelanggan yang sama,

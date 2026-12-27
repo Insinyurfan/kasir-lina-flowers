@@ -18,7 +18,7 @@ export function formatQtySatuan(jumlah: number | string, satuanHarga?: string | 
     const num = `${gross > 0 ? gross : ""}${half ? "½" : ""}` || "0";
     return `${num} Gross`;
   }
-  const label = SATUAN_LABELS[key] ?? "Pcs";
+  const label = SATUAN_LABELS[key] ?? key;
   return `${jumlah} ${label}`;
 }
 
@@ -29,7 +29,7 @@ export function formatQtySatuan(jumlah: number | string, satuanHarga?: string | 
 export function formatUnitPriceSatuan(unitPrice: number, satuanHarga?: string | null): { value: number; label: string } {
   const key = satuanHarga || "pcs";
   if (key === "setengah_gross") return { value: Math.round(unitPrice * 2), label: SATUAN_LABELS.gross };
-  return { value: Math.round(unitPrice), label: SATUAN_LABELS[key] ?? "Pcs" };
+  return { value: Math.round(unitPrice), label: SATUAN_LABELS[key] ?? key };
 }
 
 // Hitung harga untuk satuan pesan tertentu dari harga dasar (yang berbasis satuanHarga produk).

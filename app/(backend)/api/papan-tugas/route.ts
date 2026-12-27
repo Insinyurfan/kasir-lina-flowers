@@ -1,3 +1,4 @@
+import { namaHistoris, variasiHistoris } from "@/lib/historiPenjualan";
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { requireStaff } from "@/lib/apiAuth";
@@ -37,6 +38,9 @@ export async function GET(request: NextRequest) {
           id: true,
           jumlah: true,
           satuanHarga: true,
+          productName: true,
+          nameSource: true,
+          variantId: true,
           variantName: true,
           label: true,
           packed: true,
@@ -109,9 +113,9 @@ export async function GET(request: NextRequest) {
 
       return {
         transactionItemId: baris.id,
-        namaProduk: baris.product.nama_produk,
+        namaProduk: namaHistoris(baris),
         productId: baris.product.id,
-        variantName: baris.variantName,
+        variantName: variasiHistoris(baris),
         label: baris.label,
         satuan: baris.satuanHarga,
         jumlahDipesan: baris.jumlah,
@@ -187,8 +191,8 @@ export async function GET(request: NextRequest) {
           penugasanId: tugas.id,
           pengrajinId: tugas.pengrajin.id,
           namaPengrajin: tugas.pengrajin.nama,
-          namaProduk: baris.product.nama_produk,
-          variantName: baris.variantName,
+          namaProduk: namaHistoris(baris),
+          variantName: variasiHistoris(baris),
           satuan: baris.satuanHarga,
           jumlahDitugaskan: tugas.jumlahDitugaskan,
           sudahDisetor: jumlahkanSetoran(tugas.setoran),

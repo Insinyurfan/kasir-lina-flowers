@@ -1,3 +1,4 @@
+import { namaHistoris } from "@/lib/historiPenjualan";
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { recordActivityLog } from "@/lib/activityLog";
@@ -38,7 +39,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
               id: true,
               jumlah: true,
               satuanHarga: true,
-              product: { select: { nama_produk: true } },
+              productName: true, nameSource: true, product: { select: { nama_produk: true } },
               penugasan: { select: { id: true, jumlahDitugaskan: true } },
             },
           },
@@ -161,7 +162,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
       action: "UPDATE",
       entity: "Penugasan",
       entityId: id,
-      title: `Penugasan diubah: ${hasil.sebelum.transactionItem.product.nama_produk}`,
+      title: `Penugasan diubah: ${namaHistoris(hasil.sebelum.transactionItem)}`,
       description: `${actor.name} mengubah penugasan${perubahan.length ? ` — ${perubahan.join(", ")}` : ""}.`,
       actor,
       metadata: { sebelum: hasil.sebelum, sesudah: hasil.sesudah },
@@ -195,7 +196,7 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
         pengrajin: { select: { nama: true } },
         setoran: { select: { id: true } },
         transactionItem: {
-          select: { satuanHarga: true, product: { select: { nama_produk: true } } },
+          select: { satuanHarga: true, productName: true, nameSource: true, product: { select: { nama_produk: true } } },
         },
       },
     });
@@ -219,8 +220,8 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
       action: "HAPUS",
       entity: "Penugasan",
       entityId: id,
-      title: `Penugasan dibatalkan: ${penugasan.transactionItem.product.nama_produk}`,
-      description: `${actor.name} membatalkan penugasan ${penugasan.jumlahDitugaskan} ${penugasan.transactionItem.satuanHarga} ${penugasan.transactionItem.product.nama_produk} untuk ${penugasan.pengrajin.nama}.`,
+      title: `Penugasan dibatalkan: ${namaHistoris(penugasan.transactionItem)}`,
+      description: `${actor.name} membatalkan penugasan ${penugasan.jumlahDitugaskan} ${penugasan.transactionItem.satuanHarga} ${namaHistoris(penugasan.transactionItem)} untuk ${penugasan.pengrajin.nama}.`,
       actor,
     });
 

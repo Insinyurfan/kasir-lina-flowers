@@ -1,3 +1,4 @@
+import { namaHistoris } from "@/lib/historiPenjualan";
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { recordActivityLog } from "@/lib/activityLog";
@@ -71,7 +72,7 @@ export async function POST(request: NextRequest) {
             select: {
               satuanHarga: true,
               productId: true,
-              product: { select: { nama_produk: true } },
+              productName: true, nameSource: true, product: { select: { nama_produk: true } },
               transaction: { select: { trxNumber: true, nama_pembeli: true } },
             },
           },
@@ -108,7 +109,7 @@ export async function POST(request: NextRequest) {
 
       const tarif = tentukanTarif({
         namaPengrajin: penugasan.pengrajin.nama,
-        namaProduk: penugasan.transactionItem.product.nama_produk,
+        namaProduk: namaHistoris(penugasan.transactionItem),
         tarifProduk: tarifKhusus?.tarif,
         tarifCadangan: penugasan.pengrajin.tarifCadangan,
       });
@@ -167,8 +168,8 @@ export async function POST(request: NextRequest) {
       action: "TAMBAH",
       entity: "Setoran",
       entityId: hasil.setoran.id,
-      title: `Setoran ${pekerja}: ${jumlah} ${item.satuanHarga} ${item.product.nama_produk}`,
-      description: `${actor.name} mencatat setoran ${jumlah} ${item.satuanHarga} ${item.product.nama_produk} dari ${pekerja}${nomor ? ` (nota ${nomor})` : ""} bernilai ${rupiah(hasil.setoran.nilai)}${
+      title: `Setoran ${pekerja}: ${jumlah} ${item.satuanHarga} ${namaHistoris(item)}`,
+      description: `${actor.name} mencatat setoran ${jumlah} ${item.satuanHarga} ${namaHistoris(item)} dari ${pekerja}${nomor ? ` (nota ${nomor})` : ""} bernilai ${rupiah(hasil.setoran.nilai)}${
         beda ? `, masuk ke saldo ${namaPenerima}` : ""
       }. Sisa penugasan ${hasil.sisaBaru} ${item.satuanHarga}.${
         hasil.pakaiCadangan ? " Memakai tarif cadangan karena produk ini belum punya tarif khusus." : ""

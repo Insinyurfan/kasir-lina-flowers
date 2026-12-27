@@ -1,3 +1,5 @@
+import { hapusProduk } from "@/lib/hapusProduk";
+import { ProductConflict, assertRemovable, lockProducts, productError, productIdOf } from "@/lib/integritasProduk";
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { recordActivityLog } from "@/lib/activityLog";
@@ -176,44 +178,55 @@ export async function PATCH(request: Request) {
       return NextResponse.json(updated);
     }
 
-    const before = await prisma.product.findUnique({
-      where: { id: Number(data.id) },
-      include: { variants: varianProduk },
-    });
-    if (!before) return NextResponse.json({ error: "Produk tidak ditemukan." }, { status: 404 });
-    const fotoLama = semuaFoto(before);
-    const variants = isOwner && data.variants !== undefined
-      ? bacaVarian(data.variants, before.variants, fotoLama)
-      : undefined;
-
-    const finalBarcode = isOwner && data.barcode !== undefined
-      ? data.barcode?.trim() || `LINA-${Date.now().toString().slice(-6)}`
-      : before.barcode;
-
-    const updatedProduct = await prisma.product.update({
-      where: { id: Number(data.id) },
-      data: {
-        nama_produk: normalisasiNamaProduk(data.nama_produk),
-        // Hindari menimpa perubahan paralel Owner dengan nilai sebelum edit Admin.
-        ...(isOwner && {
-          harga: Number(data.harga),
-          satuanHarga: data.satuanHarga || before.satuanHarga || "pcs",
-          barcode: finalBarcode,
-        }),
-        stok: Number(data.stok),
-        ...bacaGaleri(data, before),
-        gambarPosX: data.gambarPosX != null ? Math.max(0, Math.min(100, Number(data.gambarPosX))) : (before?.gambarPosX ?? 50),
-        gambarPosY: data.gambarPosY != null ? Math.max(0, Math.min(100, Number(data.gambarPosY))) : (before?.gambarPosY ?? 50),
-        // Pertahankan id untuk keranjang, pesanan, dan harga pelanggan.
-        variants: variants && {
-          deleteMany: { id: { in: before.variants.filter(v => !variants.some(item => item.id === v.id)).map(v => v.id) } },
-          update: variants.flatMap(({ id, ...fields }) => id ? [{ where: { id }, data: fields }] : []),
-          create: variants.filter(v => !v.id),
-        },
-      },
-      include: {
-        variants: varianProduk
+    const id = productIdOf(data.id);
+    const { before, fotoLama, updatedProduct } = await prisma.$transaction(async tx => {
+      await lockProducts(tx, [{ productId: id }], true);
+      const before = await tx.product.findUniqueOrThrow({
+        where: { id: Number(data.id) },
+        include: { variants: varianProduk },
+      });
+      if (normalisasiNamaProduk(data.nama_produk) !== before.nama_produk &&
+          await tx.transactionItem.findFirst({ where: { productId: id, nameSource: null }, select: { id: true } })) {
+        throw new ProductConflict(409, "Amankan nama pada riwayat lama sebelum mengganti nama produk.");
       }
+      const fotoLama = semuaFoto(before);
+      const variants = isOwner && data.variants !== undefined
+        ? bacaVarian(data.variants, before.variants, fotoLama)
+        : undefined;
+
+      const removed = variants && before.variants.filter(v => !variants.some(item => item.id === v.id)).map(v => v.id);
+      if (removed) await assertRemovable(tx, before, removed);
+
+      const finalBarcode = isOwner && data.barcode !== undefined
+        ? data.barcode?.trim() || `LINA-${Date.now().toString().slice(-6)}`
+        : before.barcode;
+
+      const updatedProduct = await tx.product.update({
+        where: { id: Number(data.id) },
+        data: {
+          nama_produk: normalisasiNamaProduk(data.nama_produk),
+          // Hindari menimpa perubahan paralel Owner dengan nilai sebelum edit Admin.
+          ...(isOwner && {
+            harga: Number(data.harga),
+            satuanHarga: data.satuanHarga || before.satuanHarga || "pcs",
+            barcode: finalBarcode,
+          }),
+          stok: Number(data.stok),
+          ...bacaGaleri(data, before),
+          gambarPosX: data.gambarPosX != null ? Math.max(0, Math.min(100, Number(data.gambarPosX))) : (before?.gambarPosX ?? 50),
+          gambarPosY: data.gambarPosY != null ? Math.max(0, Math.min(100, Number(data.gambarPosY))) : (before?.gambarPosY ?? 50),
+          // Pertahankan id untuk keranjang, pesanan, dan harga pelanggan.
+          variants: variants && {
+            deleteMany: { id: { in: removed } },
+            update: variants.flatMap(({ id, ...fields }) => id ? [{ where: { id }, data: fields }] : []),
+            create: variants.filter(v => !v.id),
+          },
+        },
+        include: {
+          variants: varianProduk
+        }
+      });
+      return { before, fotoLama, updatedProduct };
     });
     await bersihkanFoto(fotoLama, semuaFoto(updatedProduct));
     await recordActivityLog({
@@ -245,47 +258,10 @@ export async function PATCH(request: Request) {
     return NextResponse.json(updatedProduct);
   } catch (error) {
     if (error instanceof DataProdukError) return NextResponse.json({ error: error.message }, { status: 400 });
-    return NextResponse.json({ error: "Gagal memperbarui produk" }, { status: 500 });
+    return productError(error) ?? NextResponse.json({ error: "Gagal memperbarui produk" }, { status: 500 });
   }
 }
 
 export async function DELETE(request: Request) {
-  try {
-    // Hapus permanen bersifat destruktif → hanya Owner (dicek di server, bukan cuma UI).
-    const auth = await requireRole(request, ["Owner"]);
-    if (!auth.ok) return auth.response;
-    const actor = actorFromUser(auth.user);
-
-    if (new URL(request.url).search) return invalidMode();
-    const data = await request.json();
-    const { id } = data;
-    const product = await prisma.product.findUnique({ where: { id: Number(id) }, include: { variants: varianProduk } });
-
-    await prisma.$transaction(async (tx) => {
-      await tx.orderRequestItem.deleteMany({ where: { productId: Number(id) } });
-      await tx.transactionItem.deleteMany({ where: { productId: Number(id) } });
-      await tx.product.delete({ where: { id: Number(id) } });
-    });
-
-    await bersihkanFoto(semuaFoto(product));
-    await recordActivityLog({
-      action: "HAPUS",
-      entity: "Produk",
-      entityId: id,
-      title: `Produk dihapus: ${product?.nama_produk || `ID ${id}`}`,
-      description: `${actor.name} menghapus produk ${product?.nama_produk || `ID ${id}`} secara permanen.`,
-      actor,
-      metadata: product
-        ? {
-            nama_produk: product.nama_produk,
-            harga: product.harga,
-            stok: product.stok,
-            barcode: product.barcode,
-          }
-        : null,
-    });
-    return NextResponse.json({ success: true });
-  } catch {
-    return NextResponse.json({ error: "Gagal menghapus produk" }, { status: 500 });
-  }
+  return hapusProduk(request);
 }

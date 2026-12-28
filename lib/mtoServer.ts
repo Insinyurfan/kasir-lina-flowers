@@ -6,8 +6,13 @@ const invalid = (text: string) => new ProductConflict(400, text);
 type Input = Record<string, unknown>;
 const protectedKeys = ["fulfillment","mtoMin","mtoMax","mtoStatus","mtoStockUnknown","confirmStock","mto"];
 export function ownerFields(data: Input, role: string) {
+  const retailKeys = ["retail","retailPrices","retailUnits","retailPrice","hargaRetail","prices","units","unitCode","factor","pcsFactor","channel","amount","mode","version","rules"];
+  const rows = [data, ...(Array.isArray(data.variants) ? data.variants : [])];
+  if (rows.some(row => row && typeof row === "object" && retailKeys.some(key => key in row))) {
+    throw new ProductConflict(role === "Owner" ? 400 : 403, "Gunakan pengaturan khusus harga retail.");
+  }
   if (role === "Owner") return;
-  if ([data, ...(Array.isArray(data.variants) ? data.variants : [])].some(row =>
+  if (rows.some(row =>
     row && typeof row === "object" && protectedKeys.some(key => key in row))) {
     throw new ProductConflict(403, "Pengaturan produksi hanya dapat diubah Owner.");
   }

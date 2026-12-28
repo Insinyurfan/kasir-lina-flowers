@@ -40,10 +40,13 @@ async function main() {
     isolated(server);
     // Bangun skema sebelum H1 dan jalankan SQL transisi persis seperti yang disertakan.
     const schema = fs.readFileSync(path.join(__dirname,"../prisma/schema.prisma"),"utf8");
-    const h1 = schema.replace(/^ +(?:fulfillment|mto\w*) +.*$/gm,"");
-    assert.notEqual(h1,schema);
+    const mto = schema.replace(/model ProductUnit \{[^]*?\n\}/,"").replace(/model ProductPrice \{[^]*?\n\}/,"")
+      .replace(/^ +(?:retailUnits |retailPrices |pcsFactor |@@unique\(\[productId, id\]\)).*$/gm,"");
+    assert.notEqual(mto,schema);
+    const h1 = mto.replace(/^ +(?:fulfillment|mto\w*) +.*$/gm,"");
+    assert.notEqual(h1,mto);
     const legacy = h1.replace(/^ +(?:productName|nameSource|unitSource|unitSnapshot) +String\?.*$/gm,"");
-    assert.notEqual(legacy,schema);
+    assert.notEqual(legacy,h1);
     fs.writeFileSync(path.join(tmp,"schema.prisma"),legacy);
     run(process.execPath, [require.resolve("prisma/build/index.js"),"db","push","--skip-generate","--schema","schema.prisma"]);
     const fk = () => db.$queryRaw`SELECT conname FROM pg_constraint WHERE contype='f' ORDER BY conname`;
@@ -75,7 +78,22 @@ async function main() {
       const setting=await db.storeSetting.findFirstOrThrow();
       assert.deepEqual([setting.address,setting.footer,setting.mtoMin,setting.mtoMax],["lama","lama",2,4]);
     }
-    await db.product.deleteMany({where:{id:{in:[-2,-3]}}});
+    await db.$executeRaw`UPDATE "Product" SET "satuanHarga"='lusin' WHERE id=-2`;
+    await db.$executeRaw`UPDATE "Product" SET "satuanHarga"='gross' WHERE id=-3`;
+    await db.$executeRaw`INSERT INTO "Product" (id,nama_produk,harga,stok,"satuanHarga")
+      VALUES (-4,'Migrasi asing',5300,5,'ikat')`;
+    const readMaster=()=>db.$queryRaw`SELECT id,harga,stok,"satuanHarga",fulfillment FROM "Product" ORDER BY id`;
+    const original=await readMaster();
+    for(let i=0;i<2;i++){
+      migrate("harga-retail.sql");
+      assert.deepEqual(await readMaster(),original);
+      assert.deepEqual(await oldReader(),oldRows);
+      assert.equal(await db.productPrice.count(),0);
+      assert.equal(await db.productUnit.count(),0);
+      assert.equal((await db.transactionItem.findUniqueOrThrow({where:{id:-1}})).pcsFactor,null);
+      assert.equal((await fk()).length,oldFK.length+3);
+    }
+    await db.product.deleteMany({where:{id:{in:[-2,-3,-4]}}});
     for(const stok of [0,1,99999]){
       const fixture=await db.product.create({data:{id:-10-stok,nama_produk:"Pembanding",stok,harga:50,
         variants:{create:[{id:-1,name:"Merah"},{id:-2,name:"Biru"}]}},include:{variants:true}});
@@ -114,6 +132,9 @@ async function restoreCheck() {
     cwd:tmp,stdio:"pipe",windowsHide:true,timeout:30000,env:{...process.env,PGPASSWORD:secret}
   });
   const snapshot = async client => ({
+    units:await client.productUnit.findMany({orderBy:[{productId:"asc"},{code:"asc"}]}),
+    rules:await client.productPrice.findMany({orderBy:{id:"asc"}}),
+    audit:await client.activityLog.findMany({where:{entity:"Harga Retail"},orderBy:{id:"asc"}}),
     products:await client.product.findMany({orderBy:{id:"asc"}}),
     variants:await client.productVariant.findMany({orderBy:{id:"asc"}}),
     orders:await client.orderRequestItem.findMany({orderBy:{id:"asc"}}),
@@ -128,6 +149,21 @@ async function restoreCheck() {
   });
   const t0=await snapshot(db);
   tool("pg_dump","-Fc","-f","t0.dump","postgres");
+  assert(t0.units.length && t0.rules.length && t0.audit.length);
+  // Simulasi penutupan jalur tulis di klaster uji, setelah pencadangan.
+  const sample=t0.products.find(p=>p.barcode==="R-UJI RETAIL");
+  const version=t0.units.find(u=>u.productId===sample.id && u.code==="pcs").version;
+  await db.$executeRaw`ALTER TABLE "ProductPrice" ADD CONSTRAINT uji_jeda CHECK (false) NOT VALID`;
+  try {
+    await request("produk/[id]/harga-retail","PUT",1,{
+      basis:sample.satuanHarga,version,rules:[{variantId:null,mode:"OWN",amount:9999}]
+    },500,{id:String(sample.id)});
+    assert.deepEqual(await db.productPrice.findMany({orderBy:{id:"asc"}}),t0.rules);
+    assert.deepEqual(await db.productUnit.findMany({orderBy:[{productId:"asc"},{code:"asc"}]}),t0.units);
+    assert.deepEqual(await db.activityLog.findMany({where:{entity:"Harga Retail"},orderBy:{id:"asc"}}),t0.audit);
+  } finally {
+    await db.$executeRaw`ALTER TABLE "ProductPrice" DROP CONSTRAINT uji_jeda`;
+  }
   const stopped=t0.products.find(p=>p.nama_produk==="BANDO MTO");
   await request("produk","PATCH",1,{id:stopped.id,nama_produk:stopped.nama_produk,harga:stopped.harga,mtoStatus:"UNAVAILABLE"});
   const blocked=await db.product.findUniqueOrThrow({where:{id:stopped.id}});
@@ -464,11 +500,13 @@ async function suite() {
   await post("transaksi/bulk-delete",1,{ids:[scratch2.id]});
   assert.equal(await db.transaction.count({where:{id:{in:[scratch.id,scratch2.id]}}}),0);
   console.log("Operasi kasir, audit, pengrajin, upah, laporan dan koreksi OK");
-  const missing = [...rules.keys()].filter(k=>!seen.has(k) && !k.startsWith("upload/"));
-  assert.deepEqual(missing,[]);
-  console.log(checked,"pemeriksaan status, 82 operasi berhasil dengan PostgreSQL");
+  console.log(checked,"pemeriksaan status sebelum rangkaian histori dan harga");
   const concurrent=await require("./uji-histori.cjs")({db,call,request,assert});
   await require("./uji-mto.cjs")({db,call,request,assert,concurrent});
+  await require("./uji-harga-retail.cjs")({db,call,request,assert,concurrent});
+  const missing = [...rules.keys()].filter(k=>!seen.has(k) && !k.startsWith("upload/"));
+  assert.deepEqual(missing,[]);
+  console.log(checked,"pemeriksaan status,",rules.size-2,"operasi berhasil dengan PostgreSQL");
   if (process.argv.includes("--browser")) await browserChecks({phone,code:pending.code,trx:tracking.trx,saleId:sale.id});
 }
 
@@ -614,6 +652,37 @@ async function browserChecks({phone,code,trx,saleId}) {
     await page.reload();
     await page.locator('input[aria-label="Jumlah"][value="7200"]').first().waitFor();
     console.log("Browser MTO POS, tambah ulang, jumlah 7200 dan reload OK");
+    const changeBuyer=async(name)=>{
+      await page.getByTitle("Klik untuk ubah nama pelanggan").first().click();
+      const lookup=page.waitForResponse(r=>r.url().includes("/api/harga-pelanggan?"));
+      await page.getByPlaceholder("Nama pelanggan",{exact:true}).fill(name);
+      await page.getByTitle("Simpan nama").click();
+      assert((await lookup).ok());
+    };
+    for(const [index,name] of ["UJI BIASA","UJI DASAR","UJI MERAH"].entries()){
+      await changeBuyer(name);
+      await searchPos.fill("UJI PATOKAN");
+      await page.locator("article").filter({hasText:"UJI PATOKAN"}).first().click();
+      await page.getByPlaceholder("Contoh AMN / SMT").fill("K"+index);
+      await page.getByLabel("Tambah Koral ke keranjang").click();
+      await qty.fill("2");
+      await qty.press("Enter");
+      await page.getByText(["Rp 10.000","Rp 9.000","Rp 8.400"][index],{exact:true}).first().waitFor();
+    }
+    await page.getByTitle("Sesuaikan harga & kode pelanggan").last().click();
+    await page.locator('input[type=number][inputmode=numeric]:visible').last().fill("4100");
+    await page.getByLabel(/Ingat harga ini/).check();
+    const remembered=page.waitForResponse(r=>r.url().endsWith("/api/harga-pelanggan") && r.request().method()==="POST");
+    const updated=page.waitForResponse(r=>r.url().endsWith("/api/cart") && r.request().method()==="PUT" &&
+      r.request().postDataJSON().items.some(i=>i.hargaBase===4100));
+    await page.getByText("Simpan Perubahan",{exact:true}).click();
+    assert((await remembered).ok());
+    assert((await updated).ok());
+    await page.reload();
+    await page.getByText("Rp 8.200",{exact:true}).first().waitFor();
+    const savedPrices=await db.customerPrice.findMany({where:{customerName:"UJI MERAH"}});
+    assert.deepEqual(savedPrices.map(row=>[row.variantId,row.price]),[[0,4100]]);
+    console.log("Browser POS patokan, pergantian pelanggan, label, negosiasi dan muat ulang OK");
     await page.locator("button:visible").filter({hasText:"Profil 2"}).first().click();
     await page.getByText("Logout").first().click();
     await page.waitForURL("**/login");
@@ -648,6 +717,10 @@ async function browserChecks({phone,code,trx,saleId}) {
       if(type==="struk") for(const price of ["8.000","36.000","44.000"]) assert(body.includes(price),body);
       else assert.doesNotMatch(body,/8\.000|36\.000|44\.000/);
     }
+    const retailSale=await db.transaction.findFirstOrThrow({where:{nama_pembeli:"POS RETAIL"}});
+    await page.goto("/struk/"+retailSale.id+"?type=struk");
+    await visible(/69.999/);
+    await visible(/1½ Gross/i);
     const selectProduct = async () => {
       await page.goto("/produk");
       await page.getByPlaceholder("Cari nama atau barcode...").first().fill("ALFA BARU");
@@ -655,6 +728,7 @@ async function browserChecks({phone,code,trx,saleId}) {
     };
     await selectProduct();
     assert.equal(await page.getByTitle("Hapus Produk").count(),0);
+    assert.equal(await page.getByText("Harga retail",{exact:true}).count(),0);
     await context.clearCookies();
     await page.reload();
     await page.waitForURL("**/login");
@@ -704,6 +778,50 @@ async function browserChecks({phone,code,trx,saleId}) {
     await page.getByText("Simpan Data",{exact:true}).click();
     assert.equal((await posted).status(),201);
     console.log("Browser MTO Owner membuat produk tanpa stok OK");
+    const retail=await db.product.findUniqueOrThrow({where:{barcode:"R-UJI RETAIL"}});
+    for(const width of [1440,390]){
+      await page.setViewportSize({width,height:844});
+      const openPrice=async()=>{
+        await page.goto("/produk");
+        await page.getByPlaceholder("Cari nama atau barcode...").first().fill("UJI RETAIL");
+        await page.getByRole("button",{name:"Harga retail",exact:true}).first().click();
+        await page.getByLabel("Aturan harga").waitFor();
+      };
+      await openPrice();
+      const dialog=page.getByRole("dialog",{name:"Harga retail per pcs"});
+      assert(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth));
+      const mode=dialog.getByLabel("Aturan harga");
+      const price=dialog.getByLabel(/Harga per pcs/);
+      const commit=()=>dialog.getByText("Simpan harga retail").click();
+      await mode.selectOption("OWN");
+      await price.fill("3300");
+      const oldVersion=await db.productUnit.findUniqueOrThrow({where:{productId_code:{productId:retail.id,code:"pcs"}}});
+      const rival=await page.evaluate(async ({id,version})=>{
+        const res=await fetch("/api/produk/"+id+"/harga-retail",{method:"PUT",
+          headers:{"Content-Type":"application/json"},body:JSON.stringify({
+            version,basis:"gross",rules:[{variantId:null,mode:"OWN",amount:3100}]})});
+        return res.status;
+      },{id:retail.id,version:oldVersion.version});
+      assert.equal(rival,200);
+      await commit();
+      await dialog.getByText("Pertahankan draf").waitFor();
+      assert.equal(await price.inputValue(),"3300");
+      await dialog.getByText("Pertahankan draf").click();
+      await commit();
+      await dialog.getByText("Harga retail disimpan.").waitFor();
+      await openPrice();
+      assert.equal(await price.inputValue(),"3300");
+      await dialog.getByLabel("Jumlah pcs").fill("12");
+      await dialog.getByText("Pratinjau",{exact:true}).click();
+      await dialog.getByText("Rp39.600").waitFor();
+      await mode.selectOption("OFF");
+      await commit();
+      await dialog.getByText("Harga retail disimpan.").waitFor();
+      await dialog.getByText("Pratinjau",{exact:true}).click();
+      await dialog.getByText("Harga retail belum siap.").waitFor();
+      await dialog.getByLabel("Tutup harga retail").click();
+      console.log("Browser Owner harga retail, konflik, simpan, muat ulang dan nonaktif OK",width);
+    }
     assert.deepEqual(errors,[]);
     console.log("Browser: keluar, pergantian pengguna, cart Tamu, WhatsApp simulasi, gagal muat dan login ulang OK");
   } finally {

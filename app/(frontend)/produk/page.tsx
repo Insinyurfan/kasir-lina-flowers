@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
+import { HargaRetail } from "@/components/HargaRetail";
 import { ProductionFields, ShopDays } from "@/components/ProduksiMto";
 import { mtoText, positive, type Mto, type MtoFields } from "@/lib/mto";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -89,6 +90,7 @@ export default function ManajemenProdukPage() {
     { type: "foto"; produk: Product; title: string; awal?: number } | { type: "barcode"; content: string; title: string }
   >();
 
+  const [retail,setRetail] = useState<Product | null>(null);
   const [made,setMade] = useState(false);
   const [previousMto,setPreviousMto] = useState(false);
   const [config,setConfig] = useState<MtoFields>({});
@@ -529,6 +531,7 @@ export default function ManajemenProdukPage() {
         </div>
       )}
 
+      {!isAdmin && retail && <HargaRetail key={retail.id} product={retail} close={()=>setRetail(null)}/>}
       {!isAdmin && <ShopDays onSave={fetchProduk}/>}
       {/* HEADER & PENCARIAN */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
@@ -837,7 +840,8 @@ export default function ManajemenProdukPage() {
                         </div>
                       </div>
 
-                      <div className={`mt-3 grid gap-2 ${isAdmin ? 'grid-cols-2' : 'grid-cols-3'}`}>
+                      <div className="mt-3 grid grid-cols-2 gap-2">
+                        {!isAdmin && <button onClick={()=>setRetail(p)} className="rounded-xl bg-pink-50 px-3 py-2.5 text-sm font-bold text-pink-700">Harga retail</button>}
                         <button onClick={() => handleOpenEdit(p)} className="flex items-center justify-center gap-2 rounded-xl bg-blue-50 px-3 py-2.5 text-sm font-bold text-blue-600 transition-colors active:scale-[0.98]" title="Edit Data">
                           <Edit size={16} /> Edit
                         </button>
@@ -929,6 +933,7 @@ export default function ManajemenProdukPage() {
                           </td>
                           <td className="p-4 text-center">
                             <div className="flex items-center justify-center gap-2">
+                              {!isAdmin && <button onClick={()=>setRetail(p)} className="whitespace-nowrap rounded-lg bg-pink-50 px-2 py-2 text-xs font-bold text-pink-700 hover:bg-pink-100">Harga retail</button>}
                               <button onClick={() => handleOpenEdit(p)} className="p-2 text-blue-500 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors" title="Edit Data"><Edit size={16} /></button>
                               <button onClick={() => handleArsipkan(p.id)} className="p-2 text-amber-500 bg-amber-50 hover:bg-amber-100 rounded-lg transition-colors" title="Arsipkan Produk"><Archive size={16} /></button>
                               {!isAdmin && (

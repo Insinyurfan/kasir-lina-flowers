@@ -4,6 +4,11 @@
 export const PCS_PER_UNIT: Record<string, number> = { pcs: 1, lusin: 12, setengah_gross: 72, gross: 144 };
 export const SATUAN_LABELS: Record<string, string> = { pcs: "Pcs", lusin: "Lusin", setengah_gross: "½ Gross", gross: "Gross" };
 
+// Untuk harga retail dan histori, kode asing tidak boleh dianggap pcs.
+export function faktorPcs(code?: string | null): number | null {
+  return code && Object.hasOwn(PCS_PER_UNIT, code) ? PCS_PER_UNIT[code] : null;
+}
+
 // Format "jumlah + satuan" untuk ditampilkan di nota/struk/surat jalan.
 // Khusus ½ Gross: jumlah dihitung dalam satuan Gross PENUH — angka jumlah =
 // banyaknya ½ gross, lalu ditampilkan sebagai kelipatan setengah gross.

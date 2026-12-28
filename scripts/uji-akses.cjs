@@ -50,7 +50,7 @@ const call = async (route, method, id, body, params = { id: "1" }) => {
 const groups = {
   publik: "login:POST,DELETE request-pesanan:POST,PUT",
   sendiri: "akun:GET,PATCH cart:GET,PUT,DELETE",
-  owner: "akun:POST,DELETE laba-rugi:GET laporan:GET log-aktivitas:DELETE pengaturan:POST produk:DELETE produk/[id]:DELETE produk/[id]/variants:PATCH,DELETE transaksi:DELETE transaksi/bulk-delete:POST upah:GET",
+  owner: "akun:POST,DELETE laba-rugi:GET laporan:GET log-aktivitas:DELETE pengaturan:POST produk:DELETE produk/[id]:DELETE produk/[id]/variants:PATCH,DELETE produk/[id]/harga-retail:GET,PUT produk/[id]/harga-retail/pratinjau:POST transaksi:DELETE transaksi/bulk-delete:POST upah:GET",
   staf: [
     "dashboard:GET harga-pelanggan:GET,POST,DELETE kelompok:GET,POST,PATCH,DELETE kode-pelanggan:GET",
     "log-aktivitas:GET notifikasi:GET,POST,PATCH,DELETE packing:GET,PATCH papan-tugas:GET",
@@ -79,7 +79,7 @@ const methods = fs.readdirSync(api, {recursive:true}).filter(s => /route\.ts$/.t
     .filter(k => /^[A-Z]+$/.test(k)).map(k => route + " " + k);
 });
 assert.deepEqual(methods.sort(), [...rules.keys()].sort(), "Selisih inventaris operasi");
-assert.equal(methods.length, 84);
+assert.equal(methods.length, 87);
 
 // Mode tambahan pada rute bercabang harus ikut matriks, sekalipun ekspor tidak berubah.
 function checkModes() {
@@ -99,7 +99,7 @@ function checkWorker() {
   const listeners = {};
   const self = { location:new URL("http://localhost/"), addEventListener(name,fn){ listeners[name]=fn; } };
   require("node:vm").runInNewContext(fs.readFileSync(path.join(root,"public/sw.js"),"utf8"),{self,URL});
-  for(const url of ["/api/produk","/api/request-pesanan?orderan=UJI","/pos","/struk/1","/orderan","/lacak","/akun"]) {
+  for(const url of ["/api/produk","/api/produk/1/harga-retail","/api/produk/1/harga-retail/pratinjau","/api/request-pesanan?orderan=UJI","/pos","/struk/1","/orderan","/lacak","/akun"]) {
     listeners.fetch({request:{method:"GET",mode:"navigate",url:"http://localhost"+url},
       respondWith(){assert.fail("Cache tidak boleh menangani "+url);}});
   }

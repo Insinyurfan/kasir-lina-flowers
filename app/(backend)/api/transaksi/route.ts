@@ -1,3 +1,4 @@
+import { faktorPcs } from "@/lib/satuan";
 import { amount, checkSelection, quantity, shopDays } from "@/lib/mtoServer";
 import type { Mto } from "@/lib/mto";
 import { histori } from "@/lib/historiPenjualan";
@@ -116,6 +117,7 @@ function snapshotRow(row: Row, catalog: Awaited<ReturnType<typeof lockProducts>>
     ...row,
     productName: catalog.products.get(row.productId)!.nama_produk,
     nameSource: "sale",
+    pcsFactor: row.unitSource === "sale" ? faktorPcs(row.satuanHarga) : null,
     variantName: row.variantId ? catalog.variants.get(row.variantId)!.name : null,
   };
 }

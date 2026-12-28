@@ -1,3 +1,4 @@
+import { faktorPcs } from "@/lib/satuan";
 import { availability, sameMto, orderable } from "@/lib/mto";
 import { amount, checkSelection, quantity, shopDays } from "@/lib/mtoServer";
 import { ProductConflict } from "@/lib/integritasProduk";
@@ -761,6 +762,7 @@ export async function PATCH(request: Request) {
               mto: item.mto,
               satuanHarga: item.unitSnapshot || "pcs",
               unitSource: item.unitSnapshot ? "request" : "default",
+              pcsFactor: faktorPcs(item.unitSnapshot),
               // Harga yang dikonfirmasi pemilik sudah harga akhir per satuan,
               // jadi disimpan sebagai basePrice tanpa modifier. Ini menjaga
               // invarian skema `subtotal = (basePrice + priceModifier) × jumlah`

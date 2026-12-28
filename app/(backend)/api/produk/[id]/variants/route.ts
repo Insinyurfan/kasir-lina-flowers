@@ -111,6 +111,7 @@ export async function PATCH(
 
     const { id } = await params;
     const data = await request.json();
+    ownerFields(data, auth.user.role);
     const productId = Number(id);
 
     // Check duplicate name jika mengubah name

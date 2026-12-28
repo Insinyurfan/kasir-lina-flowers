@@ -133,6 +133,16 @@ export type OrderStatusHistory = $Result.DefaultSelection<Prisma.$OrderStatusHis
  * 
  */
 export type OrderRequestItem = $Result.DefaultSelection<Prisma.$OrderRequestItemPayload>
+/**
+ * Model ProductUnit
+ *
+ */
+export type ProductUnit = $Result.DefaultSelection<Prisma.$ProductUnitPayload>
+/**
+ * Model ProductPrice
+ *
+ */
+export type ProductPrice = $Result.DefaultSelection<Prisma.$ProductPricePayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -491,6 +501,26 @@ export class PrismaClient<
     * ```
     */
   get orderRequestItem(): Prisma.OrderRequestItemDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.productUnit`: Exposes CRUD operations for the **ProductUnit** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProductUnits
+    * const productUnits = await prisma.productUnit.findMany()
+    * ```
+    */
+  get productUnit(): Prisma.ProductUnitDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.productPrice`: Exposes CRUD operations for the **ProductPrice** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProductPrices
+    * const productPrices = await prisma.productPrice.findMany()
+    * ```
+    */
+  get productPrice(): Prisma.ProductPriceDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -955,7 +985,9 @@ export namespace Prisma {
     UserCartItem: 'UserCartItem',
     OrderRequest: 'OrderRequest',
     OrderStatusHistory: 'OrderStatusHistory',
-    OrderRequestItem: 'OrderRequestItem'
+    OrderRequestItem: 'OrderRequestItem',
+    ProductUnit: 'ProductUnit',
+    ProductPrice: 'ProductPrice'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -974,7 +1006,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "product" | "productVariant" | "transaction" | "payment" | "expense" | "transactionItem" | "kelompok" | "pengrajin" | "tarifPengrajin" | "penugasan" | "setoran" | "penarikan" | "storeSetting" | "customerPrice" | "customer" | "customerCode" | "notification" | "activityLog" | "userCart" | "userCartItem" | "orderRequest" | "orderStatusHistory" | "orderRequestItem"
+      modelProps: "user" | "product" | "productVariant" | "transaction" | "payment" | "expense" | "transactionItem" | "kelompok" | "pengrajin" | "tarifPengrajin" | "penugasan" | "setoran" | "penarikan" | "storeSetting" | "customerPrice" | "customer" | "customerCode" | "notification" | "activityLog" | "userCart" | "userCartItem" | "orderRequest" | "orderStatusHistory" | "orderRequestItem" | "productUnit" | "productPrice"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2754,6 +2786,154 @@ export namespace Prisma {
           }
         }
       }
+      ProductUnit: {
+        payload: Prisma.$ProductUnitPayload<ExtArgs>
+        fields: Prisma.ProductUnitFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProductUnitFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductUnitPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProductUnitFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductUnitPayload>
+          }
+          findFirst: {
+            args: Prisma.ProductUnitFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductUnitPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProductUnitFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductUnitPayload>
+          }
+          findMany: {
+            args: Prisma.ProductUnitFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductUnitPayload>[]
+          }
+          create: {
+            args: Prisma.ProductUnitCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductUnitPayload>
+          }
+          createMany: {
+            args: Prisma.ProductUnitCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProductUnitCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductUnitPayload>[]
+          }
+          delete: {
+            args: Prisma.ProductUnitDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductUnitPayload>
+          }
+          update: {
+            args: Prisma.ProductUnitUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductUnitPayload>
+          }
+          deleteMany: {
+            args: Prisma.ProductUnitDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProductUnitUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProductUnitUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductUnitPayload>[]
+          }
+          upsert: {
+            args: Prisma.ProductUnitUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductUnitPayload>
+          }
+          aggregate: {
+            args: Prisma.ProductUnitAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProductUnit>
+          }
+          groupBy: {
+            args: Prisma.ProductUnitGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProductUnitGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProductUnitCountArgs<ExtArgs>
+            result: $Utils.Optional<ProductUnitCountAggregateOutputType> | number
+          }
+        }
+      }
+      ProductPrice: {
+        payload: Prisma.$ProductPricePayload<ExtArgs>
+        fields: Prisma.ProductPriceFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProductPriceFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPricePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProductPriceFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPricePayload>
+          }
+          findFirst: {
+            args: Prisma.ProductPriceFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPricePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProductPriceFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPricePayload>
+          }
+          findMany: {
+            args: Prisma.ProductPriceFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPricePayload>[]
+          }
+          create: {
+            args: Prisma.ProductPriceCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPricePayload>
+          }
+          createMany: {
+            args: Prisma.ProductPriceCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProductPriceCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPricePayload>[]
+          }
+          delete: {
+            args: Prisma.ProductPriceDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPricePayload>
+          }
+          update: {
+            args: Prisma.ProductPriceUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPricePayload>
+          }
+          deleteMany: {
+            args: Prisma.ProductPriceDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProductPriceUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProductPriceUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPricePayload>[]
+          }
+          upsert: {
+            args: Prisma.ProductPriceUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPricePayload>
+          }
+          aggregate: {
+            args: Prisma.ProductPriceAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProductPrice>
+          }
+          groupBy: {
+            args: Prisma.ProductPriceGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProductPriceGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProductPriceCountArgs<ExtArgs>
+            result: $Utils.Optional<ProductPriceCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -2874,6 +3054,8 @@ export namespace Prisma {
     orderRequest?: OrderRequestOmit
     orderStatusHistory?: OrderStatusHistoryOmit
     orderRequestItem?: OrderRequestItemOmit
+    productUnit?: ProductUnitOmit
+    productPrice?: ProductPriceOmit
   }
 
   /* Types for Logging */
@@ -2985,6 +3167,7 @@ export namespace Prisma {
    */
 
   export type ProductCountOutputType = {
+    retailUnits: number
     TransactionItems: number
     cartItems: number
     orderRequestItems: number
@@ -2993,6 +3176,7 @@ export namespace Prisma {
   }
 
   export type ProductCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    retailUnits?: boolean | ProductCountOutputTypeCountRetailUnitsArgs
     TransactionItems?: boolean | ProductCountOutputTypeCountTransactionItemsArgs
     cartItems?: boolean | ProductCountOutputTypeCountCartItemsArgs
     orderRequestItems?: boolean | ProductCountOutputTypeCountOrderRequestItemsArgs
@@ -3009,6 +3193,13 @@ export namespace Prisma {
      * Select specific fields to fetch from the ProductCountOutputType
      */
     select?: ProductCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ProductCountOutputType without action
+   */
+  export type ProductCountOutputTypeCountRetailUnitsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductUnitWhereInput
   }
 
   /**
@@ -3044,6 +3235,37 @@ export namespace Prisma {
    */
   export type ProductCountOutputTypeCountTarifPengrajinArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: TarifPengrajinWhereInput
+  }
+
+
+  /**
+   * Count Type ProductVariantCountOutputType
+   */
+
+  export type ProductVariantCountOutputType = {
+    retailPrices: number
+  }
+
+  export type ProductVariantCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    retailPrices?: boolean | ProductVariantCountOutputTypeCountRetailPricesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ProductVariantCountOutputType without action
+   */
+  export type ProductVariantCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVariantCountOutputType
+     */
+    select?: ProductVariantCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ProductVariantCountOutputType without action
+   */
+  export type ProductVariantCountOutputTypeCountRetailPricesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductPriceWhereInput
   }
 
 
@@ -3364,6 +3586,37 @@ export namespace Prisma {
    */
   export type OrderRequestCountOutputTypeCountStatusHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: OrderStatusHistoryWhereInput
+  }
+
+
+  /**
+   * Count Type ProductUnitCountOutputType
+   */
+
+  export type ProductUnitCountOutputType = {
+    prices: number
+  }
+
+  export type ProductUnitCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    prices?: boolean | ProductUnitCountOutputTypeCountPricesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ProductUnitCountOutputType without action
+   */
+  export type ProductUnitCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductUnitCountOutputType
+     */
+    select?: ProductUnitCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ProductUnitCountOutputType without action
+   */
+  export type ProductUnitCountOutputTypeCountPricesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductPriceWhereInput
   }
 
 
@@ -4794,6 +5047,7 @@ export namespace Prisma {
     gambarPosX?: boolean
     gambarPosY?: boolean
     isArchived?: boolean
+    retailUnits?: boolean | Product$retailUnitsArgs<ExtArgs>
     TransactionItems?: boolean | Product$TransactionItemsArgs<ExtArgs>
     cartItems?: boolean | Product$cartItemsArgs<ExtArgs>
     orderRequestItems?: boolean | Product$orderRequestItemsArgs<ExtArgs>
@@ -4861,6 +5115,7 @@ export namespace Prisma {
 
   export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"fulfillment" | "mtoStockUnknown" | "mtoStatus" | "mtoMin" | "mtoMax" | "id" | "nama_produk" | "harga" | "satuanHarga" | "stok" | "barcode" | "gambar" | "gambarTambahan" | "gambarPosX" | "gambarPosY" | "isArchived", ExtArgs["result"]["product"]>
   export type ProductInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    retailUnits?: boolean | Product$retailUnitsArgs<ExtArgs>
     TransactionItems?: boolean | Product$TransactionItemsArgs<ExtArgs>
     cartItems?: boolean | Product$cartItemsArgs<ExtArgs>
     orderRequestItems?: boolean | Product$orderRequestItemsArgs<ExtArgs>
@@ -4874,6 +5129,7 @@ export namespace Prisma {
   export type $ProductPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Product"
     objects: {
+      retailUnits: Prisma.$ProductUnitPayload<ExtArgs>[]
       TransactionItems: Prisma.$TransactionItemPayload<ExtArgs>[]
       cartItems: Prisma.$UserCartItemPayload<ExtArgs>[]
       orderRequestItems: Prisma.$OrderRequestItemPayload<ExtArgs>[]
@@ -5291,6 +5547,7 @@ export namespace Prisma {
    */
   export interface Prisma__ProductClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    retailUnits<T extends Product$retailUnitsArgs<ExtArgs> = {}>(args?: Subset<T, Product$retailUnitsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductUnitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     TransactionItems<T extends Product$TransactionItemsArgs<ExtArgs> = {}>(args?: Subset<T, Product$TransactionItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransactionItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     cartItems<T extends Product$cartItemsArgs<ExtArgs> = {}>(args?: Subset<T, Product$cartItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserCartItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     orderRequestItems<T extends Product$orderRequestItemsArgs<ExtArgs> = {}>(args?: Subset<T, Product$orderRequestItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderRequestItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5729,6 +5986,30 @@ export namespace Prisma {
   }
 
   /**
+   * Product.retailUnits
+   */
+  export type Product$retailUnitsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductUnit
+     */
+    select?: ProductUnitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductUnit
+     */
+    omit?: ProductUnitOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductUnitInclude<ExtArgs> | null
+    where?: ProductUnitWhereInput
+    orderBy?: ProductUnitOrderByWithRelationInput | ProductUnitOrderByWithRelationInput[]
+    cursor?: ProductUnitWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductUnitScalarFieldEnum | ProductUnitScalarFieldEnum[]
+  }
+
+  /**
    * Product.TransactionItems
    */
   export type Product$TransactionItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6133,7 +6414,9 @@ export namespace Prisma {
     order?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    retailPrices?: boolean | ProductVariant$retailPricesArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    _count?: boolean | ProductVariantCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["productVariant"]>
 
   export type ProductVariantSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -6182,7 +6465,9 @@ export namespace Prisma {
 
   export type ProductVariantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"mtoStatus" | "mtoMin" | "mtoMax" | "id" | "productId" | "name" | "gambar" | "priceModifier" | "order" | "createdAt" | "updatedAt", ExtArgs["result"]["productVariant"]>
   export type ProductVariantInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    retailPrices?: boolean | ProductVariant$retailPricesArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    _count?: boolean | ProductVariantCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ProductVariantIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     product?: boolean | ProductDefaultArgs<ExtArgs>
@@ -6194,6 +6479,7 @@ export namespace Prisma {
   export type $ProductVariantPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "ProductVariant"
     objects: {
+      retailPrices: Prisma.$ProductPricePayload<ExtArgs>[]
       product: Prisma.$ProductPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -6602,6 +6888,7 @@ export namespace Prisma {
    */
   export interface Prisma__ProductVariantClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    retailPrices<T extends ProductVariant$retailPricesArgs<ExtArgs> = {}>(args?: Subset<T, ProductVariant$retailPricesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPricePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     product<T extends ProductDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductDefaultArgs<ExtArgs>>): Prisma__ProductClient<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -7036,6 +7323,30 @@ export namespace Prisma {
      * Limit how many ProductVariants to delete.
      */
     limit?: number
+  }
+
+  /**
+   * ProductVariant.retailPrices
+   */
+  export type ProductVariant$retailPricesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPrice
+     */
+    select?: ProductPriceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPrice
+     */
+    omit?: ProductPriceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPriceInclude<ExtArgs> | null
+    where?: ProductPriceWhereInput
+    orderBy?: ProductPriceOrderByWithRelationInput | ProductPriceOrderByWithRelationInput[]
+    cursor?: ProductPriceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductPriceScalarFieldEnum | ProductPriceScalarFieldEnum[]
   }
 
   /**
@@ -10651,6 +10962,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemAvgAggregateOutputType = {
+    pcsFactor: number | null
     id: number | null
     transactionId: number | null
     productId: number | null
@@ -10662,6 +10974,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemSumAggregateOutputType = {
+    pcsFactor: number | null
     id: number | null
     transactionId: number | null
     productId: number | null
@@ -10673,6 +10986,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemMinAggregateOutputType = {
+    pcsFactor: number | null
     id: number | null
     transactionId: number | null
     productId: number | null
@@ -10692,6 +11006,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemMaxAggregateOutputType = {
+    pcsFactor: number | null
     id: number | null
     transactionId: number | null
     productId: number | null
@@ -10711,6 +11026,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemCountAggregateOutputType = {
+    pcsFactor: number
     mto: number
     id: number
     transactionId: number
@@ -10733,6 +11049,7 @@ export namespace Prisma {
 
 
   export type TransactionItemAvgAggregateInputType = {
+    pcsFactor?: true
     id?: true
     transactionId?: true
     productId?: true
@@ -10744,6 +11061,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemSumAggregateInputType = {
+    pcsFactor?: true
     id?: true
     transactionId?: true
     productId?: true
@@ -10755,6 +11073,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemMinAggregateInputType = {
+    pcsFactor?: true
     id?: true
     transactionId?: true
     productId?: true
@@ -10774,6 +11093,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemMaxAggregateInputType = {
+    pcsFactor?: true
     id?: true
     transactionId?: true
     productId?: true
@@ -10793,6 +11113,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemCountAggregateInputType = {
+    pcsFactor?: true
     mto?: true
     id?: true
     transactionId?: true
@@ -10900,6 +11221,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemGroupByOutputType = {
+    pcsFactor: number | null
     mto: JsonValue | null
     id: number
     transactionId: number
@@ -10939,6 +11261,7 @@ export namespace Prisma {
 
 
   export type TransactionItemSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    pcsFactor?: boolean
     mto?: boolean
     id?: boolean
     transactionId?: boolean
@@ -10963,6 +11286,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["transactionItem"]>
 
   export type TransactionItemSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    pcsFactor?: boolean
     mto?: boolean
     id?: boolean
     transactionId?: boolean
@@ -10985,6 +11309,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["transactionItem"]>
 
   export type TransactionItemSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    pcsFactor?: boolean
     mto?: boolean
     id?: boolean
     transactionId?: boolean
@@ -11007,6 +11332,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["transactionItem"]>
 
   export type TransactionItemSelectScalar = {
+    pcsFactor?: boolean
     mto?: boolean
     id?: boolean
     transactionId?: boolean
@@ -11026,7 +11352,7 @@ export namespace Prisma {
     packedAt?: boolean
   }
 
-  export type TransactionItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"mto" | "id" | "transactionId" | "productId" | "productName" | "nameSource" | "unitSource" | "variantId" | "variantName" | "label" | "basePrice" | "priceModifier" | "jumlah" | "subtotal" | "satuanHarga" | "packed" | "packedAt", ExtArgs["result"]["transactionItem"]>
+  export type TransactionItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"pcsFactor" | "mto" | "id" | "transactionId" | "productId" | "productName" | "nameSource" | "unitSource" | "variantId" | "variantName" | "label" | "basePrice" | "priceModifier" | "jumlah" | "subtotal" | "satuanHarga" | "packed" | "packedAt", ExtArgs["result"]["transactionItem"]>
   export type TransactionItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     transaction?: boolean | TransactionDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
@@ -11050,6 +11376,7 @@ export namespace Prisma {
       penugasan: Prisma.$PenugasanPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
+      pcsFactor: number | null
       mto: Prisma.JsonValue | null
       id: number
       transactionId: number
@@ -11150,8 +11477,8 @@ export namespace Prisma {
      * // Get first 10 TransactionItems
      * const transactionItems = await prisma.transactionItem.findMany({ take: 10 })
      * 
-     * // Only select the `mto`
-     * const transactionItemWithMtoOnly = await prisma.transactionItem.findMany({ select: { mto: true } })
+     * // Only select the `pcsFactor`
+     * const transactionItemWithPcsFactorOnly = await prisma.transactionItem.findMany({ select: { pcsFactor: true } })
      * 
      */
     findMany<T extends TransactionItemFindManyArgs>(args?: SelectSubset<T, TransactionItemFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransactionItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -11195,9 +11522,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Create many TransactionItems and only return the `mto`
-     * const transactionItemWithMtoOnly = await prisma.transactionItem.createManyAndReturn({
-     *   select: { mto: true },
+     * // Create many TransactionItems and only return the `pcsFactor`
+     * const transactionItemWithPcsFactorOnly = await prisma.transactionItem.createManyAndReturn({
+     *   select: { pcsFactor: true },
      *   data: [
      *     // ... provide data here
      *   ]
@@ -11286,9 +11613,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more TransactionItems and only return the `mto`
-     * const transactionItemWithMtoOnly = await prisma.transactionItem.updateManyAndReturn({
-     *   select: { mto: true },
+     * // Update zero or more TransactionItems and only return the `pcsFactor`
+     * const transactionItemWithPcsFactorOnly = await prisma.transactionItem.updateManyAndReturn({
+     *   select: { pcsFactor: true },
      *   where: {
      *     // ... provide filter here
      *   },
@@ -11493,6 +11820,7 @@ export namespace Prisma {
    * Fields of the TransactionItem model
    */
   interface TransactionItemFieldRefs {
+    readonly pcsFactor: FieldRef<"TransactionItem", 'Int'>
     readonly mto: FieldRef<"TransactionItem", 'Json'>
     readonly id: FieldRef<"TransactionItem", 'Int'>
     readonly transactionId: FieldRef<"TransactionItem", 'Int'>
@@ -31337,7 +31665,7 @@ export namespace Prisma {
     readonly unitPrice: FieldRef<"OrderRequestItem", 'Int'>
     readonly subtotal: FieldRef<"OrderRequestItem", 'Int'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -31406,31 +31734,31 @@ export namespace Prisma {
     where?: OrderRequestItemWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of OrderRequestItems to fetch.
      */
     orderBy?: OrderRequestItemOrderByWithRelationInput | OrderRequestItemOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for OrderRequestItems.
      */
     cursor?: OrderRequestItemWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` OrderRequestItems from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` OrderRequestItems.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of OrderRequestItems.
      */
     distinct?: OrderRequestItemScalarFieldEnum | OrderRequestItemScalarFieldEnum[]
@@ -31458,31 +31786,31 @@ export namespace Prisma {
     where?: OrderRequestItemWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of OrderRequestItems to fetch.
      */
     orderBy?: OrderRequestItemOrderByWithRelationInput | OrderRequestItemOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for OrderRequestItems.
      */
     cursor?: OrderRequestItemWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` OrderRequestItems from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` OrderRequestItems.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of OrderRequestItems.
      */
     distinct?: OrderRequestItemScalarFieldEnum | OrderRequestItemScalarFieldEnum[]
@@ -31510,25 +31838,25 @@ export namespace Prisma {
     where?: OrderRequestItemWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of OrderRequestItems to fetch.
      */
     orderBy?: OrderRequestItemOrderByWithRelationInput | OrderRequestItemOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing OrderRequestItems.
      */
     cursor?: OrderRequestItemWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` OrderRequestItems from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` OrderRequestItems.
      */
     skip?: number
@@ -31751,6 +32079,2306 @@ export namespace Prisma {
 
 
   /**
+   * Model ProductUnit
+   */
+
+  export type AggregateProductUnit = {
+    _count: ProductUnitCountAggregateOutputType | null
+    _avg: ProductUnitAvgAggregateOutputType | null
+    _sum: ProductUnitSumAggregateOutputType | null
+    _min: ProductUnitMinAggregateOutputType | null
+    _max: ProductUnitMaxAggregateOutputType | null
+  }
+
+  export type ProductUnitAvgAggregateOutputType = {
+    productId: number | null
+    factor: number | null
+    version: number | null
+  }
+
+  export type ProductUnitSumAggregateOutputType = {
+    productId: number | null
+    factor: number | null
+    version: number | null
+  }
+
+  export type ProductUnitMinAggregateOutputType = {
+    productId: number | null
+    code: string | null
+    factor: number | null
+    active: boolean | null
+    version: number | null
+  }
+
+  export type ProductUnitMaxAggregateOutputType = {
+    productId: number | null
+    code: string | null
+    factor: number | null
+    active: boolean | null
+    version: number | null
+  }
+
+  export type ProductUnitCountAggregateOutputType = {
+    productId: number
+    code: number
+    factor: number
+    active: number
+    version: number
+    _all: number
+  }
+
+
+  export type ProductUnitAvgAggregateInputType = {
+    productId?: true
+    factor?: true
+    version?: true
+  }
+
+  export type ProductUnitSumAggregateInputType = {
+    productId?: true
+    factor?: true
+    version?: true
+  }
+
+  export type ProductUnitMinAggregateInputType = {
+    productId?: true
+    code?: true
+    factor?: true
+    active?: true
+    version?: true
+  }
+
+  export type ProductUnitMaxAggregateInputType = {
+    productId?: true
+    code?: true
+    factor?: true
+    active?: true
+    version?: true
+  }
+
+  export type ProductUnitCountAggregateInputType = {
+    productId?: true
+    code?: true
+    factor?: true
+    active?: true
+    version?: true
+    _all?: true
+  }
+
+  export type ProductUnitAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductUnit to aggregate.
+     */
+    where?: ProductUnitWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of ProductUnits to fetch.
+     */
+    orderBy?: ProductUnitOrderByWithRelationInput | ProductUnitOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the start position
+     */
+    cursor?: ProductUnitWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` ProductUnits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` ProductUnits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Count returned ProductUnits
+    **/
+    _count?: true | ProductUnitCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to average
+    **/
+    _avg?: ProductUnitAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to sum
+    **/
+    _sum?: ProductUnitSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProductUnitMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProductUnitMaxAggregateInputType
+  }
+
+  export type GetProductUnitAggregateType<T extends ProductUnitAggregateArgs> = {
+        [P in keyof T & keyof AggregateProductUnit]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProductUnit[P]>
+      : GetScalarType<T[P], AggregateProductUnit[P]>
+  }
+
+
+
+
+  export type ProductUnitGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductUnitWhereInput
+    orderBy?: ProductUnitOrderByWithAggregationInput | ProductUnitOrderByWithAggregationInput[]
+    by: ProductUnitScalarFieldEnum[] | ProductUnitScalarFieldEnum
+    having?: ProductUnitScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProductUnitCountAggregateInputType | true
+    _avg?: ProductUnitAvgAggregateInputType
+    _sum?: ProductUnitSumAggregateInputType
+    _min?: ProductUnitMinAggregateInputType
+    _max?: ProductUnitMaxAggregateInputType
+  }
+
+  export type ProductUnitGroupByOutputType = {
+    productId: number
+    code: string
+    factor: number
+    active: boolean
+    version: number
+    _count: ProductUnitCountAggregateOutputType | null
+    _avg: ProductUnitAvgAggregateOutputType | null
+    _sum: ProductUnitSumAggregateOutputType | null
+    _min: ProductUnitMinAggregateOutputType | null
+    _max: ProductUnitMaxAggregateOutputType | null
+  }
+
+  type GetProductUnitGroupByPayload<T extends ProductUnitGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProductUnitGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProductUnitGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProductUnitGroupByOutputType[P]>
+            : GetScalarType<T[P], ProductUnitGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProductUnitSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    productId?: boolean
+    code?: boolean
+    factor?: boolean
+    active?: boolean
+    version?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    prices?: boolean | ProductUnit$pricesArgs<ExtArgs>
+    _count?: boolean | ProductUnitCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productUnit"]>
+
+  export type ProductUnitSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    productId?: boolean
+    code?: boolean
+    factor?: boolean
+    active?: boolean
+    version?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productUnit"]>
+
+  export type ProductUnitSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    productId?: boolean
+    code?: boolean
+    factor?: boolean
+    active?: boolean
+    version?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productUnit"]>
+
+  export type ProductUnitSelectScalar = {
+    productId?: boolean
+    code?: boolean
+    factor?: boolean
+    active?: boolean
+    version?: boolean
+  }
+
+  export type ProductUnitOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"productId" | "code" | "factor" | "active" | "version", ExtArgs["result"]["productUnit"]>
+  export type ProductUnitInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    prices?: boolean | ProductUnit$pricesArgs<ExtArgs>
+    _count?: boolean | ProductUnitCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ProductUnitIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }
+  export type ProductUnitIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }
+
+  export type $ProductUnitPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProductUnit"
+    objects: {
+      product: Prisma.$ProductPayload<ExtArgs>
+      prices: Prisma.$ProductPricePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      productId: number
+      code: string
+      factor: number
+      active: boolean
+      version: number
+    }, ExtArgs["result"]["productUnit"]>
+    composites: {}
+  }
+
+  type ProductUnitGetPayload<S extends boolean | null | undefined | ProductUnitDefaultArgs> = $Result.GetResult<Prisma.$ProductUnitPayload, S>
+
+  type ProductUnitCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProductUnitFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProductUnitCountAggregateInputType | true
+    }
+
+  export interface ProductUnitDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProductUnit'], meta: { name: 'ProductUnit' } }
+    /**
+     * Find zero or one ProductUnit that matches the filter.
+     * @param {ProductUnitFindUniqueArgs} args - Arguments to find a ProductUnit
+     * @example
+     * // Get one ProductUnit
+     * const productUnit = await prisma.productUnit.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProductUnitFindUniqueArgs>(args: SelectSubset<T, ProductUnitFindUniqueArgs<ExtArgs>>): Prisma__ProductUnitClient<$Result.GetResult<Prisma.$ProductUnitPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ProductUnit that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProductUnitFindUniqueOrThrowArgs} args - Arguments to find a ProductUnit
+     * @example
+     * // Get one ProductUnit
+     * const productUnit = await prisma.productUnit.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProductUnitFindUniqueOrThrowArgs>(args: SelectSubset<T, ProductUnitFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProductUnitClient<$Result.GetResult<Prisma.$ProductUnitPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductUnit that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductUnitFindFirstArgs} args - Arguments to find a ProductUnit
+     * @example
+     * // Get one ProductUnit
+     * const productUnit = await prisma.productUnit.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProductUnitFindFirstArgs>(args?: SelectSubset<T, ProductUnitFindFirstArgs<ExtArgs>>): Prisma__ProductUnitClient<$Result.GetResult<Prisma.$ProductUnitPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductUnit that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductUnitFindFirstOrThrowArgs} args - Arguments to find a ProductUnit
+     * @example
+     * // Get one ProductUnit
+     * const productUnit = await prisma.productUnit.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProductUnitFindFirstOrThrowArgs>(args?: SelectSubset<T, ProductUnitFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProductUnitClient<$Result.GetResult<Prisma.$ProductUnitPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ProductUnits that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductUnitFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProductUnits
+     * const productUnits = await prisma.productUnit.findMany()
+     *
+     * // Get first 10 ProductUnits
+     * const productUnits = await prisma.productUnit.findMany({ take: 10 })
+     *
+     * // Only select the `productId`
+     * const productUnitWithProductIdOnly = await prisma.productUnit.findMany({ select: { productId: true } })
+     *
+     */
+    findMany<T extends ProductUnitFindManyArgs>(args?: SelectSubset<T, ProductUnitFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductUnitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ProductUnit.
+     * @param {ProductUnitCreateArgs} args - Arguments to create a ProductUnit.
+     * @example
+     * // Create one ProductUnit
+     * const ProductUnit = await prisma.productUnit.create({
+     *   data: {
+     *     // ... data to create a ProductUnit
+     *   }
+     * })
+     *
+     */
+    create<T extends ProductUnitCreateArgs>(args: SelectSubset<T, ProductUnitCreateArgs<ExtArgs>>): Prisma__ProductUnitClient<$Result.GetResult<Prisma.$ProductUnitPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ProductUnits.
+     * @param {ProductUnitCreateManyArgs} args - Arguments to create many ProductUnits.
+     * @example
+     * // Create many ProductUnits
+     * const productUnit = await prisma.productUnit.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     */
+    createMany<T extends ProductUnitCreateManyArgs>(args?: SelectSubset<T, ProductUnitCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ProductUnits and returns the data saved in the database.
+     * @param {ProductUnitCreateManyAndReturnArgs} args - Arguments to create many ProductUnits.
+     * @example
+     * // Create many ProductUnits
+     * const productUnit = await prisma.productUnit.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Create many ProductUnits and only return the `productId`
+     * const productUnitWithProductIdOnly = await prisma.productUnit.createManyAndReturn({
+     *   select: { productId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    createManyAndReturn<T extends ProductUnitCreateManyAndReturnArgs>(args?: SelectSubset<T, ProductUnitCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductUnitPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ProductUnit.
+     * @param {ProductUnitDeleteArgs} args - Arguments to delete one ProductUnit.
+     * @example
+     * // Delete one ProductUnit
+     * const ProductUnit = await prisma.productUnit.delete({
+     *   where: {
+     *     // ... filter to delete one ProductUnit
+     *   }
+     * })
+     *
+     */
+    delete<T extends ProductUnitDeleteArgs>(args: SelectSubset<T, ProductUnitDeleteArgs<ExtArgs>>): Prisma__ProductUnitClient<$Result.GetResult<Prisma.$ProductUnitPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ProductUnit.
+     * @param {ProductUnitUpdateArgs} args - Arguments to update one ProductUnit.
+     * @example
+     * // Update one ProductUnit
+     * const productUnit = await prisma.productUnit.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    update<T extends ProductUnitUpdateArgs>(args: SelectSubset<T, ProductUnitUpdateArgs<ExtArgs>>): Prisma__ProductUnitClient<$Result.GetResult<Prisma.$ProductUnitPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ProductUnits.
+     * @param {ProductUnitDeleteManyArgs} args - Arguments to filter ProductUnits to delete.
+     * @example
+     * // Delete a few ProductUnits
+     * const { count } = await prisma.productUnit.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     *
+     */
+    deleteMany<T extends ProductUnitDeleteManyArgs>(args?: SelectSubset<T, ProductUnitDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductUnits.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductUnitUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProductUnits
+     * const productUnit = await prisma.productUnit.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    updateMany<T extends ProductUnitUpdateManyArgs>(args: SelectSubset<T, ProductUnitUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductUnits and returns the data updated in the database.
+     * @param {ProductUnitUpdateManyAndReturnArgs} args - Arguments to update many ProductUnits.
+     * @example
+     * // Update many ProductUnits
+     * const productUnit = await prisma.productUnit.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Update zero or more ProductUnits and only return the `productId`
+     * const productUnitWithProductIdOnly = await prisma.productUnit.updateManyAndReturn({
+     *   select: { productId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    updateManyAndReturn<T extends ProductUnitUpdateManyAndReturnArgs>(args: SelectSubset<T, ProductUnitUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductUnitPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ProductUnit.
+     * @param {ProductUnitUpsertArgs} args - Arguments to update or create a ProductUnit.
+     * @example
+     * // Update or create a ProductUnit
+     * const productUnit = await prisma.productUnit.upsert({
+     *   create: {
+     *     // ... data to create a ProductUnit
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProductUnit we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProductUnitUpsertArgs>(args: SelectSubset<T, ProductUnitUpsertArgs<ExtArgs>>): Prisma__ProductUnitClient<$Result.GetResult<Prisma.$ProductUnitPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ProductUnits.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductUnitCountArgs} args - Arguments to filter ProductUnits to count.
+     * @example
+     * // Count the number of ProductUnits
+     * const count = await prisma.productUnit.count({
+     *   where: {
+     *     // ... the filter for the ProductUnits we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProductUnitCountArgs>(
+      args?: Subset<T, ProductUnitCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProductUnitCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProductUnit.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductUnitAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProductUnitAggregateArgs>(args: Subset<T, ProductUnitAggregateArgs>): Prisma.PrismaPromise<GetProductUnitAggregateType<T>>
+
+    /**
+     * Group by ProductUnit.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductUnitGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     *
+    **/
+    groupBy<
+      T extends ProductUnitGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProductUnitGroupByArgs['orderBy'] }
+        : { orderBy?: ProductUnitGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProductUnitGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProductUnitGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProductUnit model
+   */
+  readonly fields: ProductUnitFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProductUnit.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProductUnitClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    product<T extends ProductDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductDefaultArgs<ExtArgs>>): Prisma__ProductClient<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    prices<T extends ProductUnit$pricesArgs<ExtArgs> = {}>(args?: Subset<T, ProductUnit$pricesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPricePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProductUnit model
+   */
+  interface ProductUnitFieldRefs {
+    readonly productId: FieldRef<"ProductUnit", 'Int'>
+    readonly code: FieldRef<"ProductUnit", 'String'>
+    readonly factor: FieldRef<"ProductUnit", 'Int'>
+    readonly active: FieldRef<"ProductUnit", 'Boolean'>
+    readonly version: FieldRef<"ProductUnit", 'Int'>
+  }
+
+
+  // Custom InputTypes
+  /**
+   * ProductUnit findUnique
+   */
+  export type ProductUnitFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductUnit
+     */
+    select?: ProductUnitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductUnit
+     */
+    omit?: ProductUnitOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductUnitInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductUnit to fetch.
+     */
+    where: ProductUnitWhereUniqueInput
+  }
+
+  /**
+   * ProductUnit findUniqueOrThrow
+   */
+  export type ProductUnitFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductUnit
+     */
+    select?: ProductUnitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductUnit
+     */
+    omit?: ProductUnitOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductUnitInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductUnit to fetch.
+     */
+    where: ProductUnitWhereUniqueInput
+  }
+
+  /**
+   * ProductUnit findFirst
+   */
+  export type ProductUnitFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductUnit
+     */
+    select?: ProductUnitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductUnit
+     */
+    omit?: ProductUnitOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductUnitInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductUnit to fetch.
+     */
+    where?: ProductUnitWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of ProductUnits to fetch.
+     */
+    orderBy?: ProductUnitOrderByWithRelationInput | ProductUnitOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for ProductUnits.
+     */
+    cursor?: ProductUnitWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` ProductUnits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` ProductUnits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of ProductUnits.
+     */
+    distinct?: ProductUnitScalarFieldEnum | ProductUnitScalarFieldEnum[]
+  }
+
+  /**
+   * ProductUnit findFirstOrThrow
+   */
+  export type ProductUnitFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductUnit
+     */
+    select?: ProductUnitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductUnit
+     */
+    omit?: ProductUnitOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductUnitInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductUnit to fetch.
+     */
+    where?: ProductUnitWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of ProductUnits to fetch.
+     */
+    orderBy?: ProductUnitOrderByWithRelationInput | ProductUnitOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for ProductUnits.
+     */
+    cursor?: ProductUnitWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` ProductUnits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` ProductUnits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of ProductUnits.
+     */
+    distinct?: ProductUnitScalarFieldEnum | ProductUnitScalarFieldEnum[]
+  }
+
+  /**
+   * ProductUnit findMany
+   */
+  export type ProductUnitFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductUnit
+     */
+    select?: ProductUnitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductUnit
+     */
+    omit?: ProductUnitOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductUnitInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductUnits to fetch.
+     */
+    where?: ProductUnitWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of ProductUnits to fetch.
+     */
+    orderBy?: ProductUnitOrderByWithRelationInput | ProductUnitOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for listing ProductUnits.
+     */
+    cursor?: ProductUnitWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` ProductUnits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` ProductUnits.
+     */
+    skip?: number
+    distinct?: ProductUnitScalarFieldEnum | ProductUnitScalarFieldEnum[]
+  }
+
+  /**
+   * ProductUnit create
+   */
+  export type ProductUnitCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductUnit
+     */
+    select?: ProductUnitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductUnit
+     */
+    omit?: ProductUnitOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductUnitInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ProductUnit.
+     */
+    data: XOR<ProductUnitCreateInput, ProductUnitUncheckedCreateInput>
+  }
+
+  /**
+   * ProductUnit createMany
+   */
+  export type ProductUnitCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProductUnits.
+     */
+    data: ProductUnitCreateManyInput | ProductUnitCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ProductUnit createManyAndReturn
+   */
+  export type ProductUnitCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductUnit
+     */
+    select?: ProductUnitSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductUnit
+     */
+    omit?: ProductUnitOmit<ExtArgs> | null
+    /**
+     * The data used to create many ProductUnits.
+     */
+    data: ProductUnitCreateManyInput | ProductUnitCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductUnitIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductUnit update
+   */
+  export type ProductUnitUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductUnit
+     */
+    select?: ProductUnitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductUnit
+     */
+    omit?: ProductUnitOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductUnitInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ProductUnit.
+     */
+    data: XOR<ProductUnitUpdateInput, ProductUnitUncheckedUpdateInput>
+    /**
+     * Choose, which ProductUnit to update.
+     */
+    where: ProductUnitWhereUniqueInput
+  }
+
+  /**
+   * ProductUnit updateMany
+   */
+  export type ProductUnitUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProductUnits.
+     */
+    data: XOR<ProductUnitUpdateManyMutationInput, ProductUnitUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductUnits to update
+     */
+    where?: ProductUnitWhereInput
+    /**
+     * Limit how many ProductUnits to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductUnit updateManyAndReturn
+   */
+  export type ProductUnitUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductUnit
+     */
+    select?: ProductUnitSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductUnit
+     */
+    omit?: ProductUnitOmit<ExtArgs> | null
+    /**
+     * The data used to update ProductUnits.
+     */
+    data: XOR<ProductUnitUpdateManyMutationInput, ProductUnitUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductUnits to update
+     */
+    where?: ProductUnitWhereInput
+    /**
+     * Limit how many ProductUnits to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductUnitIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductUnit upsert
+   */
+  export type ProductUnitUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductUnit
+     */
+    select?: ProductUnitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductUnit
+     */
+    omit?: ProductUnitOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductUnitInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ProductUnit to update in case it exists.
+     */
+    where: ProductUnitWhereUniqueInput
+    /**
+     * In case the ProductUnit found by the `where` argument doesn't exist, create a new ProductUnit with this data.
+     */
+    create: XOR<ProductUnitCreateInput, ProductUnitUncheckedCreateInput>
+    /**
+     * In case the ProductUnit was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProductUnitUpdateInput, ProductUnitUncheckedUpdateInput>
+  }
+
+  /**
+   * ProductUnit delete
+   */
+  export type ProductUnitDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductUnit
+     */
+    select?: ProductUnitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductUnit
+     */
+    omit?: ProductUnitOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductUnitInclude<ExtArgs> | null
+    /**
+     * Filter which ProductUnit to delete.
+     */
+    where: ProductUnitWhereUniqueInput
+  }
+
+  /**
+   * ProductUnit deleteMany
+   */
+  export type ProductUnitDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductUnits to delete
+     */
+    where?: ProductUnitWhereInput
+    /**
+     * Limit how many ProductUnits to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductUnit.prices
+   */
+  export type ProductUnit$pricesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPrice
+     */
+    select?: ProductPriceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPrice
+     */
+    omit?: ProductPriceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPriceInclude<ExtArgs> | null
+    where?: ProductPriceWhereInput
+    orderBy?: ProductPriceOrderByWithRelationInput | ProductPriceOrderByWithRelationInput[]
+    cursor?: ProductPriceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductPriceScalarFieldEnum | ProductPriceScalarFieldEnum[]
+  }
+
+  /**
+   * ProductUnit without action
+   */
+  export type ProductUnitDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductUnit
+     */
+    select?: ProductUnitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductUnit
+     */
+    omit?: ProductUnitOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductUnitInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ProductPrice
+   */
+
+  export type AggregateProductPrice = {
+    _count: ProductPriceCountAggregateOutputType | null
+    _avg: ProductPriceAvgAggregateOutputType | null
+    _sum: ProductPriceSumAggregateOutputType | null
+    _min: ProductPriceMinAggregateOutputType | null
+    _max: ProductPriceMaxAggregateOutputType | null
+  }
+
+  export type ProductPriceAvgAggregateOutputType = {
+    id: number | null
+    productId: number | null
+    variantId: number | null
+    amount: number | null
+  }
+
+  export type ProductPriceSumAggregateOutputType = {
+    id: number | null
+    productId: number | null
+    variantId: number | null
+    amount: number | null
+  }
+
+  export type ProductPriceMinAggregateOutputType = {
+    id: number | null
+    productId: number | null
+    unitCode: string | null
+    variantId: number | null
+    channel: string | null
+    mode: string | null
+    amount: number | null
+    updatedAt: Date | null
+  }
+
+  export type ProductPriceMaxAggregateOutputType = {
+    id: number | null
+    productId: number | null
+    unitCode: string | null
+    variantId: number | null
+    channel: string | null
+    mode: string | null
+    amount: number | null
+    updatedAt: Date | null
+  }
+
+  export type ProductPriceCountAggregateOutputType = {
+    id: number
+    productId: number
+    unitCode: number
+    variantId: number
+    channel: number
+    mode: number
+    amount: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ProductPriceAvgAggregateInputType = {
+    id?: true
+    productId?: true
+    variantId?: true
+    amount?: true
+  }
+
+  export type ProductPriceSumAggregateInputType = {
+    id?: true
+    productId?: true
+    variantId?: true
+    amount?: true
+  }
+
+  export type ProductPriceMinAggregateInputType = {
+    id?: true
+    productId?: true
+    unitCode?: true
+    variantId?: true
+    channel?: true
+    mode?: true
+    amount?: true
+    updatedAt?: true
+  }
+
+  export type ProductPriceMaxAggregateInputType = {
+    id?: true
+    productId?: true
+    unitCode?: true
+    variantId?: true
+    channel?: true
+    mode?: true
+    amount?: true
+    updatedAt?: true
+  }
+
+  export type ProductPriceCountAggregateInputType = {
+    id?: true
+    productId?: true
+    unitCode?: true
+    variantId?: true
+    channel?: true
+    mode?: true
+    amount?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ProductPriceAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductPrice to aggregate.
+     */
+    where?: ProductPriceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of ProductPrices to fetch.
+     */
+    orderBy?: ProductPriceOrderByWithRelationInput | ProductPriceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the start position
+     */
+    cursor?: ProductPriceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` ProductPrices from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` ProductPrices.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Count returned ProductPrices
+    **/
+    _count?: true | ProductPriceCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to average
+    **/
+    _avg?: ProductPriceAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to sum
+    **/
+    _sum?: ProductPriceSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProductPriceMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProductPriceMaxAggregateInputType
+  }
+
+  export type GetProductPriceAggregateType<T extends ProductPriceAggregateArgs> = {
+        [P in keyof T & keyof AggregateProductPrice]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProductPrice[P]>
+      : GetScalarType<T[P], AggregateProductPrice[P]>
+  }
+
+
+
+
+  export type ProductPriceGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductPriceWhereInput
+    orderBy?: ProductPriceOrderByWithAggregationInput | ProductPriceOrderByWithAggregationInput[]
+    by: ProductPriceScalarFieldEnum[] | ProductPriceScalarFieldEnum
+    having?: ProductPriceScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProductPriceCountAggregateInputType | true
+    _avg?: ProductPriceAvgAggregateInputType
+    _sum?: ProductPriceSumAggregateInputType
+    _min?: ProductPriceMinAggregateInputType
+    _max?: ProductPriceMaxAggregateInputType
+  }
+
+  export type ProductPriceGroupByOutputType = {
+    id: number
+    productId: number
+    unitCode: string
+    variantId: number | null
+    channel: string
+    mode: string
+    amount: number | null
+    updatedAt: Date
+    _count: ProductPriceCountAggregateOutputType | null
+    _avg: ProductPriceAvgAggregateOutputType | null
+    _sum: ProductPriceSumAggregateOutputType | null
+    _min: ProductPriceMinAggregateOutputType | null
+    _max: ProductPriceMaxAggregateOutputType | null
+  }
+
+  type GetProductPriceGroupByPayload<T extends ProductPriceGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProductPriceGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProductPriceGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProductPriceGroupByOutputType[P]>
+            : GetScalarType<T[P], ProductPriceGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProductPriceSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    productId?: boolean
+    unitCode?: boolean
+    variantId?: boolean
+    channel?: boolean
+    mode?: boolean
+    amount?: boolean
+    updatedAt?: boolean
+    unit?: boolean | ProductUnitDefaultArgs<ExtArgs>
+    variant?: boolean | ProductPrice$variantArgs<ExtArgs>
+  }, ExtArgs["result"]["productPrice"]>
+
+  export type ProductPriceSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    productId?: boolean
+    unitCode?: boolean
+    variantId?: boolean
+    channel?: boolean
+    mode?: boolean
+    amount?: boolean
+    updatedAt?: boolean
+    unit?: boolean | ProductUnitDefaultArgs<ExtArgs>
+    variant?: boolean | ProductPrice$variantArgs<ExtArgs>
+  }, ExtArgs["result"]["productPrice"]>
+
+  export type ProductPriceSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    productId?: boolean
+    unitCode?: boolean
+    variantId?: boolean
+    channel?: boolean
+    mode?: boolean
+    amount?: boolean
+    updatedAt?: boolean
+    unit?: boolean | ProductUnitDefaultArgs<ExtArgs>
+    variant?: boolean | ProductPrice$variantArgs<ExtArgs>
+  }, ExtArgs["result"]["productPrice"]>
+
+  export type ProductPriceSelectScalar = {
+    id?: boolean
+    productId?: boolean
+    unitCode?: boolean
+    variantId?: boolean
+    channel?: boolean
+    mode?: boolean
+    amount?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ProductPriceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "productId" | "unitCode" | "variantId" | "channel" | "mode" | "amount" | "updatedAt", ExtArgs["result"]["productPrice"]>
+  export type ProductPriceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    unit?: boolean | ProductUnitDefaultArgs<ExtArgs>
+    variant?: boolean | ProductPrice$variantArgs<ExtArgs>
+  }
+  export type ProductPriceIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    unit?: boolean | ProductUnitDefaultArgs<ExtArgs>
+    variant?: boolean | ProductPrice$variantArgs<ExtArgs>
+  }
+  export type ProductPriceIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    unit?: boolean | ProductUnitDefaultArgs<ExtArgs>
+    variant?: boolean | ProductPrice$variantArgs<ExtArgs>
+  }
+
+  export type $ProductPricePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProductPrice"
+    objects: {
+      unit: Prisma.$ProductUnitPayload<ExtArgs>
+      variant: Prisma.$ProductVariantPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      productId: number
+      unitCode: string
+      variantId: number | null
+      channel: string
+      mode: string
+      amount: number | null
+      updatedAt: Date
+    }, ExtArgs["result"]["productPrice"]>
+    composites: {}
+  }
+
+  type ProductPriceGetPayload<S extends boolean | null | undefined | ProductPriceDefaultArgs> = $Result.GetResult<Prisma.$ProductPricePayload, S>
+
+  type ProductPriceCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProductPriceFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProductPriceCountAggregateInputType | true
+    }
+
+  export interface ProductPriceDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProductPrice'], meta: { name: 'ProductPrice' } }
+    /**
+     * Find zero or one ProductPrice that matches the filter.
+     * @param {ProductPriceFindUniqueArgs} args - Arguments to find a ProductPrice
+     * @example
+     * // Get one ProductPrice
+     * const productPrice = await prisma.productPrice.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProductPriceFindUniqueArgs>(args: SelectSubset<T, ProductPriceFindUniqueArgs<ExtArgs>>): Prisma__ProductPriceClient<$Result.GetResult<Prisma.$ProductPricePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ProductPrice that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProductPriceFindUniqueOrThrowArgs} args - Arguments to find a ProductPrice
+     * @example
+     * // Get one ProductPrice
+     * const productPrice = await prisma.productPrice.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProductPriceFindUniqueOrThrowArgs>(args: SelectSubset<T, ProductPriceFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProductPriceClient<$Result.GetResult<Prisma.$ProductPricePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductPrice that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPriceFindFirstArgs} args - Arguments to find a ProductPrice
+     * @example
+     * // Get one ProductPrice
+     * const productPrice = await prisma.productPrice.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProductPriceFindFirstArgs>(args?: SelectSubset<T, ProductPriceFindFirstArgs<ExtArgs>>): Prisma__ProductPriceClient<$Result.GetResult<Prisma.$ProductPricePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductPrice that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPriceFindFirstOrThrowArgs} args - Arguments to find a ProductPrice
+     * @example
+     * // Get one ProductPrice
+     * const productPrice = await prisma.productPrice.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProductPriceFindFirstOrThrowArgs>(args?: SelectSubset<T, ProductPriceFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProductPriceClient<$Result.GetResult<Prisma.$ProductPricePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ProductPrices that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPriceFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProductPrices
+     * const productPrices = await prisma.productPrice.findMany()
+     *
+     * // Get first 10 ProductPrices
+     * const productPrices = await prisma.productPrice.findMany({ take: 10 })
+     *
+     * // Only select the `id`
+     * const productPriceWithIdOnly = await prisma.productPrice.findMany({ select: { id: true } })
+     *
+     */
+    findMany<T extends ProductPriceFindManyArgs>(args?: SelectSubset<T, ProductPriceFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPricePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ProductPrice.
+     * @param {ProductPriceCreateArgs} args - Arguments to create a ProductPrice.
+     * @example
+     * // Create one ProductPrice
+     * const ProductPrice = await prisma.productPrice.create({
+     *   data: {
+     *     // ... data to create a ProductPrice
+     *   }
+     * })
+     *
+     */
+    create<T extends ProductPriceCreateArgs>(args: SelectSubset<T, ProductPriceCreateArgs<ExtArgs>>): Prisma__ProductPriceClient<$Result.GetResult<Prisma.$ProductPricePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ProductPrices.
+     * @param {ProductPriceCreateManyArgs} args - Arguments to create many ProductPrices.
+     * @example
+     * // Create many ProductPrices
+     * const productPrice = await prisma.productPrice.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     */
+    createMany<T extends ProductPriceCreateManyArgs>(args?: SelectSubset<T, ProductPriceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ProductPrices and returns the data saved in the database.
+     * @param {ProductPriceCreateManyAndReturnArgs} args - Arguments to create many ProductPrices.
+     * @example
+     * // Create many ProductPrices
+     * const productPrice = await prisma.productPrice.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Create many ProductPrices and only return the `id`
+     * const productPriceWithIdOnly = await prisma.productPrice.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    createManyAndReturn<T extends ProductPriceCreateManyAndReturnArgs>(args?: SelectSubset<T, ProductPriceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPricePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ProductPrice.
+     * @param {ProductPriceDeleteArgs} args - Arguments to delete one ProductPrice.
+     * @example
+     * // Delete one ProductPrice
+     * const ProductPrice = await prisma.productPrice.delete({
+     *   where: {
+     *     // ... filter to delete one ProductPrice
+     *   }
+     * })
+     *
+     */
+    delete<T extends ProductPriceDeleteArgs>(args: SelectSubset<T, ProductPriceDeleteArgs<ExtArgs>>): Prisma__ProductPriceClient<$Result.GetResult<Prisma.$ProductPricePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ProductPrice.
+     * @param {ProductPriceUpdateArgs} args - Arguments to update one ProductPrice.
+     * @example
+     * // Update one ProductPrice
+     * const productPrice = await prisma.productPrice.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    update<T extends ProductPriceUpdateArgs>(args: SelectSubset<T, ProductPriceUpdateArgs<ExtArgs>>): Prisma__ProductPriceClient<$Result.GetResult<Prisma.$ProductPricePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ProductPrices.
+     * @param {ProductPriceDeleteManyArgs} args - Arguments to filter ProductPrices to delete.
+     * @example
+     * // Delete a few ProductPrices
+     * const { count } = await prisma.productPrice.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     *
+     */
+    deleteMany<T extends ProductPriceDeleteManyArgs>(args?: SelectSubset<T, ProductPriceDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductPrices.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPriceUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProductPrices
+     * const productPrice = await prisma.productPrice.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    updateMany<T extends ProductPriceUpdateManyArgs>(args: SelectSubset<T, ProductPriceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductPrices and returns the data updated in the database.
+     * @param {ProductPriceUpdateManyAndReturnArgs} args - Arguments to update many ProductPrices.
+     * @example
+     * // Update many ProductPrices
+     * const productPrice = await prisma.productPrice.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Update zero or more ProductPrices and only return the `id`
+     * const productPriceWithIdOnly = await prisma.productPrice.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    updateManyAndReturn<T extends ProductPriceUpdateManyAndReturnArgs>(args: SelectSubset<T, ProductPriceUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPricePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ProductPrice.
+     * @param {ProductPriceUpsertArgs} args - Arguments to update or create a ProductPrice.
+     * @example
+     * // Update or create a ProductPrice
+     * const productPrice = await prisma.productPrice.upsert({
+     *   create: {
+     *     // ... data to create a ProductPrice
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProductPrice we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProductPriceUpsertArgs>(args: SelectSubset<T, ProductPriceUpsertArgs<ExtArgs>>): Prisma__ProductPriceClient<$Result.GetResult<Prisma.$ProductPricePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ProductPrices.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPriceCountArgs} args - Arguments to filter ProductPrices to count.
+     * @example
+     * // Count the number of ProductPrices
+     * const count = await prisma.productPrice.count({
+     *   where: {
+     *     // ... the filter for the ProductPrices we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProductPriceCountArgs>(
+      args?: Subset<T, ProductPriceCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProductPriceCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProductPrice.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPriceAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProductPriceAggregateArgs>(args: Subset<T, ProductPriceAggregateArgs>): Prisma.PrismaPromise<GetProductPriceAggregateType<T>>
+
+    /**
+     * Group by ProductPrice.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPriceGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     *
+    **/
+    groupBy<
+      T extends ProductPriceGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProductPriceGroupByArgs['orderBy'] }
+        : { orderBy?: ProductPriceGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProductPriceGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProductPriceGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProductPrice model
+   */
+  readonly fields: ProductPriceFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProductPrice.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProductPriceClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    unit<T extends ProductUnitDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductUnitDefaultArgs<ExtArgs>>): Prisma__ProductUnitClient<$Result.GetResult<Prisma.$ProductUnitPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    variant<T extends ProductPrice$variantArgs<ExtArgs> = {}>(args?: Subset<T, ProductPrice$variantArgs<ExtArgs>>): Prisma__ProductVariantClient<$Result.GetResult<Prisma.$ProductVariantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProductPrice model
+   */
+  interface ProductPriceFieldRefs {
+    readonly id: FieldRef<"ProductPrice", 'Int'>
+    readonly productId: FieldRef<"ProductPrice", 'Int'>
+    readonly unitCode: FieldRef<"ProductPrice", 'String'>
+    readonly variantId: FieldRef<"ProductPrice", 'Int'>
+    readonly channel: FieldRef<"ProductPrice", 'String'>
+    readonly mode: FieldRef<"ProductPrice", 'String'>
+    readonly amount: FieldRef<"ProductPrice", 'Int'>
+    readonly updatedAt: FieldRef<"ProductPrice", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ProductPrice findUnique
+   */
+  export type ProductPriceFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPrice
+     */
+    select?: ProductPriceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPrice
+     */
+    omit?: ProductPriceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPriceInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductPrice to fetch.
+     */
+    where: ProductPriceWhereUniqueInput
+  }
+
+  /**
+   * ProductPrice findUniqueOrThrow
+   */
+  export type ProductPriceFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPrice
+     */
+    select?: ProductPriceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPrice
+     */
+    omit?: ProductPriceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPriceInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductPrice to fetch.
+     */
+    where: ProductPriceWhereUniqueInput
+  }
+
+  /**
+   * ProductPrice findFirst
+   */
+  export type ProductPriceFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPrice
+     */
+    select?: ProductPriceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPrice
+     */
+    omit?: ProductPriceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPriceInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductPrice to fetch.
+     */
+    where?: ProductPriceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductPrices to fetch.
+     */
+    orderBy?: ProductPriceOrderByWithRelationInput | ProductPriceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductPrices.
+     */
+    cursor?: ProductPriceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductPrices from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductPrices.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductPrices.
+     */
+    distinct?: ProductPriceScalarFieldEnum | ProductPriceScalarFieldEnum[]
+  }
+
+  /**
+   * ProductPrice findFirstOrThrow
+   */
+  export type ProductPriceFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPrice
+     */
+    select?: ProductPriceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPrice
+     */
+    omit?: ProductPriceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPriceInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductPrice to fetch.
+     */
+    where?: ProductPriceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductPrices to fetch.
+     */
+    orderBy?: ProductPriceOrderByWithRelationInput | ProductPriceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductPrices.
+     */
+    cursor?: ProductPriceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductPrices from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductPrices.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductPrices.
+     */
+    distinct?: ProductPriceScalarFieldEnum | ProductPriceScalarFieldEnum[]
+  }
+
+  /**
+   * ProductPrice findMany
+   */
+  export type ProductPriceFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPrice
+     */
+    select?: ProductPriceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPrice
+     */
+    omit?: ProductPriceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPriceInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductPrices to fetch.
+     */
+    where?: ProductPriceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductPrices to fetch.
+     */
+    orderBy?: ProductPriceOrderByWithRelationInput | ProductPriceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ProductPrices.
+     */
+    cursor?: ProductPriceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductPrices from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductPrices.
+     */
+    skip?: number
+    distinct?: ProductPriceScalarFieldEnum | ProductPriceScalarFieldEnum[]
+  }
+
+  /**
+   * ProductPrice create
+   */
+  export type ProductPriceCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPrice
+     */
+    select?: ProductPriceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPrice
+     */
+    omit?: ProductPriceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPriceInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ProductPrice.
+     */
+    data: XOR<ProductPriceCreateInput, ProductPriceUncheckedCreateInput>
+  }
+
+  /**
+   * ProductPrice createMany
+   */
+  export type ProductPriceCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProductPrices.
+     */
+    data: ProductPriceCreateManyInput | ProductPriceCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ProductPrice createManyAndReturn
+   */
+  export type ProductPriceCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPrice
+     */
+    select?: ProductPriceSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPrice
+     */
+    omit?: ProductPriceOmit<ExtArgs> | null
+    /**
+     * The data used to create many ProductPrices.
+     */
+    data: ProductPriceCreateManyInput | ProductPriceCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPriceIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductPrice update
+   */
+  export type ProductPriceUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPrice
+     */
+    select?: ProductPriceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPrice
+     */
+    omit?: ProductPriceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPriceInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ProductPrice.
+     */
+    data: XOR<ProductPriceUpdateInput, ProductPriceUncheckedUpdateInput>
+    /**
+     * Choose, which ProductPrice to update.
+     */
+    where: ProductPriceWhereUniqueInput
+  }
+
+  /**
+   * ProductPrice updateMany
+   */
+  export type ProductPriceUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProductPrices.
+     */
+    data: XOR<ProductPriceUpdateManyMutationInput, ProductPriceUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductPrices to update
+     */
+    where?: ProductPriceWhereInput
+    /**
+     * Limit how many ProductPrices to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductPrice updateManyAndReturn
+   */
+  export type ProductPriceUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPrice
+     */
+    select?: ProductPriceSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPrice
+     */
+    omit?: ProductPriceOmit<ExtArgs> | null
+    /**
+     * The data used to update ProductPrices.
+     */
+    data: XOR<ProductPriceUpdateManyMutationInput, ProductPriceUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductPrices to update
+     */
+    where?: ProductPriceWhereInput
+    /**
+     * Limit how many ProductPrices to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPriceIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductPrice upsert
+   */
+  export type ProductPriceUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPrice
+     */
+    select?: ProductPriceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPrice
+     */
+    omit?: ProductPriceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPriceInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ProductPrice to update in case it exists.
+     */
+    where: ProductPriceWhereUniqueInput
+    /**
+     * In case the ProductPrice found by the `where` argument doesn't exist, create a new ProductPrice with this data.
+     */
+    create: XOR<ProductPriceCreateInput, ProductPriceUncheckedCreateInput>
+    /**
+     * In case the ProductPrice was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProductPriceUpdateInput, ProductPriceUncheckedUpdateInput>
+  }
+
+  /**
+   * ProductPrice delete
+   */
+  export type ProductPriceDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPrice
+     */
+    select?: ProductPriceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPrice
+     */
+    omit?: ProductPriceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPriceInclude<ExtArgs> | null
+    /**
+     * Filter which ProductPrice to delete.
+     */
+    where: ProductPriceWhereUniqueInput
+  }
+
+  /**
+   * ProductPrice deleteMany
+   */
+  export type ProductPriceDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductPrices to delete
+     */
+    where?: ProductPriceWhereInput
+    /**
+     * Limit how many ProductPrices to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductPrice.variant
+   */
+  export type ProductPrice$variantArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVariant
+     */
+    select?: ProductVariantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVariant
+     */
+    omit?: ProductVariantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVariantInclude<ExtArgs> | null
+    where?: ProductVariantWhereInput
+  }
+
+  /**
+   * ProductPrice without action
+   */
+  export type ProductPriceDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPrice
+     */
+    select?: ProductPriceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPrice
+     */
+    omit?: ProductPriceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPriceInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -31865,6 +34493,7 @@ export namespace Prisma {
 
 
   export const TransactionItemScalarFieldEnum: {
+    pcsFactor: 'pcsFactor',
     mto: 'mto',
     id: 'id',
     transactionId: 'transactionId',
@@ -32133,6 +34762,31 @@ export namespace Prisma {
   export type OrderRequestItemScalarFieldEnum = (typeof OrderRequestItemScalarFieldEnum)[keyof typeof OrderRequestItemScalarFieldEnum]
 
 
+  export const ProductUnitScalarFieldEnum: {
+    productId: 'productId',
+    code: 'code',
+    factor: 'factor',
+    active: 'active',
+    version: 'version'
+  };
+
+  export type ProductUnitScalarFieldEnum = (typeof ProductUnitScalarFieldEnum)[keyof typeof ProductUnitScalarFieldEnum]
+
+
+  export const ProductPriceScalarFieldEnum: {
+    id: 'id',
+    productId: 'productId',
+    unitCode: 'unitCode',
+    variantId: 'variantId',
+    channel: 'channel',
+    mode: 'mode',
+    amount: 'amount',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ProductPriceScalarFieldEnum = (typeof ProductPriceScalarFieldEnum)[keyof typeof ProductPriceScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -32341,6 +34995,7 @@ export namespace Prisma {
     gambarPosX?: IntFilter<"Product"> | number
     gambarPosY?: IntFilter<"Product"> | number
     isArchived?: BoolFilter<"Product"> | boolean
+    retailUnits?: ProductUnitListRelationFilter
     TransactionItems?: TransactionItemListRelationFilter
     cartItems?: UserCartItemListRelationFilter
     orderRequestItems?: OrderRequestItemListRelationFilter
@@ -32365,6 +35020,7 @@ export namespace Prisma {
     gambarPosX?: SortOrder
     gambarPosY?: SortOrder
     isArchived?: SortOrder
+    retailUnits?: ProductUnitOrderByRelationAggregateInput
     TransactionItems?: TransactionItemOrderByRelationAggregateInput
     cartItems?: UserCartItemOrderByRelationAggregateInput
     orderRequestItems?: OrderRequestItemOrderByRelationAggregateInput
@@ -32392,6 +35048,7 @@ export namespace Prisma {
     gambarPosX?: IntFilter<"Product"> | number
     gambarPosY?: IntFilter<"Product"> | number
     isArchived?: BoolFilter<"Product"> | boolean
+    retailUnits?: ProductUnitListRelationFilter
     TransactionItems?: TransactionItemListRelationFilter
     cartItems?: UserCartItemListRelationFilter
     orderRequestItems?: OrderRequestItemListRelationFilter
@@ -32460,6 +35117,7 @@ export namespace Prisma {
     order?: IntFilter<"ProductVariant"> | number
     createdAt?: DateTimeFilter<"ProductVariant"> | Date | string
     updatedAt?: DateTimeFilter<"ProductVariant"> | Date | string
+    retailPrices?: ProductPriceListRelationFilter
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
   }
 
@@ -32475,11 +35133,13 @@ export namespace Prisma {
     order?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    retailPrices?: ProductPriceOrderByRelationAggregateInput
     product?: ProductOrderByWithRelationInput
   }
 
   export type ProductVariantWhereUniqueInput = Prisma.AtLeast<{
     id?: number
+    productId_id?: ProductVariantProductIdIdCompoundUniqueInput
     productId_name?: ProductVariantProductIdNameCompoundUniqueInput
     AND?: ProductVariantWhereInput | ProductVariantWhereInput[]
     OR?: ProductVariantWhereInput[]
@@ -32494,8 +35154,9 @@ export namespace Prisma {
     order?: IntFilter<"ProductVariant"> | number
     createdAt?: DateTimeFilter<"ProductVariant"> | Date | string
     updatedAt?: DateTimeFilter<"ProductVariant"> | Date | string
+    retailPrices?: ProductPriceListRelationFilter
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
-  }, "id" | "productId_name">
+  }, "id" | "productId_id" | "productId_name">
 
   export type ProductVariantOrderByWithAggregationInput = {
     mtoStatus?: SortOrderInput | SortOrder
@@ -32797,6 +35458,7 @@ export namespace Prisma {
     AND?: TransactionItemWhereInput | TransactionItemWhereInput[]
     OR?: TransactionItemWhereInput[]
     NOT?: TransactionItemWhereInput | TransactionItemWhereInput[]
+    pcsFactor?: IntNullableFilter<"TransactionItem"> | number | null
     mto?: JsonNullableFilter<"TransactionItem">
     id?: IntFilter<"TransactionItem"> | number
     transactionId?: IntFilter<"TransactionItem"> | number
@@ -32820,6 +35482,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemOrderByWithRelationInput = {
+    pcsFactor?: SortOrderInput | SortOrder
     mto?: SortOrderInput | SortOrder
     id?: SortOrder
     transactionId?: SortOrder
@@ -32847,6 +35510,7 @@ export namespace Prisma {
     AND?: TransactionItemWhereInput | TransactionItemWhereInput[]
     OR?: TransactionItemWhereInput[]
     NOT?: TransactionItemWhereInput | TransactionItemWhereInput[]
+    pcsFactor?: IntNullableFilter<"TransactionItem"> | number | null
     mto?: JsonNullableFilter<"TransactionItem">
     transactionId?: IntFilter<"TransactionItem"> | number
     productId?: IntFilter<"TransactionItem"> | number
@@ -32869,6 +35533,7 @@ export namespace Prisma {
   }, "id">
 
   export type TransactionItemOrderByWithAggregationInput = {
+    pcsFactor?: SortOrderInput | SortOrder
     mto?: SortOrderInput | SortOrder
     id?: SortOrder
     transactionId?: SortOrder
@@ -32897,6 +35562,7 @@ export namespace Prisma {
     AND?: TransactionItemScalarWhereWithAggregatesInput | TransactionItemScalarWhereWithAggregatesInput[]
     OR?: TransactionItemScalarWhereWithAggregatesInput[]
     NOT?: TransactionItemScalarWhereWithAggregatesInput | TransactionItemScalarWhereWithAggregatesInput[]
+    pcsFactor?: IntNullableWithAggregatesFilter<"TransactionItem"> | number | null
     mto?: JsonNullableWithAggregatesFilter<"TransactionItem">
     id?: IntWithAggregatesFilter<"TransactionItem"> | number
     transactionId?: IntWithAggregatesFilter<"TransactionItem"> | number
@@ -34229,6 +36895,142 @@ export namespace Prisma {
     subtotal?: IntWithAggregatesFilter<"OrderRequestItem"> | number
   }
 
+  export type ProductUnitWhereInput = {
+    AND?: ProductUnitWhereInput | ProductUnitWhereInput[]
+    OR?: ProductUnitWhereInput[]
+    NOT?: ProductUnitWhereInput | ProductUnitWhereInput[]
+    productId?: IntFilter<"ProductUnit"> | number
+    code?: StringFilter<"ProductUnit"> | string
+    factor?: IntFilter<"ProductUnit"> | number
+    active?: BoolFilter<"ProductUnit"> | boolean
+    version?: IntFilter<"ProductUnit"> | number
+    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+    prices?: ProductPriceListRelationFilter
+  }
+
+  export type ProductUnitOrderByWithRelationInput = {
+    productId?: SortOrder
+    code?: SortOrder
+    factor?: SortOrder
+    active?: SortOrder
+    version?: SortOrder
+    product?: ProductOrderByWithRelationInput
+    prices?: ProductPriceOrderByRelationAggregateInput
+  }
+
+  export type ProductUnitWhereUniqueInput = Prisma.AtLeast<{
+    productId_code?: ProductUnitProductIdCodeCompoundUniqueInput
+    AND?: ProductUnitWhereInput | ProductUnitWhereInput[]
+    OR?: ProductUnitWhereInput[]
+    NOT?: ProductUnitWhereInput | ProductUnitWhereInput[]
+    productId?: IntFilter<"ProductUnit"> | number
+    code?: StringFilter<"ProductUnit"> | string
+    factor?: IntFilter<"ProductUnit"> | number
+    active?: BoolFilter<"ProductUnit"> | boolean
+    version?: IntFilter<"ProductUnit"> | number
+    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+    prices?: ProductPriceListRelationFilter
+  }, "productId_code">
+
+  export type ProductUnitOrderByWithAggregationInput = {
+    productId?: SortOrder
+    code?: SortOrder
+    factor?: SortOrder
+    active?: SortOrder
+    version?: SortOrder
+    _count?: ProductUnitCountOrderByAggregateInput
+    _avg?: ProductUnitAvgOrderByAggregateInput
+    _max?: ProductUnitMaxOrderByAggregateInput
+    _min?: ProductUnitMinOrderByAggregateInput
+    _sum?: ProductUnitSumOrderByAggregateInput
+  }
+
+  export type ProductUnitScalarWhereWithAggregatesInput = {
+    AND?: ProductUnitScalarWhereWithAggregatesInput | ProductUnitScalarWhereWithAggregatesInput[]
+    OR?: ProductUnitScalarWhereWithAggregatesInput[]
+    NOT?: ProductUnitScalarWhereWithAggregatesInput | ProductUnitScalarWhereWithAggregatesInput[]
+    productId?: IntWithAggregatesFilter<"ProductUnit"> | number
+    code?: StringWithAggregatesFilter<"ProductUnit"> | string
+    factor?: IntWithAggregatesFilter<"ProductUnit"> | number
+    active?: BoolWithAggregatesFilter<"ProductUnit"> | boolean
+    version?: IntWithAggregatesFilter<"ProductUnit"> | number
+  }
+
+  export type ProductPriceWhereInput = {
+    AND?: ProductPriceWhereInput | ProductPriceWhereInput[]
+    OR?: ProductPriceWhereInput[]
+    NOT?: ProductPriceWhereInput | ProductPriceWhereInput[]
+    id?: IntFilter<"ProductPrice"> | number
+    productId?: IntFilter<"ProductPrice"> | number
+    unitCode?: StringFilter<"ProductPrice"> | string
+    variantId?: IntNullableFilter<"ProductPrice"> | number | null
+    channel?: StringFilter<"ProductPrice"> | string
+    mode?: StringFilter<"ProductPrice"> | string
+    amount?: IntNullableFilter<"ProductPrice"> | number | null
+    updatedAt?: DateTimeFilter<"ProductPrice"> | Date | string
+    unit?: XOR<ProductUnitScalarRelationFilter, ProductUnitWhereInput>
+    variant?: XOR<ProductVariantNullableScalarRelationFilter, ProductVariantWhereInput> | null
+  }
+
+  export type ProductPriceOrderByWithRelationInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    unitCode?: SortOrder
+    variantId?: SortOrderInput | SortOrder
+    channel?: SortOrder
+    mode?: SortOrder
+    amount?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+    unit?: ProductUnitOrderByWithRelationInput
+    variant?: ProductVariantOrderByWithRelationInput
+  }
+
+  export type ProductPriceWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: ProductPriceWhereInput | ProductPriceWhereInput[]
+    OR?: ProductPriceWhereInput[]
+    NOT?: ProductPriceWhereInput | ProductPriceWhereInput[]
+    productId?: IntFilter<"ProductPrice"> | number
+    unitCode?: StringFilter<"ProductPrice"> | string
+    variantId?: IntNullableFilter<"ProductPrice"> | number | null
+    channel?: StringFilter<"ProductPrice"> | string
+    mode?: StringFilter<"ProductPrice"> | string
+    amount?: IntNullableFilter<"ProductPrice"> | number | null
+    updatedAt?: DateTimeFilter<"ProductPrice"> | Date | string
+    unit?: XOR<ProductUnitScalarRelationFilter, ProductUnitWhereInput>
+    variant?: XOR<ProductVariantNullableScalarRelationFilter, ProductVariantWhereInput> | null
+  }, "id">
+
+  export type ProductPriceOrderByWithAggregationInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    unitCode?: SortOrder
+    variantId?: SortOrderInput | SortOrder
+    channel?: SortOrder
+    mode?: SortOrder
+    amount?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+    _count?: ProductPriceCountOrderByAggregateInput
+    _avg?: ProductPriceAvgOrderByAggregateInput
+    _max?: ProductPriceMaxOrderByAggregateInput
+    _min?: ProductPriceMinOrderByAggregateInput
+    _sum?: ProductPriceSumOrderByAggregateInput
+  }
+
+  export type ProductPriceScalarWhereWithAggregatesInput = {
+    AND?: ProductPriceScalarWhereWithAggregatesInput | ProductPriceScalarWhereWithAggregatesInput[]
+    OR?: ProductPriceScalarWhereWithAggregatesInput[]
+    NOT?: ProductPriceScalarWhereWithAggregatesInput | ProductPriceScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"ProductPrice"> | number
+    productId?: IntWithAggregatesFilter<"ProductPrice"> | number
+    unitCode?: StringWithAggregatesFilter<"ProductPrice"> | string
+    variantId?: IntNullableWithAggregatesFilter<"ProductPrice"> | number | null
+    channel?: StringWithAggregatesFilter<"ProductPrice"> | string
+    mode?: StringWithAggregatesFilter<"ProductPrice"> | string
+    amount?: IntNullableWithAggregatesFilter<"ProductPrice"> | number | null
+    updatedAt?: DateTimeWithAggregatesFilter<"ProductPrice"> | Date | string
+  }
+
   export type UserCreateInput = {
     username: string
     fullName?: string
@@ -34309,6 +37111,7 @@ export namespace Prisma {
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
+    retailUnits?: ProductUnitCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
@@ -34333,6 +37136,7 @@ export namespace Prisma {
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
+    retailUnits?: ProductUnitUncheckedCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemUncheckedCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
@@ -34356,6 +37160,7 @@ export namespace Prisma {
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    retailUnits?: ProductUnitUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
@@ -34380,6 +37185,7 @@ export namespace Prisma {
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    retailUnits?: ProductUnitUncheckedUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUncheckedUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
@@ -34453,6 +37259,7 @@ export namespace Prisma {
     order?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    retailPrices?: ProductPriceCreateNestedManyWithoutVariantInput
     product: ProductCreateNestedOneWithoutVariantsInput
   }
 
@@ -34468,6 +37275,7 @@ export namespace Prisma {
     order?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    retailPrices?: ProductPriceUncheckedCreateNestedManyWithoutVariantInput
   }
 
   export type ProductVariantUpdateInput = {
@@ -34480,6 +37288,7 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    retailPrices?: ProductPriceUpdateManyWithoutVariantNestedInput
     product?: ProductUpdateOneRequiredWithoutVariantsNestedInput
   }
 
@@ -34495,6 +37304,7 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    retailPrices?: ProductPriceUncheckedUpdateManyWithoutVariantNestedInput
   }
 
   export type ProductVariantCreateManyInput = {
@@ -34823,6 +37633,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemCreateInput = {
+    pcsFactor?: number | null
     mto?: NullableJsonNullValueInput | InputJsonValue
     productName?: string | null
     nameSource?: string | null
@@ -34843,6 +37654,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUncheckedCreateInput = {
+    pcsFactor?: number | null
     mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     transactionId: number
@@ -34864,6 +37676,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUpdateInput = {
+    pcsFactor?: NullableIntFieldUpdateOperationsInput | number | null
     mto?: NullableJsonNullValueInput | InputJsonValue
     productName?: NullableStringFieldUpdateOperationsInput | string | null
     nameSource?: NullableStringFieldUpdateOperationsInput | string | null
@@ -34884,6 +37697,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUncheckedUpdateInput = {
+    pcsFactor?: NullableIntFieldUpdateOperationsInput | number | null
     mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     transactionId?: IntFieldUpdateOperationsInput | number
@@ -34905,6 +37719,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemCreateManyInput = {
+    pcsFactor?: number | null
     mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     transactionId: number
@@ -34925,6 +37740,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUpdateManyMutationInput = {
+    pcsFactor?: NullableIntFieldUpdateOperationsInput | number | null
     mto?: NullableJsonNullValueInput | InputJsonValue
     productName?: NullableStringFieldUpdateOperationsInput | string | null
     nameSource?: NullableStringFieldUpdateOperationsInput | string | null
@@ -34942,6 +37758,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUncheckedUpdateManyInput = {
+    pcsFactor?: NullableIntFieldUpdateOperationsInput | number | null
     mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     transactionId?: IntFieldUpdateOperationsInput | number
@@ -36311,6 +39128,134 @@ export namespace Prisma {
     subtotal?: IntFieldUpdateOperationsInput | number
   }
 
+  export type ProductUnitCreateInput = {
+    code: string
+    factor: number
+    active?: boolean
+    version?: number
+    product: ProductCreateNestedOneWithoutRetailUnitsInput
+    prices?: ProductPriceCreateNestedManyWithoutUnitInput
+  }
+
+  export type ProductUnitUncheckedCreateInput = {
+    productId: number
+    code: string
+    factor: number
+    active?: boolean
+    version?: number
+    prices?: ProductPriceUncheckedCreateNestedManyWithoutUnitInput
+  }
+
+  export type ProductUnitUpdateInput = {
+    code?: StringFieldUpdateOperationsInput | string
+    factor?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    product?: ProductUpdateOneRequiredWithoutRetailUnitsNestedInput
+    prices?: ProductPriceUpdateManyWithoutUnitNestedInput
+  }
+
+  export type ProductUnitUncheckedUpdateInput = {
+    productId?: IntFieldUpdateOperationsInput | number
+    code?: StringFieldUpdateOperationsInput | string
+    factor?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    prices?: ProductPriceUncheckedUpdateManyWithoutUnitNestedInput
+  }
+
+  export type ProductUnitCreateManyInput = {
+    productId: number
+    code: string
+    factor: number
+    active?: boolean
+    version?: number
+  }
+
+  export type ProductUnitUpdateManyMutationInput = {
+    code?: StringFieldUpdateOperationsInput | string
+    factor?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ProductUnitUncheckedUpdateManyInput = {
+    productId?: IntFieldUpdateOperationsInput | number
+    code?: StringFieldUpdateOperationsInput | string
+    factor?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ProductPriceCreateInput = {
+    channel: string
+    mode: string
+    amount?: number | null
+    updatedAt?: Date | string
+    unit: ProductUnitCreateNestedOneWithoutPricesInput
+    variant?: ProductVariantCreateNestedOneWithoutRetailPricesInput
+  }
+
+  export type ProductPriceUncheckedCreateInput = {
+    id?: number
+    productId: number
+    unitCode: string
+    variantId?: number | null
+    channel: string
+    mode: string
+    amount?: number | null
+    updatedAt?: Date | string
+  }
+
+  export type ProductPriceUpdateInput = {
+    channel?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    unit?: ProductUnitUpdateOneRequiredWithoutPricesNestedInput
+    variant?: ProductVariantUpdateOneWithoutRetailPricesNestedInput
+  }
+
+  export type ProductPriceUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    productId?: IntFieldUpdateOperationsInput | number
+    unitCode?: StringFieldUpdateOperationsInput | string
+    variantId?: NullableIntFieldUpdateOperationsInput | number | null
+    channel?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductPriceCreateManyInput = {
+    id?: number
+    productId: number
+    unitCode: string
+    variantId?: number | null
+    channel: string
+    mode: string
+    amount?: number | null
+    updatedAt?: Date | string
+  }
+
+  export type ProductPriceUpdateManyMutationInput = {
+    channel?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductPriceUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    productId?: IntFieldUpdateOperationsInput | number
+    unitCode?: StringFieldUpdateOperationsInput | string
+    variantId?: NullableIntFieldUpdateOperationsInput | number | null
+    channel?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -36478,6 +39423,12 @@ export namespace Prisma {
     isEmpty?: boolean
   }
 
+  export type ProductUnitListRelationFilter = {
+    every?: ProductUnitWhereInput
+    some?: ProductUnitWhereInput
+    none?: ProductUnitWhereInput
+  }
+
   export type TransactionItemListRelationFilter = {
     every?: TransactionItemWhereInput
     some?: TransactionItemWhereInput
@@ -36506,6 +39457,10 @@ export namespace Prisma {
     every?: TarifPengrajinWhereInput
     some?: TarifPengrajinWhereInput
     none?: TarifPengrajinWhereInput
+  }
+
+  export type ProductUnitOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type TransactionItemOrderByRelationAggregateInput = {
@@ -36638,9 +39593,24 @@ export namespace Prisma {
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
+  export type ProductPriceListRelationFilter = {
+    every?: ProductPriceWhereInput
+    some?: ProductPriceWhereInput
+    none?: ProductPriceWhereInput
+  }
+
   export type ProductScalarRelationFilter = {
     is?: ProductWhereInput
     isNot?: ProductWhereInput
+  }
+
+  export type ProductPriceOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ProductVariantProductIdIdCompoundUniqueInput = {
+    productId: number
+    id: number
   }
 
   export type ProductVariantProductIdNameCompoundUniqueInput = {
@@ -36962,6 +39932,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemCountOrderByAggregateInput = {
+    pcsFactor?: SortOrder
     mto?: SortOrder
     id?: SortOrder
     transactionId?: SortOrder
@@ -36982,6 +39953,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemAvgOrderByAggregateInput = {
+    pcsFactor?: SortOrder
     id?: SortOrder
     transactionId?: SortOrder
     productId?: SortOrder
@@ -36993,6 +39965,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemMaxOrderByAggregateInput = {
+    pcsFactor?: SortOrder
     id?: SortOrder
     transactionId?: SortOrder
     productId?: SortOrder
@@ -37012,6 +39985,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemMinOrderByAggregateInput = {
+    pcsFactor?: SortOrder
     id?: SortOrder
     transactionId?: SortOrder
     productId?: SortOrder
@@ -37031,6 +40005,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemSumOrderByAggregateInput = {
+    pcsFactor?: SortOrder
     id?: SortOrder
     transactionId?: SortOrder
     productId?: SortOrder
@@ -38012,6 +40987,104 @@ export namespace Prisma {
     subtotal?: SortOrder
   }
 
+  export type ProductUnitProductIdCodeCompoundUniqueInput = {
+    productId: number
+    code: string
+  }
+
+  export type ProductUnitCountOrderByAggregateInput = {
+    productId?: SortOrder
+    code?: SortOrder
+    factor?: SortOrder
+    active?: SortOrder
+    version?: SortOrder
+  }
+
+  export type ProductUnitAvgOrderByAggregateInput = {
+    productId?: SortOrder
+    factor?: SortOrder
+    version?: SortOrder
+  }
+
+  export type ProductUnitMaxOrderByAggregateInput = {
+    productId?: SortOrder
+    code?: SortOrder
+    factor?: SortOrder
+    active?: SortOrder
+    version?: SortOrder
+  }
+
+  export type ProductUnitMinOrderByAggregateInput = {
+    productId?: SortOrder
+    code?: SortOrder
+    factor?: SortOrder
+    active?: SortOrder
+    version?: SortOrder
+  }
+
+  export type ProductUnitSumOrderByAggregateInput = {
+    productId?: SortOrder
+    factor?: SortOrder
+    version?: SortOrder
+  }
+
+  export type ProductUnitScalarRelationFilter = {
+    is?: ProductUnitWhereInput
+    isNot?: ProductUnitWhereInput
+  }
+
+  export type ProductVariantNullableScalarRelationFilter = {
+    is?: ProductVariantWhereInput | null
+    isNot?: ProductVariantWhereInput | null
+  }
+
+  export type ProductPriceCountOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    unitCode?: SortOrder
+    variantId?: SortOrder
+    channel?: SortOrder
+    mode?: SortOrder
+    amount?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductPriceAvgOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    variantId?: SortOrder
+    amount?: SortOrder
+  }
+
+  export type ProductPriceMaxOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    unitCode?: SortOrder
+    variantId?: SortOrder
+    channel?: SortOrder
+    mode?: SortOrder
+    amount?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductPriceMinOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    unitCode?: SortOrder
+    variantId?: SortOrder
+    channel?: SortOrder
+    mode?: SortOrder
+    amount?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductPriceSumOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    variantId?: SortOrder
+    amount?: SortOrder
+  }
+
   export type UserCartCreateNestedManyWithoutUserInput = {
     create?: XOR<UserCartCreateWithoutUserInput, UserCartUncheckedCreateWithoutUserInput> | UserCartCreateWithoutUserInput[] | UserCartUncheckedCreateWithoutUserInput[]
     connectOrCreate?: UserCartCreateOrConnectWithoutUserInput | UserCartCreateOrConnectWithoutUserInput[]
@@ -38074,6 +41147,13 @@ export namespace Prisma {
     set: string[]
   }
 
+  export type ProductUnitCreateNestedManyWithoutProductInput = {
+    create?: XOR<ProductUnitCreateWithoutProductInput, ProductUnitUncheckedCreateWithoutProductInput> | ProductUnitCreateWithoutProductInput[] | ProductUnitUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductUnitCreateOrConnectWithoutProductInput | ProductUnitCreateOrConnectWithoutProductInput[]
+    createMany?: ProductUnitCreateManyProductInputEnvelope
+    connect?: ProductUnitWhereUniqueInput | ProductUnitWhereUniqueInput[]
+  }
+
   export type TransactionItemCreateNestedManyWithoutProductInput = {
     create?: XOR<TransactionItemCreateWithoutProductInput, TransactionItemUncheckedCreateWithoutProductInput> | TransactionItemCreateWithoutProductInput[] | TransactionItemUncheckedCreateWithoutProductInput[]
     connectOrCreate?: TransactionItemCreateOrConnectWithoutProductInput | TransactionItemCreateOrConnectWithoutProductInput[]
@@ -38107,6 +41187,13 @@ export namespace Prisma {
     connectOrCreate?: TarifPengrajinCreateOrConnectWithoutProductInput | TarifPengrajinCreateOrConnectWithoutProductInput[]
     createMany?: TarifPengrajinCreateManyProductInputEnvelope
     connect?: TarifPengrajinWhereUniqueInput | TarifPengrajinWhereUniqueInput[]
+  }
+
+  export type ProductUnitUncheckedCreateNestedManyWithoutProductInput = {
+    create?: XOR<ProductUnitCreateWithoutProductInput, ProductUnitUncheckedCreateWithoutProductInput> | ProductUnitCreateWithoutProductInput[] | ProductUnitUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductUnitCreateOrConnectWithoutProductInput | ProductUnitCreateOrConnectWithoutProductInput[]
+    createMany?: ProductUnitCreateManyProductInputEnvelope
+    connect?: ProductUnitWhereUniqueInput | ProductUnitWhereUniqueInput[]
   }
 
   export type TransactionItemUncheckedCreateNestedManyWithoutProductInput = {
@@ -38159,6 +41246,20 @@ export namespace Prisma {
   export type ProductUpdategambarTambahanInput = {
     set?: string[]
     push?: string | string[]
+  }
+
+  export type ProductUnitUpdateManyWithoutProductNestedInput = {
+    create?: XOR<ProductUnitCreateWithoutProductInput, ProductUnitUncheckedCreateWithoutProductInput> | ProductUnitCreateWithoutProductInput[] | ProductUnitUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductUnitCreateOrConnectWithoutProductInput | ProductUnitCreateOrConnectWithoutProductInput[]
+    upsert?: ProductUnitUpsertWithWhereUniqueWithoutProductInput | ProductUnitUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: ProductUnitCreateManyProductInputEnvelope
+    set?: ProductUnitWhereUniqueInput | ProductUnitWhereUniqueInput[]
+    disconnect?: ProductUnitWhereUniqueInput | ProductUnitWhereUniqueInput[]
+    delete?: ProductUnitWhereUniqueInput | ProductUnitWhereUniqueInput[]
+    connect?: ProductUnitWhereUniqueInput | ProductUnitWhereUniqueInput[]
+    update?: ProductUnitUpdateWithWhereUniqueWithoutProductInput | ProductUnitUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: ProductUnitUpdateManyWithWhereWithoutProductInput | ProductUnitUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: ProductUnitScalarWhereInput | ProductUnitScalarWhereInput[]
   }
 
   export type TransactionItemUpdateManyWithoutProductNestedInput = {
@@ -38231,6 +41332,20 @@ export namespace Prisma {
     deleteMany?: TarifPengrajinScalarWhereInput | TarifPengrajinScalarWhereInput[]
   }
 
+  export type ProductUnitUncheckedUpdateManyWithoutProductNestedInput = {
+    create?: XOR<ProductUnitCreateWithoutProductInput, ProductUnitUncheckedCreateWithoutProductInput> | ProductUnitCreateWithoutProductInput[] | ProductUnitUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductUnitCreateOrConnectWithoutProductInput | ProductUnitCreateOrConnectWithoutProductInput[]
+    upsert?: ProductUnitUpsertWithWhereUniqueWithoutProductInput | ProductUnitUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: ProductUnitCreateManyProductInputEnvelope
+    set?: ProductUnitWhereUniqueInput | ProductUnitWhereUniqueInput[]
+    disconnect?: ProductUnitWhereUniqueInput | ProductUnitWhereUniqueInput[]
+    delete?: ProductUnitWhereUniqueInput | ProductUnitWhereUniqueInput[]
+    connect?: ProductUnitWhereUniqueInput | ProductUnitWhereUniqueInput[]
+    update?: ProductUnitUpdateWithWhereUniqueWithoutProductInput | ProductUnitUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: ProductUnitUpdateManyWithWhereWithoutProductInput | ProductUnitUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: ProductUnitScalarWhereInput | ProductUnitScalarWhereInput[]
+  }
+
   export type TransactionItemUncheckedUpdateManyWithoutProductNestedInput = {
     create?: XOR<TransactionItemCreateWithoutProductInput, TransactionItemUncheckedCreateWithoutProductInput> | TransactionItemCreateWithoutProductInput[] | TransactionItemUncheckedCreateWithoutProductInput[]
     connectOrCreate?: TransactionItemCreateOrConnectWithoutProductInput | TransactionItemCreateOrConnectWithoutProductInput[]
@@ -38301,14 +41416,42 @@ export namespace Prisma {
     deleteMany?: TarifPengrajinScalarWhereInput | TarifPengrajinScalarWhereInput[]
   }
 
+  export type ProductPriceCreateNestedManyWithoutVariantInput = {
+    create?: XOR<ProductPriceCreateWithoutVariantInput, ProductPriceUncheckedCreateWithoutVariantInput> | ProductPriceCreateWithoutVariantInput[] | ProductPriceUncheckedCreateWithoutVariantInput[]
+    connectOrCreate?: ProductPriceCreateOrConnectWithoutVariantInput | ProductPriceCreateOrConnectWithoutVariantInput[]
+    createMany?: ProductPriceCreateManyVariantInputEnvelope
+    connect?: ProductPriceWhereUniqueInput | ProductPriceWhereUniqueInput[]
+  }
+
   export type ProductCreateNestedOneWithoutVariantsInput = {
     create?: XOR<ProductCreateWithoutVariantsInput, ProductUncheckedCreateWithoutVariantsInput>
     connectOrCreate?: ProductCreateOrConnectWithoutVariantsInput
     connect?: ProductWhereUniqueInput
   }
 
+  export type ProductPriceUncheckedCreateNestedManyWithoutVariantInput = {
+    create?: XOR<ProductPriceCreateWithoutVariantInput, ProductPriceUncheckedCreateWithoutVariantInput> | ProductPriceCreateWithoutVariantInput[] | ProductPriceUncheckedCreateWithoutVariantInput[]
+    connectOrCreate?: ProductPriceCreateOrConnectWithoutVariantInput | ProductPriceCreateOrConnectWithoutVariantInput[]
+    createMany?: ProductPriceCreateManyVariantInputEnvelope
+    connect?: ProductPriceWhereUniqueInput | ProductPriceWhereUniqueInput[]
+  }
+
   export type DateTimeFieldUpdateOperationsInput = {
     set?: Date | string
+  }
+
+  export type ProductPriceUpdateManyWithoutVariantNestedInput = {
+    create?: XOR<ProductPriceCreateWithoutVariantInput, ProductPriceUncheckedCreateWithoutVariantInput> | ProductPriceCreateWithoutVariantInput[] | ProductPriceUncheckedCreateWithoutVariantInput[]
+    connectOrCreate?: ProductPriceCreateOrConnectWithoutVariantInput | ProductPriceCreateOrConnectWithoutVariantInput[]
+    upsert?: ProductPriceUpsertWithWhereUniqueWithoutVariantInput | ProductPriceUpsertWithWhereUniqueWithoutVariantInput[]
+    createMany?: ProductPriceCreateManyVariantInputEnvelope
+    set?: ProductPriceWhereUniqueInput | ProductPriceWhereUniqueInput[]
+    disconnect?: ProductPriceWhereUniqueInput | ProductPriceWhereUniqueInput[]
+    delete?: ProductPriceWhereUniqueInput | ProductPriceWhereUniqueInput[]
+    connect?: ProductPriceWhereUniqueInput | ProductPriceWhereUniqueInput[]
+    update?: ProductPriceUpdateWithWhereUniqueWithoutVariantInput | ProductPriceUpdateWithWhereUniqueWithoutVariantInput[]
+    updateMany?: ProductPriceUpdateManyWithWhereWithoutVariantInput | ProductPriceUpdateManyWithWhereWithoutVariantInput[]
+    deleteMany?: ProductPriceScalarWhereInput | ProductPriceScalarWhereInput[]
   }
 
   export type ProductUpdateOneRequiredWithoutVariantsNestedInput = {
@@ -38317,6 +41460,20 @@ export namespace Prisma {
     upsert?: ProductUpsertWithoutVariantsInput
     connect?: ProductWhereUniqueInput
     update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutVariantsInput, ProductUpdateWithoutVariantsInput>, ProductUncheckedUpdateWithoutVariantsInput>
+  }
+
+  export type ProductPriceUncheckedUpdateManyWithoutVariantNestedInput = {
+    create?: XOR<ProductPriceCreateWithoutVariantInput, ProductPriceUncheckedCreateWithoutVariantInput> | ProductPriceCreateWithoutVariantInput[] | ProductPriceUncheckedCreateWithoutVariantInput[]
+    connectOrCreate?: ProductPriceCreateOrConnectWithoutVariantInput | ProductPriceCreateOrConnectWithoutVariantInput[]
+    upsert?: ProductPriceUpsertWithWhereUniqueWithoutVariantInput | ProductPriceUpsertWithWhereUniqueWithoutVariantInput[]
+    createMany?: ProductPriceCreateManyVariantInputEnvelope
+    set?: ProductPriceWhereUniqueInput | ProductPriceWhereUniqueInput[]
+    disconnect?: ProductPriceWhereUniqueInput | ProductPriceWhereUniqueInput[]
+    delete?: ProductPriceWhereUniqueInput | ProductPriceWhereUniqueInput[]
+    connect?: ProductPriceWhereUniqueInput | ProductPriceWhereUniqueInput[]
+    update?: ProductPriceUpdateWithWhereUniqueWithoutVariantInput | ProductPriceUpdateWithWhereUniqueWithoutVariantInput[]
+    updateMany?: ProductPriceUpdateManyWithWhereWithoutVariantInput | ProductPriceUpdateManyWithWhereWithoutVariantInput[]
+    deleteMany?: ProductPriceScalarWhereInput | ProductPriceScalarWhereInput[]
   }
 
   export type CustomerCreateNestedOneWithoutTransactionsInput = {
@@ -39393,6 +42550,92 @@ export namespace Prisma {
     update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutOrderRequestItemsInput, ProductUpdateWithoutOrderRequestItemsInput>, ProductUncheckedUpdateWithoutOrderRequestItemsInput>
   }
 
+  export type ProductCreateNestedOneWithoutRetailUnitsInput = {
+    create?: XOR<ProductCreateWithoutRetailUnitsInput, ProductUncheckedCreateWithoutRetailUnitsInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutRetailUnitsInput
+    connect?: ProductWhereUniqueInput
+  }
+
+  export type ProductPriceCreateNestedManyWithoutUnitInput = {
+    create?: XOR<ProductPriceCreateWithoutUnitInput, ProductPriceUncheckedCreateWithoutUnitInput> | ProductPriceCreateWithoutUnitInput[] | ProductPriceUncheckedCreateWithoutUnitInput[]
+    connectOrCreate?: ProductPriceCreateOrConnectWithoutUnitInput | ProductPriceCreateOrConnectWithoutUnitInput[]
+    createMany?: ProductPriceCreateManyUnitInputEnvelope
+    connect?: ProductPriceWhereUniqueInput | ProductPriceWhereUniqueInput[]
+  }
+
+  export type ProductPriceUncheckedCreateNestedManyWithoutUnitInput = {
+    create?: XOR<ProductPriceCreateWithoutUnitInput, ProductPriceUncheckedCreateWithoutUnitInput> | ProductPriceCreateWithoutUnitInput[] | ProductPriceUncheckedCreateWithoutUnitInput[]
+    connectOrCreate?: ProductPriceCreateOrConnectWithoutUnitInput | ProductPriceCreateOrConnectWithoutUnitInput[]
+    createMany?: ProductPriceCreateManyUnitInputEnvelope
+    connect?: ProductPriceWhereUniqueInput | ProductPriceWhereUniqueInput[]
+  }
+
+  export type ProductUpdateOneRequiredWithoutRetailUnitsNestedInput = {
+    create?: XOR<ProductCreateWithoutRetailUnitsInput, ProductUncheckedCreateWithoutRetailUnitsInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutRetailUnitsInput
+    upsert?: ProductUpsertWithoutRetailUnitsInput
+    connect?: ProductWhereUniqueInput
+    update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutRetailUnitsInput, ProductUpdateWithoutRetailUnitsInput>, ProductUncheckedUpdateWithoutRetailUnitsInput>
+  }
+
+  export type ProductPriceUpdateManyWithoutUnitNestedInput = {
+    create?: XOR<ProductPriceCreateWithoutUnitInput, ProductPriceUncheckedCreateWithoutUnitInput> | ProductPriceCreateWithoutUnitInput[] | ProductPriceUncheckedCreateWithoutUnitInput[]
+    connectOrCreate?: ProductPriceCreateOrConnectWithoutUnitInput | ProductPriceCreateOrConnectWithoutUnitInput[]
+    upsert?: ProductPriceUpsertWithWhereUniqueWithoutUnitInput | ProductPriceUpsertWithWhereUniqueWithoutUnitInput[]
+    createMany?: ProductPriceCreateManyUnitInputEnvelope
+    set?: ProductPriceWhereUniqueInput | ProductPriceWhereUniqueInput[]
+    disconnect?: ProductPriceWhereUniqueInput | ProductPriceWhereUniqueInput[]
+    delete?: ProductPriceWhereUniqueInput | ProductPriceWhereUniqueInput[]
+    connect?: ProductPriceWhereUniqueInput | ProductPriceWhereUniqueInput[]
+    update?: ProductPriceUpdateWithWhereUniqueWithoutUnitInput | ProductPriceUpdateWithWhereUniqueWithoutUnitInput[]
+    updateMany?: ProductPriceUpdateManyWithWhereWithoutUnitInput | ProductPriceUpdateManyWithWhereWithoutUnitInput[]
+    deleteMany?: ProductPriceScalarWhereInput | ProductPriceScalarWhereInput[]
+  }
+
+  export type ProductPriceUncheckedUpdateManyWithoutUnitNestedInput = {
+    create?: XOR<ProductPriceCreateWithoutUnitInput, ProductPriceUncheckedCreateWithoutUnitInput> | ProductPriceCreateWithoutUnitInput[] | ProductPriceUncheckedCreateWithoutUnitInput[]
+    connectOrCreate?: ProductPriceCreateOrConnectWithoutUnitInput | ProductPriceCreateOrConnectWithoutUnitInput[]
+    upsert?: ProductPriceUpsertWithWhereUniqueWithoutUnitInput | ProductPriceUpsertWithWhereUniqueWithoutUnitInput[]
+    createMany?: ProductPriceCreateManyUnitInputEnvelope
+    set?: ProductPriceWhereUniqueInput | ProductPriceWhereUniqueInput[]
+    disconnect?: ProductPriceWhereUniqueInput | ProductPriceWhereUniqueInput[]
+    delete?: ProductPriceWhereUniqueInput | ProductPriceWhereUniqueInput[]
+    connect?: ProductPriceWhereUniqueInput | ProductPriceWhereUniqueInput[]
+    update?: ProductPriceUpdateWithWhereUniqueWithoutUnitInput | ProductPriceUpdateWithWhereUniqueWithoutUnitInput[]
+    updateMany?: ProductPriceUpdateManyWithWhereWithoutUnitInput | ProductPriceUpdateManyWithWhereWithoutUnitInput[]
+    deleteMany?: ProductPriceScalarWhereInput | ProductPriceScalarWhereInput[]
+  }
+
+  export type ProductUnitCreateNestedOneWithoutPricesInput = {
+    create?: XOR<ProductUnitCreateWithoutPricesInput, ProductUnitUncheckedCreateWithoutPricesInput>
+    connectOrCreate?: ProductUnitCreateOrConnectWithoutPricesInput
+    connect?: ProductUnitWhereUniqueInput
+  }
+
+  export type ProductVariantCreateNestedOneWithoutRetailPricesInput = {
+    create?: XOR<ProductVariantCreateWithoutRetailPricesInput, ProductVariantUncheckedCreateWithoutRetailPricesInput>
+    connectOrCreate?: ProductVariantCreateOrConnectWithoutRetailPricesInput
+    connect?: ProductVariantWhereUniqueInput
+  }
+
+  export type ProductUnitUpdateOneRequiredWithoutPricesNestedInput = {
+    create?: XOR<ProductUnitCreateWithoutPricesInput, ProductUnitUncheckedCreateWithoutPricesInput>
+    connectOrCreate?: ProductUnitCreateOrConnectWithoutPricesInput
+    upsert?: ProductUnitUpsertWithoutPricesInput
+    connect?: ProductUnitWhereUniqueInput
+    update?: XOR<XOR<ProductUnitUpdateToOneWithWhereWithoutPricesInput, ProductUnitUpdateWithoutPricesInput>, ProductUnitUncheckedUpdateWithoutPricesInput>
+  }
+
+  export type ProductVariantUpdateOneWithoutRetailPricesNestedInput = {
+    create?: XOR<ProductVariantCreateWithoutRetailPricesInput, ProductVariantUncheckedCreateWithoutRetailPricesInput>
+    connectOrCreate?: ProductVariantCreateOrConnectWithoutRetailPricesInput
+    upsert?: ProductVariantUpsertWithoutRetailPricesInput
+    disconnect?: ProductVariantWhereInput | boolean
+    delete?: ProductVariantWhereInput | boolean
+    connect?: ProductVariantWhereUniqueInput
+    update?: XOR<XOR<ProductVariantUpdateToOneWithWhereWithoutRetailPricesInput, ProductVariantUpdateWithoutRetailPricesInput>, ProductVariantUncheckedUpdateWithoutRetailPricesInput>
+  }
+
   export type NestedIntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -39678,7 +42921,34 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"UserCart"> | Date | string
   }
 
+  export type ProductUnitCreateWithoutProductInput = {
+    code: string
+    factor: number
+    active?: boolean
+    version?: number
+    prices?: ProductPriceCreateNestedManyWithoutUnitInput
+  }
+
+  export type ProductUnitUncheckedCreateWithoutProductInput = {
+    code: string
+    factor: number
+    active?: boolean
+    version?: number
+    prices?: ProductPriceUncheckedCreateNestedManyWithoutUnitInput
+  }
+
+  export type ProductUnitCreateOrConnectWithoutProductInput = {
+    where: ProductUnitWhereUniqueInput
+    create: XOR<ProductUnitCreateWithoutProductInput, ProductUnitUncheckedCreateWithoutProductInput>
+  }
+
+  export type ProductUnitCreateManyProductInputEnvelope = {
+    data: ProductUnitCreateManyProductInput | ProductUnitCreateManyProductInput[]
+    skipDuplicates?: boolean
+  }
+
   export type TransactionItemCreateWithoutProductInput = {
+    pcsFactor?: number | null
     mto?: NullableJsonNullValueInput | InputJsonValue
     productName?: string | null
     nameSource?: string | null
@@ -39698,6 +42968,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUncheckedCreateWithoutProductInput = {
+    pcsFactor?: number | null
     mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     transactionId: number
@@ -39807,6 +43078,7 @@ export namespace Prisma {
     order?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    retailPrices?: ProductPriceCreateNestedManyWithoutVariantInput
   }
 
   export type ProductVariantUncheckedCreateWithoutProductInput = {
@@ -39820,6 +43092,7 @@ export namespace Prisma {
     order?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    retailPrices?: ProductPriceUncheckedCreateNestedManyWithoutVariantInput
   }
 
   export type ProductVariantCreateOrConnectWithoutProductInput = {
@@ -39857,6 +43130,33 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ProductUnitUpsertWithWhereUniqueWithoutProductInput = {
+    where: ProductUnitWhereUniqueInput
+    update: XOR<ProductUnitUpdateWithoutProductInput, ProductUnitUncheckedUpdateWithoutProductInput>
+    create: XOR<ProductUnitCreateWithoutProductInput, ProductUnitUncheckedCreateWithoutProductInput>
+  }
+
+  export type ProductUnitUpdateWithWhereUniqueWithoutProductInput = {
+    where: ProductUnitWhereUniqueInput
+    data: XOR<ProductUnitUpdateWithoutProductInput, ProductUnitUncheckedUpdateWithoutProductInput>
+  }
+
+  export type ProductUnitUpdateManyWithWhereWithoutProductInput = {
+    where: ProductUnitScalarWhereInput
+    data: XOR<ProductUnitUpdateManyMutationInput, ProductUnitUncheckedUpdateManyWithoutProductInput>
+  }
+
+  export type ProductUnitScalarWhereInput = {
+    AND?: ProductUnitScalarWhereInput | ProductUnitScalarWhereInput[]
+    OR?: ProductUnitScalarWhereInput[]
+    NOT?: ProductUnitScalarWhereInput | ProductUnitScalarWhereInput[]
+    productId?: IntFilter<"ProductUnit"> | number
+    code?: StringFilter<"ProductUnit"> | string
+    factor?: IntFilter<"ProductUnit"> | number
+    active?: BoolFilter<"ProductUnit"> | boolean
+    version?: IntFilter<"ProductUnit"> | number
+  }
+
   export type TransactionItemUpsertWithWhereUniqueWithoutProductInput = {
     where: TransactionItemWhereUniqueInput
     update: XOR<TransactionItemUpdateWithoutProductInput, TransactionItemUncheckedUpdateWithoutProductInput>
@@ -39877,6 +43177,7 @@ export namespace Prisma {
     AND?: TransactionItemScalarWhereInput | TransactionItemScalarWhereInput[]
     OR?: TransactionItemScalarWhereInput[]
     NOT?: TransactionItemScalarWhereInput | TransactionItemScalarWhereInput[]
+    pcsFactor?: IntNullableFilter<"TransactionItem"> | number | null
     mto?: JsonNullableFilter<"TransactionItem">
     id?: IntFilter<"TransactionItem"> | number
     transactionId?: IntFilter<"TransactionItem"> | number
@@ -40023,6 +43324,33 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"TarifPengrajin"> | Date | string
   }
 
+  export type ProductPriceCreateWithoutVariantInput = {
+    channel: string
+    mode: string
+    amount?: number | null
+    updatedAt?: Date | string
+    unit: ProductUnitCreateNestedOneWithoutPricesInput
+  }
+
+  export type ProductPriceUncheckedCreateWithoutVariantInput = {
+    id?: number
+    unitCode: string
+    channel: string
+    mode: string
+    amount?: number | null
+    updatedAt?: Date | string
+  }
+
+  export type ProductPriceCreateOrConnectWithoutVariantInput = {
+    where: ProductPriceWhereUniqueInput
+    create: XOR<ProductPriceCreateWithoutVariantInput, ProductPriceUncheckedCreateWithoutVariantInput>
+  }
+
+  export type ProductPriceCreateManyVariantInputEnvelope = {
+    data: ProductPriceCreateManyVariantInput | ProductPriceCreateManyVariantInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ProductCreateWithoutVariantsInput = {
     fulfillment?: string
     mtoStockUnknown?: boolean
@@ -40039,6 +43367,7 @@ export namespace Prisma {
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
+    retailUnits?: ProductUnitCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
@@ -40062,6 +43391,7 @@ export namespace Prisma {
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
+    retailUnits?: ProductUnitUncheckedCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemUncheckedCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
@@ -40071,6 +43401,36 @@ export namespace Prisma {
   export type ProductCreateOrConnectWithoutVariantsInput = {
     where: ProductWhereUniqueInput
     create: XOR<ProductCreateWithoutVariantsInput, ProductUncheckedCreateWithoutVariantsInput>
+  }
+
+  export type ProductPriceUpsertWithWhereUniqueWithoutVariantInput = {
+    where: ProductPriceWhereUniqueInput
+    update: XOR<ProductPriceUpdateWithoutVariantInput, ProductPriceUncheckedUpdateWithoutVariantInput>
+    create: XOR<ProductPriceCreateWithoutVariantInput, ProductPriceUncheckedCreateWithoutVariantInput>
+  }
+
+  export type ProductPriceUpdateWithWhereUniqueWithoutVariantInput = {
+    where: ProductPriceWhereUniqueInput
+    data: XOR<ProductPriceUpdateWithoutVariantInput, ProductPriceUncheckedUpdateWithoutVariantInput>
+  }
+
+  export type ProductPriceUpdateManyWithWhereWithoutVariantInput = {
+    where: ProductPriceScalarWhereInput
+    data: XOR<ProductPriceUpdateManyMutationInput, ProductPriceUncheckedUpdateManyWithoutVariantInput>
+  }
+
+  export type ProductPriceScalarWhereInput = {
+    AND?: ProductPriceScalarWhereInput | ProductPriceScalarWhereInput[]
+    OR?: ProductPriceScalarWhereInput[]
+    NOT?: ProductPriceScalarWhereInput | ProductPriceScalarWhereInput[]
+    id?: IntFilter<"ProductPrice"> | number
+    productId?: IntFilter<"ProductPrice"> | number
+    unitCode?: StringFilter<"ProductPrice"> | string
+    variantId?: IntNullableFilter<"ProductPrice"> | number | null
+    channel?: StringFilter<"ProductPrice"> | string
+    mode?: StringFilter<"ProductPrice"> | string
+    amount?: IntNullableFilter<"ProductPrice"> | number | null
+    updatedAt?: DateTimeFilter<"ProductPrice"> | Date | string
   }
 
   export type ProductUpsertWithoutVariantsInput = {
@@ -40100,6 +43460,7 @@ export namespace Prisma {
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    retailUnits?: ProductUnitUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
@@ -40123,6 +43484,7 @@ export namespace Prisma {
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    retailUnits?: ProductUnitUncheckedUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUncheckedUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
@@ -40154,6 +43516,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemCreateWithoutTransactionInput = {
+    pcsFactor?: number | null
     mto?: NullableJsonNullValueInput | InputJsonValue
     productName?: string | null
     nameSource?: string | null
@@ -40173,6 +43536,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUncheckedCreateWithoutTransactionInput = {
+    pcsFactor?: number | null
     mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     productId: number
@@ -40581,6 +43945,7 @@ export namespace Prisma {
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
+    retailUnits?: ProductUnitCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
     variants?: ProductVariantCreateNestedManyWithoutProductInput
@@ -40604,6 +43969,7 @@ export namespace Prisma {
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
+    retailUnits?: ProductUnitUncheckedCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemUncheckedCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
     variants?: ProductVariantUncheckedCreateNestedManyWithoutProductInput
@@ -40721,6 +44087,7 @@ export namespace Prisma {
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    retailUnits?: ProductUnitUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUpdateManyWithoutProductNestedInput
@@ -40744,6 +44111,7 @@ export namespace Prisma {
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    retailUnits?: ProductUnitUncheckedUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUncheckedUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUncheckedUpdateManyWithoutProductNestedInput
@@ -41367,6 +44735,7 @@ export namespace Prisma {
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
+    retailUnits?: ProductUnitCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
@@ -41390,6 +44759,7 @@ export namespace Prisma {
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
+    retailUnits?: ProductUnitUncheckedCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemUncheckedCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
@@ -41472,6 +44842,7 @@ export namespace Prisma {
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    retailUnits?: ProductUnitUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
@@ -41495,6 +44866,7 @@ export namespace Prisma {
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    retailUnits?: ProductUnitUncheckedUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUncheckedUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
@@ -41502,6 +44874,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemCreateWithoutPenugasanInput = {
+    pcsFactor?: number | null
     mto?: NullableJsonNullValueInput | InputJsonValue
     productName?: string | null
     nameSource?: string | null
@@ -41521,6 +44894,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUncheckedCreateWithoutPenugasanInput = {
+    pcsFactor?: number | null
     mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     transactionId: number
@@ -41634,6 +45008,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUpdateWithoutPenugasanInput = {
+    pcsFactor?: NullableIntFieldUpdateOperationsInput | number | null
     mto?: NullableJsonNullValueInput | InputJsonValue
     productName?: NullableStringFieldUpdateOperationsInput | string | null
     nameSource?: NullableStringFieldUpdateOperationsInput | string | null
@@ -41653,6 +45028,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUncheckedUpdateWithoutPenugasanInput = {
+    pcsFactor?: NullableIntFieldUpdateOperationsInput | number | null
     mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     transactionId?: IntFieldUpdateOperationsInput | number
@@ -42458,6 +45834,7 @@ export namespace Prisma {
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
+    retailUnits?: ProductUnitCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
     variants?: ProductVariantCreateNestedManyWithoutProductInput
@@ -42481,6 +45858,7 @@ export namespace Prisma {
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
+    retailUnits?: ProductUnitUncheckedCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
     variants?: ProductVariantUncheckedCreateNestedManyWithoutProductInput
@@ -42551,6 +45929,7 @@ export namespace Prisma {
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    retailUnits?: ProductUnitUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUpdateManyWithoutProductNestedInput
@@ -42574,6 +45953,7 @@ export namespace Prisma {
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    retailUnits?: ProductUnitUncheckedUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUncheckedUpdateManyWithoutProductNestedInput
@@ -42881,6 +46261,7 @@ export namespace Prisma {
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
+    retailUnits?: ProductUnitCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemCreateNestedManyWithoutProductInput
     variants?: ProductVariantCreateNestedManyWithoutProductInput
@@ -42904,6 +46285,7 @@ export namespace Prisma {
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
+    retailUnits?: ProductUnitUncheckedCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemUncheckedCreateNestedManyWithoutProductInput
     variants?: ProductVariantUncheckedCreateNestedManyWithoutProductInput
@@ -42980,6 +46362,7 @@ export namespace Prisma {
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    retailUnits?: ProductUnitUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUpdateManyWithoutProductNestedInput
@@ -43003,10 +46386,282 @@ export namespace Prisma {
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    retailUnits?: ProductUnitUncheckedUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUncheckedUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUncheckedUpdateManyWithoutProductNestedInput
     tarifPengrajin?: TarifPengrajinUncheckedUpdateManyWithoutProductNestedInput
+  }
+
+  export type ProductCreateWithoutRetailUnitsInput = {
+    fulfillment?: string
+    mtoStockUnknown?: boolean
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
+    nama_produk: string
+    harga: number
+    satuanHarga?: string
+    stok: number
+    barcode?: string | null
+    gambar?: string | null
+    gambarTambahan?: ProductCreategambarTambahanInput | string[]
+    gambarPosX?: number
+    gambarPosY?: number
+    isArchived?: boolean
+    TransactionItems?: TransactionItemCreateNestedManyWithoutProductInput
+    cartItems?: UserCartItemCreateNestedManyWithoutProductInput
+    orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
+    variants?: ProductVariantCreateNestedManyWithoutProductInput
+    tarifPengrajin?: TarifPengrajinCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductUncheckedCreateWithoutRetailUnitsInput = {
+    fulfillment?: string
+    mtoStockUnknown?: boolean
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
+    id?: number
+    nama_produk: string
+    harga: number
+    satuanHarga?: string
+    stok: number
+    barcode?: string | null
+    gambar?: string | null
+    gambarTambahan?: ProductCreategambarTambahanInput | string[]
+    gambarPosX?: number
+    gambarPosY?: number
+    isArchived?: boolean
+    TransactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
+    cartItems?: UserCartItemUncheckedCreateNestedManyWithoutProductInput
+    orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
+    variants?: ProductVariantUncheckedCreateNestedManyWithoutProductInput
+    tarifPengrajin?: TarifPengrajinUncheckedCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductCreateOrConnectWithoutRetailUnitsInput = {
+    where: ProductWhereUniqueInput
+    create: XOR<ProductCreateWithoutRetailUnitsInput, ProductUncheckedCreateWithoutRetailUnitsInput>
+  }
+
+  export type ProductPriceCreateWithoutUnitInput = {
+    channel: string
+    mode: string
+    amount?: number | null
+    updatedAt?: Date | string
+    variant?: ProductVariantCreateNestedOneWithoutRetailPricesInput
+  }
+
+  export type ProductPriceUncheckedCreateWithoutUnitInput = {
+    id?: number
+    variantId?: number | null
+    channel: string
+    mode: string
+    amount?: number | null
+    updatedAt?: Date | string
+  }
+
+  export type ProductPriceCreateOrConnectWithoutUnitInput = {
+    where: ProductPriceWhereUniqueInput
+    create: XOR<ProductPriceCreateWithoutUnitInput, ProductPriceUncheckedCreateWithoutUnitInput>
+  }
+
+  export type ProductPriceCreateManyUnitInputEnvelope = {
+    data: ProductPriceCreateManyUnitInput | ProductPriceCreateManyUnitInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProductUpsertWithoutRetailUnitsInput = {
+    update: XOR<ProductUpdateWithoutRetailUnitsInput, ProductUncheckedUpdateWithoutRetailUnitsInput>
+    create: XOR<ProductCreateWithoutRetailUnitsInput, ProductUncheckedCreateWithoutRetailUnitsInput>
+    where?: ProductWhereInput
+  }
+
+  export type ProductUpdateToOneWithWhereWithoutRetailUnitsInput = {
+    where?: ProductWhereInput
+    data: XOR<ProductUpdateWithoutRetailUnitsInput, ProductUncheckedUpdateWithoutRetailUnitsInput>
+  }
+
+  export type ProductUpdateWithoutRetailUnitsInput = {
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
+    nama_produk?: StringFieldUpdateOperationsInput | string
+    harga?: IntFieldUpdateOperationsInput | number
+    satuanHarga?: StringFieldUpdateOperationsInput | string
+    stok?: IntFieldUpdateOperationsInput | number
+    barcode?: NullableStringFieldUpdateOperationsInput | string | null
+    gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    gambarTambahan?: ProductUpdategambarTambahanInput | string[]
+    gambarPosX?: IntFieldUpdateOperationsInput | number
+    gambarPosY?: IntFieldUpdateOperationsInput | number
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    TransactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
+    cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
+    orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
+    variants?: ProductVariantUpdateManyWithoutProductNestedInput
+    tarifPengrajin?: TarifPengrajinUpdateManyWithoutProductNestedInput
+  }
+
+  export type ProductUncheckedUpdateWithoutRetailUnitsInput = {
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
+    id?: IntFieldUpdateOperationsInput | number
+    nama_produk?: StringFieldUpdateOperationsInput | string
+    harga?: IntFieldUpdateOperationsInput | number
+    satuanHarga?: StringFieldUpdateOperationsInput | string
+    stok?: IntFieldUpdateOperationsInput | number
+    barcode?: NullableStringFieldUpdateOperationsInput | string | null
+    gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    gambarTambahan?: ProductUpdategambarTambahanInput | string[]
+    gambarPosX?: IntFieldUpdateOperationsInput | number
+    gambarPosY?: IntFieldUpdateOperationsInput | number
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    TransactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
+    cartItems?: UserCartItemUncheckedUpdateManyWithoutProductNestedInput
+    orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
+    variants?: ProductVariantUncheckedUpdateManyWithoutProductNestedInput
+    tarifPengrajin?: TarifPengrajinUncheckedUpdateManyWithoutProductNestedInput
+  }
+
+  export type ProductPriceUpsertWithWhereUniqueWithoutUnitInput = {
+    where: ProductPriceWhereUniqueInput
+    update: XOR<ProductPriceUpdateWithoutUnitInput, ProductPriceUncheckedUpdateWithoutUnitInput>
+    create: XOR<ProductPriceCreateWithoutUnitInput, ProductPriceUncheckedCreateWithoutUnitInput>
+  }
+
+  export type ProductPriceUpdateWithWhereUniqueWithoutUnitInput = {
+    where: ProductPriceWhereUniqueInput
+    data: XOR<ProductPriceUpdateWithoutUnitInput, ProductPriceUncheckedUpdateWithoutUnitInput>
+  }
+
+  export type ProductPriceUpdateManyWithWhereWithoutUnitInput = {
+    where: ProductPriceScalarWhereInput
+    data: XOR<ProductPriceUpdateManyMutationInput, ProductPriceUncheckedUpdateManyWithoutUnitInput>
+  }
+
+  export type ProductUnitCreateWithoutPricesInput = {
+    code: string
+    factor: number
+    active?: boolean
+    version?: number
+    product: ProductCreateNestedOneWithoutRetailUnitsInput
+  }
+
+  export type ProductUnitUncheckedCreateWithoutPricesInput = {
+    productId: number
+    code: string
+    factor: number
+    active?: boolean
+    version?: number
+  }
+
+  export type ProductUnitCreateOrConnectWithoutPricesInput = {
+    where: ProductUnitWhereUniqueInput
+    create: XOR<ProductUnitCreateWithoutPricesInput, ProductUnitUncheckedCreateWithoutPricesInput>
+  }
+
+  export type ProductVariantCreateWithoutRetailPricesInput = {
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
+    name: string
+    gambar?: string | null
+    priceModifier?: number | null
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    product: ProductCreateNestedOneWithoutVariantsInput
+  }
+
+  export type ProductVariantUncheckedCreateWithoutRetailPricesInput = {
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
+    id?: number
+    productId: number
+    name: string
+    gambar?: string | null
+    priceModifier?: number | null
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductVariantCreateOrConnectWithoutRetailPricesInput = {
+    where: ProductVariantWhereUniqueInput
+    create: XOR<ProductVariantCreateWithoutRetailPricesInput, ProductVariantUncheckedCreateWithoutRetailPricesInput>
+  }
+
+  export type ProductUnitUpsertWithoutPricesInput = {
+    update: XOR<ProductUnitUpdateWithoutPricesInput, ProductUnitUncheckedUpdateWithoutPricesInput>
+    create: XOR<ProductUnitCreateWithoutPricesInput, ProductUnitUncheckedCreateWithoutPricesInput>
+    where?: ProductUnitWhereInput
+  }
+
+  export type ProductUnitUpdateToOneWithWhereWithoutPricesInput = {
+    where?: ProductUnitWhereInput
+    data: XOR<ProductUnitUpdateWithoutPricesInput, ProductUnitUncheckedUpdateWithoutPricesInput>
+  }
+
+  export type ProductUnitUpdateWithoutPricesInput = {
+    code?: StringFieldUpdateOperationsInput | string
+    factor?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    product?: ProductUpdateOneRequiredWithoutRetailUnitsNestedInput
+  }
+
+  export type ProductUnitUncheckedUpdateWithoutPricesInput = {
+    productId?: IntFieldUpdateOperationsInput | number
+    code?: StringFieldUpdateOperationsInput | string
+    factor?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ProductVariantUpsertWithoutRetailPricesInput = {
+    update: XOR<ProductVariantUpdateWithoutRetailPricesInput, ProductVariantUncheckedUpdateWithoutRetailPricesInput>
+    create: XOR<ProductVariantCreateWithoutRetailPricesInput, ProductVariantUncheckedCreateWithoutRetailPricesInput>
+    where?: ProductVariantWhereInput
+  }
+
+  export type ProductVariantUpdateToOneWithWhereWithoutRetailPricesInput = {
+    where?: ProductVariantWhereInput
+    data: XOR<ProductVariantUpdateWithoutRetailPricesInput, ProductVariantUncheckedUpdateWithoutRetailPricesInput>
+  }
+
+  export type ProductVariantUpdateWithoutRetailPricesInput = {
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
+    name?: StringFieldUpdateOperationsInput | string
+    gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    priceModifier?: NullableIntFieldUpdateOperationsInput | number | null
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    product?: ProductUpdateOneRequiredWithoutVariantsNestedInput
+  }
+
+  export type ProductVariantUncheckedUpdateWithoutRetailPricesInput = {
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
+    id?: IntFieldUpdateOperationsInput | number
+    productId?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    priceModifier?: NullableIntFieldUpdateOperationsInput | number | null
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type UserCartCreateManyUserInput = {
@@ -43050,7 +46705,15 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ProductUnitCreateManyProductInput = {
+    code: string
+    factor: number
+    active?: boolean
+    version?: number
+  }
+
   export type TransactionItemCreateManyProductInput = {
+    pcsFactor?: number | null
     mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     transactionId: number
@@ -43116,7 +46779,31 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type ProductUnitUpdateWithoutProductInput = {
+    code?: StringFieldUpdateOperationsInput | string
+    factor?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    prices?: ProductPriceUpdateManyWithoutUnitNestedInput
+  }
+
+  export type ProductUnitUncheckedUpdateWithoutProductInput = {
+    code?: StringFieldUpdateOperationsInput | string
+    factor?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    prices?: ProductPriceUncheckedUpdateManyWithoutUnitNestedInput
+  }
+
+  export type ProductUnitUncheckedUpdateManyWithoutProductInput = {
+    code?: StringFieldUpdateOperationsInput | string
+    factor?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+  }
+
   export type TransactionItemUpdateWithoutProductInput = {
+    pcsFactor?: NullableIntFieldUpdateOperationsInput | number | null
     mto?: NullableJsonNullValueInput | InputJsonValue
     productName?: NullableStringFieldUpdateOperationsInput | string | null
     nameSource?: NullableStringFieldUpdateOperationsInput | string | null
@@ -43136,6 +46823,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUncheckedUpdateWithoutProductInput = {
+    pcsFactor?: NullableIntFieldUpdateOperationsInput | number | null
     mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     transactionId?: IntFieldUpdateOperationsInput | number
@@ -43156,6 +46844,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUncheckedUpdateManyWithoutProductInput = {
+    pcsFactor?: NullableIntFieldUpdateOperationsInput | number | null
     mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     transactionId?: IntFieldUpdateOperationsInput | number
@@ -43260,6 +46949,7 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    retailPrices?: ProductPriceUpdateManyWithoutVariantNestedInput
   }
 
   export type ProductVariantUncheckedUpdateWithoutProductInput = {
@@ -43273,6 +46963,7 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    retailPrices?: ProductPriceUncheckedUpdateManyWithoutVariantNestedInput
   }
 
   export type ProductVariantUncheckedUpdateManyWithoutProductInput = {
@@ -43311,7 +47002,43 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ProductPriceCreateManyVariantInput = {
+    id?: number
+    unitCode: string
+    channel: string
+    mode: string
+    amount?: number | null
+    updatedAt?: Date | string
+  }
+
+  export type ProductPriceUpdateWithoutVariantInput = {
+    channel?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    unit?: ProductUnitUpdateOneRequiredWithoutPricesNestedInput
+  }
+
+  export type ProductPriceUncheckedUpdateWithoutVariantInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    unitCode?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductPriceUncheckedUpdateManyWithoutVariantInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    unitCode?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type TransactionItemCreateManyTransactionInput = {
+    pcsFactor?: number | null
     mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     productId: number
@@ -43354,6 +47081,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUpdateWithoutTransactionInput = {
+    pcsFactor?: NullableIntFieldUpdateOperationsInput | number | null
     mto?: NullableJsonNullValueInput | InputJsonValue
     productName?: NullableStringFieldUpdateOperationsInput | string | null
     nameSource?: NullableStringFieldUpdateOperationsInput | string | null
@@ -43373,6 +47101,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUncheckedUpdateWithoutTransactionInput = {
+    pcsFactor?: NullableIntFieldUpdateOperationsInput | number | null
     mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     productId?: IntFieldUpdateOperationsInput | number
@@ -43393,6 +47122,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUncheckedUpdateManyWithoutTransactionInput = {
+    pcsFactor?: NullableIntFieldUpdateOperationsInput | number | null
     mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     productId?: IntFieldUpdateOperationsInput | number
@@ -44107,6 +47837,41 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductPriceCreateManyUnitInput = {
+    id?: number
+    variantId?: number | null
+    channel: string
+    mode: string
+    amount?: number | null
+    updatedAt?: Date | string
+  }
+
+  export type ProductPriceUpdateWithoutUnitInput = {
+    channel?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    variant?: ProductVariantUpdateOneWithoutRetailPricesNestedInput
+  }
+
+  export type ProductPriceUncheckedUpdateWithoutUnitInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    variantId?: NullableIntFieldUpdateOperationsInput | number | null
+    channel?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductPriceUncheckedUpdateManyWithoutUnitInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    variantId?: NullableIntFieldUpdateOperationsInput | number | null
+    channel?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

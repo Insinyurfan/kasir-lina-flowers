@@ -34,6 +34,11 @@ export type ProductVariant = $Result.DefaultSelection<Prisma.$ProductVariantPayl
  */
 export type CatalogCategory = $Result.DefaultSelection<Prisma.$CatalogCategoryPayload>
 /**
+ * Model RetailShippingOrigin
+ * 
+ */
+export type RetailShippingOrigin = $Result.DefaultSelection<Prisma.$RetailShippingOriginPayload>
+/**
  * Model Transaction
  * 
  */
@@ -306,6 +311,16 @@ export class PrismaClient<
     * ```
     */
   get catalogCategory(): Prisma.CatalogCategoryDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.retailShippingOrigin`: Exposes CRUD operations for the **RetailShippingOrigin** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RetailShippingOrigins
+    * const retailShippingOrigins = await prisma.retailShippingOrigin.findMany()
+    * ```
+    */
+  get retailShippingOrigin(): Prisma.RetailShippingOriginDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.transaction`: Exposes CRUD operations for the **Transaction** model.
@@ -981,6 +996,7 @@ export namespace Prisma {
     Product: 'Product',
     ProductVariant: 'ProductVariant',
     CatalogCategory: 'CatalogCategory',
+    RetailShippingOrigin: 'RetailShippingOrigin',
     Transaction: 'Transaction',
     Payment: 'Payment',
     Expense: 'Expense',
@@ -1022,7 +1038,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "product" | "productVariant" | "catalogCategory" | "transaction" | "payment" | "expense" | "transactionItem" | "kelompok" | "pengrajin" | "tarifPengrajin" | "penugasan" | "setoran" | "penarikan" | "storeSetting" | "customerPrice" | "customer" | "customerCode" | "notification" | "activityLog" | "userCart" | "userCartItem" | "orderRequest" | "orderStatusHistory" | "orderRequestItem" | "productUnit" | "productPrice"
+      modelProps: "user" | "product" | "productVariant" | "catalogCategory" | "retailShippingOrigin" | "transaction" | "payment" | "expense" | "transactionItem" | "kelompok" | "pengrajin" | "tarifPengrajin" | "penugasan" | "setoran" | "penarikan" | "storeSetting" | "customerPrice" | "customer" | "customerCode" | "notification" | "activityLog" | "userCart" | "userCartItem" | "orderRequest" | "orderStatusHistory" | "orderRequestItem" | "productUnit" | "productPrice"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1319,6 +1335,80 @@ export namespace Prisma {
           count: {
             args: Prisma.CatalogCategoryCountArgs<ExtArgs>
             result: $Utils.Optional<CatalogCategoryCountAggregateOutputType> | number
+          }
+        }
+      }
+      RetailShippingOrigin: {
+        payload: Prisma.$RetailShippingOriginPayload<ExtArgs>
+        fields: Prisma.RetailShippingOriginFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RetailShippingOriginFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailShippingOriginPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RetailShippingOriginFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailShippingOriginPayload>
+          }
+          findFirst: {
+            args: Prisma.RetailShippingOriginFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailShippingOriginPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RetailShippingOriginFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailShippingOriginPayload>
+          }
+          findMany: {
+            args: Prisma.RetailShippingOriginFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailShippingOriginPayload>[]
+          }
+          create: {
+            args: Prisma.RetailShippingOriginCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailShippingOriginPayload>
+          }
+          createMany: {
+            args: Prisma.RetailShippingOriginCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RetailShippingOriginCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailShippingOriginPayload>[]
+          }
+          delete: {
+            args: Prisma.RetailShippingOriginDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailShippingOriginPayload>
+          }
+          update: {
+            args: Prisma.RetailShippingOriginUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailShippingOriginPayload>
+          }
+          deleteMany: {
+            args: Prisma.RetailShippingOriginDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RetailShippingOriginUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.RetailShippingOriginUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailShippingOriginPayload>[]
+          }
+          upsert: {
+            args: Prisma.RetailShippingOriginUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailShippingOriginPayload>
+          }
+          aggregate: {
+            args: Prisma.RetailShippingOriginAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRetailShippingOrigin>
+          }
+          groupBy: {
+            args: Prisma.RetailShippingOriginGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RetailShippingOriginGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RetailShippingOriginCountArgs<ExtArgs>
+            result: $Utils.Optional<RetailShippingOriginCountAggregateOutputType> | number
           }
         }
       }
@@ -3124,6 +3214,7 @@ export namespace Prisma {
     product?: ProductOmit
     productVariant?: ProductVariantOmit
     catalogCategory?: CatalogCategoryOmit
+    retailShippingOrigin?: RetailShippingOriginOmit
     transaction?: TransactionOmit
     payment?: PaymentOmit
     expense?: ExpenseOmit
@@ -8880,6 +8971,1203 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: CatalogCategoryInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model RetailShippingOrigin
+   */
+
+  export type AggregateRetailShippingOrigin = {
+    _count: RetailShippingOriginCountAggregateOutputType | null
+    _avg: RetailShippingOriginAvgAggregateOutputType | null
+    _sum: RetailShippingOriginSumAggregateOutputType | null
+    _min: RetailShippingOriginMinAggregateOutputType | null
+    _max: RetailShippingOriginMaxAggregateOutputType | null
+  }
+
+  export type RetailShippingOriginAvgAggregateOutputType = {
+    id: number | null
+    latitude: number | null
+    longitude: number | null
+    version: number | null
+  }
+
+  export type RetailShippingOriginSumAggregateOutputType = {
+    id: number | null
+    latitude: number | null
+    longitude: number | null
+    version: number | null
+  }
+
+  export type RetailShippingOriginMinAggregateOutputType = {
+    id: number | null
+    name: string | null
+    contactName: string | null
+    phone: string | null
+    address: string | null
+    province: string | null
+    city: string | null
+    district: string | null
+    postalCode: string | null
+    latitude: number | null
+    longitude: number | null
+    pickupNotes: string | null
+    active: boolean | null
+    isDefault: boolean | null
+    version: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RetailShippingOriginMaxAggregateOutputType = {
+    id: number | null
+    name: string | null
+    contactName: string | null
+    phone: string | null
+    address: string | null
+    province: string | null
+    city: string | null
+    district: string | null
+    postalCode: string | null
+    latitude: number | null
+    longitude: number | null
+    pickupNotes: string | null
+    active: boolean | null
+    isDefault: boolean | null
+    version: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RetailShippingOriginCountAggregateOutputType = {
+    id: number
+    name: number
+    contactName: number
+    phone: number
+    address: number
+    province: number
+    city: number
+    district: number
+    postalCode: number
+    latitude: number
+    longitude: number
+    pickupNotes: number
+    active: number
+    isDefault: number
+    version: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type RetailShippingOriginAvgAggregateInputType = {
+    id?: true
+    latitude?: true
+    longitude?: true
+    version?: true
+  }
+
+  export type RetailShippingOriginSumAggregateInputType = {
+    id?: true
+    latitude?: true
+    longitude?: true
+    version?: true
+  }
+
+  export type RetailShippingOriginMinAggregateInputType = {
+    id?: true
+    name?: true
+    contactName?: true
+    phone?: true
+    address?: true
+    province?: true
+    city?: true
+    district?: true
+    postalCode?: true
+    latitude?: true
+    longitude?: true
+    pickupNotes?: true
+    active?: true
+    isDefault?: true
+    version?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RetailShippingOriginMaxAggregateInputType = {
+    id?: true
+    name?: true
+    contactName?: true
+    phone?: true
+    address?: true
+    province?: true
+    city?: true
+    district?: true
+    postalCode?: true
+    latitude?: true
+    longitude?: true
+    pickupNotes?: true
+    active?: true
+    isDefault?: true
+    version?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RetailShippingOriginCountAggregateInputType = {
+    id?: true
+    name?: true
+    contactName?: true
+    phone?: true
+    address?: true
+    province?: true
+    city?: true
+    district?: true
+    postalCode?: true
+    latitude?: true
+    longitude?: true
+    pickupNotes?: true
+    active?: true
+    isDefault?: true
+    version?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type RetailShippingOriginAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailShippingOrigin to aggregate.
+     */
+    where?: RetailShippingOriginWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailShippingOrigins to fetch.
+     */
+    orderBy?: RetailShippingOriginOrderByWithRelationInput | RetailShippingOriginOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RetailShippingOriginWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailShippingOrigins from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailShippingOrigins.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RetailShippingOrigins
+    **/
+    _count?: true | RetailShippingOriginCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RetailShippingOriginAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RetailShippingOriginSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RetailShippingOriginMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RetailShippingOriginMaxAggregateInputType
+  }
+
+  export type GetRetailShippingOriginAggregateType<T extends RetailShippingOriginAggregateArgs> = {
+        [P in keyof T & keyof AggregateRetailShippingOrigin]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRetailShippingOrigin[P]>
+      : GetScalarType<T[P], AggregateRetailShippingOrigin[P]>
+  }
+
+
+
+
+  export type RetailShippingOriginGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailShippingOriginWhereInput
+    orderBy?: RetailShippingOriginOrderByWithAggregationInput | RetailShippingOriginOrderByWithAggregationInput[]
+    by: RetailShippingOriginScalarFieldEnum[] | RetailShippingOriginScalarFieldEnum
+    having?: RetailShippingOriginScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RetailShippingOriginCountAggregateInputType | true
+    _avg?: RetailShippingOriginAvgAggregateInputType
+    _sum?: RetailShippingOriginSumAggregateInputType
+    _min?: RetailShippingOriginMinAggregateInputType
+    _max?: RetailShippingOriginMaxAggregateInputType
+  }
+
+  export type RetailShippingOriginGroupByOutputType = {
+    id: number
+    name: string
+    contactName: string
+    phone: string
+    address: string
+    province: string
+    city: string
+    district: string
+    postalCode: string
+    latitude: number | null
+    longitude: number | null
+    pickupNotes: string | null
+    active: boolean
+    isDefault: boolean
+    version: number
+    createdAt: Date
+    updatedAt: Date
+    _count: RetailShippingOriginCountAggregateOutputType | null
+    _avg: RetailShippingOriginAvgAggregateOutputType | null
+    _sum: RetailShippingOriginSumAggregateOutputType | null
+    _min: RetailShippingOriginMinAggregateOutputType | null
+    _max: RetailShippingOriginMaxAggregateOutputType | null
+  }
+
+  type GetRetailShippingOriginGroupByPayload<T extends RetailShippingOriginGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RetailShippingOriginGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RetailShippingOriginGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RetailShippingOriginGroupByOutputType[P]>
+            : GetScalarType<T[P], RetailShippingOriginGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RetailShippingOriginSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    contactName?: boolean
+    phone?: boolean
+    address?: boolean
+    province?: boolean
+    city?: boolean
+    district?: boolean
+    postalCode?: boolean
+    latitude?: boolean
+    longitude?: boolean
+    pickupNotes?: boolean
+    active?: boolean
+    isDefault?: boolean
+    version?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["retailShippingOrigin"]>
+
+  export type RetailShippingOriginSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    contactName?: boolean
+    phone?: boolean
+    address?: boolean
+    province?: boolean
+    city?: boolean
+    district?: boolean
+    postalCode?: boolean
+    latitude?: boolean
+    longitude?: boolean
+    pickupNotes?: boolean
+    active?: boolean
+    isDefault?: boolean
+    version?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["retailShippingOrigin"]>
+
+  export type RetailShippingOriginSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    contactName?: boolean
+    phone?: boolean
+    address?: boolean
+    province?: boolean
+    city?: boolean
+    district?: boolean
+    postalCode?: boolean
+    latitude?: boolean
+    longitude?: boolean
+    pickupNotes?: boolean
+    active?: boolean
+    isDefault?: boolean
+    version?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["retailShippingOrigin"]>
+
+  export type RetailShippingOriginSelectScalar = {
+    id?: boolean
+    name?: boolean
+    contactName?: boolean
+    phone?: boolean
+    address?: boolean
+    province?: boolean
+    city?: boolean
+    district?: boolean
+    postalCode?: boolean
+    latitude?: boolean
+    longitude?: boolean
+    pickupNotes?: boolean
+    active?: boolean
+    isDefault?: boolean
+    version?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type RetailShippingOriginOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "contactName" | "phone" | "address" | "province" | "city" | "district" | "postalCode" | "latitude" | "longitude" | "pickupNotes" | "active" | "isDefault" | "version" | "createdAt" | "updatedAt", ExtArgs["result"]["retailShippingOrigin"]>
+
+  export type $RetailShippingOriginPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RetailShippingOrigin"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      name: string
+      contactName: string
+      phone: string
+      address: string
+      province: string
+      city: string
+      district: string
+      postalCode: string
+      latitude: number | null
+      longitude: number | null
+      pickupNotes: string | null
+      active: boolean
+      isDefault: boolean
+      version: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["retailShippingOrigin"]>
+    composites: {}
+  }
+
+  type RetailShippingOriginGetPayload<S extends boolean | null | undefined | RetailShippingOriginDefaultArgs> = $Result.GetResult<Prisma.$RetailShippingOriginPayload, S>
+
+  type RetailShippingOriginCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RetailShippingOriginFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RetailShippingOriginCountAggregateInputType | true
+    }
+
+  export interface RetailShippingOriginDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RetailShippingOrigin'], meta: { name: 'RetailShippingOrigin' } }
+    /**
+     * Find zero or one RetailShippingOrigin that matches the filter.
+     * @param {RetailShippingOriginFindUniqueArgs} args - Arguments to find a RetailShippingOrigin
+     * @example
+     * // Get one RetailShippingOrigin
+     * const retailShippingOrigin = await prisma.retailShippingOrigin.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RetailShippingOriginFindUniqueArgs>(args: SelectSubset<T, RetailShippingOriginFindUniqueArgs<ExtArgs>>): Prisma__RetailShippingOriginClient<$Result.GetResult<Prisma.$RetailShippingOriginPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one RetailShippingOrigin that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RetailShippingOriginFindUniqueOrThrowArgs} args - Arguments to find a RetailShippingOrigin
+     * @example
+     * // Get one RetailShippingOrigin
+     * const retailShippingOrigin = await prisma.retailShippingOrigin.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RetailShippingOriginFindUniqueOrThrowArgs>(args: SelectSubset<T, RetailShippingOriginFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RetailShippingOriginClient<$Result.GetResult<Prisma.$RetailShippingOriginPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailShippingOrigin that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailShippingOriginFindFirstArgs} args - Arguments to find a RetailShippingOrigin
+     * @example
+     * // Get one RetailShippingOrigin
+     * const retailShippingOrigin = await prisma.retailShippingOrigin.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RetailShippingOriginFindFirstArgs>(args?: SelectSubset<T, RetailShippingOriginFindFirstArgs<ExtArgs>>): Prisma__RetailShippingOriginClient<$Result.GetResult<Prisma.$RetailShippingOriginPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailShippingOrigin that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailShippingOriginFindFirstOrThrowArgs} args - Arguments to find a RetailShippingOrigin
+     * @example
+     * // Get one RetailShippingOrigin
+     * const retailShippingOrigin = await prisma.retailShippingOrigin.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RetailShippingOriginFindFirstOrThrowArgs>(args?: SelectSubset<T, RetailShippingOriginFindFirstOrThrowArgs<ExtArgs>>): Prisma__RetailShippingOriginClient<$Result.GetResult<Prisma.$RetailShippingOriginPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more RetailShippingOrigins that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailShippingOriginFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RetailShippingOrigins
+     * const retailShippingOrigins = await prisma.retailShippingOrigin.findMany()
+     * 
+     * // Get first 10 RetailShippingOrigins
+     * const retailShippingOrigins = await prisma.retailShippingOrigin.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const retailShippingOriginWithIdOnly = await prisma.retailShippingOrigin.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RetailShippingOriginFindManyArgs>(args?: SelectSubset<T, RetailShippingOriginFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailShippingOriginPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a RetailShippingOrigin.
+     * @param {RetailShippingOriginCreateArgs} args - Arguments to create a RetailShippingOrigin.
+     * @example
+     * // Create one RetailShippingOrigin
+     * const RetailShippingOrigin = await prisma.retailShippingOrigin.create({
+     *   data: {
+     *     // ... data to create a RetailShippingOrigin
+     *   }
+     * })
+     * 
+     */
+    create<T extends RetailShippingOriginCreateArgs>(args: SelectSubset<T, RetailShippingOriginCreateArgs<ExtArgs>>): Prisma__RetailShippingOriginClient<$Result.GetResult<Prisma.$RetailShippingOriginPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many RetailShippingOrigins.
+     * @param {RetailShippingOriginCreateManyArgs} args - Arguments to create many RetailShippingOrigins.
+     * @example
+     * // Create many RetailShippingOrigins
+     * const retailShippingOrigin = await prisma.retailShippingOrigin.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RetailShippingOriginCreateManyArgs>(args?: SelectSubset<T, RetailShippingOriginCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many RetailShippingOrigins and returns the data saved in the database.
+     * @param {RetailShippingOriginCreateManyAndReturnArgs} args - Arguments to create many RetailShippingOrigins.
+     * @example
+     * // Create many RetailShippingOrigins
+     * const retailShippingOrigin = await prisma.retailShippingOrigin.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many RetailShippingOrigins and only return the `id`
+     * const retailShippingOriginWithIdOnly = await prisma.retailShippingOrigin.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RetailShippingOriginCreateManyAndReturnArgs>(args?: SelectSubset<T, RetailShippingOriginCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailShippingOriginPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a RetailShippingOrigin.
+     * @param {RetailShippingOriginDeleteArgs} args - Arguments to delete one RetailShippingOrigin.
+     * @example
+     * // Delete one RetailShippingOrigin
+     * const RetailShippingOrigin = await prisma.retailShippingOrigin.delete({
+     *   where: {
+     *     // ... filter to delete one RetailShippingOrigin
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RetailShippingOriginDeleteArgs>(args: SelectSubset<T, RetailShippingOriginDeleteArgs<ExtArgs>>): Prisma__RetailShippingOriginClient<$Result.GetResult<Prisma.$RetailShippingOriginPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one RetailShippingOrigin.
+     * @param {RetailShippingOriginUpdateArgs} args - Arguments to update one RetailShippingOrigin.
+     * @example
+     * // Update one RetailShippingOrigin
+     * const retailShippingOrigin = await prisma.retailShippingOrigin.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RetailShippingOriginUpdateArgs>(args: SelectSubset<T, RetailShippingOriginUpdateArgs<ExtArgs>>): Prisma__RetailShippingOriginClient<$Result.GetResult<Prisma.$RetailShippingOriginPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more RetailShippingOrigins.
+     * @param {RetailShippingOriginDeleteManyArgs} args - Arguments to filter RetailShippingOrigins to delete.
+     * @example
+     * // Delete a few RetailShippingOrigins
+     * const { count } = await prisma.retailShippingOrigin.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RetailShippingOriginDeleteManyArgs>(args?: SelectSubset<T, RetailShippingOriginDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailShippingOrigins.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailShippingOriginUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RetailShippingOrigins
+     * const retailShippingOrigin = await prisma.retailShippingOrigin.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RetailShippingOriginUpdateManyArgs>(args: SelectSubset<T, RetailShippingOriginUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailShippingOrigins and returns the data updated in the database.
+     * @param {RetailShippingOriginUpdateManyAndReturnArgs} args - Arguments to update many RetailShippingOrigins.
+     * @example
+     * // Update many RetailShippingOrigins
+     * const retailShippingOrigin = await prisma.retailShippingOrigin.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more RetailShippingOrigins and only return the `id`
+     * const retailShippingOriginWithIdOnly = await prisma.retailShippingOrigin.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends RetailShippingOriginUpdateManyAndReturnArgs>(args: SelectSubset<T, RetailShippingOriginUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailShippingOriginPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one RetailShippingOrigin.
+     * @param {RetailShippingOriginUpsertArgs} args - Arguments to update or create a RetailShippingOrigin.
+     * @example
+     * // Update or create a RetailShippingOrigin
+     * const retailShippingOrigin = await prisma.retailShippingOrigin.upsert({
+     *   create: {
+     *     // ... data to create a RetailShippingOrigin
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RetailShippingOrigin we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RetailShippingOriginUpsertArgs>(args: SelectSubset<T, RetailShippingOriginUpsertArgs<ExtArgs>>): Prisma__RetailShippingOriginClient<$Result.GetResult<Prisma.$RetailShippingOriginPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of RetailShippingOrigins.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailShippingOriginCountArgs} args - Arguments to filter RetailShippingOrigins to count.
+     * @example
+     * // Count the number of RetailShippingOrigins
+     * const count = await prisma.retailShippingOrigin.count({
+     *   where: {
+     *     // ... the filter for the RetailShippingOrigins we want to count
+     *   }
+     * })
+    **/
+    count<T extends RetailShippingOriginCountArgs>(
+      args?: Subset<T, RetailShippingOriginCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RetailShippingOriginCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RetailShippingOrigin.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailShippingOriginAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RetailShippingOriginAggregateArgs>(args: Subset<T, RetailShippingOriginAggregateArgs>): Prisma.PrismaPromise<GetRetailShippingOriginAggregateType<T>>
+
+    /**
+     * Group by RetailShippingOrigin.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailShippingOriginGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RetailShippingOriginGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RetailShippingOriginGroupByArgs['orderBy'] }
+        : { orderBy?: RetailShippingOriginGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RetailShippingOriginGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRetailShippingOriginGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RetailShippingOrigin model
+   */
+  readonly fields: RetailShippingOriginFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RetailShippingOrigin.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RetailShippingOriginClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RetailShippingOrigin model
+   */
+  interface RetailShippingOriginFieldRefs {
+    readonly id: FieldRef<"RetailShippingOrigin", 'Int'>
+    readonly name: FieldRef<"RetailShippingOrigin", 'String'>
+    readonly contactName: FieldRef<"RetailShippingOrigin", 'String'>
+    readonly phone: FieldRef<"RetailShippingOrigin", 'String'>
+    readonly address: FieldRef<"RetailShippingOrigin", 'String'>
+    readonly province: FieldRef<"RetailShippingOrigin", 'String'>
+    readonly city: FieldRef<"RetailShippingOrigin", 'String'>
+    readonly district: FieldRef<"RetailShippingOrigin", 'String'>
+    readonly postalCode: FieldRef<"RetailShippingOrigin", 'String'>
+    readonly latitude: FieldRef<"RetailShippingOrigin", 'Float'>
+    readonly longitude: FieldRef<"RetailShippingOrigin", 'Float'>
+    readonly pickupNotes: FieldRef<"RetailShippingOrigin", 'String'>
+    readonly active: FieldRef<"RetailShippingOrigin", 'Boolean'>
+    readonly isDefault: FieldRef<"RetailShippingOrigin", 'Boolean'>
+    readonly version: FieldRef<"RetailShippingOrigin", 'Int'>
+    readonly createdAt: FieldRef<"RetailShippingOrigin", 'DateTime'>
+    readonly updatedAt: FieldRef<"RetailShippingOrigin", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RetailShippingOrigin findUnique
+   */
+  export type RetailShippingOriginFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailShippingOrigin
+     */
+    select?: RetailShippingOriginSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailShippingOrigin
+     */
+    omit?: RetailShippingOriginOmit<ExtArgs> | null
+    /**
+     * Filter, which RetailShippingOrigin to fetch.
+     */
+    where: RetailShippingOriginWhereUniqueInput
+  }
+
+  /**
+   * RetailShippingOrigin findUniqueOrThrow
+   */
+  export type RetailShippingOriginFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailShippingOrigin
+     */
+    select?: RetailShippingOriginSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailShippingOrigin
+     */
+    omit?: RetailShippingOriginOmit<ExtArgs> | null
+    /**
+     * Filter, which RetailShippingOrigin to fetch.
+     */
+    where: RetailShippingOriginWhereUniqueInput
+  }
+
+  /**
+   * RetailShippingOrigin findFirst
+   */
+  export type RetailShippingOriginFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailShippingOrigin
+     */
+    select?: RetailShippingOriginSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailShippingOrigin
+     */
+    omit?: RetailShippingOriginOmit<ExtArgs> | null
+    /**
+     * Filter, which RetailShippingOrigin to fetch.
+     */
+    where?: RetailShippingOriginWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailShippingOrigins to fetch.
+     */
+    orderBy?: RetailShippingOriginOrderByWithRelationInput | RetailShippingOriginOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailShippingOrigins.
+     */
+    cursor?: RetailShippingOriginWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailShippingOrigins from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailShippingOrigins.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailShippingOrigins.
+     */
+    distinct?: RetailShippingOriginScalarFieldEnum | RetailShippingOriginScalarFieldEnum[]
+  }
+
+  /**
+   * RetailShippingOrigin findFirstOrThrow
+   */
+  export type RetailShippingOriginFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailShippingOrigin
+     */
+    select?: RetailShippingOriginSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailShippingOrigin
+     */
+    omit?: RetailShippingOriginOmit<ExtArgs> | null
+    /**
+     * Filter, which RetailShippingOrigin to fetch.
+     */
+    where?: RetailShippingOriginWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailShippingOrigins to fetch.
+     */
+    orderBy?: RetailShippingOriginOrderByWithRelationInput | RetailShippingOriginOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailShippingOrigins.
+     */
+    cursor?: RetailShippingOriginWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailShippingOrigins from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailShippingOrigins.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailShippingOrigins.
+     */
+    distinct?: RetailShippingOriginScalarFieldEnum | RetailShippingOriginScalarFieldEnum[]
+  }
+
+  /**
+   * RetailShippingOrigin findMany
+   */
+  export type RetailShippingOriginFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailShippingOrigin
+     */
+    select?: RetailShippingOriginSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailShippingOrigin
+     */
+    omit?: RetailShippingOriginOmit<ExtArgs> | null
+    /**
+     * Filter, which RetailShippingOrigins to fetch.
+     */
+    where?: RetailShippingOriginWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailShippingOrigins to fetch.
+     */
+    orderBy?: RetailShippingOriginOrderByWithRelationInput | RetailShippingOriginOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RetailShippingOrigins.
+     */
+    cursor?: RetailShippingOriginWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailShippingOrigins from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailShippingOrigins.
+     */
+    skip?: number
+    distinct?: RetailShippingOriginScalarFieldEnum | RetailShippingOriginScalarFieldEnum[]
+  }
+
+  /**
+   * RetailShippingOrigin create
+   */
+  export type RetailShippingOriginCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailShippingOrigin
+     */
+    select?: RetailShippingOriginSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailShippingOrigin
+     */
+    omit?: RetailShippingOriginOmit<ExtArgs> | null
+    /**
+     * The data needed to create a RetailShippingOrigin.
+     */
+    data: XOR<RetailShippingOriginCreateInput, RetailShippingOriginUncheckedCreateInput>
+  }
+
+  /**
+   * RetailShippingOrigin createMany
+   */
+  export type RetailShippingOriginCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RetailShippingOrigins.
+     */
+    data: RetailShippingOriginCreateManyInput | RetailShippingOriginCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RetailShippingOrigin createManyAndReturn
+   */
+  export type RetailShippingOriginCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailShippingOrigin
+     */
+    select?: RetailShippingOriginSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailShippingOrigin
+     */
+    omit?: RetailShippingOriginOmit<ExtArgs> | null
+    /**
+     * The data used to create many RetailShippingOrigins.
+     */
+    data: RetailShippingOriginCreateManyInput | RetailShippingOriginCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RetailShippingOrigin update
+   */
+  export type RetailShippingOriginUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailShippingOrigin
+     */
+    select?: RetailShippingOriginSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailShippingOrigin
+     */
+    omit?: RetailShippingOriginOmit<ExtArgs> | null
+    /**
+     * The data needed to update a RetailShippingOrigin.
+     */
+    data: XOR<RetailShippingOriginUpdateInput, RetailShippingOriginUncheckedUpdateInput>
+    /**
+     * Choose, which RetailShippingOrigin to update.
+     */
+    where: RetailShippingOriginWhereUniqueInput
+  }
+
+  /**
+   * RetailShippingOrigin updateMany
+   */
+  export type RetailShippingOriginUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RetailShippingOrigins.
+     */
+    data: XOR<RetailShippingOriginUpdateManyMutationInput, RetailShippingOriginUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailShippingOrigins to update
+     */
+    where?: RetailShippingOriginWhereInput
+    /**
+     * Limit how many RetailShippingOrigins to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailShippingOrigin updateManyAndReturn
+   */
+  export type RetailShippingOriginUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailShippingOrigin
+     */
+    select?: RetailShippingOriginSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailShippingOrigin
+     */
+    omit?: RetailShippingOriginOmit<ExtArgs> | null
+    /**
+     * The data used to update RetailShippingOrigins.
+     */
+    data: XOR<RetailShippingOriginUpdateManyMutationInput, RetailShippingOriginUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailShippingOrigins to update
+     */
+    where?: RetailShippingOriginWhereInput
+    /**
+     * Limit how many RetailShippingOrigins to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailShippingOrigin upsert
+   */
+  export type RetailShippingOriginUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailShippingOrigin
+     */
+    select?: RetailShippingOriginSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailShippingOrigin
+     */
+    omit?: RetailShippingOriginOmit<ExtArgs> | null
+    /**
+     * The filter to search for the RetailShippingOrigin to update in case it exists.
+     */
+    where: RetailShippingOriginWhereUniqueInput
+    /**
+     * In case the RetailShippingOrigin found by the `where` argument doesn't exist, create a new RetailShippingOrigin with this data.
+     */
+    create: XOR<RetailShippingOriginCreateInput, RetailShippingOriginUncheckedCreateInput>
+    /**
+     * In case the RetailShippingOrigin was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RetailShippingOriginUpdateInput, RetailShippingOriginUncheckedUpdateInput>
+  }
+
+  /**
+   * RetailShippingOrigin delete
+   */
+  export type RetailShippingOriginDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailShippingOrigin
+     */
+    select?: RetailShippingOriginSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailShippingOrigin
+     */
+    omit?: RetailShippingOriginOmit<ExtArgs> | null
+    /**
+     * Filter which RetailShippingOrigin to delete.
+     */
+    where: RetailShippingOriginWhereUniqueInput
+  }
+
+  /**
+   * RetailShippingOrigin deleteMany
+   */
+  export type RetailShippingOriginDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailShippingOrigins to delete
+     */
+    where?: RetailShippingOriginWhereInput
+    /**
+     * Limit how many RetailShippingOrigins to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailShippingOrigin without action
+   */
+  export type RetailShippingOriginDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailShippingOrigin
+     */
+    select?: RetailShippingOriginSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailShippingOrigin
+     */
+    omit?: RetailShippingOriginOmit<ExtArgs> | null
   }
 
 
@@ -35985,6 +37273,29 @@ export namespace Prisma {
   export type CatalogCategoryScalarFieldEnum = (typeof CatalogCategoryScalarFieldEnum)[keyof typeof CatalogCategoryScalarFieldEnum]
 
 
+  export const RetailShippingOriginScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    contactName: 'contactName',
+    phone: 'phone',
+    address: 'address',
+    province: 'province',
+    city: 'city',
+    district: 'district',
+    postalCode: 'postalCode',
+    latitude: 'latitude',
+    longitude: 'longitude',
+    pickupNotes: 'pickupNotes',
+    active: 'active',
+    isDefault: 'isDefault',
+    version: 'version',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type RetailShippingOriginScalarFieldEnum = (typeof RetailShippingOriginScalarFieldEnum)[keyof typeof RetailShippingOriginScalarFieldEnum]
+
+
   export const TransactionScalarFieldEnum: {
     id: 'id',
     trxNumber: 'trxNumber',
@@ -36425,20 +37736,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Json'
-   */
-  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-  /**
-   * Reference to a field of type 'QueryMode'
-   */
-  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
-    
-
-
-  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -36449,6 +37746,20 @@ export namespace Prisma {
    * Reference to a field of type 'Float[]'
    */
   export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Json'
+   */
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+  /**
+   * Reference to a field of type 'QueryMode'
+   */
+  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
   /**
    * Deep Input Types
@@ -36874,6 +38185,120 @@ export namespace Prisma {
     slug?: StringWithAggregatesFilter<"CatalogCategory"> | string
     active?: BoolWithAggregatesFilter<"CatalogCategory"> | boolean
     version?: IntWithAggregatesFilter<"CatalogCategory"> | number
+  }
+
+  export type RetailShippingOriginWhereInput = {
+    AND?: RetailShippingOriginWhereInput | RetailShippingOriginWhereInput[]
+    OR?: RetailShippingOriginWhereInput[]
+    NOT?: RetailShippingOriginWhereInput | RetailShippingOriginWhereInput[]
+    id?: IntFilter<"RetailShippingOrigin"> | number
+    name?: StringFilter<"RetailShippingOrigin"> | string
+    contactName?: StringFilter<"RetailShippingOrigin"> | string
+    phone?: StringFilter<"RetailShippingOrigin"> | string
+    address?: StringFilter<"RetailShippingOrigin"> | string
+    province?: StringFilter<"RetailShippingOrigin"> | string
+    city?: StringFilter<"RetailShippingOrigin"> | string
+    district?: StringFilter<"RetailShippingOrigin"> | string
+    postalCode?: StringFilter<"RetailShippingOrigin"> | string
+    latitude?: FloatNullableFilter<"RetailShippingOrigin"> | number | null
+    longitude?: FloatNullableFilter<"RetailShippingOrigin"> | number | null
+    pickupNotes?: StringNullableFilter<"RetailShippingOrigin"> | string | null
+    active?: BoolFilter<"RetailShippingOrigin"> | boolean
+    isDefault?: BoolFilter<"RetailShippingOrigin"> | boolean
+    version?: IntFilter<"RetailShippingOrigin"> | number
+    createdAt?: DateTimeFilter<"RetailShippingOrigin"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailShippingOrigin"> | Date | string
+  }
+
+  export type RetailShippingOriginOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    contactName?: SortOrder
+    phone?: SortOrder
+    address?: SortOrder
+    province?: SortOrder
+    city?: SortOrder
+    district?: SortOrder
+    postalCode?: SortOrder
+    latitude?: SortOrderInput | SortOrder
+    longitude?: SortOrderInput | SortOrder
+    pickupNotes?: SortOrderInput | SortOrder
+    active?: SortOrder
+    isDefault?: SortOrder
+    version?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailShippingOriginWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: RetailShippingOriginWhereInput | RetailShippingOriginWhereInput[]
+    OR?: RetailShippingOriginWhereInput[]
+    NOT?: RetailShippingOriginWhereInput | RetailShippingOriginWhereInput[]
+    name?: StringFilter<"RetailShippingOrigin"> | string
+    contactName?: StringFilter<"RetailShippingOrigin"> | string
+    phone?: StringFilter<"RetailShippingOrigin"> | string
+    address?: StringFilter<"RetailShippingOrigin"> | string
+    province?: StringFilter<"RetailShippingOrigin"> | string
+    city?: StringFilter<"RetailShippingOrigin"> | string
+    district?: StringFilter<"RetailShippingOrigin"> | string
+    postalCode?: StringFilter<"RetailShippingOrigin"> | string
+    latitude?: FloatNullableFilter<"RetailShippingOrigin"> | number | null
+    longitude?: FloatNullableFilter<"RetailShippingOrigin"> | number | null
+    pickupNotes?: StringNullableFilter<"RetailShippingOrigin"> | string | null
+    active?: BoolFilter<"RetailShippingOrigin"> | boolean
+    isDefault?: BoolFilter<"RetailShippingOrigin"> | boolean
+    version?: IntFilter<"RetailShippingOrigin"> | number
+    createdAt?: DateTimeFilter<"RetailShippingOrigin"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailShippingOrigin"> | Date | string
+  }, "id">
+
+  export type RetailShippingOriginOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    contactName?: SortOrder
+    phone?: SortOrder
+    address?: SortOrder
+    province?: SortOrder
+    city?: SortOrder
+    district?: SortOrder
+    postalCode?: SortOrder
+    latitude?: SortOrderInput | SortOrder
+    longitude?: SortOrderInput | SortOrder
+    pickupNotes?: SortOrderInput | SortOrder
+    active?: SortOrder
+    isDefault?: SortOrder
+    version?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: RetailShippingOriginCountOrderByAggregateInput
+    _avg?: RetailShippingOriginAvgOrderByAggregateInput
+    _max?: RetailShippingOriginMaxOrderByAggregateInput
+    _min?: RetailShippingOriginMinOrderByAggregateInput
+    _sum?: RetailShippingOriginSumOrderByAggregateInput
+  }
+
+  export type RetailShippingOriginScalarWhereWithAggregatesInput = {
+    AND?: RetailShippingOriginScalarWhereWithAggregatesInput | RetailShippingOriginScalarWhereWithAggregatesInput[]
+    OR?: RetailShippingOriginScalarWhereWithAggregatesInput[]
+    NOT?: RetailShippingOriginScalarWhereWithAggregatesInput | RetailShippingOriginScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"RetailShippingOrigin"> | number
+    name?: StringWithAggregatesFilter<"RetailShippingOrigin"> | string
+    contactName?: StringWithAggregatesFilter<"RetailShippingOrigin"> | string
+    phone?: StringWithAggregatesFilter<"RetailShippingOrigin"> | string
+    address?: StringWithAggregatesFilter<"RetailShippingOrigin"> | string
+    province?: StringWithAggregatesFilter<"RetailShippingOrigin"> | string
+    city?: StringWithAggregatesFilter<"RetailShippingOrigin"> | string
+    district?: StringWithAggregatesFilter<"RetailShippingOrigin"> | string
+    postalCode?: StringWithAggregatesFilter<"RetailShippingOrigin"> | string
+    latitude?: FloatNullableWithAggregatesFilter<"RetailShippingOrigin"> | number | null
+    longitude?: FloatNullableWithAggregatesFilter<"RetailShippingOrigin"> | number | null
+    pickupNotes?: StringNullableWithAggregatesFilter<"RetailShippingOrigin"> | string | null
+    active?: BoolWithAggregatesFilter<"RetailShippingOrigin"> | boolean
+    isDefault?: BoolWithAggregatesFilter<"RetailShippingOrigin"> | boolean
+    version?: IntWithAggregatesFilter<"RetailShippingOrigin"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"RetailShippingOrigin"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"RetailShippingOrigin"> | Date | string
   }
 
   export type TransactionWhereInput = {
@@ -39195,6 +40620,143 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     active?: BoolFieldUpdateOperationsInput | boolean
     version?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type RetailShippingOriginCreateInput = {
+    name: string
+    contactName: string
+    phone: string
+    address: string
+    province: string
+    city: string
+    district: string
+    postalCode: string
+    latitude?: number | null
+    longitude?: number | null
+    pickupNotes?: string | null
+    active?: boolean
+    isDefault?: boolean
+    version?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailShippingOriginUncheckedCreateInput = {
+    id?: number
+    name: string
+    contactName: string
+    phone: string
+    address: string
+    province: string
+    city: string
+    district: string
+    postalCode: string
+    latitude?: number | null
+    longitude?: number | null
+    pickupNotes?: string | null
+    active?: boolean
+    isDefault?: boolean
+    version?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailShippingOriginUpdateInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    contactName?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    province?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    district?: StringFieldUpdateOperationsInput | string
+    postalCode?: StringFieldUpdateOperationsInput | string
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    pickupNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    isDefault?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailShippingOriginUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    contactName?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    province?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    district?: StringFieldUpdateOperationsInput | string
+    postalCode?: StringFieldUpdateOperationsInput | string
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    pickupNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    isDefault?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailShippingOriginCreateManyInput = {
+    id?: number
+    name: string
+    contactName: string
+    phone: string
+    address: string
+    province: string
+    city: string
+    district: string
+    postalCode: string
+    latitude?: number | null
+    longitude?: number | null
+    pickupNotes?: string | null
+    active?: boolean
+    isDefault?: boolean
+    version?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailShippingOriginUpdateManyMutationInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    contactName?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    province?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    district?: StringFieldUpdateOperationsInput | string
+    postalCode?: StringFieldUpdateOperationsInput | string
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    pickupNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    isDefault?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailShippingOriginUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    contactName?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    province?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    district?: StringFieldUpdateOperationsInput | string
+    postalCode?: StringFieldUpdateOperationsInput | string
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    pickupNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    isDefault?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TransactionCreateInput = {
@@ -41659,6 +43221,107 @@ export namespace Prisma {
     version?: SortOrder
   }
 
+  export type FloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type RetailShippingOriginCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    contactName?: SortOrder
+    phone?: SortOrder
+    address?: SortOrder
+    province?: SortOrder
+    city?: SortOrder
+    district?: SortOrder
+    postalCode?: SortOrder
+    latitude?: SortOrder
+    longitude?: SortOrder
+    pickupNotes?: SortOrder
+    active?: SortOrder
+    isDefault?: SortOrder
+    version?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailShippingOriginAvgOrderByAggregateInput = {
+    id?: SortOrder
+    latitude?: SortOrder
+    longitude?: SortOrder
+    version?: SortOrder
+  }
+
+  export type RetailShippingOriginMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    contactName?: SortOrder
+    phone?: SortOrder
+    address?: SortOrder
+    province?: SortOrder
+    city?: SortOrder
+    district?: SortOrder
+    postalCode?: SortOrder
+    latitude?: SortOrder
+    longitude?: SortOrder
+    pickupNotes?: SortOrder
+    active?: SortOrder
+    isDefault?: SortOrder
+    version?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailShippingOriginMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    contactName?: SortOrder
+    phone?: SortOrder
+    address?: SortOrder
+    province?: SortOrder
+    city?: SortOrder
+    district?: SortOrder
+    postalCode?: SortOrder
+    latitude?: SortOrder
+    longitude?: SortOrder
+    pickupNotes?: SortOrder
+    active?: SortOrder
+    isDefault?: SortOrder
+    version?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailShippingOriginSumOrderByAggregateInput = {
+    id?: SortOrder
+    latitude?: SortOrder
+    longitude?: SortOrder
+    version?: SortOrder
+  }
+
+  export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
   export type CustomerNullableScalarRelationFilter = {
     is?: CustomerWhereInput | null
     isNot?: CustomerWhereInput | null
@@ -43501,6 +45164,14 @@ export namespace Prisma {
     deleteMany?: ProductScalarWhereInput | ProductScalarWhereInput[]
   }
 
+  export type NullableFloatFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
   export type CustomerCreateNestedOneWithoutTransactionsInput = {
     create?: XOR<CustomerCreateWithoutTransactionsInput, CustomerUncheckedCreateWithoutTransactionsInput>
     connectOrCreate?: CustomerCreateOrConnectWithoutTransactionsInput
@@ -44835,6 +46506,22 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
   }
 
   export type NestedDateTimeNullableFilter<$PrismaModel = never> = {

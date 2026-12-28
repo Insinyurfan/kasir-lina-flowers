@@ -26,6 +26,7 @@ import {
   House,
   Inbox,
   LineChart,
+  MapPin,
   Package,
   PackageCheck,
   Printer,
@@ -69,6 +70,7 @@ const DASHBOARD: MenuNavigasi = { href: "/dashboard", label: "Dashboard", Ikon: 
 const KASIR: MenuNavigasi = { href: "/pos", label: "Kasir (POS)", Ikon: ShoppingCart, syarat: "kecualiTamu" };
 
 const PRODUK: MenuNavigasi = { href: "/produk", label: "Produk", Ikon: Package, syarat: "semua" };
+const ASAL_RETAIL: MenuNavigasi = { href: "/asal-pengiriman-retail", label: "Asal Pengiriman Retail", Ikon: MapPin, syarat: "ownerSaja" };
 const PELANGGAN: MenuNavigasi = { href: "/pelanggan", label: "Pelanggan", Ikon: Contact, syarat: "kecualiTamu" };
 const PENGRAJIN: MenuNavigasi = { href: "/pengrajin", label: "Pengrajin", Ikon: Users, syarat: "ownerAdmin" };
 
@@ -130,7 +132,7 @@ export const KELOMPOK_MENU: KelompokMenu[] = [
   {
     id: "data",
     label: "Data",
-    menu: [PRODUK, PELANGGAN, PENGRAJIN],
+    menu: [PRODUK, ASAL_RETAIL, PELANGGAN, PENGRAJIN],
   },
   {
     id: "sistem",
@@ -148,6 +150,7 @@ export const URUTAN_LACI_HP: MenuNavigasi[] = [
   KASIR,
   KATALOG,
   PRODUK,
+  ASAL_RETAIL,
   REQUEST_PESANAN,
   STATUS_PESANAN,
   CHECKLIST_PACKING,

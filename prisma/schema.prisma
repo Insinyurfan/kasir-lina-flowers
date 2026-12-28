@@ -91,6 +91,26 @@ model CatalogCategory {
   products Product[]
 }
 
+model RetailShippingOrigin {
+  id           Int      @id @default(autoincrement())
+  name         String
+  contactName  String
+  phone        String
+  address      String   @db.Text
+  province     String
+  city         String
+  district     String
+  postalCode   String
+  latitude     Float?
+  longitude    Float?
+  pickupNotes  String?  @db.Text
+  active       Boolean  @default(true)
+  isDefault    Boolean  @default(false)
+  version      Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
 model Transaction {
   id                Int               @id @default(autoincrement())
   trxNumber         Int?              @unique

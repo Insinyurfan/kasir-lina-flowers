@@ -57,6 +57,10 @@ async function main() {
     const migrate = (file='histori-penjualan.sql') => execFileSync(path.join(bin,"psql"),["-X","-h","127.0.0.1","-p",String(port),
       "-U","lina_test","-d","postgres","-v","ON_ERROR_STOP=1","-f",path.join(__dirname,"../prisma/scripts",file)],
       {windowsHide:true,stdio:"pipe",env:{...process.env,PGPASSWORD:secret}});
+    await db.$executeRawUnsafe('DROP TABLE "RetailShippingOrigin"');
+    migrate("asal-pengiriman-retail.sql");
+    migrate("asal-pengiriman-retail.sql");
+    assert.equal(await db.retailShippingOrigin.count(),0);
     const oldReader = () => db.$queryRaw`SELECT id, "productId", jumlah, subtotal FROM "TransactionItem" ORDER BY id`;
     await db.$executeRaw`INSERT INTO "Product" (id,nama_produk,harga,stok,gambar,"gambarTambahan")
       VALUES (-1,'Migrasi',1,1,'https://uji.invalid/utama',ARRAY['https://uji.invalid/galeri'])`;
@@ -552,6 +556,7 @@ async function suite() {
   await require("./uji-mto.cjs")({db,call,request,assert,concurrent});
   await require("./uji-harga-retail.cjs")({db,call,request,assert,concurrent});
   await require("./uji-katalog-retail.cjs")({db,call,request,assert,concurrent});
+  await require("./uji-asal-pengiriman-api.cjs")({db,call,get,post,patch,assert});
   const missing = [...rules.keys()].filter(k=>!seen.has(k) && !k.startsWith("upload/"));
   assert.deepEqual(missing,[]);
   console.log(checked,"pemeriksaan status,",rules.size-2,"operasi berhasil dengan PostgreSQL");

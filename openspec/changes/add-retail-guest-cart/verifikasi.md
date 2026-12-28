@@ -22,6 +22,10 @@
 
 Tidak ada perubahan skema Prisma, migrasi, endpoint backend, maupun kunci keranjang manual dalam change ini.
 
+## Preview online
+
+Commit `dc66af6` didorong ke `codex/phase-0-3-histori` dan Vercel membuat Preview `READY` untuk SHA yang sama. Melalui `vercel curl` terautentikasi, `/toko` dan `/toko/keranjang` merespons 200, sementara `/api/katalog-retail` mengembalikan `[]`. Preview ini dilindungi Vercel Authentication; pemeriksaan HTTP tersebut tidak membuktikan interaksi di browser. Tautan cabang: `https://linaflowers-git-codex-phase-0-3-histori-insinyurfan-s-projects.vercel.app/toko/keranjang`.
+
 ## Batas verifikasi
 
 Pemilik memilih melanjutkan tanpa pemeriksaan browser. Maka uji interaksi langsung tab, reload, pengendali jumlah, penyimpanan lokal, dan tampilan ponsel belum mempunyai bukti browser. Keranjang dengan produk nyata belum bisa diuji di Preview yang memakai katalog kosong; fixture sintetis hanya digunakan pada pengujian terisolasi, tidak diterbitkan ke data toko. Domain produksi masih memakai rilis lama sampai cabang ini dirilis secara terpisah.

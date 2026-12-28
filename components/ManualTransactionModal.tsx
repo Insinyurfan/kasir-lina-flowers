@@ -1,5 +1,6 @@
 "use client";
 
+import { mtoText, positive, type Mto } from "@/lib/mto";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Plus, Save, Trash2, X } from "lucide-react";
 import { getSavedUserSession } from "@/lib/userSession";
@@ -8,12 +9,14 @@ import { toast } from "@/lib/toast";
 import { urlGambar } from "@/lib/gambar";
 
 export type ManualVariant = {
+  mto?: Mto;
   id: number;
   name: string;
   priceModifier?: number | null;
 };
 
 export type ManualProduct = {
+  mto?: Mto;
   id: number;
   nama_produk: string;
   harga: number;
@@ -367,8 +370,12 @@ function ManualForm({ transaction, title, onClose, onSaved }: Props) {
   };
 
   const handleSave = async () => {
+    if (items.some(item=>item.productId && !positive(Number(item.quantity)))) {
+      toast.error("Periksa jumlah setiap produk. Gunakan bilangan bulat positif.");
+      return;
+    }
     const cart = items
-      .filter((item) => item.productId && Number(item.quantity) > 0)
+      .filter(item => item.productId)
       .map((item) => {
         const product = productsById[item.productId];
         const variant = product?.variants?.find((v) => String(v.id) === item.variantId);
@@ -378,6 +385,7 @@ function ManualForm({ transaction, title, onClose, onSaved }: Props) {
           harga: Number(item.harga),
           satuanPesan: item.satuan || "pcs",
           variantId: item.variantId ? Number(item.variantId) : null,
+          mto: variant?.mto ?? product?.mto,
           variantName: variant ? variant.name : null,
           label: item.label.trim() ? item.label.trim().toUpperCase() : null,
         };
@@ -417,7 +425,7 @@ function ManualForm({ transaction, title, onClose, onSaved }: Props) {
       });
 
       if (!res.ok) {
-        toast.error("Gagal menyimpan transaksi manual.");
+        toast.error((await res.json()).error || "Gagal menyimpan transaksi manual.");
         return;
       }
 
@@ -622,7 +630,7 @@ function ManualForm({ transaction, title, onClose, onSaved }: Props) {
                                   }}
                                   className={`flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left text-sm hover:bg-pink-50 ${String(productOption.id) === item.productId ? "bg-pink-50 font-bold text-pink-600" : "text-slate-700"}`}
                                 >
-                                  <span className="truncate">{productOption.nama_produk}</span>
+                                  <span className="truncate">{productOption.nama_produk} {mtoText(productOption.mto)}</span>
                                   <span className="shrink-0 text-xs font-semibold text-slate-400">Rp {productOption.harga.toLocaleString("id-ID")}</span>
                                 </button>
                               ))
@@ -640,7 +648,7 @@ function ManualForm({ transaction, title, onClose, onSaved }: Props) {
                           <option value="">Tanpa variasi</option>
                           {product.variants.map((v) => (
                             <option key={v.id} value={v.id}>
-                              {v.name}
+                              {v.name} {mtoText(v.mto)}
                             </option>
                           ))}
                         </select>

@@ -1,5 +1,6 @@
 "use client";
 
+import { mtoText, orderable, positive, sameMto, production, type Mto } from "@/lib/mto";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useCartStore, SATUAN_LABELS, computeCartRowId, hitungHargaSatuan, formatQtySatuan, formatUnitPriceSatuan, type CartItem } from "@/lib/store";
 import { Search, Plus, Minus, Trash2, ShoppingCart, Flower2, Wallet, User, UserCheck, LogOut, Camera, X, Pencil, Check } from "lucide-react";
@@ -12,6 +13,7 @@ import { getSavedUserSession } from "@/lib/userSession";
 import { useTampilBertahap } from "@/lib/tampilBertahap";
 
 type Variant = {
+  mto?: Mto;
   gambar?: string | null;
   id: number;
   name: string;
@@ -19,6 +21,7 @@ type Variant = {
 };
 
 type Product = {
+  mto?: Mto;
   id: number;
   nama_produk: string;
   harga: number;
@@ -42,7 +45,7 @@ type UserSession = {
 // Hindari menyimpan seluruh galeri dan daftar varian di setiap baris keranjang.
 function produkKeranjang(p: Product) {
   const { id, nama_produk, stok, harga, satuanHarga, gambar } = p;
-  return { id, nama_produk, stok, harga, satuanHarga, gambar };
+  return { id, nama_produk, stok, harga, satuanHarga, gambar, mto:p.mto };
 }
 
 // Bersihkan nama pelanggan: buang simbol khusus (@ ! _ dll) dan paksa HURUF KAPITAL.
@@ -246,14 +249,11 @@ export default function PosPage() {
 
   // Simpan hasil ketik manual jumlah ke keranjang
   const commitQtyDraft = (id: string) => {
-    setQtyDraft((prev) => {
-      if (!(id in prev)) return prev;
-      const parsed = parseInt(prev[id], 10);
-      if (!isNaN(parsed) && parsed >= 1) updateQuantity(id, parsed);
-      const next = { ...prev };
-      delete next[id];
-      return next;
-    });
+    if (!(id in qtyDraft)) return;
+    const parsed = Number(qtyDraft[id]);
+    if (/^\d+$/.test(qtyDraft[id]) && positive(parsed)) updateQuantity(id, parsed);
+    else alert("Gunakan jumlah bulat positif dalam batas penyimpanan.");
+    clearQtyDraft(id);
   };
 
   const handleQtyStep = (id: string, nextQty: number) => {
@@ -279,6 +279,20 @@ export default function PosPage() {
     return list;
   }, []);
 
+  // Perbarui ketersediaan tanpa mengganti jumlah, harga khusus atau baris lokal.
+  const reviewCart = useCallback(async () => {
+    const products = await fetchProduk();
+    const rows = useCartStore.getState().cart;
+    setCart(rows.map(item => {
+      const product = products.find(p => p.id === item.productId);
+      const option = product?.variants?.find(v => v.id === item.variantId);
+      const current = option?.mto ?? product?.mto;
+      const stale = !product || !orderable(current) || !sameMto(item.mto,current) ||
+        (item.variantId ? !option : Boolean(current && product.variants?.length));
+      return {...item, current, stale};
+    }));
+  },[fetchProduk,setCart]);
+
   // EFEK SCANNER KAMERA API LANGSUNG (TANPA UPLOAD GALERI)
   useEffect(() => {
     let html5QrCode: import("html5-qrcode").Html5Qrcode | null = null;
@@ -302,7 +316,9 @@ export default function PosPage() {
             (decodedText) => {
               // JIKA BERHASIL SCAN:
               const matchedProduct = produk.find(p => p.barcode === decodedText);
-              if (matchedProduct) {
+              if (matchedProduct && !orderable(matchedProduct.mto)) {
+                 alert(mtoText(matchedProduct.mto));
+              } else if (matchedProduct) {
                  if (matchedProduct.variants && matchedProduct.variants.length > 0) {
                    setVariantCode("");
                    setCodeSuggestOpen(false);
@@ -518,6 +534,7 @@ export default function PosPage() {
   useEffect(() => {
     if (!user?.id || !isPosCartLoaded || isProcessing) return;
 
+    if (cart.some(item => item.stale)) return;
     // Ada perubahan yang belum tersimpan → tahan auto-refresh agar tidak menimpa.
     cartDirtyRef.current = true;
 
@@ -534,7 +551,11 @@ export default function PosPage() {
           sessionActive: isSessionStarted,
         }),
       })
-        .then((res) => {
+        .then(async (res) => {
+          if (res.status === 409 && cart === useCartStore.getState().cart) {
+            await reviewCart();
+            return;
+          }
           if (!res.ok) throw new Error();
           // Tersimpan → aman untuk disinkron ulang dari server.
           cartDirtyRef.current = false;
@@ -545,7 +566,7 @@ export default function PosPage() {
     }, 350);
 
     return () => window.clearTimeout(timeoutId);
-  }, [cart, isPosCartLoaded, isProcessing, isSessionStarted, metodePembayaran, namaPembeli, user?.id]);
+  }, [reviewCart, cart, isPosCartLoaded, isProcessing, isSessionStarted, metodePembayaran, namaPembeli, user?.id]);
 
   const handleLogoutSession = () => {
     if (confirm("Apakah Anda ingin menutup sesi pesanan ini?")) {
@@ -664,6 +685,7 @@ export default function PosPage() {
     if (cart.length === 0) return alert("Keranjang masih kosong!");
     if (!namaPembeli.trim()) return alert("Nama pembeli harus diisi!");
 
+    if(cart.some(i=>i.stale)) { alert("Hapus pilihan yang berubah dan tambahkan ulang."); return; }
     setIsProcessing(true);
     setIsCheckoutConfirmOpen(false);
 
@@ -691,7 +713,8 @@ export default function PosPage() {
         localStorage.setItem("lina_notifications_refresh_at", String(Date.now()));
         clearCart(); setNamaPembeli(""); setMetodePembayaran("Tunai"); setIsSessionStarted(false); setIsCartOpen(false); resetCheckoutFlow();
       } else {
-        alert("Gagal memproses transaksi.");
+        alert((await res.json()).error || "Gagal memproses transaksi.");
+        if(res.status===409) await reviewCart();
       }
     } finally { setIsProcessing(false); }
   };
@@ -727,6 +750,7 @@ export default function PosPage() {
     const base = resolveRememberedBase(p.id, variant.id, hargaVarian);
     addToCart({
       ...produkKeranjang(p),
+      mto: variant.mto ?? p.mto,
       gambar: fotoItem(p, variant.id),
       harga: base,
       hargaBase: base,
@@ -937,6 +961,8 @@ export default function PosPage() {
                 <div className="flex-1 min-w-0">
                   <h4 className="font-bold text-sm sm:text-base short:text-xs! text-slate-800">
                     <ScrollingName text={item.nama_produk} />
+                    {item.mto && <span className="block text-xs text-pink-700">{mtoText(item.mto)}</span>}
+                    {item.stale && <span className="block text-xs text-rose-700">Pilihan berubah. Hapus dan tambahkan ulang. {mtoText(item.current)}</span>}
                   </h4>
                   {item.variantName && (
                     <span className="mt-1 inline-block max-w-full break-words rounded-lg border border-amber-200 bg-amber-50 px-2 py-1 text-xs font-bold text-amber-700">
@@ -996,8 +1022,8 @@ export default function PosPage() {
                     inputMode="numeric"
                     value={qtyDraft[item.id] ?? String(item.quantity)}
                     onChange={(e) => {
-                      const digits = e.target.value.replace(/\D/g, "");
-                      setQtyDraft((prev) => ({ ...prev, [item.id]: digits }));
+                      const value = e.target.value;
+                      setQtyDraft((prev) => ({ ...prev, [item.id]: value }));
                     }}
                     onFocus={(e) => e.target.select()}
                     onBlur={() => commitQtyDraft(item.id)}
@@ -1111,15 +1137,16 @@ export default function PosPage() {
                       <Image src={v.gambar || variantModalProduct.gambar!} alt={v.name} fill sizes="64px" className="object-cover" />
                     </button>
                   )}
-                  <button type="button" disabled={sibuk}
+                  <button type="button" disabled={sibuk || !orderable(v.mto)}
                     onClick={e => {
-                      if (variantModalProduct.stok > 0) triggerFlyAnimation(e, fotoItem(variantModalProduct, v.id));
+                      if (v.mto || variantModalProduct.stok > 0) triggerFlyAnimation(e, fotoItem(variantModalProduct, v.id));
                       handleVariantSelected(variantModalProduct, v);
                     }}
                     aria-label={`Tambah ${v.name} ke keranjang`}
                     className="flex min-w-0 flex-1 items-center justify-between gap-2 rounded-xl p-1.5 text-left hover:bg-amber-100 active:scale-[0.98]">
                     <span className="min-w-0">
                       <span className="block break-words text-sm font-black text-slate-800">{v.name}</span>
+                      {v.mto && <span className="block text-xs">{mtoText(v.mto)}</span>}
                       <span className="text-sm font-bold text-amber-700">
                         Rp {(v.priceModifier ?? variantModalProduct.harga).toLocaleString("id-ID")}
                         {(variantModalProduct.satuanHarga ?? "pcs") !== "pcs" && (
@@ -1174,9 +1201,9 @@ export default function PosPage() {
             <div className="border-t border-slate-100 p-4">
               <button
                 type="button"
-                disabled={sibuk}
+                disabled={sibuk || !orderable(variantModalProduct.mto) || Boolean(variantModalProduct.mto && variantModalProduct.variants?.length)}
                 onClick={e => {
-                  if (variantModalProduct.stok > 0) triggerFlyAnimation(e, variantModalProduct.gambar);
+                  if (variantModalProduct.mto || variantModalProduct.stok > 0) triggerFlyAnimation(e, variantModalProduct.gambar);
                   handleNoVariantSelected(variantModalProduct);
                 }}
                 className="flex w-full items-center justify-between gap-2 rounded-2xl border-2 border-dashed border-pink-300 bg-pink-50 px-4 py-3 hover:border-pink-400 hover:bg-pink-100 active:scale-[0.99] transition-all"
@@ -1227,6 +1254,7 @@ export default function PosPage() {
             </div>
 
             <div className="mb-5 max-h-60 space-y-2 overflow-y-auto rounded-2xl bg-slate-50 p-3">
+              {production(cart) && <p className="text-xs font-bold text-pink-700">{production(cart)}</p>}
               {cart.map((item) => (
                 <div key={item.id} className="flex items-center justify-between gap-3 rounded-xl bg-white px-3 py-2 shadow-sm">
                   <div className="min-w-0">
@@ -1507,6 +1535,7 @@ export default function PosPage() {
   <div className="mt-auto">
     <p className="font-black text-pink-600 short:text-sm">
       {formatHargaPos(p)}
+      {p.mto && <span className="block text-xs font-medium">{mtoText(p.mto)}</span>}
     </p>
   </div>
 </div>

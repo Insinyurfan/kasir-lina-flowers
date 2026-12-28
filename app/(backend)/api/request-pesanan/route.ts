@@ -1,3 +1,6 @@
+import { availability, sameMto, orderable } from "@/lib/mto";
+import { amount, checkSelection, quantity, shopDays } from "@/lib/mtoServer";
+import { ProductConflict } from "@/lib/integritasProduk";
 import { lockProducts, productError } from "@/lib/integritasProduk";
 import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
@@ -19,6 +22,7 @@ const fotoPesanan = { select: { gambar: true, variants: { select: { id: true, ga
 const ORDER_IP_RULE: RateLimitRule = { limit: 10, windowMs: 10 * 60 * 1000 };
 
 type RequestItemPayload = {
+  mto?: unknown;
   productId?: number;
   variantId?: number;
   quantity?: number;
@@ -152,6 +156,7 @@ async function readOrder(code: string, phone?: string) {
       id: item.id, productId: item.productId, variantId: item.variantId,
       productName: item.productName, variantName: item.variantName,
       gambar: fotoItem(item.product, item.variantId), quantity: item.quantity,
+      ...(phone && item.mto ? {mto:item.mto} : {}),
       ...(final && { unitPrice: item.unitPrice, subtotal: item.subtotal }),
     })),
   });
@@ -291,12 +296,17 @@ export async function GET(request: Request) {
     if (!auth.ok) return auth.response;
     const viewer = auth.user;
     const canSeePhone = viewer?.role === "Owner";
+    const days = await shopDays(prisma);
+    const fields = { mtoStatus:true, mtoMin:true, mtoMax:true } as const;
     const requests = await prisma.orderRequest.findMany({
       where: status && status !== "Semua" ? { status } : undefined,
       include: {
         items: {
           include: {
-            product: fotoPesanan,
+            product: { select: {
+              ...fields, fulfillment:true, isArchived:true, gambar:true,
+              variants:{ select:{ ...fields, id:true, gambar:true } },
+            } },
           },
           orderBy: { id: "asc" },
         },
@@ -310,10 +320,18 @@ export async function GET(request: Request) {
     return NextResponse.json(
       requests.map((orderRequest) => ({
         ...orderRequest,
-        items: orderRequest.items.map(item => ({
-          ...item,
-          product: { gambar: fotoItem(item.product, item.variantId) },
-        })),
+        items: orderRequest.items.map(item => {
+          const p = item.product;
+          const variant = p.variants.find(v => v.id === item.variantId);
+          const currentMto = availability(p,variant,days);
+          const changed = p.isArchived || !orderable(currentMto) || !sameMto(item.mto,currentMto)
+            || (item.variantId ? !variant : Boolean(currentMto && p.variants.length));
+          return {
+            ...item,
+            ...(orderRequest.status === "Menunggu" && changed ? {changed,currentMto} : {}),
+            product: { gambar: fotoItem(p, item.variantId) },
+          };
+        }),
         phone: canSeePhone ? orderRequest.phone : maskPhone(orderRequest.phone),
       }))
     );
@@ -335,7 +353,7 @@ const siapkanItemPesanan = async (tx: Prisma.TransactionClient, items: RequestIt
       productId: Number(item.productId),
       // 0 = produk tanpa varian, mengikuti konvensi CustomerPrice di skema.
       variantId: Number(item.variantId ?? 0),
-      quantity: Math.max(0, Math.floor(Number(item.quantity))),
+      quantity: quantity(item.quantity), mto:item.mto,
     }))
     .filter((item) => Number.isInteger(item.productId) && item.productId > 0 && item.quantity > 0);
 
@@ -343,23 +361,26 @@ const siapkanItemPesanan = async (tx: Prisma.TransactionClient, items: RequestIt
   // jadi satu, tapi "Mawar / Merah" dan "Mawar / Putih" tetap dua baris.
   const requestedItems = [
     ...rawItems
-      .reduce<Map<string, { productId: number; variantId: number; quantity: number }>>((result, item) => {
+      .reduce<Map<string, typeof rawItems[number]>>((result, item) => {
         const key = `${item.productId}:${item.variantId}`;
         const existing = result.get(key);
-        if (existing) existing.quantity += item.quantity;
+        if (existing) existing.quantity = quantity(existing.quantity + item.quantity);
         else result.set(key, { ...item });
         return result;
       }, new Map())
       .values(),
   ];
 
-  if (requestedItems.length === 0 || requestedItems.length > 50) {
+  if (requestedItems.length > 50) throw new ValidationError("Maksimal 50 kombinasi produk dan variasi per pengajuan.");
+  if (requestedItems.length === 0) {
     throw new ValidationError("Pesanan harus memiliki produk.");
   }
 
   const productIds = [...new Set(requestedItems.map((item) => item.productId))];
   if (rawItems.length !== items?.length) throw new ValidationError("Item pesanan tidak valid.");
-  await lockProducts(tx, requestedItems);
+  const catalog = await lockProducts(tx, requestedItems);
+  const days = await shopDays(tx,true);
+  for (const row of rawItems) checkSelection(catalog,row,days);
   const products = await tx.product.findMany({
     where: { id: { in: productIds }, isArchived: false },
     select: {
@@ -383,7 +404,7 @@ const siapkanItemPesanan = async (tx: Prisma.TransactionClient, items: RequestIt
   for (const [productId, quantity] of quantityByProduct) {
     const product = productById.get(productId);
     if (!product) throw new ValidationError("Produk tidak ditemukan.");
-    if (quantity > product.stok) {
+    if (catalog.products.get(productId)?.fulfillment === "LEGACY" && quantity > product.stok) {
       throw new ValidationError("Sesuaikan jumlah pesanan dengan ketersediaan produk.");
     }
   }
@@ -413,11 +434,12 @@ const siapkanItemPesanan = async (tx: Prisma.TransactionClient, items: RequestIt
       productId: product.id,
       productName: product.nama_produk,
       unitSnapshot: "pcs",
+      mto: checkSelection(catalog,item,days),
       variantId: variant ? variant.id : 0,
       variantName: variant ? variant.name : null,
       quantity: item.quantity,
       unitPrice,
-      subtotal: unitPrice * item.quantity,
+      subtotal: amount(unitPrice * item.quantity),
     };
   });
 };
@@ -469,7 +491,7 @@ export async function POST(request: Request) {
       try {
         created = await prisma.$transaction(async tx => {
           const normalizedItems = await siapkanItemPesanan(tx, payload.items);
-          const totalPrice = normalizedItems.reduce((total, item) => total + item.subtotal, 0);
+          const totalPrice = amount(normalizedItems.reduce((total, item) => total + item.subtotal, 0));
           return tx.orderRequest.create({
             data: {
               code: makeRequestCode(),
@@ -549,7 +571,7 @@ export async function PUT(request: Request) {
     const diperbarui = await prisma.$transaction(async (tx) => {
       const updatedAt = await claimOrder(tx, tersimpan);
       const normalizedItems = await siapkanItemPesanan(tx, payload.items);
-      const totalPrice = normalizedItems.reduce((total, item) => total + item.subtotal, 0);
+      const totalPrice = amount(normalizedItems.reduce((total, item) => total + item.subtotal, 0));
       // Baris lama dihapus lalu ditulis ulang, bukan dicocokkan satu per satu.
       // Kombinasi produk+varian bisa berubah bebas (varian diganti, produk
       // dibuang, produk baru masuk), jadi mencocokkan per baris justru lebih
@@ -660,7 +682,7 @@ export async function PATCH(request: Request) {
     const priceByItemId = new Map<number, number>();
     for (const item of suppliedPrices) {
       const itemId = Number(item.itemId);
-      const unitPrice = Math.round(Number(item.unitPrice));
+      const unitPrice = amount(Number(item.unitPrice));
       if (!Number.isInteger(itemId) || itemId <= 0 || !Number.isFinite(unitPrice) || unitPrice < 0) {
         return NextResponse.json({ error: "Harga pesanan tidak valid." }, { status: 400 });
       }
@@ -676,17 +698,16 @@ export async function PATCH(request: Request) {
 
     const accepted = await prisma.$transaction(async (tx) => {
       await claimOrder(tx, orderRequest);
-      await lockProducts(tx, orderRequest.items);
-      const products = await tx.product.findMany({
-        where: { id: { in: orderRequest.items.map((item) => item.productId) } },
-        select: { id: true, nama_produk: true, stok: true },
-      });
-      const productById = new Map(products.map((product) => [product.id, product]));
-
+      const catalog = await lockProducts(tx, orderRequest.items);
+      const days = await shopDays(tx,true);
+      const totals = new Map<number,number>();
       for (const item of orderRequest.items) {
-        const product = productById.get(item.productId);
-        if (!product || product.stok < item.quantity) {
-          throw new Error(`Stok ${item.productName} tidak mencukupi.`);
+        const quote = checkSelection(catalog,item,days);
+        if (quote) continue;
+        const count = quantity((totals.get(item.productId) ?? 0) + quantity(item.quantity));
+        totals.set(item.productId,count);
+        if (catalog.products.get(item.productId)!.stok < count) {
+          throw new ProductConflict(409,"Ketersediaan berubah. Tinjau pesanan kembali.");
         }
       }
 
@@ -695,11 +716,12 @@ export async function PATCH(request: Request) {
         if (unitPrice === undefined) throw new Error(`Harga ${item.productName} belum dikonfirmasi.`);
         return {
           ...item,
+          mto: checkSelection(catalog,item,days),
           unitPrice,
-          subtotal: unitPrice * item.quantity,
+          subtotal: amount(unitPrice * item.quantity),
         };
       });
-      const confirmedTotal = confirmedItems.reduce((total, item) => total + item.subtotal, 0);
+      const confirmedTotal = amount(confirmedItems.reduce((total, item) => total + item.subtotal, 0));
 
       for (const item of confirmedItems) {
         await tx.orderRequestItem.update({
@@ -736,6 +758,7 @@ export async function PATCH(request: Request) {
               variantName: item.variantName,
               productName: item.productName,
               nameSource: "request",
+              mto: item.mto,
               satuanHarga: item.unitSnapshot || "pcs",
               unitSource: item.unitSnapshot ? "request" : "default",
               // Harga yang dikonfirmasi pemilik sudah harga akhir per satuan,
@@ -752,6 +775,7 @@ export async function PATCH(request: Request) {
       });
 
       for (const item of orderRequest.items) {
+        if (catalog.products.get(item.productId)!.fulfillment === "MTO") continue;
         const stockUpdate = await tx.product.updateMany({
           where: { id: item.productId, stok: { gte: item.quantity } },
           data: { stok: { decrement: item.quantity } },

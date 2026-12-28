@@ -1,3 +1,5 @@
+import { amount, checkSelection, quantity, shopDays } from "@/lib/mtoServer";
+import type { Mto } from "@/lib/mto";
 import { histori } from "@/lib/historiPenjualan";
 import { lockProducts, productError, ProductConflict } from "@/lib/integritasProduk";
 import { NextResponse } from "next/server";
@@ -34,6 +36,7 @@ const getPengirimanLevel = (status?: string) => {
 };
 
 type CartItem = {
+  mto?: Mto;
   id: number | string;
   productId?: number | string;
   variantId?: number | string | null;
@@ -73,7 +76,7 @@ type NotificationRow = {
 };
 
 const calculateTotal = (cart: CartItem[]) =>
-  cart.reduce((total: number, item: CartItem) => total + Number(item.harga) * Number(item.quantity), 0);
+  amount(cart.reduce((total, item) => total + amount(Number(item.harga)) * quantity(item.quantity), 0));
 
 const getNextTrxNumber = async (tx: Prisma.TransactionClient): Promise<number> => {
   const transactions = await tx.transaction.findMany({
@@ -96,6 +99,7 @@ const mapCartToItems = (cart: CartItem[]) =>
     variantName: item.variantName ?? null,
     label: item.label ?? null,
     basePrice: Number(item.harga),
+    mto: item.mto,
     jumlah: Number(item.quantity),
     subtotal: Number(item.harga) * Number(item.quantity),
     satuanHarga: item.satuanPesan || "pcs",
@@ -358,6 +362,8 @@ export async function POST(request: Request) {
     const { newTransaction, customerId } = await prisma.$transaction(async tx => {
       const rows = mapCartToItems(cart);
       const catalog = await lockProducts(tx, rows);
+      const days = await shopDays(tx,true);
+      for (const row of rows) row.mto = checkSelection(catalog,row,days);
       const customerId = await resolveCustomerId(tx, nama_pembeli);
 
       const nextTrxNumber = await getNextTrxNumber(tx);
@@ -395,6 +401,7 @@ export async function POST(request: Request) {
       }
 
       if (adjustStock !== false) for (const item of cart) {
+        if (catalog.products.get(resolveProductId(item))!.fulfillment === "MTO") continue;
         await tx.product.update({
           where: { id: resolveProductId(item) },
           data: { stok: { decrement: Number(item.quantity) } },
@@ -510,6 +517,8 @@ export async function PATCH(request: Request) {
           mapCartToItems(cart)
         );
         const catalog = await lockProducts(tx, [...create, ...update.map(u => u.data)]);
+        const days = await shopDays(tx,true);
+        for (const row of create) row.mto = checkSelection(catalog,row,days);
         const originals = new Map(before?.items.map(i => [i.id, i]));
         const corrections = update.flatMap(({ where, data }) => {
           const old = originals.get(where.id)!;

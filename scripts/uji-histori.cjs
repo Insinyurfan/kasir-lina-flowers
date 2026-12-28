@@ -233,7 +233,8 @@ module.exports = async function history({db,call,request,assert}) {
   async function concurrent(id,first,second) {
     const pending=[];
     await db.$transaction(async tx=>{
-      await tx.$queryRaw`SELECT id FROM "Product" WHERE id=${id} FOR UPDATE`;
+      if (id===null) await tx.$queryRaw`SELECT id FROM "StoreSetting" WHERE id=1 FOR UPDATE`;
+      else await tx.$queryRaw`SELECT id FROM "Product" WHERE id=${id} FOR UPDATE`;
       for (const operation of [first,second]) {
         pending.push(operation());
         let blocked=0;
@@ -303,4 +304,5 @@ module.exports = async function history({db,call,request,assert}) {
     assert.deepEqual(await capture(),state);
   }
   console.log("H1 rollback detail, pembayaran, stok, hapus dan pemeriksaan rujukan OK");
+  return concurrent;
 }

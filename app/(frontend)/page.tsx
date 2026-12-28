@@ -1,5 +1,6 @@
 "use client";
 
+import { mtoText, orderable, positive, production, sameMto, type Mto } from "@/lib/mto";
 import { useEffect, useState, useMemo, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -30,6 +31,7 @@ import { GaleriProduk } from "@/components/GaleriProduk";
 import { fotoItem } from "@/lib/fotoProduk";
 
 type Variant = {
+  mto?: Mto;
   gambar?: string | null;
   id: number;
   name: string;
@@ -40,6 +42,7 @@ type Variant = {
 // `tersedia` menggantikan angka stok — cukup untuk menandai produk habis
 // tanpa mengungkap jumlah persediaan ke publik.
 type Product = {
+  mto?: Mto;
   id: number;
   nama_produk: string;
   tersedia: boolean;
@@ -59,6 +62,7 @@ type StoreInfo = {
 // variantId 0 = produk tanpa varian, mengikuti konvensi yang dipakai di
 // basis data (CustomerPrice dan OrderRequestItem).
 type CartItem = {
+  mto?: Mto;
   productId: number;
   variantId: number;
   productName: string;
@@ -116,7 +120,7 @@ const readStoredCart = (): CartItem[] => {
           productName: String(row.productName || "Produk"),
           variantName: row.variantName ? String(row.variantName) : null,
           gambar: row.gambar ? String(row.gambar) : null,
-          quantity: Math.min(quantity, MAX_QUANTITY_PER_ITEM),
+          quantity, mto: row.mto,
         },
       ];
     });
@@ -165,10 +169,7 @@ export default function KatalogPage() {
 
   useEffect(() => {
     Promise.all([
-      // Katalog publik tidak perlu segar tiap detik. `no-store` membuat setiap
-      // pemuatan halaman menembus ke database; 60 detik sudah lebih dari cukup
-      // untuk daftar produk yang jarang berubah.
-      fetch("/api/produk?public=1", { next: { revalidate: 60 } }).then((r) => r.json()),
+      fetch("/api/produk?public=1", { cache:"no-store" }).then((r) => r.json()),
       fetch("/api/pengaturan?tampilan=1", { next: { revalidate: 300 } }).then((r) => r.json()),
     ])
       .then(([prods, settings]) => {
@@ -283,6 +284,17 @@ export default function KatalogPage() {
   // membuka katalog tidak lagi menembakkan puluhan permintaan gambar sekaligus.
   const { tampil: produkTampil, adaLagi, penandaRef } = useTampilBertahap(filtered, 16);
 
+  const review = (item:CartItem) => {
+    const p = products.find(p=>p.id===item.productId);
+    const v = p?.variants?.find(v=>v.id===item.variantId);
+    const mto = v?.mto ?? p?.mto;
+    const valid = p?.tersedia && (p.variants?.length ? !!v : !item.variantId) && orderable(mto);
+    return { valid, mto, changed: !sameMto(item.mto,mto) };
+  };
+  const needsReview = cart.some(item=>{
+    const row = review(item);
+    return !row.valid || row.changed || !positive(item.quantity) || (!row.mto && item.quantity>MAX_QUANTITY_PER_ITEM);
+  });
   const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
   // Tanpa nomor WhatsApp tersimpan, katalog otomatis kembali jadi "lihat-lihat
   // saja": semua jalan menuju pemesanan disembunyikan, bukan dibiarkan
@@ -301,13 +313,18 @@ export default function KatalogPage() {
 
   const addToCart = (product: Product, variantId: number, quantity: number) => {
     const variant = product.variants?.find((v) => v.id === variantId) || null;
+    const mto = variant?.mto ?? product.mto;
+    const old = cart.find(i=>i.productId===product.id && i.variantId===variantId);
+    if (!orderable(mto) || !positive(quantity) || !positive((old?.quantity ?? 0)+quantity)) {
+      setToast("Periksa pilihan dan jumlah pesanan."); return;
+    }
     setCart((current) => {
       const key = cartItemKey(product.id, variantId);
       const existing = current.find((item) => cartItemKey(item.productId, item.variantId) === key);
       if (existing) {
         return current.map((item) =>
           cartItemKey(item.productId, item.variantId) === key
-            ? { ...item, quantity: Math.min(item.quantity + quantity, MAX_QUANTITY_PER_ITEM) }
+            ? { ...item, quantity: mto ? item.quantity + quantity : Math.min(item.quantity + quantity, MAX_QUANTITY_PER_ITEM) }
             : item
         );
       }
@@ -319,7 +336,7 @@ export default function KatalogPage() {
           productName: product.nama_produk,
           variantName: variant?.name ?? null,
           gambar: fotoItem(product, variantId),
-          quantity: Math.min(quantity, MAX_QUANTITY_PER_ITEM),
+          mto, quantity: mto ? quantity : Math.min(quantity, MAX_QUANTITY_PER_ITEM),
         },
       ];
     });
@@ -345,11 +362,12 @@ export default function KatalogPage() {
   };
 
   const updateQuantity = (key: string, nextQuantity: number) => {
+    if (nextQuantity !== 0 && !positive(nextQuantity)) { setToast("Periksa jumlah pesanan."); return; }
     setCart((current) =>
       current.flatMap((item) => {
         if (cartItemKey(item.productId, item.variantId) !== key) return [item];
         if (nextQuantity <= 0) return [];
-        return [{ ...item, quantity: Math.min(nextQuantity, MAX_QUANTITY_PER_ITEM) }];
+        return [{ ...item, quantity: review(item).mto ? nextQuantity : Math.min(nextQuantity, MAX_QUANTITY_PER_ITEM) }];
       })
     );
   };
@@ -391,10 +409,11 @@ export default function KatalogPage() {
     cart.map((item) => ({
       productId: item.productId,
       variantId: item.variantId,
-      quantity: item.quantity,
+      quantity: item.quantity, mto:item.mto,
     }));
 
   const handleSubmitOrder = async () => {
+    if(needsReview) { setStep("keranjang"); return; }
     const sedangEdit = Boolean(kodeEdit);
     const cleanName = customerName.trim();
     const cleanPhoneNumber = phone.replace(/[^\d+]/g, "");
@@ -422,6 +441,11 @@ export default function KatalogPage() {
       });
       const data = await res.json();
       if (!res.ok) {
+        if (res.status===409) {
+          setStep("keranjang");
+          const latest = await fetch("/api/produk?public=1",{cache:"no-store"});
+          if (latest.ok) setProducts(await latest.json());
+        }
         setFormError(data?.error || "Orderan gagal disimpan. Coba lagi sebentar lagi.");
         return;
       }
@@ -517,7 +541,8 @@ export default function KatalogPage() {
     deret.scrollTo({ left: tujuan, behavior: "smooth" });
   };
   const pesanAktif = bisaPesan && selectedProduct?.tersedia;
-  const canAddFromModal = Boolean(selectedProduct?.tersedia) && (!modalHasVariants || selectedVariantId > 0);
+  const quote = pilihan?.mto ?? selectedProduct?.mto;
+  const canAddFromModal = orderable(quote) && positive(modalQuantity) && Boolean(selectedProduct?.tersedia) && (!modalHasVariants || selectedVariantId > 0);
 
   return (
     <div className="min-h-screen bg-pink-50 flex flex-col">
@@ -775,7 +800,7 @@ export default function KatalogPage() {
                     {!product.tersedia && (
                       <div className="pointer-events-none absolute inset-0 bg-white/70 backdrop-blur-[1px] flex items-center justify-center">
                         <span className="rounded-full bg-slate-800/85 px-3 py-1 text-[11px] font-black text-white">
-                          Stok Habis
+                          {product.mto ? "Sementara tidak tersedia" : "Stok Habis"}
                         </span>
                       </div>
                     )}
@@ -795,6 +820,7 @@ export default function KatalogPage() {
                   </div>
                   <div className="p-3">
                     <p className="text-sm font-bold text-slate-800 leading-snug line-clamp-2">{product.nama_produk}</p>
+                    {product.mto && product.tersedia && <p className="mt-1 text-xs text-pink-700">{product.variants?.length ? "Pilih variasi untuk melihat waktu produksi" : mtoText(product.mto)}</p>}
                   </div>
                 </article>
               ))}
@@ -886,7 +912,7 @@ export default function KatalogPage() {
                   )}
                   <span className={`inline-flex shrink-0 items-center gap-1.5 ${selectedProduct.tersedia ? "text-emerald-700" : "text-rose-600"}`}>
                     <span className="size-1.5 rounded-full bg-current" />
-                    {selectedProduct.tersedia ? "Tersedia" : "Stok habis"}
+                    {selectedProduct.mto ? (!selectedProduct.tersedia ? "Sementara tidak tersedia" : modalHasVariants && !pilihan ? "Pilih variasi" : mtoText(quote)) : selectedProduct.tersedia ? "Tersedia" : "Stok habis"}
                   </span>
                 </div>
 
@@ -907,14 +933,14 @@ export default function KatalogPage() {
                           <button
                             key={v.id}
                             type="button"
-                            onClick={() => setSelectedVariantId(v.id)}
+                            disabled={!orderable(v.mto)} onClick={() => setSelectedVariantId(v.id)}
                             aria-pressed={dipilih}
                             className={`relative flex min-h-11 min-w-0 snap-start items-center gap-1.5 rounded-xl border p-1.5 text-[11px] font-bold leading-tight transition-colors sm:text-xs @max-[14rem]:gap-1 @max-[14rem]:p-1 ${tampilFotoVariasi ? "text-left" : "justify-center"} ${dipilih ? "border-pink-500 bg-pink-50 text-pink-700 ring-1 ring-pink-500" : "border-slate-200 text-slate-700 hover:border-pink-300 hover:bg-pink-50/50"}`}
                           >
                             {tampilFotoVariasi && foto && (
                               <Image src={foto} alt="" width={36} height={36} className="size-8 shrink-0 rounded-lg object-cover sm:size-9 @max-[14rem]:size-6" />
                             )}
-                            <span className="min-w-0 [overflow-wrap:anywhere]">{v.name}</span>
+                            <span className="min-w-0 [overflow-wrap:anywhere]">{v.name}{!orderable(v.mto) && " · Tidak tersedia"}</span>
                             {dipilih && <span className="absolute -right-0.5 -top-0.5 rounded-full bg-pink-600 p-0.5 text-white"><Check size={10} strokeWidth={3} /></span>}
                           </button>
                         );
@@ -951,13 +977,13 @@ export default function KatalogPage() {
                         >
                           <Minus size={15} />
                         </button>
-                        <span className="w-6 text-center text-sm font-black tabular-nums text-slate-800">{modalQuantity}</span>
+                        {quote ? <input aria-label="Jumlah pesanan" type="number" min={1} step={1} value={modalQuantity || ""} onChange={e=>setModalQuantity(Number(e.target.value))} className="w-16 bg-transparent text-center text-sm font-bold"/> : <span className="w-6 text-center text-sm font-black tabular-nums text-slate-800">{modalQuantity}</span>}
                         <button
                           type="button"
                           aria-label="Tambah jumlah"
-                          onClick={() => setModalQuantity(q => Math.min(MAX_QUANTITY_PER_ITEM, q + 1))}
+                          onClick={() => setModalQuantity(q => quote ? q+1 : Math.min(MAX_QUANTITY_PER_ITEM, q + 1))}
                           className="h-full rounded-xl px-2.5 text-pink-600 hover:bg-pink-100 disabled:opacity-40"
-                          disabled={modalQuantity >= MAX_QUANTITY_PER_ITEM}
+                          disabled={quote ? !positive(modalQuantity+1) : modalQuantity >= MAX_QUANTITY_PER_ITEM}
                         >
                           <Plus size={15} />
                         </button>
@@ -1056,7 +1082,8 @@ export default function KatalogPage() {
                       {cart.map((item) => {
                         const key = cartItemKey(item.productId, item.variantId);
                         const produk = products.find(p => p.id === item.productId);
-                        const gambar = produk ? fotoItem(produk, item.variantId) : item.gambar;
+                        const {valid,changed,mto} = review(item);
+                        const gambar = produk && valid ? fotoItem(produk, item.variantId) : null;
                         return (
                           <li key={key} className="flex gap-3 rounded-2xl border border-pink-100 bg-pink-50/40 p-3">
                             <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-white">
@@ -1069,8 +1096,14 @@ export default function KatalogPage() {
                               )}
                             </div>
                             <div className="min-w-0 flex-1">
-                              <p className="text-sm font-bold leading-snug text-slate-800 line-clamp-2">{item.productName}</p>
-                              {item.variantName && (
+                              <p className="text-sm font-bold leading-snug text-slate-800 line-clamp-2">{valid ? item.productName : "Pilihan tidak tersedia"}</p>
+                              {item.mto && <p className="text-xs text-slate-600">{mtoText(item.mto)}</p>}
+                              {!valid && <p className="text-xs text-rose-700">Hapus lalu pilih ulang.</p>}
+                              {valid && changed && <button type="button" className="text-xs font-bold text-pink-700 underline"
+                                onClick={()=>setCart(rows=>rows.map(r=>r===item?{...r,mto}:r))}>
+                                Setujui perubahan · {mtoText(mto) || "Mode stok"}
+                              </button>}
+                              {valid && item.variantName && (
                                 <span className="mt-1 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-black text-amber-700">
                                   {item.variantName}
                                 </span>
@@ -1085,13 +1118,13 @@ export default function KatalogPage() {
                                   >
                                     <Minus size={13} />
                                   </button>
-                                  <span className="w-7 text-center text-sm font-black text-slate-800">{item.quantity}</span>
+                                  <span className="min-w-7 text-center text-sm font-black text-slate-800">{item.quantity}</span>
                                   <button
                                     type="button"
                                     aria-label="Tambah jumlah"
                                     onClick={() => updateQuantity(key, item.quantity + 1)}
                                     className="p-1.5 rounded-md text-pink-600 hover:bg-pink-50 transition-colors disabled:opacity-40"
-                                    disabled={item.quantity >= MAX_QUANTITY_PER_ITEM}
+                                    disabled={!mto && item.quantity >= MAX_QUANTITY_PER_ITEM}
                                   >
                                     <Plus size={13} />
                                   </button>
@@ -1114,6 +1147,7 @@ export default function KatalogPage() {
                 </div>
                 <div className="border-t border-pink-100 px-5 py-4">
                   <p className="mb-3 rounded-xl bg-amber-50 border border-amber-100 px-3 py-2.5 text-[11px] font-semibold text-amber-700">
+                    {production(cart) && <strong className="block">{production(cart)} · Di luar pengiriman</strong>}
                     Belum ada pembayaran di sini. Pemilik akan mengirim rincian harga lewat WhatsApp.
                   </p>
                   {formError && (
@@ -1127,7 +1161,7 @@ export default function KatalogPage() {
                       setFormError("");
                       setStep("identitas");
                     }}
-                    disabled={cart.length === 0 || isSubmitting}
+                    disabled={needsReview || cart.length === 0 || isSubmitting}
                     className="w-full rounded-xl bg-pink-600 py-3.5 text-sm font-black text-white transition-colors hover:bg-pink-700 disabled:bg-slate-200 disabled:text-slate-400"
                   >
                     {kodeEdit ? "Lanjut Verifikasi" : "Lanjut Isi Data"}

@@ -1,3 +1,4 @@
+import { positive } from "@/lib/mto";
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { recordActivityLog } from "@/lib/activityLog";
@@ -6,6 +7,8 @@ import { actorFromUser, requireRole, requireStaff, singleMode, invalidMode } fro
 export const dynamic = "force-dynamic";
 
 type StoreSettingRow = {
+  mtoMin: number;
+  mtoMax: number;
   id: number;
   brand: string;
   address: string;
@@ -23,7 +26,7 @@ type StoreSettingRequestPayload = StoreSettingPayload & {
 };
 
 const defaultStoreSetting: StoreSettingRow = {
-  id: 1,
+  id: 1, mtoMin:2, mtoMax:4,
   brand: "Lina Flowers",
   address: "Pasar Pagi Asemka, Jakarta Barat",
   footer: "Terima Kasih Atas Kunjungan Anda",
@@ -63,7 +66,7 @@ const getStoreSetting = async () => {
   await ensureOptionalColumns();
 
   const rows = await prisma.$queryRaw<StoreSettingRow[]>`
-    SELECT id, brand, address, footer, logo, "receiptLogo", whatsapp
+    SELECT id, "mtoMin", "mtoMax", brand, address, footer, logo, "receiptLogo", whatsapp
     FROM "StoreSetting"
     ORDER BY id ASC
     LIMIT 1
@@ -129,6 +132,28 @@ export async function POST(request: Request) {
 
     if (new URL(request.url).search) return invalidMode();
     const body = (await request.json()) as StoreSettingRequestPayload;
+    if (body.mtoMin !== undefined || body.mtoMax !== undefined) {
+      if (Object.keys(body).some(key => key !== "mtoMin" && key !== "mtoMax")) {
+        return NextResponse.json({error:"Simpan waktu produksi terpisah dari informasi toko."},{status:400});
+      }
+      const { mtoMin, mtoMax } = body;
+      if (!positive(mtoMin) || !positive(mtoMax) || mtoMin > mtoMax) {
+        return NextResponse.json({error:"Rentang hari produksi tidak sah."},{status:400});
+      }
+      const {current,updated} = await prisma.$transaction(async tx => {
+        const [current] = await tx.$queryRaw<{mtoMin:number;mtoMax:number}[]>`
+          SELECT "mtoMin","mtoMax" FROM "StoreSetting" WHERE id=1 FOR UPDATE`;
+        if (!current) throw new Error("Pengaturan toko belum disiapkan.");
+        const updated = await tx.storeSetting.update({where:{id:1},data:{mtoMin,mtoMax}});
+        return {current,updated};
+      });
+      await recordActivityLog({
+        action:"UPDATE", actor, entity:"Pengaturan", entityId:updated.id,
+        title:"Waktu pengerjaan toko", description:`Produksi ${mtoMin}–${mtoMax} hari kalender`,
+        metadata:{sebelum:[current.mtoMin,current.mtoMax],sesudah:[mtoMin,mtoMax]},
+      });
+      return NextResponse.json(updated,{headers:noStoreHeaders});
+    }
     const current = await getStoreSetting();
     const next = {
       brand: body.brand !== undefined ? body.brand : current.brand,

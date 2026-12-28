@@ -1,5 +1,6 @@
 "use client";
 
+import { mtoText, type Mto } from "@/lib/mto";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ClipboardList, RefreshCw, Check, X, Phone, Clock } from "lucide-react";
 import { clearSavedUserSession, getSavedUserSession } from "@/lib/userSession";
@@ -17,6 +18,9 @@ type UserSession = {
 type RequestItem = {
   id: number;
   productName: string;
+  mto?: Mto;
+  currentMto?: Mto;
+  changed?: boolean;
   variantName: string | null;
   quantity: number;
   unitPrice: number;
@@ -294,7 +298,11 @@ export default function RequestPesananPage() {
                         <div className="min-w-[9rem] flex-1">
                           <p className="text-sm font-bold text-slate-800">{item.productName}</p>
                           <div className="mt-1 flex flex-wrap items-center gap-2">
-                            {item.variantName && (
+                            {item.mto && <span className="block text-xs font-bold text-pink-700">{mtoText(item.mto)}</span>}
+                              {item.changed && <span className="block text-xs font-bold text-amber-700">
+                                Pilihan berubah. {mtoText(item.currentMto)} Minta pelanggan meninjau ulang pesanan.
+                              </span>}
+                        {item.variantName && (
                               <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-black text-amber-700">
                                 {item.variantName}
                               </span>

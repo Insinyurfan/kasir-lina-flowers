@@ -4501,6 +4501,8 @@ export namespace Prisma {
   }
 
   export type ProductAvgAggregateOutputType = {
+    mtoMin: number | null
+    mtoMax: number | null
     id: number | null
     harga: number | null
     stok: number | null
@@ -4509,6 +4511,8 @@ export namespace Prisma {
   }
 
   export type ProductSumAggregateOutputType = {
+    mtoMin: number | null
+    mtoMax: number | null
     id: number | null
     harga: number | null
     stok: number | null
@@ -4517,6 +4521,11 @@ export namespace Prisma {
   }
 
   export type ProductMinAggregateOutputType = {
+    fulfillment: string | null
+    mtoStockUnknown: boolean | null
+    mtoStatus: string | null
+    mtoMin: number | null
+    mtoMax: number | null
     id: number | null
     nama_produk: string | null
     harga: number | null
@@ -4530,6 +4539,11 @@ export namespace Prisma {
   }
 
   export type ProductMaxAggregateOutputType = {
+    fulfillment: string | null
+    mtoStockUnknown: boolean | null
+    mtoStatus: string | null
+    mtoMin: number | null
+    mtoMax: number | null
     id: number | null
     nama_produk: string | null
     harga: number | null
@@ -4543,6 +4557,11 @@ export namespace Prisma {
   }
 
   export type ProductCountAggregateOutputType = {
+    fulfillment: number
+    mtoStockUnknown: number
+    mtoStatus: number
+    mtoMin: number
+    mtoMax: number
     id: number
     nama_produk: number
     harga: number
@@ -4559,6 +4578,8 @@ export namespace Prisma {
 
 
   export type ProductAvgAggregateInputType = {
+    mtoMin?: true
+    mtoMax?: true
     id?: true
     harga?: true
     stok?: true
@@ -4567,6 +4588,8 @@ export namespace Prisma {
   }
 
   export type ProductSumAggregateInputType = {
+    mtoMin?: true
+    mtoMax?: true
     id?: true
     harga?: true
     stok?: true
@@ -4575,6 +4598,11 @@ export namespace Prisma {
   }
 
   export type ProductMinAggregateInputType = {
+    fulfillment?: true
+    mtoStockUnknown?: true
+    mtoStatus?: true
+    mtoMin?: true
+    mtoMax?: true
     id?: true
     nama_produk?: true
     harga?: true
@@ -4588,6 +4616,11 @@ export namespace Prisma {
   }
 
   export type ProductMaxAggregateInputType = {
+    fulfillment?: true
+    mtoStockUnknown?: true
+    mtoStatus?: true
+    mtoMin?: true
+    mtoMax?: true
     id?: true
     nama_produk?: true
     harga?: true
@@ -4601,6 +4634,11 @@ export namespace Prisma {
   }
 
   export type ProductCountAggregateInputType = {
+    fulfillment?: true
+    mtoStockUnknown?: true
+    mtoStatus?: true
+    mtoMin?: true
+    mtoMax?: true
     id?: true
     nama_produk?: true
     harga?: true
@@ -4702,6 +4740,11 @@ export namespace Prisma {
   }
 
   export type ProductGroupByOutputType = {
+    fulfillment: string
+    mtoStockUnknown: boolean
+    mtoStatus: string | null
+    mtoMin: number | null
+    mtoMax: number | null
     id: number
     nama_produk: string
     harga: number
@@ -4735,6 +4778,11 @@ export namespace Prisma {
 
 
   export type ProductSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    fulfillment?: boolean
+    mtoStockUnknown?: boolean
+    mtoStatus?: boolean
+    mtoMin?: boolean
+    mtoMax?: boolean
     id?: boolean
     nama_produk?: boolean
     harga?: boolean
@@ -4755,6 +4803,11 @@ export namespace Prisma {
   }, ExtArgs["result"]["product"]>
 
   export type ProductSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    fulfillment?: boolean
+    mtoStockUnknown?: boolean
+    mtoStatus?: boolean
+    mtoMin?: boolean
+    mtoMax?: boolean
     id?: boolean
     nama_produk?: boolean
     harga?: boolean
@@ -4769,6 +4822,11 @@ export namespace Prisma {
   }, ExtArgs["result"]["product"]>
 
   export type ProductSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    fulfillment?: boolean
+    mtoStockUnknown?: boolean
+    mtoStatus?: boolean
+    mtoMin?: boolean
+    mtoMax?: boolean
     id?: boolean
     nama_produk?: boolean
     harga?: boolean
@@ -4783,6 +4841,11 @@ export namespace Prisma {
   }, ExtArgs["result"]["product"]>
 
   export type ProductSelectScalar = {
+    fulfillment?: boolean
+    mtoStockUnknown?: boolean
+    mtoStatus?: boolean
+    mtoMin?: boolean
+    mtoMax?: boolean
     id?: boolean
     nama_produk?: boolean
     harga?: boolean
@@ -4796,7 +4859,7 @@ export namespace Prisma {
     isArchived?: boolean
   }
 
-  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nama_produk" | "harga" | "satuanHarga" | "stok" | "barcode" | "gambar" | "gambarTambahan" | "gambarPosX" | "gambarPosY" | "isArchived", ExtArgs["result"]["product"]>
+  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"fulfillment" | "mtoStockUnknown" | "mtoStatus" | "mtoMin" | "mtoMax" | "id" | "nama_produk" | "harga" | "satuanHarga" | "stok" | "barcode" | "gambar" | "gambarTambahan" | "gambarPosX" | "gambarPosY" | "isArchived", ExtArgs["result"]["product"]>
   export type ProductInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     TransactionItems?: boolean | Product$TransactionItemsArgs<ExtArgs>
     cartItems?: boolean | Product$cartItemsArgs<ExtArgs>
@@ -4818,6 +4881,11 @@ export namespace Prisma {
       tarifPengrajin: Prisma.$TarifPengrajinPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
+      fulfillment: string
+      mtoStockUnknown: boolean
+      mtoStatus: string | null
+      mtoMin: number | null
+      mtoMax: number | null
       id: number
       nama_produk: string
       harga: number
@@ -4912,8 +4980,8 @@ export namespace Prisma {
      * // Get first 10 Products
      * const products = await prisma.product.findMany({ take: 10 })
      * 
-     * // Only select the `id`
-     * const productWithIdOnly = await prisma.product.findMany({ select: { id: true } })
+     * // Only select the `fulfillment`
+     * const productWithFulfillmentOnly = await prisma.product.findMany({ select: { fulfillment: true } })
      * 
      */
     findMany<T extends ProductFindManyArgs>(args?: SelectSubset<T, ProductFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -4957,9 +5025,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Create many Products and only return the `id`
-     * const productWithIdOnly = await prisma.product.createManyAndReturn({
-     *   select: { id: true },
+     * // Create many Products and only return the `fulfillment`
+     * const productWithFulfillmentOnly = await prisma.product.createManyAndReturn({
+     *   select: { fulfillment: true },
      *   data: [
      *     // ... provide data here
      *   ]
@@ -5048,9 +5116,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more Products and only return the `id`
-     * const productWithIdOnly = await prisma.product.updateManyAndReturn({
-     *   select: { id: true },
+     * // Update zero or more Products and only return the `fulfillment`
+     * const productWithFulfillmentOnly = await prisma.product.updateManyAndReturn({
+     *   select: { fulfillment: true },
      *   where: {
      *     // ... provide filter here
      *   },
@@ -5257,6 +5325,11 @@ export namespace Prisma {
    * Fields of the Product model
    */
   interface ProductFieldRefs {
+    readonly fulfillment: FieldRef<"Product", 'String'>
+    readonly mtoStockUnknown: FieldRef<"Product", 'Boolean'>
+    readonly mtoStatus: FieldRef<"Product", 'String'>
+    readonly mtoMin: FieldRef<"Product", 'Int'>
+    readonly mtoMax: FieldRef<"Product", 'Int'>
     readonly id: FieldRef<"Product", 'Int'>
     readonly nama_produk: FieldRef<"Product", 'String'>
     readonly harga: FieldRef<"Product", 'Int'>
@@ -5807,6 +5880,8 @@ export namespace Prisma {
   }
 
   export type ProductVariantAvgAggregateOutputType = {
+    mtoMin: number | null
+    mtoMax: number | null
     id: number | null
     productId: number | null
     priceModifier: number | null
@@ -5814,6 +5889,8 @@ export namespace Prisma {
   }
 
   export type ProductVariantSumAggregateOutputType = {
+    mtoMin: number | null
+    mtoMax: number | null
     id: number | null
     productId: number | null
     priceModifier: number | null
@@ -5821,6 +5898,9 @@ export namespace Prisma {
   }
 
   export type ProductVariantMinAggregateOutputType = {
+    mtoStatus: string | null
+    mtoMin: number | null
+    mtoMax: number | null
     id: number | null
     productId: number | null
     name: string | null
@@ -5832,6 +5912,9 @@ export namespace Prisma {
   }
 
   export type ProductVariantMaxAggregateOutputType = {
+    mtoStatus: string | null
+    mtoMin: number | null
+    mtoMax: number | null
     id: number | null
     productId: number | null
     name: string | null
@@ -5843,6 +5926,9 @@ export namespace Prisma {
   }
 
   export type ProductVariantCountAggregateOutputType = {
+    mtoStatus: number
+    mtoMin: number
+    mtoMax: number
     id: number
     productId: number
     name: number
@@ -5856,6 +5942,8 @@ export namespace Prisma {
 
 
   export type ProductVariantAvgAggregateInputType = {
+    mtoMin?: true
+    mtoMax?: true
     id?: true
     productId?: true
     priceModifier?: true
@@ -5863,6 +5951,8 @@ export namespace Prisma {
   }
 
   export type ProductVariantSumAggregateInputType = {
+    mtoMin?: true
+    mtoMax?: true
     id?: true
     productId?: true
     priceModifier?: true
@@ -5870,6 +5960,9 @@ export namespace Prisma {
   }
 
   export type ProductVariantMinAggregateInputType = {
+    mtoStatus?: true
+    mtoMin?: true
+    mtoMax?: true
     id?: true
     productId?: true
     name?: true
@@ -5881,6 +5974,9 @@ export namespace Prisma {
   }
 
   export type ProductVariantMaxAggregateInputType = {
+    mtoStatus?: true
+    mtoMin?: true
+    mtoMax?: true
     id?: true
     productId?: true
     name?: true
@@ -5892,6 +5988,9 @@ export namespace Prisma {
   }
 
   export type ProductVariantCountAggregateInputType = {
+    mtoStatus?: true
+    mtoMin?: true
+    mtoMax?: true
     id?: true
     productId?: true
     name?: true
@@ -5990,6 +6089,9 @@ export namespace Prisma {
   }
 
   export type ProductVariantGroupByOutputType = {
+    mtoStatus: string | null
+    mtoMin: number | null
+    mtoMax: number | null
     id: number
     productId: number
     name: string
@@ -6020,6 +6122,9 @@ export namespace Prisma {
 
 
   export type ProductVariantSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    mtoStatus?: boolean
+    mtoMin?: boolean
+    mtoMax?: boolean
     id?: boolean
     productId?: boolean
     name?: boolean
@@ -6032,6 +6137,9 @@ export namespace Prisma {
   }, ExtArgs["result"]["productVariant"]>
 
   export type ProductVariantSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    mtoStatus?: boolean
+    mtoMin?: boolean
+    mtoMax?: boolean
     id?: boolean
     productId?: boolean
     name?: boolean
@@ -6044,6 +6152,9 @@ export namespace Prisma {
   }, ExtArgs["result"]["productVariant"]>
 
   export type ProductVariantSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    mtoStatus?: boolean
+    mtoMin?: boolean
+    mtoMax?: boolean
     id?: boolean
     productId?: boolean
     name?: boolean
@@ -6056,6 +6167,9 @@ export namespace Prisma {
   }, ExtArgs["result"]["productVariant"]>
 
   export type ProductVariantSelectScalar = {
+    mtoStatus?: boolean
+    mtoMin?: boolean
+    mtoMax?: boolean
     id?: boolean
     productId?: boolean
     name?: boolean
@@ -6066,7 +6180,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type ProductVariantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "productId" | "name" | "gambar" | "priceModifier" | "order" | "createdAt" | "updatedAt", ExtArgs["result"]["productVariant"]>
+  export type ProductVariantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"mtoStatus" | "mtoMin" | "mtoMax" | "id" | "productId" | "name" | "gambar" | "priceModifier" | "order" | "createdAt" | "updatedAt", ExtArgs["result"]["productVariant"]>
   export type ProductVariantInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     product?: boolean | ProductDefaultArgs<ExtArgs>
   }
@@ -6083,6 +6197,9 @@ export namespace Prisma {
       product: Prisma.$ProductPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
+      mtoStatus: string | null
+      mtoMin: number | null
+      mtoMax: number | null
       id: number
       productId: number
       name: string
@@ -6174,8 +6291,8 @@ export namespace Prisma {
      * // Get first 10 ProductVariants
      * const productVariants = await prisma.productVariant.findMany({ take: 10 })
      * 
-     * // Only select the `id`
-     * const productVariantWithIdOnly = await prisma.productVariant.findMany({ select: { id: true } })
+     * // Only select the `mtoStatus`
+     * const productVariantWithMtoStatusOnly = await prisma.productVariant.findMany({ select: { mtoStatus: true } })
      * 
      */
     findMany<T extends ProductVariantFindManyArgs>(args?: SelectSubset<T, ProductVariantFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductVariantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -6219,9 +6336,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Create many ProductVariants and only return the `id`
-     * const productVariantWithIdOnly = await prisma.productVariant.createManyAndReturn({
-     *   select: { id: true },
+     * // Create many ProductVariants and only return the `mtoStatus`
+     * const productVariantWithMtoStatusOnly = await prisma.productVariant.createManyAndReturn({
+     *   select: { mtoStatus: true },
      *   data: [
      *     // ... provide data here
      *   ]
@@ -6310,9 +6427,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more ProductVariants and only return the `id`
-     * const productVariantWithIdOnly = await prisma.productVariant.updateManyAndReturn({
-     *   select: { id: true },
+     * // Update zero or more ProductVariants and only return the `mtoStatus`
+     * const productVariantWithMtoStatusOnly = await prisma.productVariant.updateManyAndReturn({
+     *   select: { mtoStatus: true },
      *   where: {
      *     // ... provide filter here
      *   },
@@ -6515,6 +6632,9 @@ export namespace Prisma {
    * Fields of the ProductVariant model
    */
   interface ProductVariantFieldRefs {
+    readonly mtoStatus: FieldRef<"ProductVariant", 'String'>
+    readonly mtoMin: FieldRef<"ProductVariant", 'Int'>
+    readonly mtoMax: FieldRef<"ProductVariant", 'Int'>
     readonly id: FieldRef<"ProductVariant", 'Int'>
     readonly productId: FieldRef<"ProductVariant", 'Int'>
     readonly name: FieldRef<"ProductVariant", 'String'>
@@ -10591,6 +10711,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemCountAggregateOutputType = {
+    mto: number
     id: number
     transactionId: number
     productId: number
@@ -10672,6 +10793,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemCountAggregateInputType = {
+    mto?: true
     id?: true
     transactionId?: true
     productId?: true
@@ -10778,6 +10900,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemGroupByOutputType = {
+    mto: JsonValue | null
     id: number
     transactionId: number
     productId: number
@@ -10816,6 +10939,7 @@ export namespace Prisma {
 
 
   export type TransactionItemSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    mto?: boolean
     id?: boolean
     transactionId?: boolean
     productId?: boolean
@@ -10839,6 +10963,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["transactionItem"]>
 
   export type TransactionItemSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    mto?: boolean
     id?: boolean
     transactionId?: boolean
     productId?: boolean
@@ -10860,6 +10985,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["transactionItem"]>
 
   export type TransactionItemSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    mto?: boolean
     id?: boolean
     transactionId?: boolean
     productId?: boolean
@@ -10881,6 +11007,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["transactionItem"]>
 
   export type TransactionItemSelectScalar = {
+    mto?: boolean
     id?: boolean
     transactionId?: boolean
     productId?: boolean
@@ -10899,7 +11026,7 @@ export namespace Prisma {
     packedAt?: boolean
   }
 
-  export type TransactionItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "transactionId" | "productId" | "productName" | "nameSource" | "unitSource" | "variantId" | "variantName" | "label" | "basePrice" | "priceModifier" | "jumlah" | "subtotal" | "satuanHarga" | "packed" | "packedAt", ExtArgs["result"]["transactionItem"]>
+  export type TransactionItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"mto" | "id" | "transactionId" | "productId" | "productName" | "nameSource" | "unitSource" | "variantId" | "variantName" | "label" | "basePrice" | "priceModifier" | "jumlah" | "subtotal" | "satuanHarga" | "packed" | "packedAt", ExtArgs["result"]["transactionItem"]>
   export type TransactionItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     transaction?: boolean | TransactionDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
@@ -10923,6 +11050,7 @@ export namespace Prisma {
       penugasan: Prisma.$PenugasanPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
+      mto: Prisma.JsonValue | null
       id: number
       transactionId: number
       productId: number
@@ -11022,8 +11150,8 @@ export namespace Prisma {
      * // Get first 10 TransactionItems
      * const transactionItems = await prisma.transactionItem.findMany({ take: 10 })
      * 
-     * // Only select the `id`
-     * const transactionItemWithIdOnly = await prisma.transactionItem.findMany({ select: { id: true } })
+     * // Only select the `mto`
+     * const transactionItemWithMtoOnly = await prisma.transactionItem.findMany({ select: { mto: true } })
      * 
      */
     findMany<T extends TransactionItemFindManyArgs>(args?: SelectSubset<T, TransactionItemFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransactionItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -11067,9 +11195,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Create many TransactionItems and only return the `id`
-     * const transactionItemWithIdOnly = await prisma.transactionItem.createManyAndReturn({
-     *   select: { id: true },
+     * // Create many TransactionItems and only return the `mto`
+     * const transactionItemWithMtoOnly = await prisma.transactionItem.createManyAndReturn({
+     *   select: { mto: true },
      *   data: [
      *     // ... provide data here
      *   ]
@@ -11158,9 +11286,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more TransactionItems and only return the `id`
-     * const transactionItemWithIdOnly = await prisma.transactionItem.updateManyAndReturn({
-     *   select: { id: true },
+     * // Update zero or more TransactionItems and only return the `mto`
+     * const transactionItemWithMtoOnly = await prisma.transactionItem.updateManyAndReturn({
+     *   select: { mto: true },
      *   where: {
      *     // ... provide filter here
      *   },
@@ -11365,6 +11493,7 @@ export namespace Prisma {
    * Fields of the TransactionItem model
    */
   interface TransactionItemFieldRefs {
+    readonly mto: FieldRef<"TransactionItem", 'Json'>
     readonly id: FieldRef<"TransactionItem", 'Int'>
     readonly transactionId: FieldRef<"TransactionItem", 'Int'>
     readonly productId: FieldRef<"TransactionItem", 'Int'>
@@ -19049,14 +19178,20 @@ export namespace Prisma {
   }
 
   export type StoreSettingAvgAggregateOutputType = {
+    mtoMin: number | null
+    mtoMax: number | null
     id: number | null
   }
 
   export type StoreSettingSumAggregateOutputType = {
+    mtoMin: number | null
+    mtoMax: number | null
     id: number | null
   }
 
   export type StoreSettingMinAggregateOutputType = {
+    mtoMin: number | null
+    mtoMax: number | null
     id: number | null
     brand: string | null
     address: string | null
@@ -19067,6 +19202,8 @@ export namespace Prisma {
   }
 
   export type StoreSettingMaxAggregateOutputType = {
+    mtoMin: number | null
+    mtoMax: number | null
     id: number | null
     brand: string | null
     address: string | null
@@ -19077,6 +19214,8 @@ export namespace Prisma {
   }
 
   export type StoreSettingCountAggregateOutputType = {
+    mtoMin: number
+    mtoMax: number
     id: number
     brand: number
     address: number
@@ -19089,14 +19228,20 @@ export namespace Prisma {
 
 
   export type StoreSettingAvgAggregateInputType = {
+    mtoMin?: true
+    mtoMax?: true
     id?: true
   }
 
   export type StoreSettingSumAggregateInputType = {
+    mtoMin?: true
+    mtoMax?: true
     id?: true
   }
 
   export type StoreSettingMinAggregateInputType = {
+    mtoMin?: true
+    mtoMax?: true
     id?: true
     brand?: true
     address?: true
@@ -19107,6 +19252,8 @@ export namespace Prisma {
   }
 
   export type StoreSettingMaxAggregateInputType = {
+    mtoMin?: true
+    mtoMax?: true
     id?: true
     brand?: true
     address?: true
@@ -19117,6 +19264,8 @@ export namespace Prisma {
   }
 
   export type StoreSettingCountAggregateInputType = {
+    mtoMin?: true
+    mtoMax?: true
     id?: true
     brand?: true
     address?: true
@@ -19214,6 +19363,8 @@ export namespace Prisma {
   }
 
   export type StoreSettingGroupByOutputType = {
+    mtoMin: number
+    mtoMax: number
     id: number
     brand: string
     address: string
@@ -19243,6 +19394,8 @@ export namespace Prisma {
 
 
   export type StoreSettingSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    mtoMin?: boolean
+    mtoMax?: boolean
     id?: boolean
     brand?: boolean
     address?: boolean
@@ -19253,6 +19406,8 @@ export namespace Prisma {
   }, ExtArgs["result"]["storeSetting"]>
 
   export type StoreSettingSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    mtoMin?: boolean
+    mtoMax?: boolean
     id?: boolean
     brand?: boolean
     address?: boolean
@@ -19263,6 +19418,8 @@ export namespace Prisma {
   }, ExtArgs["result"]["storeSetting"]>
 
   export type StoreSettingSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    mtoMin?: boolean
+    mtoMax?: boolean
     id?: boolean
     brand?: boolean
     address?: boolean
@@ -19273,6 +19430,8 @@ export namespace Prisma {
   }, ExtArgs["result"]["storeSetting"]>
 
   export type StoreSettingSelectScalar = {
+    mtoMin?: boolean
+    mtoMax?: boolean
     id?: boolean
     brand?: boolean
     address?: boolean
@@ -19282,12 +19441,14 @@ export namespace Prisma {
     whatsapp?: boolean
   }
 
-  export type StoreSettingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "brand" | "address" | "footer" | "logo" | "receiptLogo" | "whatsapp", ExtArgs["result"]["storeSetting"]>
+  export type StoreSettingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"mtoMin" | "mtoMax" | "id" | "brand" | "address" | "footer" | "logo" | "receiptLogo" | "whatsapp", ExtArgs["result"]["storeSetting"]>
 
   export type $StoreSettingPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "StoreSetting"
     objects: {}
     scalars: $Extensions.GetPayloadResult<{
+      mtoMin: number
+      mtoMax: number
       id: number
       brand: string
       address: string
@@ -19378,8 +19539,8 @@ export namespace Prisma {
      * // Get first 10 StoreSettings
      * const storeSettings = await prisma.storeSetting.findMany({ take: 10 })
      * 
-     * // Only select the `id`
-     * const storeSettingWithIdOnly = await prisma.storeSetting.findMany({ select: { id: true } })
+     * // Only select the `mtoMin`
+     * const storeSettingWithMtoMinOnly = await prisma.storeSetting.findMany({ select: { mtoMin: true } })
      * 
      */
     findMany<T extends StoreSettingFindManyArgs>(args?: SelectSubset<T, StoreSettingFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StoreSettingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -19423,9 +19584,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Create many StoreSettings and only return the `id`
-     * const storeSettingWithIdOnly = await prisma.storeSetting.createManyAndReturn({
-     *   select: { id: true },
+     * // Create many StoreSettings and only return the `mtoMin`
+     * const storeSettingWithMtoMinOnly = await prisma.storeSetting.createManyAndReturn({
+     *   select: { mtoMin: true },
      *   data: [
      *     // ... provide data here
      *   ]
@@ -19514,9 +19675,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more StoreSettings and only return the `id`
-     * const storeSettingWithIdOnly = await prisma.storeSetting.updateManyAndReturn({
-     *   select: { id: true },
+     * // Update zero or more StoreSettings and only return the `mtoMin`
+     * const storeSettingWithMtoMinOnly = await prisma.storeSetting.updateManyAndReturn({
+     *   select: { mtoMin: true },
      *   where: {
      *     // ... provide filter here
      *   },
@@ -19718,6 +19879,8 @@ export namespace Prisma {
    * Fields of the StoreSetting model
    */
   interface StoreSettingFieldRefs {
+    readonly mtoMin: FieldRef<"StoreSetting", 'Int'>
+    readonly mtoMax: FieldRef<"StoreSetting", 'Int'>
     readonly id: FieldRef<"StoreSetting", 'Int'>
     readonly brand: FieldRef<"StoreSetting", 'String'>
     readonly address: FieldRef<"StoreSetting", 'String'>
@@ -26914,6 +27077,7 @@ export namespace Prisma {
   }
 
   export type UserCartItemCountAggregateOutputType = {
+    mto: number
     id: number
     cartId: number
     productId: number
@@ -26973,6 +27137,7 @@ export namespace Prisma {
   }
 
   export type UserCartItemCountAggregateInputType = {
+    mto?: true
     id?: true
     cartId?: true
     productId?: true
@@ -27073,6 +27238,7 @@ export namespace Prisma {
   }
 
   export type UserCartItemGroupByOutputType = {
+    mto: JsonValue | null
     id: number
     cartId: number
     productId: number
@@ -27105,6 +27271,7 @@ export namespace Prisma {
 
 
   export type UserCartItemSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    mto?: boolean
     id?: boolean
     cartId?: boolean
     productId?: boolean
@@ -27120,6 +27287,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["userCartItem"]>
 
   export type UserCartItemSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    mto?: boolean
     id?: boolean
     cartId?: boolean
     productId?: boolean
@@ -27135,6 +27303,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["userCartItem"]>
 
   export type UserCartItemSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    mto?: boolean
     id?: boolean
     cartId?: boolean
     productId?: boolean
@@ -27150,6 +27319,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["userCartItem"]>
 
   export type UserCartItemSelectScalar = {
+    mto?: boolean
     id?: boolean
     cartId?: boolean
     productId?: boolean
@@ -27162,7 +27332,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type UserCartItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "cartId" | "productId" | "variantId" | "label" | "quantity" | "priceOverride" | "satuanPesan" | "createdAt" | "updatedAt", ExtArgs["result"]["userCartItem"]>
+  export type UserCartItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"mto" | "id" | "cartId" | "productId" | "variantId" | "label" | "quantity" | "priceOverride" | "satuanPesan" | "createdAt" | "updatedAt", ExtArgs["result"]["userCartItem"]>
   export type UserCartItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     cart?: boolean | UserCartDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
@@ -27183,6 +27353,7 @@ export namespace Prisma {
       product: Prisma.$ProductPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
+      mto: Prisma.JsonValue | null
       id: number
       cartId: number
       productId: number
@@ -27276,8 +27447,8 @@ export namespace Prisma {
      * // Get first 10 UserCartItems
      * const userCartItems = await prisma.userCartItem.findMany({ take: 10 })
      * 
-     * // Only select the `id`
-     * const userCartItemWithIdOnly = await prisma.userCartItem.findMany({ select: { id: true } })
+     * // Only select the `mto`
+     * const userCartItemWithMtoOnly = await prisma.userCartItem.findMany({ select: { mto: true } })
      * 
      */
     findMany<T extends UserCartItemFindManyArgs>(args?: SelectSubset<T, UserCartItemFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserCartItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -27321,9 +27492,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Create many UserCartItems and only return the `id`
-     * const userCartItemWithIdOnly = await prisma.userCartItem.createManyAndReturn({
-     *   select: { id: true },
+     * // Create many UserCartItems and only return the `mto`
+     * const userCartItemWithMtoOnly = await prisma.userCartItem.createManyAndReturn({
+     *   select: { mto: true },
      *   data: [
      *     // ... provide data here
      *   ]
@@ -27412,9 +27583,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more UserCartItems and only return the `id`
-     * const userCartItemWithIdOnly = await prisma.userCartItem.updateManyAndReturn({
-     *   select: { id: true },
+     * // Update zero or more UserCartItems and only return the `mto`
+     * const userCartItemWithMtoOnly = await prisma.userCartItem.updateManyAndReturn({
+     *   select: { mto: true },
      *   where: {
      *     // ... provide filter here
      *   },
@@ -27618,6 +27789,7 @@ export namespace Prisma {
    * Fields of the UserCartItem model
    */
   interface UserCartItemFieldRefs {
+    readonly mto: FieldRef<"UserCartItem", 'Json'>
     readonly id: FieldRef<"UserCartItem", 'Int'>
     readonly cartId: FieldRef<"UserCartItem", 'Int'>
     readonly productId: FieldRef<"UserCartItem", 'Int'>
@@ -30439,6 +30611,7 @@ export namespace Prisma {
   }
 
   export type OrderRequestItemCountAggregateOutputType = {
+    mto: number
     id: number
     orderRequestId: number
     productId: number
@@ -30500,6 +30673,7 @@ export namespace Prisma {
   }
 
   export type OrderRequestItemCountAggregateInputType = {
+    mto?: true
     id?: true
     orderRequestId?: true
     productId?: true
@@ -30600,6 +30774,7 @@ export namespace Prisma {
   }
 
   export type OrderRequestItemGroupByOutputType = {
+    mto: JsonValue | null
     id: number
     orderRequestId: number
     productId: number
@@ -30632,6 +30807,7 @@ export namespace Prisma {
 
 
   export type OrderRequestItemSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    mto?: boolean
     id?: boolean
     orderRequestId?: boolean
     productId?: boolean
@@ -30647,6 +30823,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["orderRequestItem"]>
 
   export type OrderRequestItemSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    mto?: boolean
     id?: boolean
     orderRequestId?: boolean
     productId?: boolean
@@ -30662,6 +30839,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["orderRequestItem"]>
 
   export type OrderRequestItemSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    mto?: boolean
     id?: boolean
     orderRequestId?: boolean
     productId?: boolean
@@ -30677,6 +30855,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["orderRequestItem"]>
 
   export type OrderRequestItemSelectScalar = {
+    mto?: boolean
     id?: boolean
     orderRequestId?: boolean
     productId?: boolean
@@ -30689,7 +30868,7 @@ export namespace Prisma {
     subtotal?: boolean
   }
 
-  export type OrderRequestItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "orderRequestId" | "productId" | "productName" | "variantId" | "variantName" | "unitSnapshot" | "quantity" | "unitPrice" | "subtotal", ExtArgs["result"]["orderRequestItem"]>
+  export type OrderRequestItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"mto" | "id" | "orderRequestId" | "productId" | "productName" | "variantId" | "variantName" | "unitSnapshot" | "quantity" | "unitPrice" | "subtotal", ExtArgs["result"]["orderRequestItem"]>
   export type OrderRequestItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     orderRequest?: boolean | OrderRequestDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
@@ -30710,6 +30889,7 @@ export namespace Prisma {
       product: Prisma.$ProductPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
+      mto: Prisma.JsonValue | null
       id: number
       orderRequestId: number
       productId: number
@@ -30803,8 +30983,8 @@ export namespace Prisma {
      * // Get first 10 OrderRequestItems
      * const orderRequestItems = await prisma.orderRequestItem.findMany({ take: 10 })
      * 
-     * // Only select the `id`
-     * const orderRequestItemWithIdOnly = await prisma.orderRequestItem.findMany({ select: { id: true } })
+     * // Only select the `mto`
+     * const orderRequestItemWithMtoOnly = await prisma.orderRequestItem.findMany({ select: { mto: true } })
      * 
      */
     findMany<T extends OrderRequestItemFindManyArgs>(args?: SelectSubset<T, OrderRequestItemFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderRequestItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -30848,9 +31028,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Create many OrderRequestItems and only return the `id`
-     * const orderRequestItemWithIdOnly = await prisma.orderRequestItem.createManyAndReturn({
-     *   select: { id: true },
+     * // Create many OrderRequestItems and only return the `mto`
+     * const orderRequestItemWithMtoOnly = await prisma.orderRequestItem.createManyAndReturn({
+     *   select: { mto: true },
      *   data: [
      *     // ... provide data here
      *   ]
@@ -30939,9 +31119,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more OrderRequestItems and only return the `id`
-     * const orderRequestItemWithIdOnly = await prisma.orderRequestItem.updateManyAndReturn({
-     *   select: { id: true },
+     * // Update zero or more OrderRequestItems and only return the `mto`
+     * const orderRequestItemWithMtoOnly = await prisma.orderRequestItem.updateManyAndReturn({
+     *   select: { mto: true },
      *   where: {
      *     // ... provide filter here
      *   },
@@ -31145,6 +31325,7 @@ export namespace Prisma {
    * Fields of the OrderRequestItem model
    */
   interface OrderRequestItemFieldRefs {
+    readonly mto: FieldRef<"OrderRequestItem", 'Json'>
     readonly id: FieldRef<"OrderRequestItem", 'Int'>
     readonly orderRequestId: FieldRef<"OrderRequestItem", 'Int'>
     readonly productId: FieldRef<"OrderRequestItem", 'Int'>
@@ -31596,6 +31777,11 @@ export namespace Prisma {
 
 
   export const ProductScalarFieldEnum: {
+    fulfillment: 'fulfillment',
+    mtoStockUnknown: 'mtoStockUnknown',
+    mtoStatus: 'mtoStatus',
+    mtoMin: 'mtoMin',
+    mtoMax: 'mtoMax',
     id: 'id',
     nama_produk: 'nama_produk',
     harga: 'harga',
@@ -31613,6 +31799,9 @@ export namespace Prisma {
 
 
   export const ProductVariantScalarFieldEnum: {
+    mtoStatus: 'mtoStatus',
+    mtoMin: 'mtoMin',
+    mtoMax: 'mtoMax',
     id: 'id',
     productId: 'productId',
     name: 'name',
@@ -31676,6 +31865,7 @@ export namespace Prisma {
 
 
   export const TransactionItemScalarFieldEnum: {
+    mto: 'mto',
     id: 'id',
     transactionId: 'transactionId',
     productId: 'productId',
@@ -31786,6 +31976,8 @@ export namespace Prisma {
 
 
   export const StoreSettingScalarFieldEnum: {
+    mtoMin: 'mtoMin',
+    mtoMax: 'mtoMax',
     id: 'id',
     brand: 'brand',
     address: 'address',
@@ -31881,6 +32073,7 @@ export namespace Prisma {
 
 
   export const UserCartItemScalarFieldEnum: {
+    mto: 'mto',
     id: 'id',
     cartId: 'cartId',
     productId: 'productId',
@@ -31924,6 +32117,7 @@ export namespace Prisma {
 
 
   export const OrderRequestItemScalarFieldEnum: {
+    mto: 'mto',
     id: 'id',
     orderRequestId: 'orderRequestId',
     productId: 'productId',
@@ -32131,6 +32325,11 @@ export namespace Prisma {
     AND?: ProductWhereInput | ProductWhereInput[]
     OR?: ProductWhereInput[]
     NOT?: ProductWhereInput | ProductWhereInput[]
+    fulfillment?: StringFilter<"Product"> | string
+    mtoStockUnknown?: BoolFilter<"Product"> | boolean
+    mtoStatus?: StringNullableFilter<"Product"> | string | null
+    mtoMin?: IntNullableFilter<"Product"> | number | null
+    mtoMax?: IntNullableFilter<"Product"> | number | null
     id?: IntFilter<"Product"> | number
     nama_produk?: StringFilter<"Product"> | string
     harga?: IntFilter<"Product"> | number
@@ -32150,6 +32349,11 @@ export namespace Prisma {
   }
 
   export type ProductOrderByWithRelationInput = {
+    fulfillment?: SortOrder
+    mtoStockUnknown?: SortOrder
+    mtoStatus?: SortOrderInput | SortOrder
+    mtoMin?: SortOrderInput | SortOrder
+    mtoMax?: SortOrderInput | SortOrder
     id?: SortOrder
     nama_produk?: SortOrder
     harga?: SortOrder
@@ -32174,6 +32378,11 @@ export namespace Prisma {
     AND?: ProductWhereInput | ProductWhereInput[]
     OR?: ProductWhereInput[]
     NOT?: ProductWhereInput | ProductWhereInput[]
+    fulfillment?: StringFilter<"Product"> | string
+    mtoStockUnknown?: BoolFilter<"Product"> | boolean
+    mtoStatus?: StringNullableFilter<"Product"> | string | null
+    mtoMin?: IntNullableFilter<"Product"> | number | null
+    mtoMax?: IntNullableFilter<"Product"> | number | null
     nama_produk?: StringFilter<"Product"> | string
     harga?: IntFilter<"Product"> | number
     satuanHarga?: StringFilter<"Product"> | string
@@ -32191,6 +32400,11 @@ export namespace Prisma {
   }, "id" | "barcode">
 
   export type ProductOrderByWithAggregationInput = {
+    fulfillment?: SortOrder
+    mtoStockUnknown?: SortOrder
+    mtoStatus?: SortOrderInput | SortOrder
+    mtoMin?: SortOrderInput | SortOrder
+    mtoMax?: SortOrderInput | SortOrder
     id?: SortOrder
     nama_produk?: SortOrder
     harga?: SortOrder
@@ -32213,6 +32427,11 @@ export namespace Prisma {
     AND?: ProductScalarWhereWithAggregatesInput | ProductScalarWhereWithAggregatesInput[]
     OR?: ProductScalarWhereWithAggregatesInput[]
     NOT?: ProductScalarWhereWithAggregatesInput | ProductScalarWhereWithAggregatesInput[]
+    fulfillment?: StringWithAggregatesFilter<"Product"> | string
+    mtoStockUnknown?: BoolWithAggregatesFilter<"Product"> | boolean
+    mtoStatus?: StringNullableWithAggregatesFilter<"Product"> | string | null
+    mtoMin?: IntNullableWithAggregatesFilter<"Product"> | number | null
+    mtoMax?: IntNullableWithAggregatesFilter<"Product"> | number | null
     id?: IntWithAggregatesFilter<"Product"> | number
     nama_produk?: StringWithAggregatesFilter<"Product"> | string
     harga?: IntWithAggregatesFilter<"Product"> | number
@@ -32230,6 +32449,9 @@ export namespace Prisma {
     AND?: ProductVariantWhereInput | ProductVariantWhereInput[]
     OR?: ProductVariantWhereInput[]
     NOT?: ProductVariantWhereInput | ProductVariantWhereInput[]
+    mtoStatus?: StringNullableFilter<"ProductVariant"> | string | null
+    mtoMin?: IntNullableFilter<"ProductVariant"> | number | null
+    mtoMax?: IntNullableFilter<"ProductVariant"> | number | null
     id?: IntFilter<"ProductVariant"> | number
     productId?: IntFilter<"ProductVariant"> | number
     name?: StringFilter<"ProductVariant"> | string
@@ -32242,6 +32464,9 @@ export namespace Prisma {
   }
 
   export type ProductVariantOrderByWithRelationInput = {
+    mtoStatus?: SortOrderInput | SortOrder
+    mtoMin?: SortOrderInput | SortOrder
+    mtoMax?: SortOrderInput | SortOrder
     id?: SortOrder
     productId?: SortOrder
     name?: SortOrder
@@ -32259,6 +32484,9 @@ export namespace Prisma {
     AND?: ProductVariantWhereInput | ProductVariantWhereInput[]
     OR?: ProductVariantWhereInput[]
     NOT?: ProductVariantWhereInput | ProductVariantWhereInput[]
+    mtoStatus?: StringNullableFilter<"ProductVariant"> | string | null
+    mtoMin?: IntNullableFilter<"ProductVariant"> | number | null
+    mtoMax?: IntNullableFilter<"ProductVariant"> | number | null
     productId?: IntFilter<"ProductVariant"> | number
     name?: StringFilter<"ProductVariant"> | string
     gambar?: StringNullableFilter<"ProductVariant"> | string | null
@@ -32270,6 +32498,9 @@ export namespace Prisma {
   }, "id" | "productId_name">
 
   export type ProductVariantOrderByWithAggregationInput = {
+    mtoStatus?: SortOrderInput | SortOrder
+    mtoMin?: SortOrderInput | SortOrder
+    mtoMax?: SortOrderInput | SortOrder
     id?: SortOrder
     productId?: SortOrder
     name?: SortOrder
@@ -32289,6 +32520,9 @@ export namespace Prisma {
     AND?: ProductVariantScalarWhereWithAggregatesInput | ProductVariantScalarWhereWithAggregatesInput[]
     OR?: ProductVariantScalarWhereWithAggregatesInput[]
     NOT?: ProductVariantScalarWhereWithAggregatesInput | ProductVariantScalarWhereWithAggregatesInput[]
+    mtoStatus?: StringNullableWithAggregatesFilter<"ProductVariant"> | string | null
+    mtoMin?: IntNullableWithAggregatesFilter<"ProductVariant"> | number | null
+    mtoMax?: IntNullableWithAggregatesFilter<"ProductVariant"> | number | null
     id?: IntWithAggregatesFilter<"ProductVariant"> | number
     productId?: IntWithAggregatesFilter<"ProductVariant"> | number
     name?: StringWithAggregatesFilter<"ProductVariant"> | string
@@ -32563,6 +32797,7 @@ export namespace Prisma {
     AND?: TransactionItemWhereInput | TransactionItemWhereInput[]
     OR?: TransactionItemWhereInput[]
     NOT?: TransactionItemWhereInput | TransactionItemWhereInput[]
+    mto?: JsonNullableFilter<"TransactionItem">
     id?: IntFilter<"TransactionItem"> | number
     transactionId?: IntFilter<"TransactionItem"> | number
     productId?: IntFilter<"TransactionItem"> | number
@@ -32585,6 +32820,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemOrderByWithRelationInput = {
+    mto?: SortOrderInput | SortOrder
     id?: SortOrder
     transactionId?: SortOrder
     productId?: SortOrder
@@ -32611,6 +32847,7 @@ export namespace Prisma {
     AND?: TransactionItemWhereInput | TransactionItemWhereInput[]
     OR?: TransactionItemWhereInput[]
     NOT?: TransactionItemWhereInput | TransactionItemWhereInput[]
+    mto?: JsonNullableFilter<"TransactionItem">
     transactionId?: IntFilter<"TransactionItem"> | number
     productId?: IntFilter<"TransactionItem"> | number
     productName?: StringNullableFilter<"TransactionItem"> | string | null
@@ -32632,6 +32869,7 @@ export namespace Prisma {
   }, "id">
 
   export type TransactionItemOrderByWithAggregationInput = {
+    mto?: SortOrderInput | SortOrder
     id?: SortOrder
     transactionId?: SortOrder
     productId?: SortOrder
@@ -32659,6 +32897,7 @@ export namespace Prisma {
     AND?: TransactionItemScalarWhereWithAggregatesInput | TransactionItemScalarWhereWithAggregatesInput[]
     OR?: TransactionItemScalarWhereWithAggregatesInput[]
     NOT?: TransactionItemScalarWhereWithAggregatesInput | TransactionItemScalarWhereWithAggregatesInput[]
+    mto?: JsonNullableWithAggregatesFilter<"TransactionItem">
     id?: IntWithAggregatesFilter<"TransactionItem"> | number
     transactionId?: IntWithAggregatesFilter<"TransactionItem"> | number
     productId?: IntWithAggregatesFilter<"TransactionItem"> | number
@@ -33170,6 +33409,8 @@ export namespace Prisma {
     AND?: StoreSettingWhereInput | StoreSettingWhereInput[]
     OR?: StoreSettingWhereInput[]
     NOT?: StoreSettingWhereInput | StoreSettingWhereInput[]
+    mtoMin?: IntFilter<"StoreSetting"> | number
+    mtoMax?: IntFilter<"StoreSetting"> | number
     id?: IntFilter<"StoreSetting"> | number
     brand?: StringFilter<"StoreSetting"> | string
     address?: StringFilter<"StoreSetting"> | string
@@ -33180,6 +33421,8 @@ export namespace Prisma {
   }
 
   export type StoreSettingOrderByWithRelationInput = {
+    mtoMin?: SortOrder
+    mtoMax?: SortOrder
     id?: SortOrder
     brand?: SortOrder
     address?: SortOrder
@@ -33194,6 +33437,8 @@ export namespace Prisma {
     AND?: StoreSettingWhereInput | StoreSettingWhereInput[]
     OR?: StoreSettingWhereInput[]
     NOT?: StoreSettingWhereInput | StoreSettingWhereInput[]
+    mtoMin?: IntFilter<"StoreSetting"> | number
+    mtoMax?: IntFilter<"StoreSetting"> | number
     brand?: StringFilter<"StoreSetting"> | string
     address?: StringFilter<"StoreSetting"> | string
     footer?: StringFilter<"StoreSetting"> | string
@@ -33203,6 +33448,8 @@ export namespace Prisma {
   }, "id">
 
   export type StoreSettingOrderByWithAggregationInput = {
+    mtoMin?: SortOrder
+    mtoMax?: SortOrder
     id?: SortOrder
     brand?: SortOrder
     address?: SortOrder
@@ -33221,6 +33468,8 @@ export namespace Prisma {
     AND?: StoreSettingScalarWhereWithAggregatesInput | StoreSettingScalarWhereWithAggregatesInput[]
     OR?: StoreSettingScalarWhereWithAggregatesInput[]
     NOT?: StoreSettingScalarWhereWithAggregatesInput | StoreSettingScalarWhereWithAggregatesInput[]
+    mtoMin?: IntWithAggregatesFilter<"StoreSetting"> | number
+    mtoMax?: IntWithAggregatesFilter<"StoreSetting"> | number
     id?: IntWithAggregatesFilter<"StoreSetting"> | number
     brand?: StringWithAggregatesFilter<"StoreSetting"> | string
     address?: StringWithAggregatesFilter<"StoreSetting"> | string
@@ -33659,6 +33908,7 @@ export namespace Prisma {
     AND?: UserCartItemWhereInput | UserCartItemWhereInput[]
     OR?: UserCartItemWhereInput[]
     NOT?: UserCartItemWhereInput | UserCartItemWhereInput[]
+    mto?: JsonNullableFilter<"UserCartItem">
     id?: IntFilter<"UserCartItem"> | number
     cartId?: IntFilter<"UserCartItem"> | number
     productId?: IntFilter<"UserCartItem"> | number
@@ -33674,6 +33924,7 @@ export namespace Prisma {
   }
 
   export type UserCartItemOrderByWithRelationInput = {
+    mto?: SortOrderInput | SortOrder
     id?: SortOrder
     cartId?: SortOrder
     productId?: SortOrder
@@ -33693,6 +33944,7 @@ export namespace Prisma {
     AND?: UserCartItemWhereInput | UserCartItemWhereInput[]
     OR?: UserCartItemWhereInput[]
     NOT?: UserCartItemWhereInput | UserCartItemWhereInput[]
+    mto?: JsonNullableFilter<"UserCartItem">
     cartId?: IntFilter<"UserCartItem"> | number
     productId?: IntFilter<"UserCartItem"> | number
     variantId?: IntNullableFilter<"UserCartItem"> | number | null
@@ -33707,6 +33959,7 @@ export namespace Prisma {
   }, "id">
 
   export type UserCartItemOrderByWithAggregationInput = {
+    mto?: SortOrderInput | SortOrder
     id?: SortOrder
     cartId?: SortOrder
     productId?: SortOrder
@@ -33728,6 +33981,7 @@ export namespace Prisma {
     AND?: UserCartItemScalarWhereWithAggregatesInput | UserCartItemScalarWhereWithAggregatesInput[]
     OR?: UserCartItemScalarWhereWithAggregatesInput[]
     NOT?: UserCartItemScalarWhereWithAggregatesInput | UserCartItemScalarWhereWithAggregatesInput[]
+    mto?: JsonNullableWithAggregatesFilter<"UserCartItem">
     id?: IntWithAggregatesFilter<"UserCartItem"> | number
     cartId?: IntWithAggregatesFilter<"UserCartItem"> | number
     productId?: IntWithAggregatesFilter<"UserCartItem"> | number
@@ -33889,6 +34143,7 @@ export namespace Prisma {
     AND?: OrderRequestItemWhereInput | OrderRequestItemWhereInput[]
     OR?: OrderRequestItemWhereInput[]
     NOT?: OrderRequestItemWhereInput | OrderRequestItemWhereInput[]
+    mto?: JsonNullableFilter<"OrderRequestItem">
     id?: IntFilter<"OrderRequestItem"> | number
     orderRequestId?: IntFilter<"OrderRequestItem"> | number
     productId?: IntFilter<"OrderRequestItem"> | number
@@ -33904,6 +34159,7 @@ export namespace Prisma {
   }
 
   export type OrderRequestItemOrderByWithRelationInput = {
+    mto?: SortOrderInput | SortOrder
     id?: SortOrder
     orderRequestId?: SortOrder
     productId?: SortOrder
@@ -33923,6 +34179,7 @@ export namespace Prisma {
     AND?: OrderRequestItemWhereInput | OrderRequestItemWhereInput[]
     OR?: OrderRequestItemWhereInput[]
     NOT?: OrderRequestItemWhereInput | OrderRequestItemWhereInput[]
+    mto?: JsonNullableFilter<"OrderRequestItem">
     orderRequestId?: IntFilter<"OrderRequestItem"> | number
     productId?: IntFilter<"OrderRequestItem"> | number
     productName?: StringFilter<"OrderRequestItem"> | string
@@ -33937,6 +34194,7 @@ export namespace Prisma {
   }, "id">
 
   export type OrderRequestItemOrderByWithAggregationInput = {
+    mto?: SortOrderInput | SortOrder
     id?: SortOrder
     orderRequestId?: SortOrder
     productId?: SortOrder
@@ -33958,6 +34216,7 @@ export namespace Prisma {
     AND?: OrderRequestItemScalarWhereWithAggregatesInput | OrderRequestItemScalarWhereWithAggregatesInput[]
     OR?: OrderRequestItemScalarWhereWithAggregatesInput[]
     NOT?: OrderRequestItemScalarWhereWithAggregatesInput | OrderRequestItemScalarWhereWithAggregatesInput[]
+    mto?: JsonNullableWithAggregatesFilter<"OrderRequestItem">
     id?: IntWithAggregatesFilter<"OrderRequestItem"> | number
     orderRequestId?: IntWithAggregatesFilter<"OrderRequestItem"> | number
     productId?: IntWithAggregatesFilter<"OrderRequestItem"> | number
@@ -34035,6 +34294,11 @@ export namespace Prisma {
   }
 
   export type ProductCreateInput = {
+    fulfillment?: string
+    mtoStockUnknown?: boolean
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
     nama_produk: string
     harga: number
     satuanHarga?: string
@@ -34053,6 +34317,11 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedCreateInput = {
+    fulfillment?: string
+    mtoStockUnknown?: boolean
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
     id?: number
     nama_produk: string
     harga: number
@@ -34072,6 +34341,11 @@ export namespace Prisma {
   }
 
   export type ProductUpdateInput = {
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     nama_produk?: StringFieldUpdateOperationsInput | string
     harga?: IntFieldUpdateOperationsInput | number
     satuanHarga?: StringFieldUpdateOperationsInput | string
@@ -34090,6 +34364,11 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedUpdateInput = {
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     id?: IntFieldUpdateOperationsInput | number
     nama_produk?: StringFieldUpdateOperationsInput | string
     harga?: IntFieldUpdateOperationsInput | number
@@ -34109,6 +34388,11 @@ export namespace Prisma {
   }
 
   export type ProductCreateManyInput = {
+    fulfillment?: string
+    mtoStockUnknown?: boolean
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
     id?: number
     nama_produk: string
     harga: number
@@ -34123,6 +34407,11 @@ export namespace Prisma {
   }
 
   export type ProductUpdateManyMutationInput = {
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     nama_produk?: StringFieldUpdateOperationsInput | string
     harga?: IntFieldUpdateOperationsInput | number
     satuanHarga?: StringFieldUpdateOperationsInput | string
@@ -34136,6 +34425,11 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedUpdateManyInput = {
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     id?: IntFieldUpdateOperationsInput | number
     nama_produk?: StringFieldUpdateOperationsInput | string
     harga?: IntFieldUpdateOperationsInput | number
@@ -34150,6 +34444,9 @@ export namespace Prisma {
   }
 
   export type ProductVariantCreateInput = {
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
     name: string
     gambar?: string | null
     priceModifier?: number | null
@@ -34160,6 +34457,9 @@ export namespace Prisma {
   }
 
   export type ProductVariantUncheckedCreateInput = {
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
     id?: number
     productId: number
     name: string
@@ -34171,6 +34471,9 @@ export namespace Prisma {
   }
 
   export type ProductVariantUpdateInput = {
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     name?: StringFieldUpdateOperationsInput | string
     gambar?: NullableStringFieldUpdateOperationsInput | string | null
     priceModifier?: NullableIntFieldUpdateOperationsInput | number | null
@@ -34181,6 +34484,9 @@ export namespace Prisma {
   }
 
   export type ProductVariantUncheckedUpdateInput = {
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     id?: IntFieldUpdateOperationsInput | number
     productId?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
@@ -34192,6 +34498,9 @@ export namespace Prisma {
   }
 
   export type ProductVariantCreateManyInput = {
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
     id?: number
     productId: number
     name: string
@@ -34203,6 +34512,9 @@ export namespace Prisma {
   }
 
   export type ProductVariantUpdateManyMutationInput = {
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     name?: StringFieldUpdateOperationsInput | string
     gambar?: NullableStringFieldUpdateOperationsInput | string | null
     priceModifier?: NullableIntFieldUpdateOperationsInput | number | null
@@ -34212,6 +34524,9 @@ export namespace Prisma {
   }
 
   export type ProductVariantUncheckedUpdateManyInput = {
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     id?: IntFieldUpdateOperationsInput | number
     productId?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
@@ -34508,6 +34823,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemCreateInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     productName?: string | null
     nameSource?: string | null
     unitSource?: string | null
@@ -34527,6 +34843,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUncheckedCreateInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     transactionId: number
     productId: number
@@ -34547,6 +34864,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUpdateInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     productName?: NullableStringFieldUpdateOperationsInput | string | null
     nameSource?: NullableStringFieldUpdateOperationsInput | string | null
     unitSource?: NullableStringFieldUpdateOperationsInput | string | null
@@ -34566,6 +34884,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUncheckedUpdateInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     transactionId?: IntFieldUpdateOperationsInput | number
     productId?: IntFieldUpdateOperationsInput | number
@@ -34586,6 +34905,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemCreateManyInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     transactionId: number
     productId: number
@@ -34605,6 +34925,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUpdateManyMutationInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     productName?: NullableStringFieldUpdateOperationsInput | string | null
     nameSource?: NullableStringFieldUpdateOperationsInput | string | null
     unitSource?: NullableStringFieldUpdateOperationsInput | string | null
@@ -34621,6 +34942,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUncheckedUpdateManyInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     transactionId?: IntFieldUpdateOperationsInput | number
     productId?: IntFieldUpdateOperationsInput | number
@@ -35134,6 +35456,8 @@ export namespace Prisma {
   }
 
   export type StoreSettingCreateInput = {
+    mtoMin?: number
+    mtoMax?: number
     id?: number
     brand?: string
     address: string
@@ -35144,6 +35468,8 @@ export namespace Prisma {
   }
 
   export type StoreSettingUncheckedCreateInput = {
+    mtoMin?: number
+    mtoMax?: number
     id?: number
     brand?: string
     address: string
@@ -35154,6 +35480,8 @@ export namespace Prisma {
   }
 
   export type StoreSettingUpdateInput = {
+    mtoMin?: IntFieldUpdateOperationsInput | number
+    mtoMax?: IntFieldUpdateOperationsInput | number
     id?: IntFieldUpdateOperationsInput | number
     brand?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -35164,6 +35492,8 @@ export namespace Prisma {
   }
 
   export type StoreSettingUncheckedUpdateInput = {
+    mtoMin?: IntFieldUpdateOperationsInput | number
+    mtoMax?: IntFieldUpdateOperationsInput | number
     id?: IntFieldUpdateOperationsInput | number
     brand?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -35174,6 +35504,8 @@ export namespace Prisma {
   }
 
   export type StoreSettingCreateManyInput = {
+    mtoMin?: number
+    mtoMax?: number
     id?: number
     brand?: string
     address: string
@@ -35184,6 +35516,8 @@ export namespace Prisma {
   }
 
   export type StoreSettingUpdateManyMutationInput = {
+    mtoMin?: IntFieldUpdateOperationsInput | number
+    mtoMax?: IntFieldUpdateOperationsInput | number
     id?: IntFieldUpdateOperationsInput | number
     brand?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -35194,6 +35528,8 @@ export namespace Prisma {
   }
 
   export type StoreSettingUncheckedUpdateManyInput = {
+    mtoMin?: IntFieldUpdateOperationsInput | number
+    mtoMax?: IntFieldUpdateOperationsInput | number
     id?: IntFieldUpdateOperationsInput | number
     brand?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -35643,6 +35979,7 @@ export namespace Prisma {
   }
 
   export type UserCartItemCreateInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     variantId?: number | null
     label?: string | null
     quantity: number
@@ -35655,6 +35992,7 @@ export namespace Prisma {
   }
 
   export type UserCartItemUncheckedCreateInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     cartId: number
     productId: number
@@ -35668,6 +36006,7 @@ export namespace Prisma {
   }
 
   export type UserCartItemUpdateInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     variantId?: NullableIntFieldUpdateOperationsInput | number | null
     label?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
@@ -35680,6 +36019,7 @@ export namespace Prisma {
   }
 
   export type UserCartItemUncheckedUpdateInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     cartId?: IntFieldUpdateOperationsInput | number
     productId?: IntFieldUpdateOperationsInput | number
@@ -35693,6 +36033,7 @@ export namespace Prisma {
   }
 
   export type UserCartItemCreateManyInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     cartId: number
     productId: number
@@ -35706,6 +36047,7 @@ export namespace Prisma {
   }
 
   export type UserCartItemUpdateManyMutationInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     variantId?: NullableIntFieldUpdateOperationsInput | number | null
     label?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
@@ -35716,6 +36058,7 @@ export namespace Prisma {
   }
 
   export type UserCartItemUncheckedUpdateManyInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     cartId?: IntFieldUpdateOperationsInput | number
     productId?: IntFieldUpdateOperationsInput | number
@@ -35876,6 +36219,7 @@ export namespace Prisma {
   }
 
   export type OrderRequestItemCreateInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     productName: string
     variantId?: number
     variantName?: string | null
@@ -35888,6 +36232,7 @@ export namespace Prisma {
   }
 
   export type OrderRequestItemUncheckedCreateInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     orderRequestId: number
     productId: number
@@ -35901,6 +36246,7 @@ export namespace Prisma {
   }
 
   export type OrderRequestItemUpdateInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     productName?: StringFieldUpdateOperationsInput | string
     variantId?: IntFieldUpdateOperationsInput | number
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -35913,6 +36259,7 @@ export namespace Prisma {
   }
 
   export type OrderRequestItemUncheckedUpdateInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     orderRequestId?: IntFieldUpdateOperationsInput | number
     productId?: IntFieldUpdateOperationsInput | number
@@ -35926,6 +36273,7 @@ export namespace Prisma {
   }
 
   export type OrderRequestItemCreateManyInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     orderRequestId: number
     productId: number
@@ -35939,6 +36287,7 @@ export namespace Prisma {
   }
 
   export type OrderRequestItemUpdateManyMutationInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     productName?: StringFieldUpdateOperationsInput | string
     variantId?: IntFieldUpdateOperationsInput | number
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -35949,6 +36298,7 @@ export namespace Prisma {
   }
 
   export type OrderRequestItemUncheckedUpdateManyInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     orderRequestId?: IntFieldUpdateOperationsInput | number
     productId?: IntFieldUpdateOperationsInput | number
@@ -36104,17 +36454,28 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
   export type StringNullableListFilter<$PrismaModel = never> = {
     equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     has?: string | StringFieldRefInput<$PrismaModel> | null
     hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
     hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
     isEmpty?: boolean
-  }
-
-  export type BoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
   export type TransactionItemListRelationFilter = {
@@ -36168,6 +36529,11 @@ export namespace Prisma {
   }
 
   export type ProductCountOrderByAggregateInput = {
+    fulfillment?: SortOrder
+    mtoStockUnknown?: SortOrder
+    mtoStatus?: SortOrder
+    mtoMin?: SortOrder
+    mtoMax?: SortOrder
     id?: SortOrder
     nama_produk?: SortOrder
     harga?: SortOrder
@@ -36182,6 +36548,8 @@ export namespace Prisma {
   }
 
   export type ProductAvgOrderByAggregateInput = {
+    mtoMin?: SortOrder
+    mtoMax?: SortOrder
     id?: SortOrder
     harga?: SortOrder
     stok?: SortOrder
@@ -36190,6 +36558,11 @@ export namespace Prisma {
   }
 
   export type ProductMaxOrderByAggregateInput = {
+    fulfillment?: SortOrder
+    mtoStockUnknown?: SortOrder
+    mtoStatus?: SortOrder
+    mtoMin?: SortOrder
+    mtoMax?: SortOrder
     id?: SortOrder
     nama_produk?: SortOrder
     harga?: SortOrder
@@ -36203,6 +36576,11 @@ export namespace Prisma {
   }
 
   export type ProductMinOrderByAggregateInput = {
+    fulfillment?: SortOrder
+    mtoStockUnknown?: SortOrder
+    mtoStatus?: SortOrder
+    mtoMin?: SortOrder
+    mtoMax?: SortOrder
     id?: SortOrder
     nama_produk?: SortOrder
     harga?: SortOrder
@@ -36216,6 +36594,8 @@ export namespace Prisma {
   }
 
   export type ProductSumOrderByAggregateInput = {
+    mtoMin?: SortOrder
+    mtoMax?: SortOrder
     id?: SortOrder
     harga?: SortOrder
     stok?: SortOrder
@@ -36231,7 +36611,7 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
-  export type IntNullableFilter<$PrismaModel = never> = {
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
     notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
@@ -36239,7 +36619,12 @@ export namespace Prisma {
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
     gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
   export type DateTimeFilter<$PrismaModel = never> = {
@@ -36264,6 +36649,9 @@ export namespace Prisma {
   }
 
   export type ProductVariantCountOrderByAggregateInput = {
+    mtoStatus?: SortOrder
+    mtoMin?: SortOrder
+    mtoMax?: SortOrder
     id?: SortOrder
     productId?: SortOrder
     name?: SortOrder
@@ -36275,6 +36663,8 @@ export namespace Prisma {
   }
 
   export type ProductVariantAvgOrderByAggregateInput = {
+    mtoMin?: SortOrder
+    mtoMax?: SortOrder
     id?: SortOrder
     productId?: SortOrder
     priceModifier?: SortOrder
@@ -36282,6 +36672,9 @@ export namespace Prisma {
   }
 
   export type ProductVariantMaxOrderByAggregateInput = {
+    mtoStatus?: SortOrder
+    mtoMin?: SortOrder
+    mtoMax?: SortOrder
     id?: SortOrder
     productId?: SortOrder
     name?: SortOrder
@@ -36293,6 +36686,9 @@ export namespace Prisma {
   }
 
   export type ProductVariantMinOrderByAggregateInput = {
+    mtoStatus?: SortOrder
+    mtoMin?: SortOrder
+    mtoMax?: SortOrder
     id?: SortOrder
     productId?: SortOrder
     name?: SortOrder
@@ -36304,26 +36700,12 @@ export namespace Prisma {
   }
 
   export type ProductVariantSumOrderByAggregateInput = {
+    mtoMin?: SortOrder
+    mtoMax?: SortOrder
     id?: SortOrder
     productId?: SortOrder
     priceModifier?: SortOrder
     order?: SortOrder
-  }
-
-  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedIntNullableFilter<$PrismaModel>
-    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -36534,6 +36916,29 @@ export namespace Prisma {
     nominal?: SortOrder
     pencatatId?: SortOrder
   }
+  export type JsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
 
   export type DateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
@@ -36557,6 +36962,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemCountOrderByAggregateInput = {
+    mto?: SortOrder
     id?: SortOrder
     transactionId?: SortOrder
     productId?: SortOrder
@@ -36633,6 +37039,32 @@ export namespace Prisma {
     priceModifier?: SortOrder
     jumlah?: SortOrder
     subtotal?: SortOrder
+  }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
   }
 
   export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -37010,6 +37442,8 @@ export namespace Prisma {
   }
 
   export type StoreSettingCountOrderByAggregateInput = {
+    mtoMin?: SortOrder
+    mtoMax?: SortOrder
     id?: SortOrder
     brand?: SortOrder
     address?: SortOrder
@@ -37020,10 +37454,14 @@ export namespace Prisma {
   }
 
   export type StoreSettingAvgOrderByAggregateInput = {
+    mtoMin?: SortOrder
+    mtoMax?: SortOrder
     id?: SortOrder
   }
 
   export type StoreSettingMaxOrderByAggregateInput = {
+    mtoMin?: SortOrder
+    mtoMax?: SortOrder
     id?: SortOrder
     brand?: SortOrder
     address?: SortOrder
@@ -37034,6 +37472,8 @@ export namespace Prisma {
   }
 
   export type StoreSettingMinOrderByAggregateInput = {
+    mtoMin?: SortOrder
+    mtoMax?: SortOrder
     id?: SortOrder
     brand?: SortOrder
     address?: SortOrder
@@ -37044,6 +37484,8 @@ export namespace Prisma {
   }
 
   export type StoreSettingSumOrderByAggregateInput = {
+    mtoMin?: SortOrder
+    mtoMax?: SortOrder
     id?: SortOrder
   }
 
@@ -37243,29 +37685,6 @@ export namespace Prisma {
     id?: SortOrder
     transactionId?: SortOrder
   }
-  export type JsonNullableFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
 
   export type ActivityLogCountOrderByAggregateInput = {
     id?: SortOrder
@@ -37315,32 +37734,6 @@ export namespace Prisma {
   export type ActivityLogSumOrderByAggregateInput = {
     id?: SortOrder
     actorId?: SortOrder
-  }
-  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedJsonNullableFilter<$PrismaModel>
-    _max?: NestedJsonNullableFilter<$PrismaModel>
   }
 
   export type UserScalarRelationFilter = {
@@ -37402,6 +37795,7 @@ export namespace Prisma {
   }
 
   export type UserCartItemCountOrderByAggregateInput = {
+    mto?: SortOrder
     id?: SortOrder
     cartId?: SortOrder
     productId?: SortOrder
@@ -37559,6 +37953,7 @@ export namespace Prisma {
   }
 
   export type OrderRequestItemCountOrderByAggregateInput = {
+    mto?: SortOrder
     id?: SortOrder
     orderRequestId?: SortOrder
     productId?: SortOrder
@@ -37749,13 +38144,21 @@ export namespace Prisma {
     connect?: TarifPengrajinWhereUniqueInput | TarifPengrajinWhereUniqueInput[]
   }
 
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
   export type ProductUpdategambarTambahanInput = {
     set?: string[]
     push?: string | string[]
-  }
-
-  export type BoolFieldUpdateOperationsInput = {
-    set?: boolean
   }
 
   export type TransactionItemUpdateManyWithoutProductNestedInput = {
@@ -37902,14 +38305,6 @@ export namespace Prisma {
     create?: XOR<ProductCreateWithoutVariantsInput, ProductUncheckedCreateWithoutVariantsInput>
     connectOrCreate?: ProductCreateOrConnectWithoutVariantsInput
     connect?: ProductWhereUniqueInput
-  }
-
-  export type NullableIntFieldUpdateOperationsInput = {
-    set?: number | null
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type DateTimeFieldUpdateOperationsInput = {
@@ -39122,17 +39517,6 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
-  export type NestedDateTimeFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
-  }
-
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
@@ -39160,6 +39544,17 @@ export namespace Prisma {
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
+  export type NestedDateTimeFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  }
+
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -39184,20 +39579,6 @@ export namespace Prisma {
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
-
-  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
-  }
   export type NestedJsonNullableFilter<$PrismaModel = never> =
     | PatchUndefined<
         Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
@@ -39220,6 +39601,20 @@ export namespace Prisma {
     gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type UserCartCreateWithoutUserInput = {
@@ -39284,6 +39679,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemCreateWithoutProductInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     productName?: string | null
     nameSource?: string | null
     unitSource?: string | null
@@ -39302,6 +39698,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUncheckedCreateWithoutProductInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     transactionId: number
     productName?: string | null
@@ -39331,6 +39728,7 @@ export namespace Prisma {
   }
 
   export type UserCartItemCreateWithoutProductInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     variantId?: number | null
     label?: string | null
     quantity: number
@@ -39342,6 +39740,7 @@ export namespace Prisma {
   }
 
   export type UserCartItemUncheckedCreateWithoutProductInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     cartId: number
     variantId?: number | null
@@ -39364,6 +39763,7 @@ export namespace Prisma {
   }
 
   export type OrderRequestItemCreateWithoutProductInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     productName: string
     variantId?: number
     variantName?: string | null
@@ -39375,6 +39775,7 @@ export namespace Prisma {
   }
 
   export type OrderRequestItemUncheckedCreateWithoutProductInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     orderRequestId: number
     productName: string
@@ -39397,6 +39798,9 @@ export namespace Prisma {
   }
 
   export type ProductVariantCreateWithoutProductInput = {
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
     name: string
     gambar?: string | null
     priceModifier?: number | null
@@ -39406,6 +39810,9 @@ export namespace Prisma {
   }
 
   export type ProductVariantUncheckedCreateWithoutProductInput = {
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
     id?: number
     name: string
     gambar?: string | null
@@ -39470,6 +39877,7 @@ export namespace Prisma {
     AND?: TransactionItemScalarWhereInput | TransactionItemScalarWhereInput[]
     OR?: TransactionItemScalarWhereInput[]
     NOT?: TransactionItemScalarWhereInput | TransactionItemScalarWhereInput[]
+    mto?: JsonNullableFilter<"TransactionItem">
     id?: IntFilter<"TransactionItem"> | number
     transactionId?: IntFilter<"TransactionItem"> | number
     productId?: IntFilter<"TransactionItem"> | number
@@ -39508,6 +39916,7 @@ export namespace Prisma {
     AND?: UserCartItemScalarWhereInput | UserCartItemScalarWhereInput[]
     OR?: UserCartItemScalarWhereInput[]
     NOT?: UserCartItemScalarWhereInput | UserCartItemScalarWhereInput[]
+    mto?: JsonNullableFilter<"UserCartItem">
     id?: IntFilter<"UserCartItem"> | number
     cartId?: IntFilter<"UserCartItem"> | number
     productId?: IntFilter<"UserCartItem"> | number
@@ -39540,6 +39949,7 @@ export namespace Prisma {
     AND?: OrderRequestItemScalarWhereInput | OrderRequestItemScalarWhereInput[]
     OR?: OrderRequestItemScalarWhereInput[]
     NOT?: OrderRequestItemScalarWhereInput | OrderRequestItemScalarWhereInput[]
+    mto?: JsonNullableFilter<"OrderRequestItem">
     id?: IntFilter<"OrderRequestItem"> | number
     orderRequestId?: IntFilter<"OrderRequestItem"> | number
     productId?: IntFilter<"OrderRequestItem"> | number
@@ -39572,6 +39982,9 @@ export namespace Prisma {
     AND?: ProductVariantScalarWhereInput | ProductVariantScalarWhereInput[]
     OR?: ProductVariantScalarWhereInput[]
     NOT?: ProductVariantScalarWhereInput | ProductVariantScalarWhereInput[]
+    mtoStatus?: StringNullableFilter<"ProductVariant"> | string | null
+    mtoMin?: IntNullableFilter<"ProductVariant"> | number | null
+    mtoMax?: IntNullableFilter<"ProductVariant"> | number | null
     id?: IntFilter<"ProductVariant"> | number
     productId?: IntFilter<"ProductVariant"> | number
     name?: StringFilter<"ProductVariant"> | string
@@ -39611,6 +40024,11 @@ export namespace Prisma {
   }
 
   export type ProductCreateWithoutVariantsInput = {
+    fulfillment?: string
+    mtoStockUnknown?: boolean
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
     nama_produk: string
     harga: number
     satuanHarga?: string
@@ -39628,6 +40046,11 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedCreateWithoutVariantsInput = {
+    fulfillment?: string
+    mtoStockUnknown?: boolean
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
     id?: number
     nama_produk: string
     harga: number
@@ -39662,6 +40085,11 @@ export namespace Prisma {
   }
 
   export type ProductUpdateWithoutVariantsInput = {
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     nama_produk?: StringFieldUpdateOperationsInput | string
     harga?: IntFieldUpdateOperationsInput | number
     satuanHarga?: StringFieldUpdateOperationsInput | string
@@ -39679,6 +40107,11 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedUpdateWithoutVariantsInput = {
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     id?: IntFieldUpdateOperationsInput | number
     nama_produk?: StringFieldUpdateOperationsInput | string
     harga?: IntFieldUpdateOperationsInput | number
@@ -39721,6 +40154,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemCreateWithoutTransactionInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     productName?: string | null
     nameSource?: string | null
     unitSource?: string | null
@@ -39739,6 +40173,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUncheckedCreateWithoutTransactionInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     productId: number
     productName?: string | null
@@ -40131,6 +40566,11 @@ export namespace Prisma {
   }
 
   export type ProductCreateWithoutTransactionItemsInput = {
+    fulfillment?: string
+    mtoStockUnknown?: boolean
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
     nama_produk: string
     harga: number
     satuanHarga?: string
@@ -40148,6 +40588,11 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedCreateWithoutTransactionItemsInput = {
+    fulfillment?: string
+    mtoStockUnknown?: boolean
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
     id?: number
     nama_produk: string
     harga: number
@@ -40261,6 +40706,11 @@ export namespace Prisma {
   }
 
   export type ProductUpdateWithoutTransactionItemsInput = {
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     nama_produk?: StringFieldUpdateOperationsInput | string
     harga?: IntFieldUpdateOperationsInput | number
     satuanHarga?: StringFieldUpdateOperationsInput | string
@@ -40278,6 +40728,11 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedUpdateWithoutTransactionItemsInput = {
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     id?: IntFieldUpdateOperationsInput | number
     nama_produk?: StringFieldUpdateOperationsInput | string
     harga?: IntFieldUpdateOperationsInput | number
@@ -40897,6 +41352,11 @@ export namespace Prisma {
   }
 
   export type ProductCreateWithoutTarifPengrajinInput = {
+    fulfillment?: string
+    mtoStockUnknown?: boolean
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
     nama_produk: string
     harga: number
     satuanHarga?: string
@@ -40914,6 +41374,11 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedCreateWithoutTarifPengrajinInput = {
+    fulfillment?: string
+    mtoStockUnknown?: boolean
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
     id?: number
     nama_produk: string
     harga: number
@@ -40992,6 +41457,11 @@ export namespace Prisma {
   }
 
   export type ProductUpdateWithoutTarifPengrajinInput = {
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     nama_produk?: StringFieldUpdateOperationsInput | string
     harga?: IntFieldUpdateOperationsInput | number
     satuanHarga?: StringFieldUpdateOperationsInput | string
@@ -41009,6 +41479,11 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedUpdateWithoutTarifPengrajinInput = {
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     id?: IntFieldUpdateOperationsInput | number
     nama_produk?: StringFieldUpdateOperationsInput | string
     harga?: IntFieldUpdateOperationsInput | number
@@ -41027,6 +41502,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemCreateWithoutPenugasanInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     productName?: string | null
     nameSource?: string | null
     unitSource?: string | null
@@ -41045,6 +41521,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUncheckedCreateWithoutPenugasanInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     transactionId: number
     productId: number
@@ -41157,6 +41634,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUpdateWithoutPenugasanInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     productName?: NullableStringFieldUpdateOperationsInput | string | null
     nameSource?: NullableStringFieldUpdateOperationsInput | string | null
     unitSource?: NullableStringFieldUpdateOperationsInput | string | null
@@ -41175,6 +41653,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUncheckedUpdateWithoutPenugasanInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     transactionId?: IntFieldUpdateOperationsInput | number
     productId?: IntFieldUpdateOperationsInput | number
@@ -41859,6 +42338,7 @@ export namespace Prisma {
   }
 
   export type UserCartItemCreateWithoutCartInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     variantId?: number | null
     label?: string | null
     quantity: number
@@ -41870,6 +42350,7 @@ export namespace Prisma {
   }
 
   export type UserCartItemUncheckedCreateWithoutCartInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     productId: number
     variantId?: number | null
@@ -41962,6 +42443,11 @@ export namespace Prisma {
   }
 
   export type ProductCreateWithoutCartItemsInput = {
+    fulfillment?: string
+    mtoStockUnknown?: boolean
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
     nama_produk: string
     harga: number
     satuanHarga?: string
@@ -41979,6 +42465,11 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedCreateWithoutCartItemsInput = {
+    fulfillment?: string
+    mtoStockUnknown?: boolean
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
     id?: number
     nama_produk: string
     harga: number
@@ -42045,6 +42536,11 @@ export namespace Prisma {
   }
 
   export type ProductUpdateWithoutCartItemsInput = {
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     nama_produk?: StringFieldUpdateOperationsInput | string
     harga?: IntFieldUpdateOperationsInput | number
     satuanHarga?: StringFieldUpdateOperationsInput | string
@@ -42062,6 +42558,11 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedUpdateWithoutCartItemsInput = {
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     id?: IntFieldUpdateOperationsInput | number
     nama_produk?: StringFieldUpdateOperationsInput | string
     harga?: IntFieldUpdateOperationsInput | number
@@ -42118,6 +42619,7 @@ export namespace Prisma {
   }
 
   export type OrderRequestItemCreateWithoutOrderRequestInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     productName: string
     variantId?: number
     variantName?: string | null
@@ -42129,6 +42631,7 @@ export namespace Prisma {
   }
 
   export type OrderRequestItemUncheckedCreateWithoutOrderRequestInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     productId: number
     productName: string
@@ -42363,6 +42866,11 @@ export namespace Prisma {
   }
 
   export type ProductCreateWithoutOrderRequestItemsInput = {
+    fulfillment?: string
+    mtoStockUnknown?: boolean
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
     nama_produk: string
     harga: number
     satuanHarga?: string
@@ -42380,6 +42888,11 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedCreateWithoutOrderRequestItemsInput = {
+    fulfillment?: string
+    mtoStockUnknown?: boolean
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
     id?: number
     nama_produk: string
     harga: number
@@ -42452,6 +42965,11 @@ export namespace Prisma {
   }
 
   export type ProductUpdateWithoutOrderRequestItemsInput = {
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     nama_produk?: StringFieldUpdateOperationsInput | string
     harga?: IntFieldUpdateOperationsInput | number
     satuanHarga?: StringFieldUpdateOperationsInput | string
@@ -42469,6 +42987,11 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedUpdateWithoutOrderRequestItemsInput = {
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     id?: IntFieldUpdateOperationsInput | number
     nama_produk?: StringFieldUpdateOperationsInput | string
     harga?: IntFieldUpdateOperationsInput | number
@@ -42528,6 +43051,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemCreateManyProductInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     transactionId: number
     productName?: string | null
@@ -42546,6 +43070,7 @@ export namespace Prisma {
   }
 
   export type UserCartItemCreateManyProductInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     cartId: number
     variantId?: number | null
@@ -42558,6 +43083,7 @@ export namespace Prisma {
   }
 
   export type OrderRequestItemCreateManyProductInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     orderRequestId: number
     productName: string
@@ -42570,6 +43096,9 @@ export namespace Prisma {
   }
 
   export type ProductVariantCreateManyProductInput = {
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
     id?: number
     name: string
     gambar?: string | null
@@ -42588,6 +43117,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUpdateWithoutProductInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     productName?: NullableStringFieldUpdateOperationsInput | string | null
     nameSource?: NullableStringFieldUpdateOperationsInput | string | null
     unitSource?: NullableStringFieldUpdateOperationsInput | string | null
@@ -42606,6 +43136,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUncheckedUpdateWithoutProductInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     transactionId?: IntFieldUpdateOperationsInput | number
     productName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -42625,6 +43156,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUncheckedUpdateManyWithoutProductInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     transactionId?: IntFieldUpdateOperationsInput | number
     productName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -42643,6 +43175,7 @@ export namespace Prisma {
   }
 
   export type UserCartItemUpdateWithoutProductInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     variantId?: NullableIntFieldUpdateOperationsInput | number | null
     label?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
@@ -42654,6 +43187,7 @@ export namespace Prisma {
   }
 
   export type UserCartItemUncheckedUpdateWithoutProductInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     cartId?: IntFieldUpdateOperationsInput | number
     variantId?: NullableIntFieldUpdateOperationsInput | number | null
@@ -42666,6 +43200,7 @@ export namespace Prisma {
   }
 
   export type UserCartItemUncheckedUpdateManyWithoutProductInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     cartId?: IntFieldUpdateOperationsInput | number
     variantId?: NullableIntFieldUpdateOperationsInput | number | null
@@ -42678,6 +43213,7 @@ export namespace Prisma {
   }
 
   export type OrderRequestItemUpdateWithoutProductInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     productName?: StringFieldUpdateOperationsInput | string
     variantId?: IntFieldUpdateOperationsInput | number
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -42689,6 +43225,7 @@ export namespace Prisma {
   }
 
   export type OrderRequestItemUncheckedUpdateWithoutProductInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     orderRequestId?: IntFieldUpdateOperationsInput | number
     productName?: StringFieldUpdateOperationsInput | string
@@ -42701,6 +43238,7 @@ export namespace Prisma {
   }
 
   export type OrderRequestItemUncheckedUpdateManyWithoutProductInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     orderRequestId?: IntFieldUpdateOperationsInput | number
     productName?: StringFieldUpdateOperationsInput | string
@@ -42713,6 +43251,9 @@ export namespace Prisma {
   }
 
   export type ProductVariantUpdateWithoutProductInput = {
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     name?: StringFieldUpdateOperationsInput | string
     gambar?: NullableStringFieldUpdateOperationsInput | string | null
     priceModifier?: NullableIntFieldUpdateOperationsInput | number | null
@@ -42722,6 +43263,9 @@ export namespace Prisma {
   }
 
   export type ProductVariantUncheckedUpdateWithoutProductInput = {
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     gambar?: NullableStringFieldUpdateOperationsInput | string | null
@@ -42732,6 +43276,9 @@ export namespace Prisma {
   }
 
   export type ProductVariantUncheckedUpdateManyWithoutProductInput = {
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     gambar?: NullableStringFieldUpdateOperationsInput | string | null
@@ -42765,6 +43312,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemCreateManyTransactionInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     productId: number
     productName?: string | null
@@ -42806,6 +43354,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUpdateWithoutTransactionInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     productName?: NullableStringFieldUpdateOperationsInput | string | null
     nameSource?: NullableStringFieldUpdateOperationsInput | string | null
     unitSource?: NullableStringFieldUpdateOperationsInput | string | null
@@ -42824,6 +43373,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUncheckedUpdateWithoutTransactionInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     productId?: IntFieldUpdateOperationsInput | number
     productName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -42843,6 +43393,7 @@ export namespace Prisma {
   }
 
   export type TransactionItemUncheckedUpdateManyWithoutTransactionInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     productId?: IntFieldUpdateOperationsInput | number
     productName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -43430,6 +43981,7 @@ export namespace Prisma {
   }
 
   export type UserCartItemCreateManyCartInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     productId: number
     variantId?: number | null
@@ -43442,6 +43994,7 @@ export namespace Prisma {
   }
 
   export type UserCartItemUpdateWithoutCartInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     variantId?: NullableIntFieldUpdateOperationsInput | number | null
     label?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
@@ -43453,6 +44006,7 @@ export namespace Prisma {
   }
 
   export type UserCartItemUncheckedUpdateWithoutCartInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     productId?: IntFieldUpdateOperationsInput | number
     variantId?: NullableIntFieldUpdateOperationsInput | number | null
@@ -43465,6 +44019,7 @@ export namespace Prisma {
   }
 
   export type UserCartItemUncheckedUpdateManyWithoutCartInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     productId?: IntFieldUpdateOperationsInput | number
     variantId?: NullableIntFieldUpdateOperationsInput | number | null
@@ -43477,6 +44032,7 @@ export namespace Prisma {
   }
 
   export type OrderRequestItemCreateManyOrderRequestInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: number
     productId: number
     productName: string
@@ -43496,6 +44052,7 @@ export namespace Prisma {
   }
 
   export type OrderRequestItemUpdateWithoutOrderRequestInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     productName?: StringFieldUpdateOperationsInput | string
     variantId?: IntFieldUpdateOperationsInput | number
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -43507,6 +44064,7 @@ export namespace Prisma {
   }
 
   export type OrderRequestItemUncheckedUpdateWithoutOrderRequestInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     productId?: IntFieldUpdateOperationsInput | number
     productName?: StringFieldUpdateOperationsInput | string
@@ -43519,6 +44077,7 @@ export namespace Prisma {
   }
 
   export type OrderRequestItemUncheckedUpdateManyWithoutOrderRequestInput = {
+    mto?: NullableJsonNullValueInput | InputJsonValue
     id?: IntFieldUpdateOperationsInput | number
     productId?: IntFieldUpdateOperationsInput | number
     productName?: StringFieldUpdateOperationsInput | string

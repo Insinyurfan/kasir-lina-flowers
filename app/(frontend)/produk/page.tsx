@@ -1,6 +1,8 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
+import { ProductionFields, ShopDays } from "@/components/ProduksiMto";
+import { mtoText, positive, type Mto, type MtoFields } from "@/lib/mto";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Package, Plus, Edit, Trash2, X, Search, Camera, Flower2, ShoppingCart, Minus, MessageCircle, Archive, RotateCcw, ArrowUp, ArrowDown, ArrowUpDown } from "lucide-react";
 import Barcode from "react-barcode";
@@ -20,7 +22,9 @@ type UserSession = {
   role: string;
 };
 
-type Product = {
+type Product = MtoFields & {
+  fulfillment?: string;
+  mto?: Mto;
   id: number;
   nama_produk: string;
   harga: number;
@@ -33,10 +37,10 @@ type Product = {
   gambarPosX?: number;
   gambarPosY?: number;
   isArchived?: boolean;
-  variants?: Array<{ id: number; name: string; priceModifier: number | null; gambar?: string | null }>;
+  variants?: Array<MtoFields & { id: number; name: string; priceModifier: number | null; gambar?: string | null }>;
 };
 
-type GuestCartItem = Pick<Product, "nama_produk" | "barcode" | "gambar"> & {
+type GuestCartItem = Pick<Product, "nama_produk" | "barcode" | "gambar" | "tersedia" | "mto"> & {
   id: string; // id baris keranjang (berbasis teks, konsisten dengan skema server)
   productId: number;
   quantity: number;
@@ -85,6 +89,9 @@ export default function ManajemenProdukPage() {
     { type: "foto"; produk: Product; title: string; awal?: number } | { type: "barcode"; content: string; title: string }
   >();
 
+  const [made,setMade] = useState(false);
+  const [previousMto,setPreviousMto] = useState(false);
+  const [config,setConfig] = useState<MtoFields>({});
   const [formData, setFormData] = useState({
     id: 0,
     nama_produk: "",
@@ -95,7 +102,7 @@ export default function ManajemenProdukPage() {
     gambarPosX: 50,
     gambarPosY: 50,
     hasVariants: false,
-    variants: [] as Array<{ id?: number; name: string; priceModifier: number | null; foto?: FotoDraf }>,
+    variants: [] as Array<MtoFields & { id?: number; name: string; priceModifier: number | null; foto?: FotoDraf }>,
   });
   const [bulkVariantPrice, setBulkVariantPrice] = useState("");
 
@@ -191,6 +198,9 @@ export default function ManajemenProdukPage() {
 
   const handleOpenAdd = () => {
     if (isGuest) return;
+    setMade(false);
+    setPreviousMto(false);
+    setConfig({});
     setIsEdit(false);
     setGaleri([]);
     setFormData({
@@ -211,6 +221,9 @@ export default function ManajemenProdukPage() {
 
   const handleOpenEdit = (produk: Product) => {
     if (isGuest) return;
+    setMade(produk.fulfillment==="MTO");
+    setPreviousMto(produk.fulfillment==="MTO");
+    setConfig({mtoStatus:produk.mtoStatus,mtoMin:produk.mtoMin,mtoMax:produk.mtoMax});
     setIsEdit(true);
     setGaleri(daftarFoto(produk).map(src => ({ src })));
     setBulkVariantPrice("");
@@ -226,6 +239,7 @@ export default function ManajemenProdukPage() {
       hasVariants: produk.variants ? produk.variants.length > 0 : false,
       variants: (produk.variants ?? []).map(v => ({
         id: v.id, name: v.name, priceModifier: v.priceModifier,
+        mtoStatus:v.mtoStatus, mtoMin:v.mtoMin, mtoMax:v.mtoMax,
         foto: v.gambar ? { src: v.gambar } : undefined,
       }))
     });
@@ -235,6 +249,7 @@ export default function ManajemenProdukPage() {
   const handleSimpan = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isGuest || sibuk) return;
+    if (previousMto && !made && !confirm(`Kembali ke mode stok dengan jumlah ${formData.stok}? Pastikan jumlah sudah diperiksa.`)) return;
     const validVariants = formData.hasVariants ? formData.variants.filter(v => v.name.trim()) : [];
     if (formData.variants.some(v => v.foto && !v.name.trim())) {
       toast.error("Isi nama variasi yang sudah diberi foto.");
@@ -260,6 +275,7 @@ export default function ManajemenProdukPage() {
           ...(isAdmin && isEdit
             ? { id: formData.id, nama_produk: formData.nama_produk, stok: formData.stok }
             : { ...formData, variants }),
+          ...(!isAdmin && (made ? {...config,fulfillment:"MTO"} : {fulfillment:"LEGACY",confirmStock:previousMto})),
           gambar: urls[0] ?? null,
           gambarTambahan: urls.slice(1),
           ...actorPayload
@@ -382,17 +398,22 @@ export default function ManajemenProdukPage() {
       const rowId = computeCartRowId(produk.id, null, "pcs");
       const existingItem = current.find((item) => item.id === rowId);
       if (existingItem) {
+        if (!positive(existingItem.quantity + 1)) return current;
         return current.map((item) =>
           item.id === rowId ? { ...item, quantity: item.quantity + 1 } : item
         );
       }
 
-      return [...current, { ...produk, id: rowId, productId: produk.id, quantity: 1 }];
+      return [...current, { ...produk, mto:produk.variants?.length ? undefined : produk.mto, id: rowId, productId: produk.id, quantity: 1 }];
     });
     setIsGuestCartOpen(true);
   };
 
   const updateGuestCartQuantity = (id: string, quantity: number) => {
+    if (quantity !== 0 && !positive(quantity)) {
+      toast.error("Gunakan jumlah bulat positif dalam batas penyimpanan.");
+      return;
+    }
     setGuestCart((current) =>
       current.flatMap((item) => {
         if (item.id !== id) return [item];
@@ -412,6 +433,10 @@ export default function ManajemenProdukPage() {
       return;
     }
 
+    if (guestCart.some(i=>i.tersedia===false)) {
+      toast.error("Hapus pilihan yang sudah tidak tersedia.");
+      return;
+    }
     const productLines = guestCart
       .map((item, index) => {
         const codeLine = item.barcode ? `\n   Kode: ${item.barcode}` : "";
@@ -504,6 +529,7 @@ export default function ManajemenProdukPage() {
         </div>
       )}
 
+      {!isAdmin && <ShopDays onSave={fetchProduk}/>}
       {/* HEADER & PENCARIAN */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
         <div>
@@ -571,7 +597,7 @@ export default function ManajemenProdukPage() {
                   <div className="p-4 space-y-2">
                     <h3 className="font-bold text-slate-800 leading-snug line-clamp-2">{p.nama_produk}</h3>
                     <span className={`inline-flex px-3 py-1 rounded-full text-xs font-bold ${p.tersedia ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
-                      {p.tersedia ? "Tersedia" : "Stok Habis"}
+                      {p.mto ? (p.tersedia ? (p.variants?.length ? "Bisa dipesan sesuai variasi" : mtoText(p.mto)) : "Sementara tidak tersedia") : p.tersedia ? "Tersedia" : "Stok Habis"}
                     </span>
                     <button
                       type="button"
@@ -628,6 +654,7 @@ export default function ManajemenProdukPage() {
                           </div>
                           <div className="min-w-0 flex-1">
                             <h4 className="line-clamp-2 text-sm font-black text-slate-800">{item.nama_produk}</h4>
+                            {item.mto && <p className="mt-1 text-xs text-pink-700">{mtoText(item.mto)}</p>}
                             <p className="mt-1 text-xs font-semibold text-slate-400">Jumlah pesanan: {item.quantity}</p>
                           </div>
                           <button
@@ -649,7 +676,15 @@ export default function ManajemenProdukPage() {
                           >
                             <Minus size={14} />
                           </button>
-                          <span className="w-10 text-center text-sm font-black text-slate-700">{item.quantity}</span>
+                          {item.mto ? <input type="number" aria-label="Jumlah pesanan" min={1} step={1}
+                            className="w-20 text-center text-sm font-bold" key={item.quantity} defaultValue={item.quantity}
+                            onBlur={e=>{
+                              const n=e.target.valueAsNumber;
+                              if (!positive(n)) {
+                                e.target.value=String(item.quantity);
+                                toast.error("Gunakan jumlah bulat positif dalam batas penyimpanan.");
+                              } else updateGuestCartQuantity(item.id,n);
+                            }}/> : <span className="w-10 text-center text-sm font-black text-slate-700">{item.quantity}</span>}
                           <button
                             type="button"
                             onClick={() => updateGuestCartQuantity(item.id, item.quantity + 1)}
@@ -784,8 +819,8 @@ export default function ManajemenProdukPage() {
                               <h3 className="font-bold text-slate-800 leading-snug line-clamp-2">{p.nama_produk}</h3>
                               <p className="mt-1 font-bold text-pink-600">{formatHargaProduk(p)}</p>
                             </div>
-                            <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${p.stok > 5 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
-                              {p.stok} Pcs
+                            <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${(p.mto ? p.mto.status==="AVAILABLE" : p.stok > 5) ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                              {p.mto ? mtoText(p.mto) : `${p.stok} Pcs`}
                             </span>
                           </div>
 
@@ -878,7 +913,7 @@ export default function ManajemenProdukPage() {
                           <td className="p-4 font-bold text-slate-700">{p.nama_produk}</td>
                           <td className="p-4 font-bold text-pink-600">{formatHargaProduk(p)}</td>
                           <td className="p-4 whitespace-nowrap">
-                            <span className={`px-3 py-1 rounded-full text-xs font-bold ${p.stok > 5 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>{p.stok} Pcs</span>
+                            <span className={`px-3 py-1 rounded-full text-xs font-bold ${(p.mto ? p.mto.status==="AVAILABLE" : p.stok > 5) ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>{p.mto ? mtoText(p.mto) : `${p.stok} Pcs`}</span>
                           </td>
                           <td className="p-4 text-center">
                             {p.barcode ? (
@@ -1013,7 +1048,7 @@ export default function ManajemenProdukPage() {
                           <td className="p-4 font-bold text-slate-500">{p.nama_produk}</td>
                           <td className="p-4 font-bold text-slate-400">{formatHargaProduk(p)}</td>
                           <td className="p-4 whitespace-nowrap">
-                            <span className="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-500">{p.stok} Pcs</span>
+                            <span className="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-500">{p.mto ? mtoText(p.mto) : `${p.stok} Pcs`}</span>
                           </td>
                           <td className="p-4 text-center">
                             {p.barcode ? (
@@ -1165,10 +1200,16 @@ export default function ManajemenProdukPage() {
                   <p className="text-[11px] font-semibold text-amber-700">💡 Produk ini memakai variasi — harga ditentukan per variasi di bawah, jadi tidak perlu mengisi harga produk utama.</p>
                 </div>
               )}
-              <div className="w-full">
+              {!isAdmin && <label className="flex items-center gap-2 text-sm font-bold text-pink-700">
+                <input type="checkbox" checked={made} onChange={e=>setMade(e.target.checked)}/>
+                Dibuat sesuai pesanan (MTO)
+              </label>}
+              {made ? isAdmin ? <p>Produk MTO · Waktu produksi diatur Owner</p> :
+                <ProductionFields scope="Produk" value={config} onChange={v=>setConfig({...config,...v})}/>
+                : (<div className="w-full">
                 <label className="block text-xs font-bold text-slate-500 mb-1 uppercase">Stok (dalam satuan {formData.satuanHarga})</label>
                 <input type="number" required value={formData.stok} onChange={(e) => setFormData({ ...formData, stok: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-3 outline-none focus:border-pink-500 text-sm font-bold text-slate-700" placeholder="0" />
-              </div>
+              </div>)}
 
               {/* BARCODE */}
               <div>
@@ -1235,7 +1276,8 @@ export default function ManajemenProdukPage() {
 
                     <p className="text-[11px] font-medium text-slate-500">Pilih satu foto tiap variasi. Jika kosong, foto utama akan digunakan.</p>
                     {formData.variants.map((variant, idx) => (
-                      <div key={variant.id ?? `baru-${idx}`} className="flex items-center gap-2 rounded-xl border border-pink-100 bg-white p-2">
+                      <div key={variant.id ?? `baru-${idx}`}>
+                      <div className="flex items-center gap-2 rounded-xl border border-pink-100 bg-white p-2">
                         <FormFotoVarian foto={variant.foto} nama={variant.name || String(idx + 1)} galeri={galeri}
                           onBusy={setMemprosesFoto}
                           onChange={foto => setFormData(prev => ({
@@ -1268,6 +1310,9 @@ export default function ManajemenProdukPage() {
                         >
                           <Trash2 size={16} />
                         </button>
+                      </div>
+                      {made && !isAdmin && <ProductionFields scope="Variasi" value={variant}
+                        onChange={v=>setFormData(prev=>({...prev,variants:prev.variants.map((item,i)=>i===idx ? {...item,...v} : item)}))}/>}
                       </div>
                     ))}
 

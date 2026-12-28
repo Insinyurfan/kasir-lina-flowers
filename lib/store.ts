@@ -1,3 +1,4 @@
+import { orderable, positive, sameMto, type Mto } from "@/lib/mto";
 import { create } from "zustand";
 import { getSavedUserSession } from "@/lib/userSession";
 import { persist } from "zustand/middleware";
@@ -21,6 +22,9 @@ export type CartItem = {
   satuanPesan?: string;
   quantity: number;
   stok: number;
+  mto?: Mto;
+  current?: Mto;
+  stale?: boolean;
   gambar?: string | null;
 };
 
@@ -52,6 +56,7 @@ export const useCartStore = create<CartState>()(
     (set, get) => ({
       cart: [],
       addToCart: (product) => {
+        if (!orderable(product.mto)) { alert("Pilihan sedang tidak tersedia."); return; }
         const cart = get().cart;
         const satuanPesan = product.satuanPesan ?? product.satuanHarga ?? "pcs";
         const hargaBase = product.hargaBase ?? product.harga;
@@ -64,19 +69,23 @@ export const useCartStore = create<CartState>()(
         const existingItem = cart.find((item) => item.id === rowId);
 
         if (existingItem) {
+          if (existingItem.stale || !sameMto(existingItem.mto,product.mto)) {
+            alert("Pilihan berubah. Hapus baris lama dan tambahkan ulang.");
+            return;
+          }
           // Id sudah mengodekan satuan → baris yang ketemu pasti satuannya sama: cukup tambah jumlah.
           // (Varian sama dengan satuan berbeda otomatis menjadi baris terpisah.)
-          if (existingItem.quantity < product.stok) {
+          if (product.mto ? positive(existingItem.quantity+1) : existingItem.quantity < product.stok) {
             set({
               cart: cart.map((item) =>
                 item.id === rowId ? { ...item, quantity: item.quantity + 1 } : item
               ),
             });
           } else {
-            alert(`Stok tidak cukup! Sisa stok: ${product.stok}`);
+            alert(product.mto ? "Jumlah melebihi batas penyimpanan." : `Stok tidak cukup! Sisa stok: ${product.stok}`);
           }
         } else {
-          if (product.stok > 0) {
+          if (product.mto || product.stok > 0) {
             set({
               cart: [
                 ...cart,
@@ -107,7 +116,8 @@ export const useCartStore = create<CartState>()(
         set((state) => {
           const item = state.cart.find((i) => i.id === id);
           if (quantity <= 0) return { cart: state.cart.filter((i) => i.id !== id) };
-          if (item && quantity > item.stok) {
+          if (!positive(quantity)) return { cart: state.cart };
+          if (item && !item.mto && quantity > item.stok) {
             alert(`Maksimal stok yang tersedia adalah ${item.stok}`);
             return { cart: state.cart };
           }
@@ -157,6 +167,10 @@ export const useCartStore = create<CartState>()(
           // Jika sudah ada baris lain dengan varian + satuan tujuan, gabungkan jumlahnya.
           const clash = state.cart.find((i) => i.id !== id && i.id === newId);
           if (clash) {
+            if (item.stale || clash.stale || !sameMto(item.mto,clash.mto) || !positive(item.quantity + clash.quantity)) {
+              alert("Periksa pilihan dan jumlah sebelum menggabungkan baris.");
+              return {cart:state.cart};
+            }
             return {
               cart: state.cart
                 .filter((i) => i.id !== id)
@@ -182,6 +196,10 @@ export const useCartStore = create<CartState>()(
           // Sudah ada baris lain dengan produk + varian + satuan + kode yang sama → gabungkan jumlahnya.
           const clash = state.cart.find((i) => i.id !== id && i.id === newId);
           if (clash) {
+            if (item.stale || clash.stale || !sameMto(item.mto,clash.mto) || !positive(item.quantity + clash.quantity)) {
+              alert("Periksa pilihan dan jumlah sebelum menggabungkan baris.");
+              return {cart:state.cart};
+            }
             return {
               cart: state.cart
                 .filter((i) => i.id !== id)

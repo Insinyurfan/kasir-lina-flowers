@@ -1,10 +1,11 @@
+import type { MtoFields } from "@/lib/mto";
 import { Prisma } from "@/lib/generated/prisma";
 import { NextResponse } from "next/server";
 
 type Tx = Prisma.TransactionClient;
 type Reference = { productId: number; variantId?: number | null };
-type Product = { id: number; nama_produk: string; isArchived: boolean };
-type Variant = { id: number; productId: number; name: string };
+type Product = MtoFields & { fulfillment: string; stok: number; id: number; nama_produk: string; isArchived: boolean };
+type Variant = MtoFields & { id: number; productId: number; name: string };
 
 export class ProductConflict extends Error {
   constructor(readonly status: number, message: string, readonly archived?: boolean) {
@@ -41,14 +42,14 @@ export async function lockProducts(tx: Tx, refs: readonly Reference[], master = 
   const variants = new Map<number, Variant>();
   if (ids.length) {
     const rows = await tx.$queryRaw<Product[]>`
-      SELECT id, nama_produk, "isArchived" FROM "Product"
+      SELECT id, nama_produk, "isArchived", stok, fulfillment, "mtoStatus", "mtoMin", "mtoMax" FROM "Product"
       WHERE id IN (${Prisma.join(ids)}) ORDER BY id FOR UPDATE`;
     if (rows.length !== ids.length) {
       throw new ProductConflict(master ? 404 : 409, "Produk tidak ditemukan. Muat ulang daftar produk.");
     }
     for (const p of rows) products.set(p.id, p);
     const options = await tx.$queryRaw<Variant[]>`
-      SELECT id, "productId", name FROM "ProductVariant"
+      SELECT id, "productId", name, "mtoStatus", "mtoMin", "mtoMax" FROM "ProductVariant"
       WHERE "productId" IN (${Prisma.join(ids)}) ORDER BY "productId", id FOR UPDATE`;
     for (const v of options) variants.set(v.id, v);
     for (const r of refs) {

@@ -1,3 +1,5 @@
+import { amount, checkSelection, quantity as readQuantity, shopDays } from "@/lib/mtoServer";
+import { availability, orderable, sameMto, type Mto } from "@/lib/mto";
 import { lockProducts, productError } from "@/lib/integritasProduk";
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
@@ -9,6 +11,7 @@ export const dynamic = "force-dynamic";
 type CartScope = "produk" | "pos";
 
 type CartPayloadItem = {
+  mto?: Mto;
   id?: number | string;
   productId?: number;
   variantId?: number | null;
@@ -32,15 +35,20 @@ function checkScope(scope: unknown, role: string, mismatch: boolean) {
 
 async function guestCart(userId: number) {
   const rows = await prisma.userCartItem.findMany({
-    where: { cart: { userId, scope: "produk" }, product: { isArchived: false, stok: { gt: 0 } } },
-    select: { quantity: true, product: { select: { id: true, nama_produk: true, barcode: true, gambar: true } } },
+    where: { cart: { userId, scope: "produk" } },
+    include: { product: { include:{ variants:true } } },
     orderBy: [{ updatedAt: "asc" }, { id: "asc" }],
   });
-  return NextResponse.json({
-    items: rows.map(({ product, quantity }) => ({
-      ...product, productId: product.id, id: computeCartRowId(product.id, null, "pcs"), quantity, tersedia: true,
-    })),
+  const days = await shopDays(prisma);
+  const items = rows.map(({product:p, quantity}) => {
+    const mto = availability(p,undefined,days);
+    const ready = mto ? orderable(mto) && (!p.variants.length || p.variants.some(v=>orderable(availability(p,v,days)))) : p.stok>0;
+    if (p.isArchived || !ready) return { id:computeCartRowId(p.id,null,"pcs"), productId:p.id,
+      nama_produk:"Pilihan tidak tersedia", quantity, tersedia:false };
+    return { id:computeCartRowId(p.id,null,"pcs"), productId:p.id, nama_produk:p.nama_produk,
+      gambar:p.gambar, barcode:p.barcode, quantity, tersedia:true, ...(!p.variants.length && {mto}) };
   });
+  return NextResponse.json({items});
 }
 
 type QueryClient = Pick<typeof prisma, "$queryRaw" | "$executeRaw">;
@@ -79,6 +87,7 @@ const getCartItems = async (userId: number, scope: CartScope) => {
       satuanPesan: string;
       quantity: number;
       stok: number;
+      mto: Mto | null;
       barcode: string | null;
       gambar: string | null;
     }>
@@ -94,7 +103,9 @@ const getCartItems = async (userId: number, scope: CartScope) => {
       COALESCE(v."priceModifier", p."harga")::int AS "hargaBaseAsli",
       COALESCE(p."satuanHarga", 'pcs') AS "satuanHarga",
       COALESCE(ci."satuanPesan", 'pcs') AS "satuanPesan",
-      LEAST(ci."quantity", p."stok")::int AS "quantity",
+      ci.mto,
+      CASE WHEN p.fulfillment = 'LEGACY' AND ci.mto IS NULL THEN LEAST(ci."quantity", p."stok")
+        ELSE ci."quantity" END AS "quantity",
       p."stok"::int AS "stok",
       p."barcode",
       COALESCE(v."gambar", p."gambar") AS "gambar"
@@ -104,17 +115,28 @@ const getCartItems = async (userId: number, scope: CartScope) => {
     LEFT JOIN "ProductVariant" v ON v."id" = ci."variantId" AND v."productId" = p."id"
     WHERE c."userId" = ${userId}
       AND c."scope" = ${scope}
-      AND p."stok" > 0
+      AND (p.fulfillment <> 'LEGACY' OR ci.mto IS NOT NULL OR p."stok" > 0)
     ORDER BY ci."updatedAt" ASC, ci."id" ASC
   `;
 
-  return rows.map((row) => ({
-    ...row,
-    // Id baris ikut satuan pesan + kode pelanggan (label) agar tetap baris terpisah.
-    id: computeCartRowId(row.productId, row.variantId, row.satuanPesan, row.label),
-    harga: hitungHargaSatuan(row.hargaBase, row.satuanHarga, row.satuanPesan),
-    hargaAwal: hitungHargaSatuan(row.hargaBaseAsli, row.satuanHarga, row.satuanPesan),
-  }));
+  const products = await prisma.product.findMany({
+    where:{id:{in:rows.map(r=>r.productId)}},include:{variants:true},
+  });
+  const days = await shopDays(prisma);
+  return rows.map(row => {
+    const p = products.find(p=>p.id===row.productId);
+    const variant = p?.variants.find(v=>v.id===row.variantId);
+    const current = p && availability(p,variant,days);
+    const stale = !p || p.isArchived || (row.variantId && !variant) ||
+      (current && p.variants.length && !variant) || !orderable(current) || !sameMto(row.mto,current);
+    return {
+      ...row, stale:Boolean(stale), current,
+      // Id baris ikut satuan pesan + kode pelanggan (label) agar tetap baris terpisah.
+      id: computeCartRowId(row.productId, row.variantId, row.satuanPesan, row.label),
+      harga: hitungHargaSatuan(row.hargaBase, row.satuanHarga, row.satuanPesan),
+      hargaAwal: hitungHargaSatuan(row.hargaBaseAsli, row.satuanHarga, row.satuanPesan),
+    };
+  });
 };
 
 const getCartMeta = async (userId: number, scope: CartScope) => {
@@ -202,7 +224,7 @@ export async function PUT(request: Request) {
       .map((item) => {
         const productId = Number(item.productId);
         const variantId = item.variantId != null ? Number(item.variantId) : null;
-        const quantity = Math.max(0, Math.floor(Number(item.quantity || 0)));
+        const quantity = readQuantity(item.quantity);
         const label = typeof item.label === "string" && item.label.trim() ? item.label.trim().toUpperCase() : null;
         // Simpan HARGA DASAR yang sudah disesuaikan (per satuanHarga) bila berbeda dari harga katalog.
         const hargaBase = Number(item.hargaBase);
@@ -211,13 +233,14 @@ export async function PUT(request: Request) {
 
         return {
           productId,
+          mto: item.mto,
           variantId: variantId === 0 ? null : variantId,
           label,
           quantity,
           satuanPesan,
           priceOverride:
             scope === "pos" && Number.isFinite(hargaBase) && Number.isFinite(hargaBaseAsli) && hargaBase !== hargaBaseAsli
-              ? Math.max(0, Math.round(hargaBase))
+              ? amount(hargaBase)
               : null,
         };
       })
@@ -227,15 +250,17 @@ export async function PUT(request: Request) {
       return NextResponse.json({ error: "Isi keranjang tidak valid." }, { status: 400 });
     }
     const rejected = await prisma.$transaction(async (tx) => {
-      await lockProducts(tx, normalizedItems);
-      if (guest) {
-        const products = await tx.product.findMany({
-          where: { id: { in: normalizedItems.map(i => i.productId) }, isArchived: false }, select: { id: true, stok: true },
-        });
-        const limits = new Map(products.map(p => [p.id, p.stok]));
-        if (normalizedItems.some(i => i.quantity > (limits.get(i.productId) ?? 0))) {
-          return NextResponse.json({ error: "Sesuaikan produk atau jumlah pesanan." }, { status: 400 });
+      const catalog = await lockProducts(tx, normalizedItems);
+      const days = await shopDays(tx,true);
+      for (const row of normalizedItems) {
+        const p = catalog.products.get(row.productId)!;
+        if (guest && p.fulfillment==="LEGACY" && row.quantity>p.stok) {
+          return NextResponse.json({error:"Sesuaikan produk atau jumlah pesanan."},{status:400});
         }
+        if (guest && !p.isArchived && p.fulfillment==="MTO" && ![...catalog.variants.values()].some(v=>v.productId===p.id)) {
+          row.mto = availability(p,undefined,days);
+        }
+        row.mto = checkSelection(catalog,row,days,guest);
       }
       const cartId = await getOrCreateCartId(tx, userId, scope);
 
@@ -246,8 +271,8 @@ export async function PUT(request: Request) {
       // dan satu produk bisa punya beberapa baris untuk variasi berbeda.
       for (const item of normalizedItems) {
         await tx.$executeRaw`
-          INSERT INTO "UserCartItem" ("cartId", "productId", "variantId", "label", "quantity", "priceOverride", "satuanPesan", "createdAt", "updatedAt")
-          VALUES (${cartId}, ${item.productId}, ${item.variantId}, ${item.label}, ${item.quantity}, ${item.priceOverride}, ${item.satuanPesan}, NOW(), NOW())
+          INSERT INTO "UserCartItem" ("cartId", "productId", "variantId", "label", mto, "quantity", "priceOverride", "satuanPesan", "createdAt", "updatedAt")
+          VALUES (${cartId}, ${item.productId}, ${item.variantId}, ${item.label}, ${item.mto ? JSON.stringify(item.mto) : null}::jsonb, ${item.quantity}, ${item.priceOverride}, ${item.satuanPesan}, NOW(), NOW())
         `;
       }
 

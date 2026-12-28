@@ -1,3 +1,4 @@
+import { ownerFields, settings, validateOption } from "@/lib/mtoServer";
 import { assertRemovable, lockProducts, productError, productIdOf } from "@/lib/integritasProduk";
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
@@ -36,6 +37,7 @@ export async function POST(
 
     const { id } = await params;
     const data = await request.json();
+    ownerFields(data, auth.user.role);
     const productId = Number(id);
 
     // Check jika produk ada
@@ -60,7 +62,8 @@ export async function POST(
     const nextOrder = (lastVariant?.order ?? -1) + 1;
 
     const newVariant = await prisma.$transaction(async tx => {
-      await lockProducts(tx, [{ productId }], true);
+      const { products } = await lockProducts(tx, [{ productId }], true);
+      validateOption(products.get(productId)!, settings(data));
       return tx.productVariant.create({
         data: {
           productId,
@@ -68,6 +71,7 @@ export async function POST(
           gambar: bacaFoto(data.gambar),
           priceModifier: Number(data.price) || 0,
           order: nextOrder,
+          ...settings(data),
         },
       });
     });
@@ -82,6 +86,7 @@ export async function POST(
       metadata: {
         productId,
         variantName: newVariant.name,
+        ...settings({},newVariant),
         priceModifier: newVariant.priceModifier,
       },
     });
@@ -124,12 +129,15 @@ export async function PATCH(
 
     const where = { id: Number(data.variantId), productId };
     const { before, updatedVariant } = await prisma.$transaction(async tx => {
-      await lockProducts(tx, [{ productId, variantId: productIdOf(data.variantId) }], true);
+      const { products } = await lockProducts(tx, [{ productId, variantId: productIdOf(data.variantId) }], true);
       const before = await tx.productVariant.findUniqueOrThrow({ where });
+      const config = settings(data, before);
+      validateOption(products.get(productId)!, config);
       const updatedVariant = await tx.productVariant.update({
         where,
         data: {
           name: data.name?.trim(),
+          ...config,
           gambar: data.gambar === undefined ? undefined : bacaFoto(data.gambar, before.gambar ? [before.gambar] : []),
           priceModifier: data.price === undefined ? undefined : Number(data.price) || 0,
         },
@@ -138,6 +146,11 @@ export async function PATCH(
     });
     if (before.gambar && before.gambar !== updatedVariant.gambar) await bersihkanFoto([before.gambar]);
 
+    await recordActivityLog({
+      actor: actorFromUser(auth.user), action:"UPDATE", entity:"Varian Produk", entityId:where.id,
+      title:"Perubahan variasi produk", description: updatedVariant.name,
+      metadata:{ sebelum:{mtoStatus:before.mtoStatus,mtoMin:before.mtoMin,mtoMax:before.mtoMax}, sesudah:settings({}, updatedVariant) },
+    });
     return NextResponse.json(updatedVariant);
   } catch (error) {
     const response = productError(error);

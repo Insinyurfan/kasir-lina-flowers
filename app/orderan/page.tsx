@@ -1,5 +1,6 @@
 "use client";
 
+import { mtoText, type Mto } from "@/lib/mto";
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -11,6 +12,7 @@ type SavedItem = {
   productId: number;
   variantId: number;
   productName: string;
+  mto?: Mto;
   variantName: string | null;
   gambar: string | null;
   quantity: number;
@@ -104,7 +106,7 @@ export default function OrderanPage() {
       productName: item.productName,
       variantName: item.variantName,
       gambar: item.gambar,
-      quantity: item.quantity,
+      quantity: item.quantity, mto:item.mto,
     }));
     try {
       window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(keranjang));
@@ -235,6 +237,7 @@ export default function OrderanPage() {
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-bold text-slate-800">{item.productName}</p>
                       <div className="mt-1 flex flex-wrap items-center gap-2">
+                        {item.mto && <span className="block text-xs font-bold text-pink-700">{mtoText(item.mto)}</span>}
                         {item.variantName && (
                           <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-black text-amber-700">
                             {item.variantName}

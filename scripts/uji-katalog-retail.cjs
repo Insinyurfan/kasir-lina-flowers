@@ -2,6 +2,7 @@
 module.exports=async function ujiKatalog({db,call,request,assert,concurrent}) {
   const {load,setDatabase,removed}=require("./uji-akses.cjs");
   const {readMeasurements}=load("@/lib/katalogRetail");
+  const {parseRetailCatalog,startingPrice,filterRetailProducts}=load("@/lib/retailStorefront");
   const m={weightGrams:120,lengthMm:140,widthMm:90,heightMm:30};
   assert.deepEqual(readMeasurements({},m),m);
   for(const value of [0,-1,1.5,10000001,"120"]) assert.throws(()=>readMeasurements({...m,weightGrams:value}));
@@ -57,6 +58,10 @@ module.exports=async function ujiKatalog({db,call,request,assert,concurrent}) {
   assert(published.readiness.options[1].displayIssues.some(issue=>issue.includes("Foto")));
   assert(published.readiness.options[1].displayIssues.some(issue=>issue.includes("Harga")));
   const publicRows=await request("katalog-retail");
+  const storefrontRows=parseRetailCatalog(publicRows);
+  assert.equal(storefrontRows.length,1);
+  assert.equal(startingPrice(storefrontRows[0]),3500);
+  assert.deepEqual(filterRetailProducts(storefrontRows,"KATALOG","bando-uji","available","low").map(row=>row.slug),["katalog-uji"]);
   assert.deepEqual(Object.keys(await request("katalog-retail?privat=1","GET",0,undefined,400)),["error"]);
   assert.equal(publicRows.length,1);
   assert.deepEqual(publicRows[0].options.map(o=>o.name),["Biru"]);
@@ -143,10 +148,12 @@ module.exports=async function ujiKatalog({db,call,request,assert,concurrent}) {
     mtoStatus:status,mtoMin:4,mtoMax:7});
   await setStatus("UNAVAILABLE");
   assert((await request("katalog-retail"))[0].options.every(o=>o.available===false));
+  assert.deepEqual(filterRetailProducts(parseRetailCatalog(await request("katalog-retail")),"","","unavailable","newest").map(row=>row.slug),["katalog-uji"]);
   await setStatus("PRE_ORDER");
   assert((await request("katalog-retail"))[0].options.every(o=>o.status==="PRE_ORDER"));
   await setStatus("HIDDEN");
   assert.deepEqual(await request("katalog-retail"),[]);
+  assert.deepEqual(parseRetailCatalog(await request("katalog-retail")),[]);
   await setStatus("AVAILABLE");
   await request("produk","PATCH",1,{id:p.id,action:"arsipkan"});
   assert.deepEqual(await request("katalog-retail"),[]);

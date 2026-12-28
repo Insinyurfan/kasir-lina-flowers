@@ -1,0 +1,52 @@
+"use client";
+
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { useState } from "react";
+import { ArrowLeft } from "lucide-react";
+import { GaleriProduk } from "@/components/GaleriProduk";
+import { RetailHeader } from "@/components/RetailHeader";
+import { optionStatus, preferredOption, productionText, retailGallery, rupiah, type RetailOption } from "@/lib/retailStorefront";
+import { useRetailCatalog } from "@/lib/useRetailCatalog";
+
+function ProductDetails({ product }: { product: NonNullable<ReturnType<typeof useRetailCatalog>["products"]>[number] }) {
+  const initial = preferredOption(product);
+  const [selectedId, setSelectedId] = useState<number | null>(initial.id);
+  const selected = product.options.find(option => option.id === selectedId) ?? initial;
+  const galleryProduct = retailGallery(product);
+  const galleryOption = { name: selected.name, gambar: selected.photo };
+  return <>
+    <nav aria-label="Jejak halaman" className="mb-5 text-sm text-slate-600"><Link href="/toko" className="hover:text-pink-700">Etalase</Link> <span aria-hidden="true">/</span> {product.name}</nav>
+    <div className="grid gap-7 lg:grid-cols-2 lg:gap-10">
+      <div className="relative aspect-square overflow-hidden rounded-3xl border border-pink-100 bg-white shadow-sm">
+        <GaleriProduk key={`${product.slug}-${selected.id ?? "base"}`} produk={galleryProduct} varian={galleryOption} />
+      </div>
+      <div>
+        {product.category && <p className="mb-2 text-sm font-bold text-pink-700">{product.category.name}</p>}
+        <h1 className="text-3xl font-black text-rose-950 sm:text-4xl">{product.name}</h1>
+        <p className="mt-5 whitespace-pre-line text-slate-700">{product.description}</p>
+        {product.options.length > 1 && <fieldset className="mt-7"><legend className="font-bold text-slate-900">Pilih variasi</legend><div className="mt-3 flex flex-wrap gap-2">{product.options.map((option: RetailOption) => <button key={option.id ?? "base"} type="button" aria-pressed={selected.id === option.id} onClick={() => setSelectedId(option.id)} className={`rounded-xl border px-4 py-2 text-left text-sm ${selected.id === option.id ? "border-pink-600 bg-pink-50 text-pink-900" : "border-slate-200 bg-white"}`}><span className="block font-bold">{option.name}</span>{!option.available && <span className="block text-xs text-slate-500">Sementara tidak tersedia</span>}</button>)}</div></fieldset>}
+        <div className="mt-7 rounded-2xl border border-pink-100 bg-white p-5">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Harga pilihan</p>
+          <p className="mt-1 text-2xl font-black text-rose-950">{rupiah(selected.price)} <span className="text-base font-semibold text-slate-500">/pcs</span></p>
+          <p className={`mt-3 font-bold ${selected.available ? "text-emerald-700" : "text-slate-600"}`}>{optionStatus(selected)}</p>
+          {productionText(selected) && <p className="mt-1 text-sm text-slate-700">{productionText(selected)}</p>}
+          <p className="mt-3 text-xs text-slate-500">Estimasi di atas adalah waktu produksi dalam hari kalender, bukan waktu pengiriman.</p>
+        </div>
+        <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950"><p className="font-bold">Pembelian retail segera hadir</p><p className="mt-1">Checkout retail dan perhitungan ongkir otomatis belum tersedia. Biaya pengiriman akan dihitung pada tahap checkout mendatang.</p><p className="mt-2">Untuk permintaan manual atau grosir, gunakan <Link href="/" className="font-bold underline">katalog permintaan manual</Link>.</p></div>
+      </div>
+    </div>
+  </>;
+}
+
+export default function RetailProductPage() {
+  const { slug } = useParams<{ slug: string }>();
+  const { products, state, reload } = useRetailCatalog();
+  const product = products?.find(item => item.slug === slug);
+  return <div className="min-h-screen bg-gradient-to-b from-pink-50 to-white text-slate-800"><RetailHeader /><main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    {state === "loading" && <div role="status" className="rounded-2xl bg-white p-10 text-center">Memuat detail produk…</div>}
+    {state === "error" && <div role="alert" className="rounded-2xl bg-white p-10 text-center"><p className="font-bold">Detail produk belum dapat dimuat.</p><button onClick={reload} className="mt-4 rounded-full bg-pink-600 px-5 py-2 font-bold text-white">Coba lagi</button><p className="mt-4"><Link href="/toko" className="text-pink-700 underline">Kembali ke etalase</Link></p></div>}
+    {state === "ready" && !product && <div className="rounded-2xl bg-white p-10 text-center"><h1 className="text-xl font-bold">Produk tidak ditemukan atau tidak lagi ditampilkan.</h1><Link href="/toko" className="mt-5 inline-flex items-center gap-2 font-bold text-pink-700"><ArrowLeft size={17} /> Kembali ke etalase</Link></div>}
+    {state === "ready" && product && <ProductDetails key={product.slug} product={product} />}
+  </main></div>;
+}

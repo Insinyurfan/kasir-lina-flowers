@@ -67,7 +67,7 @@ const POPUP_NOTIFICATION_STATUSES = new Set(["Request Pesanan", "Siap Kirim", "S
 // `/lacak` dan `/orderan` wajib ada di sini: pembeli yang melacak atau membuka
 // kembali orderannya tidak punya akun, dan tanpa pengecualian ini mereka
 // langsung dilempar ke /login.
-const PUBLIC_ROUTES = ["/", "/login", "/lacak", "/orderan"];
+const PUBLIC_ROUTES = ["/", "/login", "/lacak", "/orderan", "/toko"];
 
 type UserSession = {
   id: number;
@@ -665,7 +665,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const allNotificationsSelected =
     notifications.length > 0 && notifications.every((notification) => selectedNotificationIds.includes(notification.id));
   const shouldHoldAuthCheck = !isPublicPage && !isStandaloneReceipt && !user;
-  const shouldHoldGuestRedirect = isGuest && pathname !== "/produk" && pathname !== "/login" && !isStandaloneReceipt;
+  const shouldHoldGuestRedirect = isGuest && !isPublicPage && pathname !== "/produk" && pathname !== "/login" && !isStandaloneReceipt;
 
   // Isi menu akun sama persis di header desktop dan laci HP; hanya penempatannya
   // yang berbeda. Ditarik ke satu tempat supaya keduanya tidak menyimpang.

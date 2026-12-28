@@ -27,6 +27,7 @@ export default function SessionExpiryHandler() {
         const resolved = new URL(url, window.location.origin);
         // Hanya same-origin /api/* — abaikan host lain (mis. Supabase Storage).
         if (resolved.pathname === "/api/login") return false;
+        if (method === "GET" && resolved.pathname === "/api/katalog-retail") return false;
         if (resolved.pathname === "/api/request-pesanan" &&
           (["POST", "PUT"].includes(method) || (method === "GET" && resolved.searchParams.has("orderan")))) return false;
         if (method === "GET" && (

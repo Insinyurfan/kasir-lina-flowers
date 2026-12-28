@@ -18,10 +18,10 @@ Produk Lina Flowers dibuat sesuai pesanan, tetapi stok nol bisa menghalangi pesa
 
 ### Modified Capabilities
 
-Tidak ada. [Batas akses](../../specs/internal-api-boundaries/spec.md) dan [keutuhan histori](../../specs/sales-history-integrity/spec.md) tetap berlaku.
+Tidak ada. [Batas akses](../../../specs/internal-api-boundaries/spec.md) dan [keutuhan histori](../../../specs/sales-history-integrity/spec.md) tetap berlaku.
 
 ## Impact
 
-- Acuan keputusan pemilik ada di [S1](../../../LINA_FLOWERS_MASTER_CONTEXT.md#11-klarifikasi-operasional-terbaru), [aturan ketersediaan](../../../LINA_FLOWERS_MASTER_CONTEXT.md#63-aturan-ketersediaan-kebutuhan-usul) dan [peta ketergantungan](../../../docs/baseline/pos-dan-database.md#s1--peta-ketergantungan-stok). Pilihan status, pewarisan dan hak pengaturan baru dijabarkan sebagai usulan di [desain](design.md).
+- Acuan keputusan pemilik ada di [S1](../../../../LINA_FLOWERS_MASTER_CONTEXT.md#11-klarifikasi-operasional-terbaru), [aturan ketersediaan](../../../../LINA_FLOWERS_MASTER_CONTEXT.md#63-aturan-ketersediaan-kebutuhan-usul) dan [peta ketergantungan](../../../../docs/baseline/pos-dan-database.md#s1--peta-ketergantungan-stok). Pilihan status, pewarisan dan hak pengaturan baru dijabarkan sebagai usulan di [desain](design.md).
 - Perubahan menyentuh Prisma/PostgreSQL, API produk dan varian, pengaturan toko, cart, request, transaksi, katalog publik, produk internal dan POS. Migrasi harus aditif serta diuji pada PostgreSQL sementara.
 - Harga dan konversi retail tetap di Phase 1.2. Publikasi kanal, berat dan dimensi mengikuti Phase 1.3. Checkout berbayar, pengiriman, upah retail, inventaris fisik dan penjadwalan otomatis berada di luar perubahan ini.

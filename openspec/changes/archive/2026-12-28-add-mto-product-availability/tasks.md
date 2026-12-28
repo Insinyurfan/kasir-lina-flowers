@@ -1,7 +1,7 @@
 ## 1. Pembanding dan skema
 
 - [x] 1.1 Baca panduan Next.js lokal sesuai AGENTS.md. Cocokkan [desain](design.md) dan [skenario](specs/mto-product-availability/spec.md) dengan jalur S1. Catat matriks pembaca dan penulis serta hasil awal MTO-01, POS-04 dan POS-08 dalam verifikasi.md.
-- [x] 1.2 Siapkan data sintetis pada [uji integrasi](../../../scripts/uji-integrasi-akses.cjs) dengan stok 0, 1 dan 99999, produk beragam varian dan dua peran staf. Buktikan uji berhenti bila klaster sementara tidak dapat diverifikasi.
+- [x] 1.2 Siapkan data sintetis pada [uji integrasi](../../../../scripts/uji-integrasi-akses.cjs) dengan stok 0, 1 dan 99999, produk beragam varian dan dua peran staf. Buktikan uji berhenti bila klaster sementara tidak dapat diverifikasi.
 - [x] 1.3 Tambahkan mode, status, rentang produksi, penanda stok dan salinan estimasi sesuai desain. Uji SQL aditif dua kali dari skema 0.3, lalu bandingkan ID, FK, stok, pengaturan, jumlah baris dan pembacaan nota sebelum serta sesudah.
 - [x] 1.4 Pisahkan tahap skema sebelum 0.3, sesudah 0.3 dan sesudah 1.1 pada pengujian. Jalankan validasi Prisma, generate dan uji pembaca lama tanpa mengaktifkan MTO otomatis.
 

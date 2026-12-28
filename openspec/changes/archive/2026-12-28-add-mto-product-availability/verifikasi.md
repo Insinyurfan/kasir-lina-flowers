@@ -27,12 +27,12 @@ Semua pengujian data menggunakan contoh sintetis dan PostgreSQL lokal sementara.
 
 - `node scripts/uji-akses.cjs` lulus untuk 84 operasi, 248 penolakan, 13 cabang tambahan, pemeriksaan service worker, sesi dan unggahan simulasi.
 - `node --experimental-strip-types scripts/uji-perhitungan.mts` lulus 21/21. Node melaporkan peringatan tipe modul.
-- `node scripts/uji-integrasi-akses.cjs --browser` dijalankan setelah build, dengan PostgreSQL 18 serta Playwright Core dan Chromium lokal. Termasuk 232 pemeriksaan status, 82 operasi berhasil pada rangkaian akses, [uji histori](../../../scripts/uji-histori.cjs) dan [uji MTO](../../../scripts/uji-mto.cjs).
+- `node scripts/uji-integrasi-akses.cjs --browser` dijalankan setelah build, dengan PostgreSQL 18 serta Playwright Core dan Chromium lokal. Termasuk 232 pemeriksaan status, 82 operasi berhasil pada rangkaian akses, [uji histori](../../../../scripts/uji-histori.cjs) dan [uji MTO](../../../../scripts/uji-mto.cjs).
 - Chromium 390 × 844 menguji pencarian, modal jumlah, pemulihan dan persetujuan perubahan ke 5–8 hari. Pada 1440 × 900 diuji tambah ulang dan muat ulang POS, pembuatan oleh Owner, pembatasan Admin, pergantian akun, kegagalan API dan simulasi WhatsApp. Kamera pemindai dan printer fisik belum diuji. Service worker diblokir di browser uji. Pesan dan cetakan tidak dikirim.
 - Skema Prisma valid, Prisma Client dibuat ulang dan pemeriksaan TypeScript tanpa emisi lulus. ESLint pada sumber yang diubah dibandingkan dengan 6d6e373. Dua peringatan penggunaan img sudah ada di daftar request dan modal nota manual. Tidak ada kesalahan baru. `npm run build` selesai 33/33 dengan peringatan Node dan Turbopack. Pemeriksaan diff dan validasi ketat OpenSpec untuk perubahan ini dan kedua spesifikasi utama lulus.
 
 ## Batas rilis dan pemulihan
 
-1. Sebelum penerapan, verifikasi target dan cadangan sesuai [prosedur pemulihan](../../../docs/baseline/verifikasi-dan-pemulihan.md). Pastikan [skema histori](../../../prisma/scripts/histori-penjualan.sql) sudah berlaku sebelum [skema MTO](../../../prisma/scripts/mto.sql).
+1. Sebelum penerapan, verifikasi target dan cadangan sesuai [prosedur pemulihan](../../../../docs/baseline/verifikasi-dan-pemulihan.md). Pastikan [skema histori](../../../../prisma/scripts/histori-penjualan.sql) sudah berlaku sebelum [skema MTO](../../../../prisma/scripts/mto.sql).
 2. Pisahkan persetujuan skema, rilis aplikasi dan aktivasi MTO. Periksa semua penulis termasuk klien dengan cache lama sebelum mengaktifkan satu produk uji. Periksa juga pemindai, cetak fisik dan sesi dengan cache toko.
 3. Jika ditemukan masalah, hentikan aktivasi dan tutup pilihan terdampak. Pertahankan skema serta pembaca yang memahami MTO. Rekonsiliasi transaksi, stok, harga dan salinan estimasi sejak cadangan sebelum pemulihan. Jangan menganggap 99999 sebagai persediaan fisik.

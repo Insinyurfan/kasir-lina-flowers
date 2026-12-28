@@ -1,7 +1,7 @@
 ## 1. Persiapan dan bukti awal
 
 - [x] 1.1 Baca panduan Next.js lokal sesuai AGENTS.md sebelum menulis kode. Cocokkan rute, pemanggil dan tipe detail dengan [desain](design.md) dan catat matriks perubahan beserta jalur verifikasi H1.
-- [x] 1.2 Perluas [uji integrasi](../../../scripts/uji-integrasi-akses.cjs) dengan data sintetis [POS-08 dan POS-10](../../../docs/baseline/kasus-regresi.md). Buktikan bahwa klaster uji dibuat terpisah, media disimulasikan dan pengujian berhenti jika tujuan koneksi tidak dapat dipastikan.
+- [x] 1.2 Perluas [uji integrasi](../../../../scripts/uji-integrasi-akses.cjs) dengan data sintetis [POS-08 dan POS-10](../../../../docs/baseline/kasus-regresi.md). Buktikan bahwa klaster uji dibuat terpisah, media disimulasikan dan pengujian berhenti jika tujuan koneksi tidak dapat dipastikan.
 - [x] 1.3 Rekam pembanding sebelum perubahan untuk nota Alfa dan Beta Merah, request tanpa transaksi, produk tanpa rujukan, keranjang, tarif dan harga khusus. Uji bahwa hilangnya satu baris terdeteksi walau total kepala masih Rp44.000.
 
 ## 2. Penghapusan dan arsip
@@ -33,4 +33,4 @@
 - [x] 5.1 Buktikan POS-08 dengan dua subtotal Rp8.000 dan Rp36.000 serta total Rp44.000 pada setiap jalur. Uji nota lunas, piutang dan cicilan. Cocokkan pembayaran, saldo dan laporan sebelum serta sesudah operasi.
 - [x] 5.2 Uji produksi tanpa penugasan, tugas tanpa setoran dan tugas dengan setoran serta pencairan. Bandingkan relasi pekerjaan, upah, pengeluaran dan packing. Pastikan pengiriman manual tetap dapat diselesaikan.
 - [x] 5.3 Jalankan uji akses Phase 0.2, integrasi PostgreSQL, browser, perhitungan lama, TypeScript, lint, build dan validasi OpenSpec ketat. Catat hasil serta batas bukti fisik dan lingkungan yang belum diperiksa.
-- [x] 5.4 Simulasikan penghentian pengisian dan pemulihan versi aman menurut [prosedur baseline](../../../docs/baseline/verifikasi-dan-pemulihan.md). Tinjau diff dan bukti bahwa tidak ada handler lama yang menghapus detail. Pisahkan persetujuan perubahan lingkungan aktif dari pengujian lokal.
+- [x] 5.4 Simulasikan penghentian pengisian dan pemulihan versi aman menurut [prosedur baseline](../../../../docs/baseline/verifikasi-dan-pemulihan.md). Tinjau diff dan bukti bahwa tidak ada handler lama yang menghapus detail. Pisahkan persetujuan perubahan lingkungan aktif dari pengujian lokal.

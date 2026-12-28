@@ -1,13 +1,13 @@
 ## Context
 
-Lihat [tujuan Phase 0.3](proposal.md#why), [keputusan H1, P1 dan S1](../../../LINA_FLOWERS_MASTER_CONTEXT.md#11-klarifikasi-operasional-terbaru), [kontrak akses](../../specs/internal-api-boundaries/spec.md) dan [skenario penerimaan](specs/sales-history-integrity/spec.md). Pemeriksaan mencakup sumber lokal sesudah Phase 0.2. Keadaan FK dan kelengkapan data di layanan aktif belum diverifikasi.
+Lihat [tujuan Phase 0.3](proposal.md#why), [keputusan H1, P1 dan S1](../../../../LINA_FLOWERS_MASTER_CONTEXT.md#11-klarifikasi-operasional-terbaru), [kontrak akses](../../../specs/internal-api-boundaries/spec.md) dan [skenario penerimaan](specs/sales-history-integrity/spec.md). Pemeriksaan mencakup sumber lokal sesudah Phase 0.2. Keadaan FK dan kelengkapan data di layanan aktif belum diverifikasi.
 
 | Sumber | Fakta yang memengaruhi desain |
 |---|---|
-| [Produk](<../../../app/(backend)/api/produk/route.ts>) dan [produk per ID](<../../../app/(backend)/api/produk/[id]/route.ts>) | Kedua jalur hapus sudah memeriksa Owner. Jalur koleksi menghapus item request dan transaksi lebih dahulu. Jalur per ID mengandalkan kegagalan hapus master. |
-| [Varian](<../../../app/(backend)/api/produk/[id]/variants/route.ts>) dan PATCH koleksi | Ada jalur hapus langsung dan penghapusan tersirat saat varian tidak dikirim dalam daftar pengganti. Foto lama dibersihkan setelah mutasi. |
-| [Skema](../../../prisma/schema.prisma) | Relasi produk pada detail wajib. Rujukan varian berupa angka. Harga pelanggan menyimpan ID tanpa FK ke produk. Cart dan tarif dapat ikut hilang saat master dihapus. Penghapusan item dapat menghapus tugas. Setoran memiliki pembatas penghapusan tersendiri. |
-| [Transaksi](<../../../app/(backend)/api/transaksi/route.ts>), [penerimaan request](<../../../app/(backend)/api/request-pesanan/route.ts>) dan [pencocokan item](../../../lib/transactionItems.ts) | Request menyimpan nama. Transaksi mengandalkan nama master. Pencocokan saat koreksi mempertahankan ID menurut produk, varian, label dan satuan. Sejumlah langkah penjualan POS terjadi setelah pembuatan transaksi. |
+| [Produk](<../../../../app/(backend)/api/produk/route.ts>) dan [produk per ID](<../../../../app/(backend)/api/produk/[id]/route.ts>) | Kedua jalur hapus sudah memeriksa Owner. Jalur koleksi menghapus item request dan transaksi lebih dahulu. Jalur per ID mengandalkan kegagalan hapus master. |
+| [Varian](<../../../../app/(backend)/api/produk/[id]/variants/route.ts>) dan PATCH koleksi | Ada jalur hapus langsung dan penghapusan tersirat saat varian tidak dikirim dalam daftar pengganti. Foto lama dibersihkan setelah mutasi. |
+| [Skema](../../../../prisma/schema.prisma) | Relasi produk pada detail wajib. Rujukan varian berupa angka. Harga pelanggan menyimpan ID tanpa FK ke produk. Cart dan tarif dapat ikut hilang saat master dihapus. Penghapusan item dapat menghapus tugas. Setoran memiliki pembatas penghapusan tersendiri. |
+| [Transaksi](<../../../../app/(backend)/api/transaksi/route.ts>), [penerimaan request](<../../../../app/(backend)/api/request-pesanan/route.ts>) dan [pencocokan item](../../../../lib/transactionItems.ts) | Request menyimpan nama. Transaksi mengandalkan nama master. Pencocokan saat koreksi mempertahankan ID menurut produk, varian, label dan satuan. Sejumlah langkah penjualan POS terjadi setelah pembuatan transaksi. |
 
 ## Goals / Non-Goals
 
@@ -35,7 +35,7 @@ Sesudah pemeriksaan sesi dan peran Phase 0.2, validasi ID positif, kecocokan ind
 | Pemeriksaan tidak lengkap atau DB gagal | Batalkan seluruh operasi, gunakan galat umum. Konflik FK yang relevan diterjemahkan menjadi 409. |
 | Owner menghapus objek bebas | Hapus hanya objek yang dituju dan data turunannya yang aman. Catat keberhasilan sekali. Bersihkan hanya media yang sudah tidak digunakan setelah commit. |
 
-[Halaman produk](<../../../app/(frontend)/produk/page.tsx>) menghapus peringatan bahwa detail pesanan akan ikut terhapus. Untuk produk aktif yang ditolak, tawarkan **Arsipkan** sebagai tindakan terpisah melalui `arsipkan`. Produk arsip tetap berada di arsip dan dapat dipulihkan lewat `batalkanArsip`. Jika rujukan hanya berupa keranjang atau tarif, jangan bersihkan otomatis. Kebijakan konservatif ini mencegah kehilangan pekerjaan dan dapat menunda penghapusan barang yang belum terjual.
+[Halaman produk](<../../../../app/(frontend)/produk/page.tsx>) menghapus peringatan bahwa detail pesanan akan ikut terhapus. Untuk produk aktif yang ditolak, tawarkan **Arsipkan** sebagai tindakan terpisah melalui `arsipkan`. Produk arsip tetap berada di arsip dan dapat dipulihkan lewat `batalkanArsip`. Jika rujukan hanya berupa keranjang atau tarif, jangan bersihkan otomatis. Kebijakan konservatif ini mencegah kehilangan pekerjaan dan dapat menunda penghapusan barang yang belum terjual.
 
 ### 2. Varian dan penyuntingan gabungan
 
@@ -60,7 +60,7 @@ Usulkan kolom tambahan yang menerima nilai kosong pada `TransactionItem` untuk n
 
 ### 5. Konsistensi pembaca
 
-Gunakan satu aturan pemilihan nilai historis di sisi server. Pertahankan bentuk respons yang dikonsumsi UI dan pisahkan data katalog untuk penyuntingan dari data tampilan transaksi. Batasi keterangan asal untuk staf. Pastikan pembaca [laporan](<../../../app/(backend)/api/laporan/route.ts>), riwayat, status, packing, [nota A4](../../../lib/notaDocument.ts), [struk](<../../../app/struk/[id]/page.tsx>), [termal](../../../lib/strukTermalCanvas.ts), unduhan, label dan surat jalan tidak mengganti nama historis dengan nama master.
+Gunakan satu aturan pemilihan nilai historis di sisi server. Pertahankan bentuk respons yang dikonsumsi UI dan pisahkan data katalog untuk penyuntingan dari data tampilan transaksi. Batasi keterangan asal untuk staf. Pastikan pembaca [laporan](<../../../../app/(backend)/api/laporan/route.ts>), riwayat, status, packing, [nota A4](../../../../lib/notaDocument.ts), [struk](<../../../../app/struk/[id]/page.tsx>), [termal](../../../../lib/strukTermalCanvas.ts), unduhan, label dan surat jalan tidak mengganti nama historis dengan nama master.
 
 Pertahankan pengelompokan rekap menurut ID produk dan nilai untuk periode yang sama. Bila satu ID memiliki beberapa nama historis, sediakan rincian nama per transaksi tanpa menggandakan pendapatan. Tampilan yang tidak menampilkan harga tetap menyembunyikannya. Laporan kepala transaksi saja tidak cukup untuk mendeteksi detail hilang.
 
@@ -74,7 +74,7 @@ Pertahankan pengelompokan rekap menurut ID produk dan nilai untuk periode yang s
 
 ## Migration Plan
 
-1. Uji dengan PostgreSQL sementara dan data sintetis menurut [prosedur baseline](../../../docs/baseline/verifikasi-dan-pemulihan.md). Rekam ID baris, enam rincian, pembayaran, saldo, packing dan laporan sebelum perubahan. Jangan melakukan uji hapus pada data toko.
+1. Uji dengan PostgreSQL sementara dan data sintetis menurut [prosedur baseline](../../../../docs/baseline/verifikasi-dan-pemulihan.md). Rekam ID baris, enam rincian, pembayaran, saldo, packing dan laporan sebelum perubahan. Jangan melakukan uji hapus pada data toko.
 2. Dahulukan penolakan hapus berisiko yang kompatibel dengan skema lama. Uji penambahan kolom nullable, pembaca kompatibel dan penulis baru pada salinan terisolasi. Periksa kesesuaian FK dan kemampuan pemulihan dari cadangan sebelum rilis terpisah.
 3. Uji pengisian tanpa menimpa nilai lama dalam kelompok kecil, bisa dihentikan dan diulang. Cegah perubahan nama yang dapat menghilangkan bukti selama pengisian. Rekonsiliasi per baris dan per dokumen. Bila bukti tidak lengkap, pertahankan larangan operasi yang berisiko.
 4. Penerapan pada layanan aktif memerlukan otorisasi tersendiri. Jika bukti gagal, hentikan promosi dan penulisan bermasalah. Pertahankan kolom tambahan beserta isinya dan versi aman yang masih menolak hapus. Hindari rollback ke handler yang menghapus detail. Pulihkan salinan secara terisolasi dan bandingkan transaksi baru sebelum memutuskan pemulihan data.

@@ -61,6 +61,7 @@ const ready = rows => { scenario = { products: rows, state: "ready", reload: () 
 ready(products);
 let html = renderToStaticMarkup(React.createElement(store)).replaceAll("\u00a0", "");
 for (const word of ["Mawar Uji", "Pita Uji", "Buket", "Mulai dari", "Rp8.000", "Sementara tidak tersedia", "Katalog permintaan manual/grosir"]) assert(html.includes(word), word);
+assert(html.includes("Pilihan yang dapat dipesan mulai") && html.includes("Rp12.000"));
 assert(!html.includes("stok numerik"));
 assert(!html.includes("Tambah ke keranjang"));
 ready([]);

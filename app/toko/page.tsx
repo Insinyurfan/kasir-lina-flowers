@@ -17,6 +17,7 @@ function CatalogResults({ products }: { products: RetailProduct[] }) {
       {tampil.map(product => {
         const minPrice = startingPrice(product);
         const available = product.options.some(option => option.available);
+        const minAvailablePrice = Math.min(...product.options.filter(option => option.available).map(option => option.price));
         const preview = preferredOption(product);
         const image = product.photo ?? product.photos[0] ?? preview.photo;
         const multiplePrices = new Set(product.options.map(option => option.price)).size > 1;
@@ -29,6 +30,7 @@ function CatalogResults({ products }: { products: RetailProduct[] }) {
             <h2 className="line-clamp-2 font-bold text-rose-950">{product.name}</h2>
             <p className="text-sm font-bold text-slate-900">{multiplePrices ? "Mulai dari " : ""}{rupiah(minPrice)} /pcs</p>
             <p className={`text-xs font-semibold ${available ? "text-emerald-700" : "text-slate-500"}`}>{available ? optionStatus(preview) : "Sementara tidak tersedia"}</p>
+            {available && minAvailablePrice > minPrice && <p className="text-xs text-slate-600">Pilihan yang dapat dipesan mulai {rupiah(minAvailablePrice)} /pcs</p>}
             {productionText(preview) && <p className="text-xs text-slate-600">{productionText(preview)}</p>}
           </div>
         </Link>;

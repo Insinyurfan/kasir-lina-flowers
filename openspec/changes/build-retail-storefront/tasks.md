@@ -23,3 +23,5 @@
 - [x] 4.1 Periksa perlakuan navigasi `/toko` pada service worker dan pemuatan ulang harga/status dari API tanpa cache bisnis; verifikasi pembukaan ulang setelah produk ditarik tidak menyajikan harga atau status lama sebagai data terkini.
 - [x] 4.2 Jalankan lint, build, dan pemeriksaan perilaku yang relevan untuk filter, harga varian, akses anonim, serta galat; verifikasi semuanya lulus dan catat hasilnya.
 - [ ] 4.3 Uji manual alur `/` lama, keranjang/permintaan manual, tautan pelacakan, dan etalase baru pada ponsel serta desktop; verifikasi tidak ada pencampuran keranjang atau regresi navigasi lalu catat hasil dan batasan rilis.
+
+Pemeriksaan browser untuk tugas 2.1, 3.2, 3.3, dan 4.3 dilewati atas pilihan pemilik. Implementasi, render terisolasi, build, dan HTTP telah diperiksa; kotak tugas tetap terbuka sampai perilaku visual dan interaksi yang tertulis benar-benar diverifikasi. Lihat `verifikasi.md`.

@@ -2,7 +2,7 @@ import { faktorPcs } from "@/lib/satuan";
 import { amount, checkSelection, quantity, shopDays } from "@/lib/mtoServer";
 import type { Mto } from "@/lib/mto";
 import { histori } from "@/lib/historiPenjualan";
-import { lockProducts, productError, ProductConflict } from "@/lib/integritasProduk";
+import { assertPosEnabled, lockProducts, productError, ProductConflict } from "@/lib/integritasProduk";
 import { NextResponse } from "next/server";
 import { Prisma } from "@/lib/generated/prisma";
 import prisma from "@/lib/prisma";
@@ -364,6 +364,7 @@ export async function POST(request: Request) {
     const { newTransaction, customerId } = await prisma.$transaction(async tx => {
       const rows = mapCartToItems(cart);
       const catalog = await lockProducts(tx, rows);
+      assertPosEnabled(catalog,rows);
       const days = await shopDays(tx,true);
       for (const row of rows) row.mto = checkSelection(catalog,row,days);
       const customerId = await resolveCustomerId(tx, nama_pembeli);
@@ -519,6 +520,7 @@ export async function PATCH(request: Request) {
           mapCartToItems(cart)
         );
         const catalog = await lockProducts(tx, [...create, ...update.map(u => u.data)]);
+        assertPosEnabled(catalog,create);
         const days = await shopDays(tx,true);
         for (const row of create) row.mto = checkSelection(catalog,row,days);
         const originals = new Map(before?.items.map(i => [i.id, i]));

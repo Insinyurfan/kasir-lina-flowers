@@ -272,7 +272,7 @@ export default function PosPage() {
   };
 
   const fetchProduk = useCallback(async (): Promise<Product[]> => {
-    const res = await fetch("/api/produk");
+    const res = await fetch("/api/produk?pos=1",{cache:"no-store"});
     const data = await res.json();
     const list: Product[] = Array.isArray(data) ? data : [];
     setProduk(list);

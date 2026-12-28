@@ -21,6 +21,18 @@ model User {
 }
 
 model Product {
+  categoryId        Int?
+  category          CatalogCategory?   @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  catalogSlug       String?            @unique
+  catalogDescription String?           @db.Text
+  weightGrams       Int?
+  lengthMm          Int?
+  widthMm           Int?
+  heightMm          Int?
+  posEnabled        Boolean            @default(true)
+  retailEnabled     Boolean            @default(false)
+  catalogSlugLocked Boolean            @default(false)
+  catalogVersion    Int                @default(0)
   retailUnits       ProductUnit[]
   fulfillment       String   @default("LEGACY")
   mtoStockUnknown   Boolean  @default(false)
@@ -46,6 +58,11 @@ model Product {
 }
 
 model ProductVariant {
+  retailPublished Boolean @default(false)
+  weightGrams     Int?
+  lengthMm        Int?
+  widthMm         Int?
+  heightMm        Int?
   retailPrices ProductPrice[]
   @@unique([productId, id]) // retail
   mtoStatus String?
@@ -63,6 +80,15 @@ model ProductVariant {
 
   @@unique([productId, name])
   @@index([productId])
+}
+
+model CatalogCategory {
+  id       Int       @id @default(autoincrement())
+  name     String    @unique
+  slug     String    @unique
+  active   Boolean   @default(true)
+  version  Int       @default(0)
+  products Product[]
 }
 
 model Transaction {

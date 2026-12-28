@@ -192,7 +192,7 @@ function ManualForm({ transaction, title, onClose, onSaved }: Props) {
   const [customerIdByName, setCustomerIdByName] = useState<Record<string, number>>({});
 
   useEffect(() => {
-    fetch("/api/produk", { cache: "no-store" })
+    fetch("/api/produk?pos=1", { cache: "no-store" })
       .then((res) => res.json())
       .then((data: ManualProduct[]) => {
         if (!Array.isArray(data) || !data.length) return;

@@ -40,7 +40,10 @@ async function main() {
     isolated(server);
     // Bangun skema sebelum H1 dan jalankan SQL transisi persis seperti yang disertakan.
     const schema = fs.readFileSync(path.join(__dirname,"../prisma/schema.prisma"),"utf8");
-    const mto = schema.replace(/model ProductUnit \{[^]*?\n\}/,"").replace(/model ProductPrice \{[^]*?\n\}/,"")
+    const catalogFree = schema.replace(/model CatalogCategory \{[^]*?\n\}/,"")
+      .replace(/^ +(?:categoryId|category |catalogSlug|catalogDescription|weightGrams|lengthMm|widthMm|heightMm|posEnabled|retailEnabled|catalogSlugLocked|catalogVersion|retailPublished) +.*$/gm,"");
+    assert.notEqual(catalogFree,schema);
+    const mto = catalogFree.replace(/model ProductUnit \{[^]*?\n\}/,"").replace(/model ProductPrice \{[^]*?\n\}/,"")
       .replace(/^ +(?:retailUnits |retailPrices |pcsFactor |@@unique\(\[productId, id\]\)).*$/gm,"");
     assert.notEqual(mto,schema);
     const h1 = mto.replace(/^ +(?:fulfillment|mto\w*) +.*$/gm,"");
@@ -55,7 +58,10 @@ async function main() {
       "-U","lina_test","-d","postgres","-v","ON_ERROR_STOP=1","-f",path.join(__dirname,"../prisma/scripts",file)],
       {windowsHide:true,stdio:"pipe",env:{...process.env,PGPASSWORD:secret}});
     const oldReader = () => db.$queryRaw`SELECT id, "productId", jumlah, subtotal FROM "TransactionItem" ORDER BY id`;
-    await db.$executeRaw`INSERT INTO "Product" (id,nama_produk,harga,stok) VALUES (-1,'Migrasi',1,1)`;
+    await db.$executeRaw`INSERT INTO "Product" (id,nama_produk,harga,stok,gambar,"gambarTambahan")
+      VALUES (-1,'Migrasi',1,1,'https://uji.invalid/utama',ARRAY['https://uji.invalid/galeri'])`;
+    await db.$executeRaw`INSERT INTO "ProductVariant" (id,"productId",name,gambar,"priceModifier","updatedAt")
+      VALUES (-11,-1,'Lama','https://uji.invalid/varian',2,now())`;
     await db.$executeRaw`INSERT INTO "Transaction" (id,total_harga,metode_pembayaran) VALUES (-1,1,'Tunai')`;
     await db.$executeRaw`INSERT INTO "TransactionItem" (id,"transactionId","productId",jumlah,subtotal) VALUES (-1,-1,-1,1,1)`;
     const oldRows = await oldReader();
@@ -73,7 +79,7 @@ async function main() {
       assert.deepEqual(await stocks(),originalStocks);
       assert.deepEqual(await oldReader(),oldRows);
       assert.deepEqual(await fk(),oldFK);
-      const p = await db.product.findUniqueOrThrow({where:{id:-1}});
+      const p = await db.product.findUniqueOrThrow({where:{id:-1},select:{fulfillment:true,stok:true,mtoStatus:true}});
       assert.deepEqual([p.fulfillment,p.stok,p.mtoStatus],["LEGACY",1,null]);
       const setting=await db.storeSetting.findFirstOrThrow();
       assert.deepEqual([setting.address,setting.footer,setting.mtoMin,setting.mtoMax],["lama","lama",2,4]);
@@ -82,7 +88,7 @@ async function main() {
     await db.$executeRaw`UPDATE "Product" SET "satuanHarga"='gross' WHERE id=-3`;
     await db.$executeRaw`INSERT INTO "Product" (id,nama_produk,harga,stok,"satuanHarga")
       VALUES (-4,'Migrasi asing',5300,5,'ikat')`;
-    const readMaster=()=>db.$queryRaw`SELECT id,harga,stok,"satuanHarga",fulfillment FROM "Product" ORDER BY id`;
+    const readMaster=()=>db.$queryRaw`SELECT id,harga,stok,"satuanHarga",fulfillment,gambar,"gambarTambahan" FROM "Product" ORDER BY id`;
     const original=await readMaster();
     for(let i=0;i<2;i++){
       migrate("harga-retail.sql");
@@ -93,12 +99,42 @@ async function main() {
       assert.equal((await db.transactionItem.findUniqueOrThrow({where:{id:-1}})).pcsFactor,null);
       assert.equal((await fk()).length,oldFK.length+3);
     }
+    const oldVariants=await db.$queryRaw`SELECT id,"productId",name,gambar,"priceModifier" FROM "ProductVariant" ORDER BY id`;
+    for(let i=0;i<2;i++){
+      migrate("katalog-retail.sql");
+      assert.deepEqual(await readMaster(),original);
+      assert.deepEqual(await oldReader(),oldRows);
+      assert.deepEqual(await db.$queryRaw`SELECT id,"productId",name,gambar,"priceModifier" FROM "ProductVariant" ORDER BY id`,oldVariants);
+      const old=await db.product.findMany({where:{id:{in:[-1,-2,-3,-4]}},include:{variants:true}});
+      assert.equal(old.length,4);
+      for(const p of old){
+        assert.equal(p.posEnabled,true);
+        assert.equal(p.retailEnabled,false);
+        assert.equal(p.catalogSlugLocked,false);
+        assert.equal(p.catalogVersion,0);
+        assert.deepEqual([p.categoryId,p.catalogSlug,p.catalogDescription,p.weightGrams,p.lengthMm,p.widthMm,p.heightMm],[null,null,null,null,null,null,null]);
+        for(const v of p.variants){
+          assert.equal(v.retailPublished,false);
+          assert.deepEqual([v.weightGrams,v.lengthMm,v.widthMm,v.heightMm],[null,null,null,null]);
+        }
+      }
+      assert.equal((await fk()).length,oldFK.length+4);
+    }
+    await assert.rejects(db.product.update({where:{id:-1},data:{weightGrams:1}}));
+    await assert.rejects(db.productVariant.update({where:{id:-11},data:{weightGrams:1}}));
+    await assert.rejects(db.product.update({where:{id:-1},data:{weightGrams:0,lengthMm:1,widthMm:1,heightMm:1}}));
+    await assert.rejects(db.productVariant.update({where:{id:-11},data:{weightGrams:10000001,lengthMm:1,widthMm:1,heightMm:1}}));
+    await db.productVariant.delete({where:{id:-11}});
     await db.product.deleteMany({where:{id:{in:[-2,-3,-4]}}});
     for(const stok of [0,1,99999]){
       const fixture=await db.product.create({data:{id:-10-stok,nama_produk:"Pembanding",stok,harga:50,
         variants:{create:[{id:-1,name:"Merah"},{id:-2,name:"Biru"}]}},include:{variants:true}});
       assert.equal(fixture.variants.length,2);
       assert.equal(fixture.fulfillment,"LEGACY");
+      assert.deepEqual([fixture.posEnabled,fixture.retailEnabled,fixture.weightGrams,fixture.lengthMm,fixture.widthMm,fixture.heightMm],
+        [true,false,null,null,null,null]);
+      assert(fixture.variants.every(variant=>variant.retailPublished===false &&
+        [variant.weightGrams,variant.lengthMm,variant.widthMm,variant.heightMm].every(value=>value===null)));
       await db.product.delete({where:{id:fixture.id}});
     }
     await db.storeSetting.delete({where:{id:1}});
@@ -134,7 +170,9 @@ async function restoreCheck() {
   const snapshot = async client => ({
     units:await client.productUnit.findMany({orderBy:[{productId:"asc"},{code:"asc"}]}),
     rules:await client.productPrice.findMany({orderBy:{id:"asc"}}),
-    audit:await client.activityLog.findMany({where:{entity:"Harga Retail"},orderBy:{id:"asc"}}),
+    audit:await client.activityLog.findMany({where:{entity:{in:["Harga Retail","Katalog Produk","Kategori Katalog"]}},orderBy:{id:"asc"}}),
+    categories:await client.catalogCategory.findMany({orderBy:{id:"asc"}}),
+    publicCatalog:await request("katalog-retail","GET"),
     products:await client.product.findMany({orderBy:{id:"asc"}}),
     variants:await client.productVariant.findMany({orderBy:{id:"asc"}}),
     orders:await client.orderRequestItem.findMany({orderBy:{id:"asc"}}),
@@ -149,7 +187,7 @@ async function restoreCheck() {
   });
   const t0=await snapshot(db);
   tool("pg_dump","-Fc","-f","t0.dump","postgres");
-  assert(t0.units.length && t0.rules.length && t0.audit.length);
+  assert(t0.units.length && t0.rules.length && t0.audit.length && t0.categories.length && t0.publicCatalog.length);
   // Simulasi penutupan jalur tulis di klaster uji, setelah pencadangan.
   const sample=t0.products.find(p=>p.barcode==="R-UJI RETAIL");
   const version=t0.units.find(u=>u.productId===sample.id && u.code==="pcs").version;
@@ -160,9 +198,18 @@ async function restoreCheck() {
     },500,{id:String(sample.id)});
     assert.deepEqual(await db.productPrice.findMany({orderBy:{id:"asc"}}),t0.rules);
     assert.deepEqual(await db.productUnit.findMany({orderBy:[{productId:"asc"},{code:"asc"}]}),t0.units);
-    assert.deepEqual(await db.activityLog.findMany({where:{entity:"Harga Retail"},orderBy:{id:"asc"}}),t0.audit);
+    assert.deepEqual(await db.activityLog.findMany({where:{entity:{in:["Harga Retail","Katalog Produk","Kategori Katalog"]}},orderBy:{id:"asc"}}),t0.audit);
   } finally {
     await db.$executeRaw`ALTER TABLE "ProductPrice" DROP CONSTRAINT uji_jeda`;
+  }
+  const published=t0.products.find(p=>p.barcode==="KATALOG UJI");
+  await db.$executeRaw`ALTER TABLE "Product" ADD CONSTRAINT uji_jeda_katalog CHECK ("retailEnabled" = false) NOT VALID`;
+  try {
+    await request("produk/[id]/katalog","PUT",1,{version:published.catalogVersion,posEnabled:false},500,{id:String(published.id)});
+    assert.equal((await db.product.findUniqueOrThrow({where:{id:published.id}})).posEnabled,true);
+    assert.deepEqual(await request("katalog-retail"),t0.publicCatalog);
+  } finally {
+    await db.$executeRaw`ALTER TABLE "Product" DROP CONSTRAINT uji_jeda_katalog`;
   }
   const stopped=t0.products.find(p=>p.nama_produk==="BANDO MTO");
   await request("produk","PATCH",1,{id:stopped.id,nama_produk:stopped.nama_produk,harga:stopped.harga,mtoStatus:"UNAVAILABLE"});
@@ -504,6 +551,7 @@ async function suite() {
   const concurrent=await require("./uji-histori.cjs")({db,call,request,assert});
   await require("./uji-mto.cjs")({db,call,request,assert,concurrent});
   await require("./uji-harga-retail.cjs")({db,call,request,assert,concurrent});
+  await require("./uji-katalog-retail.cjs")({db,call,request,assert,concurrent});
   const missing = [...rules.keys()].filter(k=>!seen.has(k) && !k.startsWith("upload/"));
   assert.deepEqual(missing,[]);
   console.log(checked,"pemeriksaan status,",rules.size-2,"operasi berhasil dengan PostgreSQL");
@@ -821,6 +869,61 @@ async function browserChecks({phone,code,trx,saleId}) {
       await dialog.getByText("Harga retail belum siap.").waitFor();
       await dialog.getByLabel("Tutup harga retail").click();
       console.log("Browser Owner harga retail, konflik, simpan, muat ulang dan nonaktif OK",width);
+    }
+    for(const width of [1440,390]){
+      await page.setViewportSize({width,height:844});
+      const redPhotoRow=await db.productVariant.findFirstOrThrow({where:{product:{barcode:"KATALOG UJI"},name:"Merah"}});
+      const openCatalog=async()=>{
+        await page.goto("/produk");
+        await page.getByPlaceholder("Cari nama atau barcode...").first().fill("KATALOG NAMA BARU");
+        await page.getByRole("button",{name:"Katalog retail",exact:true}).first().click();
+        const dialog=page.getByRole("dialog",{name:"Katalog retail produk"});
+        await dialog.getByLabel("Produk Berat (gram)").waitFor();
+        return dialog;
+      };
+      const dialog=await openCatalog();
+      assert(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth));
+      assert.equal(await dialog.getByLabel("Produk Berat (gram)").inputValue(),"120");
+      assert.equal(await dialog.getByLabel("Biru Berat (gram)").inputValue(),"140");
+      await dialog.getByLabel("Deskripsi").fill("Katalog browser "+width);
+      await dialog.getByLabel("Produk Panjang (cm)").fill(width===1440?"15":"16");
+      const saved=page.waitForResponse(r=>r.url().endsWith("/katalog") && r.request().method()==="PUT");
+      await dialog.getByText("Simpan katalog").click();
+      assert.equal((await saved).status(),200);
+      await dialog.getByLabel("Terbitkan varian Merah").uncheck();
+      const selective=page.waitForResponse(r=>r.url().endsWith("/katalog") && r.request().method()==="PUT");
+      await dialog.getByText("Simpan katalog").click();
+      assert.equal((await selective).status(),200);
+      const names=await page.evaluate(async()=>{
+        const rows=await (await fetch("/api/katalog-retail",{cache:"no-store"})).json();
+        return rows.find(row=>row.slug==="katalog-uji")?.options.map(option=>option.name);
+      });
+      assert.deepEqual(names,["Biru"]);
+      await dialog.getByLabel("Terbitkan varian Merah").check();
+      const restored=page.waitForResponse(r=>r.url().endsWith("/katalog") && r.request().method()==="PUT");
+      await dialog.getByText("Simpan katalog").click();
+      assert.equal((await restored).status(),200);
+      const removedPhoto=await page.evaluate(async ({productId,variantId})=>{
+        const response=await fetch(`/api/produk/${productId}/variants`,{method:"PATCH",
+          headers:{"Content-Type":"application/json"},body:JSON.stringify({variantId,gambar:null})});
+        return response.status;
+      },{productId:redPhotoRow.productId,variantId:redPhotoRow.id});
+      assert.equal(removedPhoto,200);
+      const refreshPhoto=page.waitForResponse(r=>r.url().endsWith("/katalog") && r.request().method()==="GET");
+      await dialog.getByText("Muat ulang").click();
+      await refreshPhoto;
+      await dialog.getByText("Foto produk atau varian belum tersedia.").first().waitFor();
+      await db.productVariant.update({where:{id:redPhotoRow.id},data:{gambar:redPhotoRow.gambar}});
+      const restoredPhoto=page.waitForResponse(r=>r.url().endsWith("/katalog") && r.request().method()==="GET");
+      await dialog.getByText("Muat ulang").click();
+      await restoredPhoto;
+      await dialog.getByLabel("Tutup katalog retail").click();
+      const reopened=await openCatalog();
+      assert.equal(await reopened.getByLabel("Deskripsi").inputValue(),"Katalog browser "+width);
+      assert.equal(await reopened.getByLabel("Produk Panjang (cm)").inputValue(),width===1440?"15":"16");
+      await reopened.getByText("Ubah foto produk").click();
+      await page.locator("#produk-form").waitFor();
+      console.log("Browser katalog Owner, pengukuran, varian, muat ulang dan responsif OK",width);
     }
     assert.deepEqual(errors,[]);
     console.log("Browser: keluar, pergantian pengguna, cart Tamu, WhatsApp simulasi, gagal muat dan login ulang OK");

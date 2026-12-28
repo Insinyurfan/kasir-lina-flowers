@@ -29,6 +29,11 @@ export type Product = $Result.DefaultSelection<Prisma.$ProductPayload>
  */
 export type ProductVariant = $Result.DefaultSelection<Prisma.$ProductVariantPayload>
 /**
+ * Model CatalogCategory
+ * 
+ */
+export type CatalogCategory = $Result.DefaultSelection<Prisma.$CatalogCategoryPayload>
+/**
  * Model Transaction
  * 
  */
@@ -135,12 +140,12 @@ export type OrderStatusHistory = $Result.DefaultSelection<Prisma.$OrderStatusHis
 export type OrderRequestItem = $Result.DefaultSelection<Prisma.$OrderRequestItemPayload>
 /**
  * Model ProductUnit
- *
+ * 
  */
 export type ProductUnit = $Result.DefaultSelection<Prisma.$ProductUnitPayload>
 /**
  * Model ProductPrice
- *
+ * 
  */
 export type ProductPrice = $Result.DefaultSelection<Prisma.$ProductPricePayload>
 
@@ -291,6 +296,16 @@ export class PrismaClient<
     * ```
     */
   get productVariant(): Prisma.ProductVariantDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.catalogCategory`: Exposes CRUD operations for the **CatalogCategory** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CatalogCategories
+    * const catalogCategories = await prisma.catalogCategory.findMany()
+    * ```
+    */
+  get catalogCategory(): Prisma.CatalogCategoryDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.transaction`: Exposes CRUD operations for the **Transaction** model.
@@ -965,6 +980,7 @@ export namespace Prisma {
     User: 'User',
     Product: 'Product',
     ProductVariant: 'ProductVariant',
+    CatalogCategory: 'CatalogCategory',
     Transaction: 'Transaction',
     Payment: 'Payment',
     Expense: 'Expense',
@@ -1006,7 +1022,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "product" | "productVariant" | "transaction" | "payment" | "expense" | "transactionItem" | "kelompok" | "pengrajin" | "tarifPengrajin" | "penugasan" | "setoran" | "penarikan" | "storeSetting" | "customerPrice" | "customer" | "customerCode" | "notification" | "activityLog" | "userCart" | "userCartItem" | "orderRequest" | "orderStatusHistory" | "orderRequestItem" | "productUnit" | "productPrice"
+      modelProps: "user" | "product" | "productVariant" | "catalogCategory" | "transaction" | "payment" | "expense" | "transactionItem" | "kelompok" | "pengrajin" | "tarifPengrajin" | "penugasan" | "setoran" | "penarikan" | "storeSetting" | "customerPrice" | "customer" | "customerCode" | "notification" | "activityLog" | "userCart" | "userCartItem" | "orderRequest" | "orderStatusHistory" | "orderRequestItem" | "productUnit" | "productPrice"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1229,6 +1245,80 @@ export namespace Prisma {
           count: {
             args: Prisma.ProductVariantCountArgs<ExtArgs>
             result: $Utils.Optional<ProductVariantCountAggregateOutputType> | number
+          }
+        }
+      }
+      CatalogCategory: {
+        payload: Prisma.$CatalogCategoryPayload<ExtArgs>
+        fields: Prisma.CatalogCategoryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CatalogCategoryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CatalogCategoryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CatalogCategoryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CatalogCategoryPayload>
+          }
+          findFirst: {
+            args: Prisma.CatalogCategoryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CatalogCategoryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CatalogCategoryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CatalogCategoryPayload>
+          }
+          findMany: {
+            args: Prisma.CatalogCategoryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CatalogCategoryPayload>[]
+          }
+          create: {
+            args: Prisma.CatalogCategoryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CatalogCategoryPayload>
+          }
+          createMany: {
+            args: Prisma.CatalogCategoryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CatalogCategoryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CatalogCategoryPayload>[]
+          }
+          delete: {
+            args: Prisma.CatalogCategoryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CatalogCategoryPayload>
+          }
+          update: {
+            args: Prisma.CatalogCategoryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CatalogCategoryPayload>
+          }
+          deleteMany: {
+            args: Prisma.CatalogCategoryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CatalogCategoryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CatalogCategoryUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CatalogCategoryPayload>[]
+          }
+          upsert: {
+            args: Prisma.CatalogCategoryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CatalogCategoryPayload>
+          }
+          aggregate: {
+            args: Prisma.CatalogCategoryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCatalogCategory>
+          }
+          groupBy: {
+            args: Prisma.CatalogCategoryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CatalogCategoryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CatalogCategoryCountArgs<ExtArgs>
+            result: $Utils.Optional<CatalogCategoryCountAggregateOutputType> | number
           }
         }
       }
@@ -3033,6 +3123,7 @@ export namespace Prisma {
     user?: UserOmit
     product?: ProductOmit
     productVariant?: ProductVariantOmit
+    catalogCategory?: CatalogCategoryOmit
     transaction?: TransactionOmit
     payment?: PaymentOmit
     expense?: ExpenseOmit
@@ -3266,6 +3357,37 @@ export namespace Prisma {
    */
   export type ProductVariantCountOutputTypeCountRetailPricesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ProductPriceWhereInput
+  }
+
+
+  /**
+   * Count Type CatalogCategoryCountOutputType
+   */
+
+  export type CatalogCategoryCountOutputType = {
+    products: number
+  }
+
+  export type CatalogCategoryCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    products?: boolean | CatalogCategoryCountOutputTypeCountProductsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * CatalogCategoryCountOutputType without action
+   */
+  export type CatalogCategoryCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CatalogCategoryCountOutputType
+     */
+    select?: CatalogCategoryCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * CatalogCategoryCountOutputType without action
+   */
+  export type CatalogCategoryCountOutputTypeCountProductsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductWhereInput
   }
 
 
@@ -4754,6 +4876,12 @@ export namespace Prisma {
   }
 
   export type ProductAvgAggregateOutputType = {
+    categoryId: number | null
+    weightGrams: number | null
+    lengthMm: number | null
+    widthMm: number | null
+    heightMm: number | null
+    catalogVersion: number | null
     mtoMin: number | null
     mtoMax: number | null
     id: number | null
@@ -4764,6 +4892,12 @@ export namespace Prisma {
   }
 
   export type ProductSumAggregateOutputType = {
+    categoryId: number | null
+    weightGrams: number | null
+    lengthMm: number | null
+    widthMm: number | null
+    heightMm: number | null
+    catalogVersion: number | null
     mtoMin: number | null
     mtoMax: number | null
     id: number | null
@@ -4774,6 +4908,17 @@ export namespace Prisma {
   }
 
   export type ProductMinAggregateOutputType = {
+    categoryId: number | null
+    catalogSlug: string | null
+    catalogDescription: string | null
+    weightGrams: number | null
+    lengthMm: number | null
+    widthMm: number | null
+    heightMm: number | null
+    posEnabled: boolean | null
+    retailEnabled: boolean | null
+    catalogSlugLocked: boolean | null
+    catalogVersion: number | null
     fulfillment: string | null
     mtoStockUnknown: boolean | null
     mtoStatus: string | null
@@ -4792,6 +4937,17 @@ export namespace Prisma {
   }
 
   export type ProductMaxAggregateOutputType = {
+    categoryId: number | null
+    catalogSlug: string | null
+    catalogDescription: string | null
+    weightGrams: number | null
+    lengthMm: number | null
+    widthMm: number | null
+    heightMm: number | null
+    posEnabled: boolean | null
+    retailEnabled: boolean | null
+    catalogSlugLocked: boolean | null
+    catalogVersion: number | null
     fulfillment: string | null
     mtoStockUnknown: boolean | null
     mtoStatus: string | null
@@ -4810,6 +4966,17 @@ export namespace Prisma {
   }
 
   export type ProductCountAggregateOutputType = {
+    categoryId: number
+    catalogSlug: number
+    catalogDescription: number
+    weightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    posEnabled: number
+    retailEnabled: number
+    catalogSlugLocked: number
+    catalogVersion: number
     fulfillment: number
     mtoStockUnknown: number
     mtoStatus: number
@@ -4831,6 +4998,12 @@ export namespace Prisma {
 
 
   export type ProductAvgAggregateInputType = {
+    categoryId?: true
+    weightGrams?: true
+    lengthMm?: true
+    widthMm?: true
+    heightMm?: true
+    catalogVersion?: true
     mtoMin?: true
     mtoMax?: true
     id?: true
@@ -4841,6 +5014,12 @@ export namespace Prisma {
   }
 
   export type ProductSumAggregateInputType = {
+    categoryId?: true
+    weightGrams?: true
+    lengthMm?: true
+    widthMm?: true
+    heightMm?: true
+    catalogVersion?: true
     mtoMin?: true
     mtoMax?: true
     id?: true
@@ -4851,6 +5030,17 @@ export namespace Prisma {
   }
 
   export type ProductMinAggregateInputType = {
+    categoryId?: true
+    catalogSlug?: true
+    catalogDescription?: true
+    weightGrams?: true
+    lengthMm?: true
+    widthMm?: true
+    heightMm?: true
+    posEnabled?: true
+    retailEnabled?: true
+    catalogSlugLocked?: true
+    catalogVersion?: true
     fulfillment?: true
     mtoStockUnknown?: true
     mtoStatus?: true
@@ -4869,6 +5059,17 @@ export namespace Prisma {
   }
 
   export type ProductMaxAggregateInputType = {
+    categoryId?: true
+    catalogSlug?: true
+    catalogDescription?: true
+    weightGrams?: true
+    lengthMm?: true
+    widthMm?: true
+    heightMm?: true
+    posEnabled?: true
+    retailEnabled?: true
+    catalogSlugLocked?: true
+    catalogVersion?: true
     fulfillment?: true
     mtoStockUnknown?: true
     mtoStatus?: true
@@ -4887,6 +5088,17 @@ export namespace Prisma {
   }
 
   export type ProductCountAggregateInputType = {
+    categoryId?: true
+    catalogSlug?: true
+    catalogDescription?: true
+    weightGrams?: true
+    lengthMm?: true
+    widthMm?: true
+    heightMm?: true
+    posEnabled?: true
+    retailEnabled?: true
+    catalogSlugLocked?: true
+    catalogVersion?: true
     fulfillment?: true
     mtoStockUnknown?: true
     mtoStatus?: true
@@ -4993,6 +5205,17 @@ export namespace Prisma {
   }
 
   export type ProductGroupByOutputType = {
+    categoryId: number | null
+    catalogSlug: string | null
+    catalogDescription: string | null
+    weightGrams: number | null
+    lengthMm: number | null
+    widthMm: number | null
+    heightMm: number | null
+    posEnabled: boolean
+    retailEnabled: boolean
+    catalogSlugLocked: boolean
+    catalogVersion: number
     fulfillment: string
     mtoStockUnknown: boolean
     mtoStatus: string | null
@@ -5031,6 +5254,17 @@ export namespace Prisma {
 
 
   export type ProductSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    categoryId?: boolean
+    catalogSlug?: boolean
+    catalogDescription?: boolean
+    weightGrams?: boolean
+    lengthMm?: boolean
+    widthMm?: boolean
+    heightMm?: boolean
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: boolean
     fulfillment?: boolean
     mtoStockUnknown?: boolean
     mtoStatus?: boolean
@@ -5047,6 +5281,7 @@ export namespace Prisma {
     gambarPosX?: boolean
     gambarPosY?: boolean
     isArchived?: boolean
+    category?: boolean | Product$categoryArgs<ExtArgs>
     retailUnits?: boolean | Product$retailUnitsArgs<ExtArgs>
     TransactionItems?: boolean | Product$TransactionItemsArgs<ExtArgs>
     cartItems?: boolean | Product$cartItemsArgs<ExtArgs>
@@ -5057,6 +5292,17 @@ export namespace Prisma {
   }, ExtArgs["result"]["product"]>
 
   export type ProductSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    categoryId?: boolean
+    catalogSlug?: boolean
+    catalogDescription?: boolean
+    weightGrams?: boolean
+    lengthMm?: boolean
+    widthMm?: boolean
+    heightMm?: boolean
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: boolean
     fulfillment?: boolean
     mtoStockUnknown?: boolean
     mtoStatus?: boolean
@@ -5073,9 +5319,21 @@ export namespace Prisma {
     gambarPosX?: boolean
     gambarPosY?: boolean
     isArchived?: boolean
+    category?: boolean | Product$categoryArgs<ExtArgs>
   }, ExtArgs["result"]["product"]>
 
   export type ProductSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    categoryId?: boolean
+    catalogSlug?: boolean
+    catalogDescription?: boolean
+    weightGrams?: boolean
+    lengthMm?: boolean
+    widthMm?: boolean
+    heightMm?: boolean
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: boolean
     fulfillment?: boolean
     mtoStockUnknown?: boolean
     mtoStatus?: boolean
@@ -5092,9 +5350,21 @@ export namespace Prisma {
     gambarPosX?: boolean
     gambarPosY?: boolean
     isArchived?: boolean
+    category?: boolean | Product$categoryArgs<ExtArgs>
   }, ExtArgs["result"]["product"]>
 
   export type ProductSelectScalar = {
+    categoryId?: boolean
+    catalogSlug?: boolean
+    catalogDescription?: boolean
+    weightGrams?: boolean
+    lengthMm?: boolean
+    widthMm?: boolean
+    heightMm?: boolean
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: boolean
     fulfillment?: boolean
     mtoStockUnknown?: boolean
     mtoStatus?: boolean
@@ -5113,8 +5383,9 @@ export namespace Prisma {
     isArchived?: boolean
   }
 
-  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"fulfillment" | "mtoStockUnknown" | "mtoStatus" | "mtoMin" | "mtoMax" | "id" | "nama_produk" | "harga" | "satuanHarga" | "stok" | "barcode" | "gambar" | "gambarTambahan" | "gambarPosX" | "gambarPosY" | "isArchived", ExtArgs["result"]["product"]>
+  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"categoryId" | "catalogSlug" | "catalogDescription" | "weightGrams" | "lengthMm" | "widthMm" | "heightMm" | "posEnabled" | "retailEnabled" | "catalogSlugLocked" | "catalogVersion" | "fulfillment" | "mtoStockUnknown" | "mtoStatus" | "mtoMin" | "mtoMax" | "id" | "nama_produk" | "harga" | "satuanHarga" | "stok" | "barcode" | "gambar" | "gambarTambahan" | "gambarPosX" | "gambarPosY" | "isArchived", ExtArgs["result"]["product"]>
   export type ProductInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    category?: boolean | Product$categoryArgs<ExtArgs>
     retailUnits?: boolean | Product$retailUnitsArgs<ExtArgs>
     TransactionItems?: boolean | Product$TransactionItemsArgs<ExtArgs>
     cartItems?: boolean | Product$cartItemsArgs<ExtArgs>
@@ -5123,12 +5394,17 @@ export namespace Prisma {
     tarifPengrajin?: boolean | Product$tarifPengrajinArgs<ExtArgs>
     _count?: boolean | ProductCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type ProductIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
-  export type ProductIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type ProductIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    category?: boolean | Product$categoryArgs<ExtArgs>
+  }
+  export type ProductIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    category?: boolean | Product$categoryArgs<ExtArgs>
+  }
 
   export type $ProductPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Product"
     objects: {
+      category: Prisma.$CatalogCategoryPayload<ExtArgs> | null
       retailUnits: Prisma.$ProductUnitPayload<ExtArgs>[]
       TransactionItems: Prisma.$TransactionItemPayload<ExtArgs>[]
       cartItems: Prisma.$UserCartItemPayload<ExtArgs>[]
@@ -5137,6 +5413,17 @@ export namespace Prisma {
       tarifPengrajin: Prisma.$TarifPengrajinPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
+      categoryId: number | null
+      catalogSlug: string | null
+      catalogDescription: string | null
+      weightGrams: number | null
+      lengthMm: number | null
+      widthMm: number | null
+      heightMm: number | null
+      posEnabled: boolean
+      retailEnabled: boolean
+      catalogSlugLocked: boolean
+      catalogVersion: number
       fulfillment: string
       mtoStockUnknown: boolean
       mtoStatus: string | null
@@ -5236,8 +5523,8 @@ export namespace Prisma {
      * // Get first 10 Products
      * const products = await prisma.product.findMany({ take: 10 })
      * 
-     * // Only select the `fulfillment`
-     * const productWithFulfillmentOnly = await prisma.product.findMany({ select: { fulfillment: true } })
+     * // Only select the `categoryId`
+     * const productWithCategoryIdOnly = await prisma.product.findMany({ select: { categoryId: true } })
      * 
      */
     findMany<T extends ProductFindManyArgs>(args?: SelectSubset<T, ProductFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -5281,9 +5568,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Create many Products and only return the `fulfillment`
-     * const productWithFulfillmentOnly = await prisma.product.createManyAndReturn({
-     *   select: { fulfillment: true },
+     * // Create many Products and only return the `categoryId`
+     * const productWithCategoryIdOnly = await prisma.product.createManyAndReturn({
+     *   select: { categoryId: true },
      *   data: [
      *     // ... provide data here
      *   ]
@@ -5372,9 +5659,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more Products and only return the `fulfillment`
-     * const productWithFulfillmentOnly = await prisma.product.updateManyAndReturn({
-     *   select: { fulfillment: true },
+     * // Update zero or more Products and only return the `categoryId`
+     * const productWithCategoryIdOnly = await prisma.product.updateManyAndReturn({
+     *   select: { categoryId: true },
      *   where: {
      *     // ... provide filter here
      *   },
@@ -5547,6 +5834,7 @@ export namespace Prisma {
    */
   export interface Prisma__ProductClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    category<T extends Product$categoryArgs<ExtArgs> = {}>(args?: Subset<T, Product$categoryArgs<ExtArgs>>): Prisma__CatalogCategoryClient<$Result.GetResult<Prisma.$CatalogCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     retailUnits<T extends Product$retailUnitsArgs<ExtArgs> = {}>(args?: Subset<T, Product$retailUnitsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductUnitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     TransactionItems<T extends Product$TransactionItemsArgs<ExtArgs> = {}>(args?: Subset<T, Product$TransactionItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransactionItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     cartItems<T extends Product$cartItemsArgs<ExtArgs> = {}>(args?: Subset<T, Product$cartItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserCartItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5582,6 +5870,17 @@ export namespace Prisma {
    * Fields of the Product model
    */
   interface ProductFieldRefs {
+    readonly categoryId: FieldRef<"Product", 'Int'>
+    readonly catalogSlug: FieldRef<"Product", 'String'>
+    readonly catalogDescription: FieldRef<"Product", 'String'>
+    readonly weightGrams: FieldRef<"Product", 'Int'>
+    readonly lengthMm: FieldRef<"Product", 'Int'>
+    readonly widthMm: FieldRef<"Product", 'Int'>
+    readonly heightMm: FieldRef<"Product", 'Int'>
+    readonly posEnabled: FieldRef<"Product", 'Boolean'>
+    readonly retailEnabled: FieldRef<"Product", 'Boolean'>
+    readonly catalogSlugLocked: FieldRef<"Product", 'Boolean'>
+    readonly catalogVersion: FieldRef<"Product", 'Int'>
     readonly fulfillment: FieldRef<"Product", 'String'>
     readonly mtoStockUnknown: FieldRef<"Product", 'Boolean'>
     readonly mtoStatus: FieldRef<"Product", 'String'>
@@ -5847,6 +6146,10 @@ export namespace Prisma {
      */
     data: ProductCreateManyInput | ProductCreateManyInput[]
     skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -5917,6 +6220,10 @@ export namespace Prisma {
      * Limit how many Products to update.
      */
     limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -5983,6 +6290,25 @@ export namespace Prisma {
      * Limit how many Products to delete.
      */
     limit?: number
+  }
+
+  /**
+   * Product.category
+   */
+  export type Product$categoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CatalogCategory
+     */
+    select?: CatalogCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CatalogCategory
+     */
+    omit?: CatalogCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CatalogCategoryInclude<ExtArgs> | null
+    where?: CatalogCategoryWhereInput
   }
 
   /**
@@ -6161,6 +6487,10 @@ export namespace Prisma {
   }
 
   export type ProductVariantAvgAggregateOutputType = {
+    weightGrams: number | null
+    lengthMm: number | null
+    widthMm: number | null
+    heightMm: number | null
     mtoMin: number | null
     mtoMax: number | null
     id: number | null
@@ -6170,6 +6500,10 @@ export namespace Prisma {
   }
 
   export type ProductVariantSumAggregateOutputType = {
+    weightGrams: number | null
+    lengthMm: number | null
+    widthMm: number | null
+    heightMm: number | null
     mtoMin: number | null
     mtoMax: number | null
     id: number | null
@@ -6179,6 +6513,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantMinAggregateOutputType = {
+    retailPublished: boolean | null
+    weightGrams: number | null
+    lengthMm: number | null
+    widthMm: number | null
+    heightMm: number | null
     mtoStatus: string | null
     mtoMin: number | null
     mtoMax: number | null
@@ -6193,6 +6532,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantMaxAggregateOutputType = {
+    retailPublished: boolean | null
+    weightGrams: number | null
+    lengthMm: number | null
+    widthMm: number | null
+    heightMm: number | null
     mtoStatus: string | null
     mtoMin: number | null
     mtoMax: number | null
@@ -6207,6 +6551,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantCountAggregateOutputType = {
+    retailPublished: number
+    weightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
     mtoStatus: number
     mtoMin: number
     mtoMax: number
@@ -6223,6 +6572,10 @@ export namespace Prisma {
 
 
   export type ProductVariantAvgAggregateInputType = {
+    weightGrams?: true
+    lengthMm?: true
+    widthMm?: true
+    heightMm?: true
     mtoMin?: true
     mtoMax?: true
     id?: true
@@ -6232,6 +6585,10 @@ export namespace Prisma {
   }
 
   export type ProductVariantSumAggregateInputType = {
+    weightGrams?: true
+    lengthMm?: true
+    widthMm?: true
+    heightMm?: true
     mtoMin?: true
     mtoMax?: true
     id?: true
@@ -6241,6 +6598,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantMinAggregateInputType = {
+    retailPublished?: true
+    weightGrams?: true
+    lengthMm?: true
+    widthMm?: true
+    heightMm?: true
     mtoStatus?: true
     mtoMin?: true
     mtoMax?: true
@@ -6255,6 +6617,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantMaxAggregateInputType = {
+    retailPublished?: true
+    weightGrams?: true
+    lengthMm?: true
+    widthMm?: true
+    heightMm?: true
     mtoStatus?: true
     mtoMin?: true
     mtoMax?: true
@@ -6269,6 +6636,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantCountAggregateInputType = {
+    retailPublished?: true
+    weightGrams?: true
+    lengthMm?: true
+    widthMm?: true
+    heightMm?: true
     mtoStatus?: true
     mtoMin?: true
     mtoMax?: true
@@ -6370,6 +6742,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantGroupByOutputType = {
+    retailPublished: boolean
+    weightGrams: number | null
+    lengthMm: number | null
+    widthMm: number | null
+    heightMm: number | null
     mtoStatus: string | null
     mtoMin: number | null
     mtoMax: number | null
@@ -6403,6 +6780,11 @@ export namespace Prisma {
 
 
   export type ProductVariantSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    retailPublished?: boolean
+    weightGrams?: boolean
+    lengthMm?: boolean
+    widthMm?: boolean
+    heightMm?: boolean
     mtoStatus?: boolean
     mtoMin?: boolean
     mtoMax?: boolean
@@ -6420,6 +6802,11 @@ export namespace Prisma {
   }, ExtArgs["result"]["productVariant"]>
 
   export type ProductVariantSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    retailPublished?: boolean
+    weightGrams?: boolean
+    lengthMm?: boolean
+    widthMm?: boolean
+    heightMm?: boolean
     mtoStatus?: boolean
     mtoMin?: boolean
     mtoMax?: boolean
@@ -6435,6 +6822,11 @@ export namespace Prisma {
   }, ExtArgs["result"]["productVariant"]>
 
   export type ProductVariantSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    retailPublished?: boolean
+    weightGrams?: boolean
+    lengthMm?: boolean
+    widthMm?: boolean
+    heightMm?: boolean
     mtoStatus?: boolean
     mtoMin?: boolean
     mtoMax?: boolean
@@ -6450,6 +6842,11 @@ export namespace Prisma {
   }, ExtArgs["result"]["productVariant"]>
 
   export type ProductVariantSelectScalar = {
+    retailPublished?: boolean
+    weightGrams?: boolean
+    lengthMm?: boolean
+    widthMm?: boolean
+    heightMm?: boolean
     mtoStatus?: boolean
     mtoMin?: boolean
     mtoMax?: boolean
@@ -6463,7 +6860,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type ProductVariantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"mtoStatus" | "mtoMin" | "mtoMax" | "id" | "productId" | "name" | "gambar" | "priceModifier" | "order" | "createdAt" | "updatedAt", ExtArgs["result"]["productVariant"]>
+  export type ProductVariantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"retailPublished" | "weightGrams" | "lengthMm" | "widthMm" | "heightMm" | "mtoStatus" | "mtoMin" | "mtoMax" | "id" | "productId" | "name" | "gambar" | "priceModifier" | "order" | "createdAt" | "updatedAt", ExtArgs["result"]["productVariant"]>
   export type ProductVariantInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     retailPrices?: boolean | ProductVariant$retailPricesArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
@@ -6483,6 +6880,11 @@ export namespace Prisma {
       product: Prisma.$ProductPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
+      retailPublished: boolean
+      weightGrams: number | null
+      lengthMm: number | null
+      widthMm: number | null
+      heightMm: number | null
       mtoStatus: string | null
       mtoMin: number | null
       mtoMax: number | null
@@ -6577,8 +6979,8 @@ export namespace Prisma {
      * // Get first 10 ProductVariants
      * const productVariants = await prisma.productVariant.findMany({ take: 10 })
      * 
-     * // Only select the `mtoStatus`
-     * const productVariantWithMtoStatusOnly = await prisma.productVariant.findMany({ select: { mtoStatus: true } })
+     * // Only select the `retailPublished`
+     * const productVariantWithRetailPublishedOnly = await prisma.productVariant.findMany({ select: { retailPublished: true } })
      * 
      */
     findMany<T extends ProductVariantFindManyArgs>(args?: SelectSubset<T, ProductVariantFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductVariantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -6622,9 +7024,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Create many ProductVariants and only return the `mtoStatus`
-     * const productVariantWithMtoStatusOnly = await prisma.productVariant.createManyAndReturn({
-     *   select: { mtoStatus: true },
+     * // Create many ProductVariants and only return the `retailPublished`
+     * const productVariantWithRetailPublishedOnly = await prisma.productVariant.createManyAndReturn({
+     *   select: { retailPublished: true },
      *   data: [
      *     // ... provide data here
      *   ]
@@ -6713,9 +7115,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more ProductVariants and only return the `mtoStatus`
-     * const productVariantWithMtoStatusOnly = await prisma.productVariant.updateManyAndReturn({
-     *   select: { mtoStatus: true },
+     * // Update zero or more ProductVariants and only return the `retailPublished`
+     * const productVariantWithRetailPublishedOnly = await prisma.productVariant.updateManyAndReturn({
+     *   select: { retailPublished: true },
      *   where: {
      *     // ... provide filter here
      *   },
@@ -6919,6 +7321,11 @@ export namespace Prisma {
    * Fields of the ProductVariant model
    */
   interface ProductVariantFieldRefs {
+    readonly retailPublished: FieldRef<"ProductVariant", 'Boolean'>
+    readonly weightGrams: FieldRef<"ProductVariant", 'Int'>
+    readonly lengthMm: FieldRef<"ProductVariant", 'Int'>
+    readonly widthMm: FieldRef<"ProductVariant", 'Int'>
+    readonly heightMm: FieldRef<"ProductVariant", 'Int'>
     readonly mtoStatus: FieldRef<"ProductVariant", 'String'>
     readonly mtoMin: FieldRef<"ProductVariant", 'Int'>
     readonly mtoMax: FieldRef<"ProductVariant", 'Int'>
@@ -7365,6 +7772,1114 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: ProductVariantInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CatalogCategory
+   */
+
+  export type AggregateCatalogCategory = {
+    _count: CatalogCategoryCountAggregateOutputType | null
+    _avg: CatalogCategoryAvgAggregateOutputType | null
+    _sum: CatalogCategorySumAggregateOutputType | null
+    _min: CatalogCategoryMinAggregateOutputType | null
+    _max: CatalogCategoryMaxAggregateOutputType | null
+  }
+
+  export type CatalogCategoryAvgAggregateOutputType = {
+    id: number | null
+    version: number | null
+  }
+
+  export type CatalogCategorySumAggregateOutputType = {
+    id: number | null
+    version: number | null
+  }
+
+  export type CatalogCategoryMinAggregateOutputType = {
+    id: number | null
+    name: string | null
+    slug: string | null
+    active: boolean | null
+    version: number | null
+  }
+
+  export type CatalogCategoryMaxAggregateOutputType = {
+    id: number | null
+    name: string | null
+    slug: string | null
+    active: boolean | null
+    version: number | null
+  }
+
+  export type CatalogCategoryCountAggregateOutputType = {
+    id: number
+    name: number
+    slug: number
+    active: number
+    version: number
+    _all: number
+  }
+
+
+  export type CatalogCategoryAvgAggregateInputType = {
+    id?: true
+    version?: true
+  }
+
+  export type CatalogCategorySumAggregateInputType = {
+    id?: true
+    version?: true
+  }
+
+  export type CatalogCategoryMinAggregateInputType = {
+    id?: true
+    name?: true
+    slug?: true
+    active?: true
+    version?: true
+  }
+
+  export type CatalogCategoryMaxAggregateInputType = {
+    id?: true
+    name?: true
+    slug?: true
+    active?: true
+    version?: true
+  }
+
+  export type CatalogCategoryCountAggregateInputType = {
+    id?: true
+    name?: true
+    slug?: true
+    active?: true
+    version?: true
+    _all?: true
+  }
+
+  export type CatalogCategoryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CatalogCategory to aggregate.
+     */
+    where?: CatalogCategoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CatalogCategories to fetch.
+     */
+    orderBy?: CatalogCategoryOrderByWithRelationInput | CatalogCategoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CatalogCategoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CatalogCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CatalogCategories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CatalogCategories
+    **/
+    _count?: true | CatalogCategoryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CatalogCategoryAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CatalogCategorySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CatalogCategoryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CatalogCategoryMaxAggregateInputType
+  }
+
+  export type GetCatalogCategoryAggregateType<T extends CatalogCategoryAggregateArgs> = {
+        [P in keyof T & keyof AggregateCatalogCategory]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCatalogCategory[P]>
+      : GetScalarType<T[P], AggregateCatalogCategory[P]>
+  }
+
+
+
+
+  export type CatalogCategoryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CatalogCategoryWhereInput
+    orderBy?: CatalogCategoryOrderByWithAggregationInput | CatalogCategoryOrderByWithAggregationInput[]
+    by: CatalogCategoryScalarFieldEnum[] | CatalogCategoryScalarFieldEnum
+    having?: CatalogCategoryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CatalogCategoryCountAggregateInputType | true
+    _avg?: CatalogCategoryAvgAggregateInputType
+    _sum?: CatalogCategorySumAggregateInputType
+    _min?: CatalogCategoryMinAggregateInputType
+    _max?: CatalogCategoryMaxAggregateInputType
+  }
+
+  export type CatalogCategoryGroupByOutputType = {
+    id: number
+    name: string
+    slug: string
+    active: boolean
+    version: number
+    _count: CatalogCategoryCountAggregateOutputType | null
+    _avg: CatalogCategoryAvgAggregateOutputType | null
+    _sum: CatalogCategorySumAggregateOutputType | null
+    _min: CatalogCategoryMinAggregateOutputType | null
+    _max: CatalogCategoryMaxAggregateOutputType | null
+  }
+
+  type GetCatalogCategoryGroupByPayload<T extends CatalogCategoryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CatalogCategoryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CatalogCategoryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CatalogCategoryGroupByOutputType[P]>
+            : GetScalarType<T[P], CatalogCategoryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CatalogCategorySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    slug?: boolean
+    active?: boolean
+    version?: boolean
+    products?: boolean | CatalogCategory$productsArgs<ExtArgs>
+    _count?: boolean | CatalogCategoryCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["catalogCategory"]>
+
+  export type CatalogCategorySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    slug?: boolean
+    active?: boolean
+    version?: boolean
+  }, ExtArgs["result"]["catalogCategory"]>
+
+  export type CatalogCategorySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    slug?: boolean
+    active?: boolean
+    version?: boolean
+  }, ExtArgs["result"]["catalogCategory"]>
+
+  export type CatalogCategorySelectScalar = {
+    id?: boolean
+    name?: boolean
+    slug?: boolean
+    active?: boolean
+    version?: boolean
+  }
+
+  export type CatalogCategoryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "slug" | "active" | "version", ExtArgs["result"]["catalogCategory"]>
+  export type CatalogCategoryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    products?: boolean | CatalogCategory$productsArgs<ExtArgs>
+    _count?: boolean | CatalogCategoryCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type CatalogCategoryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type CatalogCategoryIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $CatalogCategoryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CatalogCategory"
+    objects: {
+      products: Prisma.$ProductPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      name: string
+      slug: string
+      active: boolean
+      version: number
+    }, ExtArgs["result"]["catalogCategory"]>
+    composites: {}
+  }
+
+  type CatalogCategoryGetPayload<S extends boolean | null | undefined | CatalogCategoryDefaultArgs> = $Result.GetResult<Prisma.$CatalogCategoryPayload, S>
+
+  type CatalogCategoryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CatalogCategoryFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CatalogCategoryCountAggregateInputType | true
+    }
+
+  export interface CatalogCategoryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CatalogCategory'], meta: { name: 'CatalogCategory' } }
+    /**
+     * Find zero or one CatalogCategory that matches the filter.
+     * @param {CatalogCategoryFindUniqueArgs} args - Arguments to find a CatalogCategory
+     * @example
+     * // Get one CatalogCategory
+     * const catalogCategory = await prisma.catalogCategory.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CatalogCategoryFindUniqueArgs>(args: SelectSubset<T, CatalogCategoryFindUniqueArgs<ExtArgs>>): Prisma__CatalogCategoryClient<$Result.GetResult<Prisma.$CatalogCategoryPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CatalogCategory that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CatalogCategoryFindUniqueOrThrowArgs} args - Arguments to find a CatalogCategory
+     * @example
+     * // Get one CatalogCategory
+     * const catalogCategory = await prisma.catalogCategory.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CatalogCategoryFindUniqueOrThrowArgs>(args: SelectSubset<T, CatalogCategoryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CatalogCategoryClient<$Result.GetResult<Prisma.$CatalogCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CatalogCategory that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CatalogCategoryFindFirstArgs} args - Arguments to find a CatalogCategory
+     * @example
+     * // Get one CatalogCategory
+     * const catalogCategory = await prisma.catalogCategory.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CatalogCategoryFindFirstArgs>(args?: SelectSubset<T, CatalogCategoryFindFirstArgs<ExtArgs>>): Prisma__CatalogCategoryClient<$Result.GetResult<Prisma.$CatalogCategoryPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CatalogCategory that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CatalogCategoryFindFirstOrThrowArgs} args - Arguments to find a CatalogCategory
+     * @example
+     * // Get one CatalogCategory
+     * const catalogCategory = await prisma.catalogCategory.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CatalogCategoryFindFirstOrThrowArgs>(args?: SelectSubset<T, CatalogCategoryFindFirstOrThrowArgs<ExtArgs>>): Prisma__CatalogCategoryClient<$Result.GetResult<Prisma.$CatalogCategoryPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CatalogCategories that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CatalogCategoryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CatalogCategories
+     * const catalogCategories = await prisma.catalogCategory.findMany()
+     * 
+     * // Get first 10 CatalogCategories
+     * const catalogCategories = await prisma.catalogCategory.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const catalogCategoryWithIdOnly = await prisma.catalogCategory.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CatalogCategoryFindManyArgs>(args?: SelectSubset<T, CatalogCategoryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CatalogCategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CatalogCategory.
+     * @param {CatalogCategoryCreateArgs} args - Arguments to create a CatalogCategory.
+     * @example
+     * // Create one CatalogCategory
+     * const CatalogCategory = await prisma.catalogCategory.create({
+     *   data: {
+     *     // ... data to create a CatalogCategory
+     *   }
+     * })
+     * 
+     */
+    create<T extends CatalogCategoryCreateArgs>(args: SelectSubset<T, CatalogCategoryCreateArgs<ExtArgs>>): Prisma__CatalogCategoryClient<$Result.GetResult<Prisma.$CatalogCategoryPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CatalogCategories.
+     * @param {CatalogCategoryCreateManyArgs} args - Arguments to create many CatalogCategories.
+     * @example
+     * // Create many CatalogCategories
+     * const catalogCategory = await prisma.catalogCategory.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CatalogCategoryCreateManyArgs>(args?: SelectSubset<T, CatalogCategoryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CatalogCategories and returns the data saved in the database.
+     * @param {CatalogCategoryCreateManyAndReturnArgs} args - Arguments to create many CatalogCategories.
+     * @example
+     * // Create many CatalogCategories
+     * const catalogCategory = await prisma.catalogCategory.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CatalogCategories and only return the `id`
+     * const catalogCategoryWithIdOnly = await prisma.catalogCategory.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CatalogCategoryCreateManyAndReturnArgs>(args?: SelectSubset<T, CatalogCategoryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CatalogCategoryPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CatalogCategory.
+     * @param {CatalogCategoryDeleteArgs} args - Arguments to delete one CatalogCategory.
+     * @example
+     * // Delete one CatalogCategory
+     * const CatalogCategory = await prisma.catalogCategory.delete({
+     *   where: {
+     *     // ... filter to delete one CatalogCategory
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CatalogCategoryDeleteArgs>(args: SelectSubset<T, CatalogCategoryDeleteArgs<ExtArgs>>): Prisma__CatalogCategoryClient<$Result.GetResult<Prisma.$CatalogCategoryPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CatalogCategory.
+     * @param {CatalogCategoryUpdateArgs} args - Arguments to update one CatalogCategory.
+     * @example
+     * // Update one CatalogCategory
+     * const catalogCategory = await prisma.catalogCategory.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CatalogCategoryUpdateArgs>(args: SelectSubset<T, CatalogCategoryUpdateArgs<ExtArgs>>): Prisma__CatalogCategoryClient<$Result.GetResult<Prisma.$CatalogCategoryPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CatalogCategories.
+     * @param {CatalogCategoryDeleteManyArgs} args - Arguments to filter CatalogCategories to delete.
+     * @example
+     * // Delete a few CatalogCategories
+     * const { count } = await prisma.catalogCategory.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CatalogCategoryDeleteManyArgs>(args?: SelectSubset<T, CatalogCategoryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CatalogCategories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CatalogCategoryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CatalogCategories
+     * const catalogCategory = await prisma.catalogCategory.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CatalogCategoryUpdateManyArgs>(args: SelectSubset<T, CatalogCategoryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CatalogCategories and returns the data updated in the database.
+     * @param {CatalogCategoryUpdateManyAndReturnArgs} args - Arguments to update many CatalogCategories.
+     * @example
+     * // Update many CatalogCategories
+     * const catalogCategory = await prisma.catalogCategory.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CatalogCategories and only return the `id`
+     * const catalogCategoryWithIdOnly = await prisma.catalogCategory.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CatalogCategoryUpdateManyAndReturnArgs>(args: SelectSubset<T, CatalogCategoryUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CatalogCategoryPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CatalogCategory.
+     * @param {CatalogCategoryUpsertArgs} args - Arguments to update or create a CatalogCategory.
+     * @example
+     * // Update or create a CatalogCategory
+     * const catalogCategory = await prisma.catalogCategory.upsert({
+     *   create: {
+     *     // ... data to create a CatalogCategory
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CatalogCategory we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CatalogCategoryUpsertArgs>(args: SelectSubset<T, CatalogCategoryUpsertArgs<ExtArgs>>): Prisma__CatalogCategoryClient<$Result.GetResult<Prisma.$CatalogCategoryPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CatalogCategories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CatalogCategoryCountArgs} args - Arguments to filter CatalogCategories to count.
+     * @example
+     * // Count the number of CatalogCategories
+     * const count = await prisma.catalogCategory.count({
+     *   where: {
+     *     // ... the filter for the CatalogCategories we want to count
+     *   }
+     * })
+    **/
+    count<T extends CatalogCategoryCountArgs>(
+      args?: Subset<T, CatalogCategoryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CatalogCategoryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CatalogCategory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CatalogCategoryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CatalogCategoryAggregateArgs>(args: Subset<T, CatalogCategoryAggregateArgs>): Prisma.PrismaPromise<GetCatalogCategoryAggregateType<T>>
+
+    /**
+     * Group by CatalogCategory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CatalogCategoryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CatalogCategoryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CatalogCategoryGroupByArgs['orderBy'] }
+        : { orderBy?: CatalogCategoryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CatalogCategoryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCatalogCategoryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CatalogCategory model
+   */
+  readonly fields: CatalogCategoryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CatalogCategory.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CatalogCategoryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    products<T extends CatalogCategory$productsArgs<ExtArgs> = {}>(args?: Subset<T, CatalogCategory$productsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CatalogCategory model
+   */
+  interface CatalogCategoryFieldRefs {
+    readonly id: FieldRef<"CatalogCategory", 'Int'>
+    readonly name: FieldRef<"CatalogCategory", 'String'>
+    readonly slug: FieldRef<"CatalogCategory", 'String'>
+    readonly active: FieldRef<"CatalogCategory", 'Boolean'>
+    readonly version: FieldRef<"CatalogCategory", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CatalogCategory findUnique
+   */
+  export type CatalogCategoryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CatalogCategory
+     */
+    select?: CatalogCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CatalogCategory
+     */
+    omit?: CatalogCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CatalogCategoryInclude<ExtArgs> | null
+    /**
+     * Filter, which CatalogCategory to fetch.
+     */
+    where: CatalogCategoryWhereUniqueInput
+  }
+
+  /**
+   * CatalogCategory findUniqueOrThrow
+   */
+  export type CatalogCategoryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CatalogCategory
+     */
+    select?: CatalogCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CatalogCategory
+     */
+    omit?: CatalogCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CatalogCategoryInclude<ExtArgs> | null
+    /**
+     * Filter, which CatalogCategory to fetch.
+     */
+    where: CatalogCategoryWhereUniqueInput
+  }
+
+  /**
+   * CatalogCategory findFirst
+   */
+  export type CatalogCategoryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CatalogCategory
+     */
+    select?: CatalogCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CatalogCategory
+     */
+    omit?: CatalogCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CatalogCategoryInclude<ExtArgs> | null
+    /**
+     * Filter, which CatalogCategory to fetch.
+     */
+    where?: CatalogCategoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CatalogCategories to fetch.
+     */
+    orderBy?: CatalogCategoryOrderByWithRelationInput | CatalogCategoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CatalogCategories.
+     */
+    cursor?: CatalogCategoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CatalogCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CatalogCategories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CatalogCategories.
+     */
+    distinct?: CatalogCategoryScalarFieldEnum | CatalogCategoryScalarFieldEnum[]
+  }
+
+  /**
+   * CatalogCategory findFirstOrThrow
+   */
+  export type CatalogCategoryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CatalogCategory
+     */
+    select?: CatalogCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CatalogCategory
+     */
+    omit?: CatalogCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CatalogCategoryInclude<ExtArgs> | null
+    /**
+     * Filter, which CatalogCategory to fetch.
+     */
+    where?: CatalogCategoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CatalogCategories to fetch.
+     */
+    orderBy?: CatalogCategoryOrderByWithRelationInput | CatalogCategoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CatalogCategories.
+     */
+    cursor?: CatalogCategoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CatalogCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CatalogCategories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CatalogCategories.
+     */
+    distinct?: CatalogCategoryScalarFieldEnum | CatalogCategoryScalarFieldEnum[]
+  }
+
+  /**
+   * CatalogCategory findMany
+   */
+  export type CatalogCategoryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CatalogCategory
+     */
+    select?: CatalogCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CatalogCategory
+     */
+    omit?: CatalogCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CatalogCategoryInclude<ExtArgs> | null
+    /**
+     * Filter, which CatalogCategories to fetch.
+     */
+    where?: CatalogCategoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CatalogCategories to fetch.
+     */
+    orderBy?: CatalogCategoryOrderByWithRelationInput | CatalogCategoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CatalogCategories.
+     */
+    cursor?: CatalogCategoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CatalogCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CatalogCategories.
+     */
+    skip?: number
+    distinct?: CatalogCategoryScalarFieldEnum | CatalogCategoryScalarFieldEnum[]
+  }
+
+  /**
+   * CatalogCategory create
+   */
+  export type CatalogCategoryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CatalogCategory
+     */
+    select?: CatalogCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CatalogCategory
+     */
+    omit?: CatalogCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CatalogCategoryInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CatalogCategory.
+     */
+    data: XOR<CatalogCategoryCreateInput, CatalogCategoryUncheckedCreateInput>
+  }
+
+  /**
+   * CatalogCategory createMany
+   */
+  export type CatalogCategoryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CatalogCategories.
+     */
+    data: CatalogCategoryCreateManyInput | CatalogCategoryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CatalogCategory createManyAndReturn
+   */
+  export type CatalogCategoryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CatalogCategory
+     */
+    select?: CatalogCategorySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CatalogCategory
+     */
+    omit?: CatalogCategoryOmit<ExtArgs> | null
+    /**
+     * The data used to create many CatalogCategories.
+     */
+    data: CatalogCategoryCreateManyInput | CatalogCategoryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CatalogCategory update
+   */
+  export type CatalogCategoryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CatalogCategory
+     */
+    select?: CatalogCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CatalogCategory
+     */
+    omit?: CatalogCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CatalogCategoryInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CatalogCategory.
+     */
+    data: XOR<CatalogCategoryUpdateInput, CatalogCategoryUncheckedUpdateInput>
+    /**
+     * Choose, which CatalogCategory to update.
+     */
+    where: CatalogCategoryWhereUniqueInput
+  }
+
+  /**
+   * CatalogCategory updateMany
+   */
+  export type CatalogCategoryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CatalogCategories.
+     */
+    data: XOR<CatalogCategoryUpdateManyMutationInput, CatalogCategoryUncheckedUpdateManyInput>
+    /**
+     * Filter which CatalogCategories to update
+     */
+    where?: CatalogCategoryWhereInput
+    /**
+     * Limit how many CatalogCategories to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CatalogCategory updateManyAndReturn
+   */
+  export type CatalogCategoryUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CatalogCategory
+     */
+    select?: CatalogCategorySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CatalogCategory
+     */
+    omit?: CatalogCategoryOmit<ExtArgs> | null
+    /**
+     * The data used to update CatalogCategories.
+     */
+    data: XOR<CatalogCategoryUpdateManyMutationInput, CatalogCategoryUncheckedUpdateManyInput>
+    /**
+     * Filter which CatalogCategories to update
+     */
+    where?: CatalogCategoryWhereInput
+    /**
+     * Limit how many CatalogCategories to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CatalogCategory upsert
+   */
+  export type CatalogCategoryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CatalogCategory
+     */
+    select?: CatalogCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CatalogCategory
+     */
+    omit?: CatalogCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CatalogCategoryInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CatalogCategory to update in case it exists.
+     */
+    where: CatalogCategoryWhereUniqueInput
+    /**
+     * In case the CatalogCategory found by the `where` argument doesn't exist, create a new CatalogCategory with this data.
+     */
+    create: XOR<CatalogCategoryCreateInput, CatalogCategoryUncheckedCreateInput>
+    /**
+     * In case the CatalogCategory was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CatalogCategoryUpdateInput, CatalogCategoryUncheckedUpdateInput>
+  }
+
+  /**
+   * CatalogCategory delete
+   */
+  export type CatalogCategoryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CatalogCategory
+     */
+    select?: CatalogCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CatalogCategory
+     */
+    omit?: CatalogCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CatalogCategoryInclude<ExtArgs> | null
+    /**
+     * Filter which CatalogCategory to delete.
+     */
+    where: CatalogCategoryWhereUniqueInput
+  }
+
+  /**
+   * CatalogCategory deleteMany
+   */
+  export type CatalogCategoryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CatalogCategories to delete
+     */
+    where?: CatalogCategoryWhereInput
+    /**
+     * Limit how many CatalogCategories to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CatalogCategory.products
+   */
+  export type CatalogCategory$productsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Product
+     */
+    select?: ProductSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Product
+     */
+    omit?: ProductOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductInclude<ExtArgs> | null
+    where?: ProductWhereInput
+    orderBy?: ProductOrderByWithRelationInput | ProductOrderByWithRelationInput[]
+    cursor?: ProductWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductScalarFieldEnum | ProductScalarFieldEnum[]
+  }
+
+  /**
+   * CatalogCategory without action
+   */
+  export type CatalogCategoryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CatalogCategory
+     */
+    select?: CatalogCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CatalogCategory
+     */
+    omit?: CatalogCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CatalogCategoryInclude<ExtArgs> | null
   }
 
 
@@ -31665,7 +33180,7 @@ export namespace Prisma {
     readonly unitPrice: FieldRef<"OrderRequestItem", 'Int'>
     readonly subtotal: FieldRef<"OrderRequestItem", 'Int'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -31734,31 +33249,31 @@ export namespace Prisma {
     where?: OrderRequestItemWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of OrderRequestItems to fetch.
      */
     orderBy?: OrderRequestItemOrderByWithRelationInput | OrderRequestItemOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for OrderRequestItems.
      */
     cursor?: OrderRequestItemWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` OrderRequestItems from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` OrderRequestItems.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of OrderRequestItems.
      */
     distinct?: OrderRequestItemScalarFieldEnum | OrderRequestItemScalarFieldEnum[]
@@ -31786,31 +33301,31 @@ export namespace Prisma {
     where?: OrderRequestItemWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of OrderRequestItems to fetch.
      */
     orderBy?: OrderRequestItemOrderByWithRelationInput | OrderRequestItemOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for OrderRequestItems.
      */
     cursor?: OrderRequestItemWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` OrderRequestItems from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` OrderRequestItems.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of OrderRequestItems.
      */
     distinct?: OrderRequestItemScalarFieldEnum | OrderRequestItemScalarFieldEnum[]
@@ -31838,25 +33353,25 @@ export namespace Prisma {
     where?: OrderRequestItemWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of OrderRequestItems to fetch.
      */
     orderBy?: OrderRequestItemOrderByWithRelationInput | OrderRequestItemOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing OrderRequestItems.
      */
     cursor?: OrderRequestItemWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` OrderRequestItems from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` OrderRequestItems.
      */
     skip?: number
@@ -32172,55 +33687,55 @@ export namespace Prisma {
     where?: ProductUnitWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of ProductUnits to fetch.
      */
     orderBy?: ProductUnitOrderByWithRelationInput | ProductUnitOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: ProductUnitWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` ProductUnits from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` ProductUnits.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned ProductUnits
     **/
     _count?: true | ProductUnitCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to average
     **/
     _avg?: ProductUnitAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to sum
     **/
     _sum?: ProductUnitSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: ProductUnitMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: ProductUnitMaxAggregateInputType
@@ -32419,13 +33934,13 @@ export namespace Prisma {
      * @example
      * // Get all ProductUnits
      * const productUnits = await prisma.productUnit.findMany()
-     *
+     * 
      * // Get first 10 ProductUnits
      * const productUnits = await prisma.productUnit.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `productId`
      * const productUnitWithProductIdOnly = await prisma.productUnit.findMany({ select: { productId: true } })
-     *
+     * 
      */
     findMany<T extends ProductUnitFindManyArgs>(args?: SelectSubset<T, ProductUnitFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductUnitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -32439,7 +33954,7 @@ export namespace Prisma {
      *     // ... data to create a ProductUnit
      *   }
      * })
-     *
+     * 
      */
     create<T extends ProductUnitCreateArgs>(args: SelectSubset<T, ProductUnitCreateArgs<ExtArgs>>): Prisma__ProductUnitClient<$Result.GetResult<Prisma.$ProductUnitPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -32453,7 +33968,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends ProductUnitCreateManyArgs>(args?: SelectSubset<T, ProductUnitCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -32467,7 +33982,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many ProductUnits and only return the `productId`
      * const productUnitWithProductIdOnly = await prisma.productUnit.createManyAndReturn({
      *   select: { productId: true },
@@ -32477,7 +33992,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends ProductUnitCreateManyAndReturnArgs>(args?: SelectSubset<T, ProductUnitCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductUnitPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -32491,7 +34006,7 @@ export namespace Prisma {
      *     // ... filter to delete one ProductUnit
      *   }
      * })
-     *
+     * 
      */
     delete<T extends ProductUnitDeleteArgs>(args: SelectSubset<T, ProductUnitDeleteArgs<ExtArgs>>): Prisma__ProductUnitClient<$Result.GetResult<Prisma.$ProductUnitPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -32508,7 +34023,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends ProductUnitUpdateArgs>(args: SelectSubset<T, ProductUnitUpdateArgs<ExtArgs>>): Prisma__ProductUnitClient<$Result.GetResult<Prisma.$ProductUnitPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -32522,7 +34037,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends ProductUnitDeleteManyArgs>(args?: SelectSubset<T, ProductUnitDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -32541,7 +34056,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends ProductUnitUpdateManyArgs>(args: SelectSubset<T, ProductUnitUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -32558,7 +34073,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more ProductUnits and only return the `productId`
      * const productUnitWithProductIdOnly = await prisma.productUnit.updateManyAndReturn({
      *   select: { productId: true },
@@ -32571,7 +34086,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends ProductUnitUpdateManyAndReturnArgs>(args: SelectSubset<T, ProductUnitUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductUnitPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -32660,7 +34175,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends ProductUnitGroupByArgs,
@@ -32771,7 +34286,7 @@ export namespace Prisma {
     readonly active: FieldRef<"ProductUnit", 'Boolean'>
     readonly version: FieldRef<"ProductUnit", 'Int'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -32840,31 +34355,31 @@ export namespace Prisma {
     where?: ProductUnitWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of ProductUnits to fetch.
      */
     orderBy?: ProductUnitOrderByWithRelationInput | ProductUnitOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for ProductUnits.
      */
     cursor?: ProductUnitWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` ProductUnits from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` ProductUnits.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of ProductUnits.
      */
     distinct?: ProductUnitScalarFieldEnum | ProductUnitScalarFieldEnum[]
@@ -32892,31 +34407,31 @@ export namespace Prisma {
     where?: ProductUnitWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of ProductUnits to fetch.
      */
     orderBy?: ProductUnitOrderByWithRelationInput | ProductUnitOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for ProductUnits.
      */
     cursor?: ProductUnitWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` ProductUnits from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` ProductUnits.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of ProductUnits.
      */
     distinct?: ProductUnitScalarFieldEnum | ProductUnitScalarFieldEnum[]
@@ -32944,25 +34459,25 @@ export namespace Prisma {
     where?: ProductUnitWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of ProductUnits to fetch.
      */
     orderBy?: ProductUnitOrderByWithRelationInput | ProductUnitOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing ProductUnits.
      */
     cursor?: ProductUnitWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` ProductUnits from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` ProductUnits.
      */
     skip?: number
@@ -33324,55 +34839,55 @@ export namespace Prisma {
     where?: ProductPriceWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of ProductPrices to fetch.
      */
     orderBy?: ProductPriceOrderByWithRelationInput | ProductPriceOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: ProductPriceWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` ProductPrices from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` ProductPrices.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned ProductPrices
     **/
     _count?: true | ProductPriceCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to average
     **/
     _avg?: ProductPriceAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to sum
     **/
     _sum?: ProductPriceSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: ProductPriceMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: ProductPriceMaxAggregateInputType
@@ -33591,13 +35106,13 @@ export namespace Prisma {
      * @example
      * // Get all ProductPrices
      * const productPrices = await prisma.productPrice.findMany()
-     *
+     * 
      * // Get first 10 ProductPrices
      * const productPrices = await prisma.productPrice.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `id`
      * const productPriceWithIdOnly = await prisma.productPrice.findMany({ select: { id: true } })
-     *
+     * 
      */
     findMany<T extends ProductPriceFindManyArgs>(args?: SelectSubset<T, ProductPriceFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPricePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -33611,7 +35126,7 @@ export namespace Prisma {
      *     // ... data to create a ProductPrice
      *   }
      * })
-     *
+     * 
      */
     create<T extends ProductPriceCreateArgs>(args: SelectSubset<T, ProductPriceCreateArgs<ExtArgs>>): Prisma__ProductPriceClient<$Result.GetResult<Prisma.$ProductPricePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -33625,7 +35140,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends ProductPriceCreateManyArgs>(args?: SelectSubset<T, ProductPriceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -33639,7 +35154,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many ProductPrices and only return the `id`
      * const productPriceWithIdOnly = await prisma.productPrice.createManyAndReturn({
      *   select: { id: true },
@@ -33649,7 +35164,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends ProductPriceCreateManyAndReturnArgs>(args?: SelectSubset<T, ProductPriceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPricePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -33663,7 +35178,7 @@ export namespace Prisma {
      *     // ... filter to delete one ProductPrice
      *   }
      * })
-     *
+     * 
      */
     delete<T extends ProductPriceDeleteArgs>(args: SelectSubset<T, ProductPriceDeleteArgs<ExtArgs>>): Prisma__ProductPriceClient<$Result.GetResult<Prisma.$ProductPricePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -33680,7 +35195,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends ProductPriceUpdateArgs>(args: SelectSubset<T, ProductPriceUpdateArgs<ExtArgs>>): Prisma__ProductPriceClient<$Result.GetResult<Prisma.$ProductPricePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -33694,7 +35209,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends ProductPriceDeleteManyArgs>(args?: SelectSubset<T, ProductPriceDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -33713,7 +35228,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends ProductPriceUpdateManyArgs>(args: SelectSubset<T, ProductPriceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -33730,7 +35245,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more ProductPrices and only return the `id`
      * const productPriceWithIdOnly = await prisma.productPrice.updateManyAndReturn({
      *   select: { id: true },
@@ -33743,7 +35258,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends ProductPriceUpdateManyAndReturnArgs>(args: SelectSubset<T, ProductPriceUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPricePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -33832,7 +35347,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends ProductPriceGroupByArgs,
@@ -34405,6 +35920,17 @@ export namespace Prisma {
 
 
   export const ProductScalarFieldEnum: {
+    categoryId: 'categoryId',
+    catalogSlug: 'catalogSlug',
+    catalogDescription: 'catalogDescription',
+    weightGrams: 'weightGrams',
+    lengthMm: 'lengthMm',
+    widthMm: 'widthMm',
+    heightMm: 'heightMm',
+    posEnabled: 'posEnabled',
+    retailEnabled: 'retailEnabled',
+    catalogSlugLocked: 'catalogSlugLocked',
+    catalogVersion: 'catalogVersion',
     fulfillment: 'fulfillment',
     mtoStockUnknown: 'mtoStockUnknown',
     mtoStatus: 'mtoStatus',
@@ -34427,6 +35953,11 @@ export namespace Prisma {
 
 
   export const ProductVariantScalarFieldEnum: {
+    retailPublished: 'retailPublished',
+    weightGrams: 'weightGrams',
+    lengthMm: 'lengthMm',
+    widthMm: 'widthMm',
+    heightMm: 'heightMm',
     mtoStatus: 'mtoStatus',
     mtoMin: 'mtoMin',
     mtoMax: 'mtoMax',
@@ -34441,6 +35972,17 @@ export namespace Prisma {
   };
 
   export type ProductVariantScalarFieldEnum = (typeof ProductVariantScalarFieldEnum)[keyof typeof ProductVariantScalarFieldEnum]
+
+
+  export const CatalogCategoryScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    slug: 'slug',
+    active: 'active',
+    version: 'version'
+  };
+
+  export type CatalogCategoryScalarFieldEnum = (typeof CatalogCategoryScalarFieldEnum)[keyof typeof CatalogCategoryScalarFieldEnum]
 
 
   export const TransactionScalarFieldEnum: {
@@ -34979,6 +36521,17 @@ export namespace Prisma {
     AND?: ProductWhereInput | ProductWhereInput[]
     OR?: ProductWhereInput[]
     NOT?: ProductWhereInput | ProductWhereInput[]
+    categoryId?: IntNullableFilter<"Product"> | number | null
+    catalogSlug?: StringNullableFilter<"Product"> | string | null
+    catalogDescription?: StringNullableFilter<"Product"> | string | null
+    weightGrams?: IntNullableFilter<"Product"> | number | null
+    lengthMm?: IntNullableFilter<"Product"> | number | null
+    widthMm?: IntNullableFilter<"Product"> | number | null
+    heightMm?: IntNullableFilter<"Product"> | number | null
+    posEnabled?: BoolFilter<"Product"> | boolean
+    retailEnabled?: BoolFilter<"Product"> | boolean
+    catalogSlugLocked?: BoolFilter<"Product"> | boolean
+    catalogVersion?: IntFilter<"Product"> | number
     fulfillment?: StringFilter<"Product"> | string
     mtoStockUnknown?: BoolFilter<"Product"> | boolean
     mtoStatus?: StringNullableFilter<"Product"> | string | null
@@ -34995,6 +36548,7 @@ export namespace Prisma {
     gambarPosX?: IntFilter<"Product"> | number
     gambarPosY?: IntFilter<"Product"> | number
     isArchived?: BoolFilter<"Product"> | boolean
+    category?: XOR<CatalogCategoryNullableScalarRelationFilter, CatalogCategoryWhereInput> | null
     retailUnits?: ProductUnitListRelationFilter
     TransactionItems?: TransactionItemListRelationFilter
     cartItems?: UserCartItemListRelationFilter
@@ -35004,6 +36558,17 @@ export namespace Prisma {
   }
 
   export type ProductOrderByWithRelationInput = {
+    categoryId?: SortOrderInput | SortOrder
+    catalogSlug?: SortOrderInput | SortOrder
+    catalogDescription?: SortOrderInput | SortOrder
+    weightGrams?: SortOrderInput | SortOrder
+    lengthMm?: SortOrderInput | SortOrder
+    widthMm?: SortOrderInput | SortOrder
+    heightMm?: SortOrderInput | SortOrder
+    posEnabled?: SortOrder
+    retailEnabled?: SortOrder
+    catalogSlugLocked?: SortOrder
+    catalogVersion?: SortOrder
     fulfillment?: SortOrder
     mtoStockUnknown?: SortOrder
     mtoStatus?: SortOrderInput | SortOrder
@@ -35020,6 +36585,7 @@ export namespace Prisma {
     gambarPosX?: SortOrder
     gambarPosY?: SortOrder
     isArchived?: SortOrder
+    category?: CatalogCategoryOrderByWithRelationInput
     retailUnits?: ProductUnitOrderByRelationAggregateInput
     TransactionItems?: TransactionItemOrderByRelationAggregateInput
     cartItems?: UserCartItemOrderByRelationAggregateInput
@@ -35029,11 +36595,22 @@ export namespace Prisma {
   }
 
   export type ProductWhereUniqueInput = Prisma.AtLeast<{
+    catalogSlug?: string
     id?: number
     barcode?: string
     AND?: ProductWhereInput | ProductWhereInput[]
     OR?: ProductWhereInput[]
     NOT?: ProductWhereInput | ProductWhereInput[]
+    categoryId?: IntNullableFilter<"Product"> | number | null
+    catalogDescription?: StringNullableFilter<"Product"> | string | null
+    weightGrams?: IntNullableFilter<"Product"> | number | null
+    lengthMm?: IntNullableFilter<"Product"> | number | null
+    widthMm?: IntNullableFilter<"Product"> | number | null
+    heightMm?: IntNullableFilter<"Product"> | number | null
+    posEnabled?: BoolFilter<"Product"> | boolean
+    retailEnabled?: BoolFilter<"Product"> | boolean
+    catalogSlugLocked?: BoolFilter<"Product"> | boolean
+    catalogVersion?: IntFilter<"Product"> | number
     fulfillment?: StringFilter<"Product"> | string
     mtoStockUnknown?: BoolFilter<"Product"> | boolean
     mtoStatus?: StringNullableFilter<"Product"> | string | null
@@ -35048,15 +36625,27 @@ export namespace Prisma {
     gambarPosX?: IntFilter<"Product"> | number
     gambarPosY?: IntFilter<"Product"> | number
     isArchived?: BoolFilter<"Product"> | boolean
+    category?: XOR<CatalogCategoryNullableScalarRelationFilter, CatalogCategoryWhereInput> | null
     retailUnits?: ProductUnitListRelationFilter
     TransactionItems?: TransactionItemListRelationFilter
     cartItems?: UserCartItemListRelationFilter
     orderRequestItems?: OrderRequestItemListRelationFilter
     variants?: ProductVariantListRelationFilter
     tarifPengrajin?: TarifPengrajinListRelationFilter
-  }, "id" | "barcode">
+  }, "id" | "catalogSlug" | "barcode">
 
   export type ProductOrderByWithAggregationInput = {
+    categoryId?: SortOrderInput | SortOrder
+    catalogSlug?: SortOrderInput | SortOrder
+    catalogDescription?: SortOrderInput | SortOrder
+    weightGrams?: SortOrderInput | SortOrder
+    lengthMm?: SortOrderInput | SortOrder
+    widthMm?: SortOrderInput | SortOrder
+    heightMm?: SortOrderInput | SortOrder
+    posEnabled?: SortOrder
+    retailEnabled?: SortOrder
+    catalogSlugLocked?: SortOrder
+    catalogVersion?: SortOrder
     fulfillment?: SortOrder
     mtoStockUnknown?: SortOrder
     mtoStatus?: SortOrderInput | SortOrder
@@ -35084,6 +36673,17 @@ export namespace Prisma {
     AND?: ProductScalarWhereWithAggregatesInput | ProductScalarWhereWithAggregatesInput[]
     OR?: ProductScalarWhereWithAggregatesInput[]
     NOT?: ProductScalarWhereWithAggregatesInput | ProductScalarWhereWithAggregatesInput[]
+    categoryId?: IntNullableWithAggregatesFilter<"Product"> | number | null
+    catalogSlug?: StringNullableWithAggregatesFilter<"Product"> | string | null
+    catalogDescription?: StringNullableWithAggregatesFilter<"Product"> | string | null
+    weightGrams?: IntNullableWithAggregatesFilter<"Product"> | number | null
+    lengthMm?: IntNullableWithAggregatesFilter<"Product"> | number | null
+    widthMm?: IntNullableWithAggregatesFilter<"Product"> | number | null
+    heightMm?: IntNullableWithAggregatesFilter<"Product"> | number | null
+    posEnabled?: BoolWithAggregatesFilter<"Product"> | boolean
+    retailEnabled?: BoolWithAggregatesFilter<"Product"> | boolean
+    catalogSlugLocked?: BoolWithAggregatesFilter<"Product"> | boolean
+    catalogVersion?: IntWithAggregatesFilter<"Product"> | number
     fulfillment?: StringWithAggregatesFilter<"Product"> | string
     mtoStockUnknown?: BoolWithAggregatesFilter<"Product"> | boolean
     mtoStatus?: StringNullableWithAggregatesFilter<"Product"> | string | null
@@ -35106,6 +36706,11 @@ export namespace Prisma {
     AND?: ProductVariantWhereInput | ProductVariantWhereInput[]
     OR?: ProductVariantWhereInput[]
     NOT?: ProductVariantWhereInput | ProductVariantWhereInput[]
+    retailPublished?: BoolFilter<"ProductVariant"> | boolean
+    weightGrams?: IntNullableFilter<"ProductVariant"> | number | null
+    lengthMm?: IntNullableFilter<"ProductVariant"> | number | null
+    widthMm?: IntNullableFilter<"ProductVariant"> | number | null
+    heightMm?: IntNullableFilter<"ProductVariant"> | number | null
     mtoStatus?: StringNullableFilter<"ProductVariant"> | string | null
     mtoMin?: IntNullableFilter<"ProductVariant"> | number | null
     mtoMax?: IntNullableFilter<"ProductVariant"> | number | null
@@ -35122,6 +36727,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantOrderByWithRelationInput = {
+    retailPublished?: SortOrder
+    weightGrams?: SortOrderInput | SortOrder
+    lengthMm?: SortOrderInput | SortOrder
+    widthMm?: SortOrderInput | SortOrder
+    heightMm?: SortOrderInput | SortOrder
     mtoStatus?: SortOrderInput | SortOrder
     mtoMin?: SortOrderInput | SortOrder
     mtoMax?: SortOrderInput | SortOrder
@@ -35144,6 +36754,11 @@ export namespace Prisma {
     AND?: ProductVariantWhereInput | ProductVariantWhereInput[]
     OR?: ProductVariantWhereInput[]
     NOT?: ProductVariantWhereInput | ProductVariantWhereInput[]
+    retailPublished?: BoolFilter<"ProductVariant"> | boolean
+    weightGrams?: IntNullableFilter<"ProductVariant"> | number | null
+    lengthMm?: IntNullableFilter<"ProductVariant"> | number | null
+    widthMm?: IntNullableFilter<"ProductVariant"> | number | null
+    heightMm?: IntNullableFilter<"ProductVariant"> | number | null
     mtoStatus?: StringNullableFilter<"ProductVariant"> | string | null
     mtoMin?: IntNullableFilter<"ProductVariant"> | number | null
     mtoMax?: IntNullableFilter<"ProductVariant"> | number | null
@@ -35159,6 +36774,11 @@ export namespace Prisma {
   }, "id" | "productId_id" | "productId_name">
 
   export type ProductVariantOrderByWithAggregationInput = {
+    retailPublished?: SortOrder
+    weightGrams?: SortOrderInput | SortOrder
+    lengthMm?: SortOrderInput | SortOrder
+    widthMm?: SortOrderInput | SortOrder
+    heightMm?: SortOrderInput | SortOrder
     mtoStatus?: SortOrderInput | SortOrder
     mtoMin?: SortOrderInput | SortOrder
     mtoMax?: SortOrderInput | SortOrder
@@ -35181,6 +36801,11 @@ export namespace Prisma {
     AND?: ProductVariantScalarWhereWithAggregatesInput | ProductVariantScalarWhereWithAggregatesInput[]
     OR?: ProductVariantScalarWhereWithAggregatesInput[]
     NOT?: ProductVariantScalarWhereWithAggregatesInput | ProductVariantScalarWhereWithAggregatesInput[]
+    retailPublished?: BoolWithAggregatesFilter<"ProductVariant"> | boolean
+    weightGrams?: IntNullableWithAggregatesFilter<"ProductVariant"> | number | null
+    lengthMm?: IntNullableWithAggregatesFilter<"ProductVariant"> | number | null
+    widthMm?: IntNullableWithAggregatesFilter<"ProductVariant"> | number | null
+    heightMm?: IntNullableWithAggregatesFilter<"ProductVariant"> | number | null
     mtoStatus?: StringNullableWithAggregatesFilter<"ProductVariant"> | string | null
     mtoMin?: IntNullableWithAggregatesFilter<"ProductVariant"> | number | null
     mtoMax?: IntNullableWithAggregatesFilter<"ProductVariant"> | number | null
@@ -35192,6 +36817,63 @@ export namespace Prisma {
     order?: IntWithAggregatesFilter<"ProductVariant"> | number
     createdAt?: DateTimeWithAggregatesFilter<"ProductVariant"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"ProductVariant"> | Date | string
+  }
+
+  export type CatalogCategoryWhereInput = {
+    AND?: CatalogCategoryWhereInput | CatalogCategoryWhereInput[]
+    OR?: CatalogCategoryWhereInput[]
+    NOT?: CatalogCategoryWhereInput | CatalogCategoryWhereInput[]
+    id?: IntFilter<"CatalogCategory"> | number
+    name?: StringFilter<"CatalogCategory"> | string
+    slug?: StringFilter<"CatalogCategory"> | string
+    active?: BoolFilter<"CatalogCategory"> | boolean
+    version?: IntFilter<"CatalogCategory"> | number
+    products?: ProductListRelationFilter
+  }
+
+  export type CatalogCategoryOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    slug?: SortOrder
+    active?: SortOrder
+    version?: SortOrder
+    products?: ProductOrderByRelationAggregateInput
+  }
+
+  export type CatalogCategoryWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    name?: string
+    slug?: string
+    AND?: CatalogCategoryWhereInput | CatalogCategoryWhereInput[]
+    OR?: CatalogCategoryWhereInput[]
+    NOT?: CatalogCategoryWhereInput | CatalogCategoryWhereInput[]
+    active?: BoolFilter<"CatalogCategory"> | boolean
+    version?: IntFilter<"CatalogCategory"> | number
+    products?: ProductListRelationFilter
+  }, "id" | "name" | "slug">
+
+  export type CatalogCategoryOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    slug?: SortOrder
+    active?: SortOrder
+    version?: SortOrder
+    _count?: CatalogCategoryCountOrderByAggregateInput
+    _avg?: CatalogCategoryAvgOrderByAggregateInput
+    _max?: CatalogCategoryMaxOrderByAggregateInput
+    _min?: CatalogCategoryMinOrderByAggregateInput
+    _sum?: CatalogCategorySumOrderByAggregateInput
+  }
+
+  export type CatalogCategoryScalarWhereWithAggregatesInput = {
+    AND?: CatalogCategoryScalarWhereWithAggregatesInput | CatalogCategoryScalarWhereWithAggregatesInput[]
+    OR?: CatalogCategoryScalarWhereWithAggregatesInput[]
+    NOT?: CatalogCategoryScalarWhereWithAggregatesInput | CatalogCategoryScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"CatalogCategory"> | number
+    name?: StringWithAggregatesFilter<"CatalogCategory"> | string
+    slug?: StringWithAggregatesFilter<"CatalogCategory"> | string
+    active?: BoolWithAggregatesFilter<"CatalogCategory"> | boolean
+    version?: IntWithAggregatesFilter<"CatalogCategory"> | number
   }
 
   export type TransactionWhereInput = {
@@ -37096,6 +38778,16 @@ export namespace Prisma {
   }
 
   export type ProductCreateInput = {
+    catalogSlug?: string | null
+    catalogDescription?: string | null
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: number
     fulfillment?: string
     mtoStockUnknown?: boolean
     mtoStatus?: string | null
@@ -37111,6 +38803,7 @@ export namespace Prisma {
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
+    category?: CatalogCategoryCreateNestedOneWithoutProductsInput
     retailUnits?: ProductUnitCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemCreateNestedManyWithoutProductInput
@@ -37120,6 +38813,17 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedCreateInput = {
+    categoryId?: number | null
+    catalogSlug?: string | null
+    catalogDescription?: string | null
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: number
     fulfillment?: string
     mtoStockUnknown?: boolean
     mtoStatus?: string | null
@@ -37145,6 +38849,16 @@ export namespace Prisma {
   }
 
   export type ProductUpdateInput = {
+    catalogSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
+    posEnabled?: BoolFieldUpdateOperationsInput | boolean
+    retailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    catalogSlugLocked?: BoolFieldUpdateOperationsInput | boolean
+    catalogVersion?: IntFieldUpdateOperationsInput | number
     fulfillment?: StringFieldUpdateOperationsInput | string
     mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
     mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -37160,6 +38874,7 @@ export namespace Prisma {
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    category?: CatalogCategoryUpdateOneWithoutProductsNestedInput
     retailUnits?: ProductUnitUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
@@ -37169,6 +38884,17 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedUpdateInput = {
+    categoryId?: NullableIntFieldUpdateOperationsInput | number | null
+    catalogSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
+    posEnabled?: BoolFieldUpdateOperationsInput | boolean
+    retailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    catalogSlugLocked?: BoolFieldUpdateOperationsInput | boolean
+    catalogVersion?: IntFieldUpdateOperationsInput | number
     fulfillment?: StringFieldUpdateOperationsInput | string
     mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
     mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -37194,6 +38920,17 @@ export namespace Prisma {
   }
 
   export type ProductCreateManyInput = {
+    categoryId?: number | null
+    catalogSlug?: string | null
+    catalogDescription?: string | null
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: number
     fulfillment?: string
     mtoStockUnknown?: boolean
     mtoStatus?: string | null
@@ -37213,6 +38950,16 @@ export namespace Prisma {
   }
 
   export type ProductUpdateManyMutationInput = {
+    catalogSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
+    posEnabled?: BoolFieldUpdateOperationsInput | boolean
+    retailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    catalogSlugLocked?: BoolFieldUpdateOperationsInput | boolean
+    catalogVersion?: IntFieldUpdateOperationsInput | number
     fulfillment?: StringFieldUpdateOperationsInput | string
     mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
     mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -37231,6 +38978,17 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedUpdateManyInput = {
+    categoryId?: NullableIntFieldUpdateOperationsInput | number | null
+    catalogSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
+    posEnabled?: BoolFieldUpdateOperationsInput | boolean
+    retailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    catalogSlugLocked?: BoolFieldUpdateOperationsInput | boolean
+    catalogVersion?: IntFieldUpdateOperationsInput | number
     fulfillment?: StringFieldUpdateOperationsInput | string
     mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
     mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -37250,6 +39008,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantCreateInput = {
+    retailPublished?: boolean
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
     mtoStatus?: string | null
     mtoMin?: number | null
     mtoMax?: number | null
@@ -37264,6 +39027,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantUncheckedCreateInput = {
+    retailPublished?: boolean
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
     mtoStatus?: string | null
     mtoMin?: number | null
     mtoMax?: number | null
@@ -37279,6 +39047,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantUpdateInput = {
+    retailPublished?: BoolFieldUpdateOperationsInput | boolean
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
     mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
     mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
     mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
@@ -37293,6 +39066,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantUncheckedUpdateInput = {
+    retailPublished?: BoolFieldUpdateOperationsInput | boolean
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
     mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
     mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
     mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
@@ -37308,6 +39086,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantCreateManyInput = {
+    retailPublished?: boolean
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
     mtoStatus?: string | null
     mtoMin?: number | null
     mtoMax?: number | null
@@ -37322,6 +39105,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantUpdateManyMutationInput = {
+    retailPublished?: BoolFieldUpdateOperationsInput | boolean
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
     mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
     mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
     mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
@@ -37334,6 +39122,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantUncheckedUpdateManyInput = {
+    retailPublished?: BoolFieldUpdateOperationsInput | boolean
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
     mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
     mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
     mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
@@ -37345,6 +39138,63 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CatalogCategoryCreateInput = {
+    name: string
+    slug: string
+    active?: boolean
+    version?: number
+    products?: ProductCreateNestedManyWithoutCategoryInput
+  }
+
+  export type CatalogCategoryUncheckedCreateInput = {
+    id?: number
+    name: string
+    slug: string
+    active?: boolean
+    version?: number
+    products?: ProductUncheckedCreateNestedManyWithoutCategoryInput
+  }
+
+  export type CatalogCategoryUpdateInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    products?: ProductUpdateManyWithoutCategoryNestedInput
+  }
+
+  export type CatalogCategoryUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    products?: ProductUncheckedUpdateManyWithoutCategoryNestedInput
+  }
+
+  export type CatalogCategoryCreateManyInput = {
+    id?: number
+    name: string
+    slug: string
+    active?: boolean
+    version?: number
+  }
+
+  export type CatalogCategoryUpdateManyMutationInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CatalogCategoryUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
   }
 
   export type TransactionCreateInput = {
@@ -39399,11 +41249,6 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
-  export type BoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
   export type IntNullableFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
@@ -39415,12 +41260,22 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
   export type StringNullableListFilter<$PrismaModel = never> = {
     equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     has?: string | StringFieldRefInput<$PrismaModel> | null
     hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
     hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
     isEmpty?: boolean
+  }
+
+  export type CatalogCategoryNullableScalarRelationFilter = {
+    is?: CatalogCategoryWhereInput | null
+    isNot?: CatalogCategoryWhereInput | null
   }
 
   export type ProductUnitListRelationFilter = {
@@ -39484,6 +41339,17 @@ export namespace Prisma {
   }
 
   export type ProductCountOrderByAggregateInput = {
+    categoryId?: SortOrder
+    catalogSlug?: SortOrder
+    catalogDescription?: SortOrder
+    weightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    posEnabled?: SortOrder
+    retailEnabled?: SortOrder
+    catalogSlugLocked?: SortOrder
+    catalogVersion?: SortOrder
     fulfillment?: SortOrder
     mtoStockUnknown?: SortOrder
     mtoStatus?: SortOrder
@@ -39503,6 +41369,12 @@ export namespace Prisma {
   }
 
   export type ProductAvgOrderByAggregateInput = {
+    categoryId?: SortOrder
+    weightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    catalogVersion?: SortOrder
     mtoMin?: SortOrder
     mtoMax?: SortOrder
     id?: SortOrder
@@ -39513,6 +41385,17 @@ export namespace Prisma {
   }
 
   export type ProductMaxOrderByAggregateInput = {
+    categoryId?: SortOrder
+    catalogSlug?: SortOrder
+    catalogDescription?: SortOrder
+    weightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    posEnabled?: SortOrder
+    retailEnabled?: SortOrder
+    catalogSlugLocked?: SortOrder
+    catalogVersion?: SortOrder
     fulfillment?: SortOrder
     mtoStockUnknown?: SortOrder
     mtoStatus?: SortOrder
@@ -39531,6 +41414,17 @@ export namespace Prisma {
   }
 
   export type ProductMinOrderByAggregateInput = {
+    categoryId?: SortOrder
+    catalogSlug?: SortOrder
+    catalogDescription?: SortOrder
+    weightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    posEnabled?: SortOrder
+    retailEnabled?: SortOrder
+    catalogSlugLocked?: SortOrder
+    catalogVersion?: SortOrder
     fulfillment?: SortOrder
     mtoStockUnknown?: SortOrder
     mtoStatus?: SortOrder
@@ -39549,6 +41443,12 @@ export namespace Prisma {
   }
 
   export type ProductSumOrderByAggregateInput = {
+    categoryId?: SortOrder
+    weightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    catalogVersion?: SortOrder
     mtoMin?: SortOrder
     mtoMax?: SortOrder
     id?: SortOrder
@@ -39556,14 +41456,6 @@ export namespace Prisma {
     stok?: SortOrder
     gambarPosX?: SortOrder
     gambarPosY?: SortOrder
-  }
-
-  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -39580,6 +41472,14 @@ export namespace Prisma {
     _sum?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedIntNullableFilter<$PrismaModel>
     _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type DateTimeFilter<$PrismaModel = never> = {
@@ -39619,6 +41519,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantCountOrderByAggregateInput = {
+    retailPublished?: SortOrder
+    weightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
     mtoStatus?: SortOrder
     mtoMin?: SortOrder
     mtoMax?: SortOrder
@@ -39633,6 +41538,10 @@ export namespace Prisma {
   }
 
   export type ProductVariantAvgOrderByAggregateInput = {
+    weightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
     mtoMin?: SortOrder
     mtoMax?: SortOrder
     id?: SortOrder
@@ -39642,6 +41551,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantMaxOrderByAggregateInput = {
+    retailPublished?: SortOrder
+    weightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
     mtoStatus?: SortOrder
     mtoMin?: SortOrder
     mtoMax?: SortOrder
@@ -39656,6 +41570,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantMinOrderByAggregateInput = {
+    retailPublished?: SortOrder
+    weightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
     mtoStatus?: SortOrder
     mtoMin?: SortOrder
     mtoMax?: SortOrder
@@ -39670,6 +41589,10 @@ export namespace Prisma {
   }
 
   export type ProductVariantSumOrderByAggregateInput = {
+    weightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
     mtoMin?: SortOrder
     mtoMax?: SortOrder
     id?: SortOrder
@@ -39690,6 +41613,50 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type ProductListRelationFilter = {
+    every?: ProductWhereInput
+    some?: ProductWhereInput
+    none?: ProductWhereInput
+  }
+
+  export type ProductOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CatalogCategoryCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    slug?: SortOrder
+    active?: SortOrder
+    version?: SortOrder
+  }
+
+  export type CatalogCategoryAvgOrderByAggregateInput = {
+    id?: SortOrder
+    version?: SortOrder
+  }
+
+  export type CatalogCategoryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    slug?: SortOrder
+    active?: SortOrder
+    version?: SortOrder
+  }
+
+  export type CatalogCategoryMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    slug?: SortOrder
+    active?: SortOrder
+    version?: SortOrder
+  }
+
+  export type CatalogCategorySumOrderByAggregateInput = {
+    id?: SortOrder
+    version?: SortOrder
   }
 
   export type CustomerNullableScalarRelationFilter = {
@@ -41147,6 +43114,12 @@ export namespace Prisma {
     set: string[]
   }
 
+  export type CatalogCategoryCreateNestedOneWithoutProductsInput = {
+    create?: XOR<CatalogCategoryCreateWithoutProductsInput, CatalogCategoryUncheckedCreateWithoutProductsInput>
+    connectOrCreate?: CatalogCategoryCreateOrConnectWithoutProductsInput
+    connect?: CatalogCategoryWhereUniqueInput
+  }
+
   export type ProductUnitCreateNestedManyWithoutProductInput = {
     create?: XOR<ProductUnitCreateWithoutProductInput, ProductUnitUncheckedCreateWithoutProductInput> | ProductUnitCreateWithoutProductInput[] | ProductUnitUncheckedCreateWithoutProductInput[]
     connectOrCreate?: ProductUnitCreateOrConnectWithoutProductInput | ProductUnitCreateOrConnectWithoutProductInput[]
@@ -41231,10 +43204,6 @@ export namespace Prisma {
     connect?: TarifPengrajinWhereUniqueInput | TarifPengrajinWhereUniqueInput[]
   }
 
-  export type BoolFieldUpdateOperationsInput = {
-    set?: boolean
-  }
-
   export type NullableIntFieldUpdateOperationsInput = {
     set?: number | null
     increment?: number
@@ -41243,9 +43212,23 @@ export namespace Prisma {
     divide?: number
   }
 
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
+  }
+
   export type ProductUpdategambarTambahanInput = {
     set?: string[]
     push?: string | string[]
+  }
+
+  export type CatalogCategoryUpdateOneWithoutProductsNestedInput = {
+    create?: XOR<CatalogCategoryCreateWithoutProductsInput, CatalogCategoryUncheckedCreateWithoutProductsInput>
+    connectOrCreate?: CatalogCategoryCreateOrConnectWithoutProductsInput
+    upsert?: CatalogCategoryUpsertWithoutProductsInput
+    disconnect?: CatalogCategoryWhereInput | boolean
+    delete?: CatalogCategoryWhereInput | boolean
+    connect?: CatalogCategoryWhereUniqueInput
+    update?: XOR<XOR<CatalogCategoryUpdateToOneWithWhereWithoutProductsInput, CatalogCategoryUpdateWithoutProductsInput>, CatalogCategoryUncheckedUpdateWithoutProductsInput>
   }
 
   export type ProductUnitUpdateManyWithoutProductNestedInput = {
@@ -41474,6 +43457,48 @@ export namespace Prisma {
     update?: ProductPriceUpdateWithWhereUniqueWithoutVariantInput | ProductPriceUpdateWithWhereUniqueWithoutVariantInput[]
     updateMany?: ProductPriceUpdateManyWithWhereWithoutVariantInput | ProductPriceUpdateManyWithWhereWithoutVariantInput[]
     deleteMany?: ProductPriceScalarWhereInput | ProductPriceScalarWhereInput[]
+  }
+
+  export type ProductCreateNestedManyWithoutCategoryInput = {
+    create?: XOR<ProductCreateWithoutCategoryInput, ProductUncheckedCreateWithoutCategoryInput> | ProductCreateWithoutCategoryInput[] | ProductUncheckedCreateWithoutCategoryInput[]
+    connectOrCreate?: ProductCreateOrConnectWithoutCategoryInput | ProductCreateOrConnectWithoutCategoryInput[]
+    createMany?: ProductCreateManyCategoryInputEnvelope
+    connect?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+  }
+
+  export type ProductUncheckedCreateNestedManyWithoutCategoryInput = {
+    create?: XOR<ProductCreateWithoutCategoryInput, ProductUncheckedCreateWithoutCategoryInput> | ProductCreateWithoutCategoryInput[] | ProductUncheckedCreateWithoutCategoryInput[]
+    connectOrCreate?: ProductCreateOrConnectWithoutCategoryInput | ProductCreateOrConnectWithoutCategoryInput[]
+    createMany?: ProductCreateManyCategoryInputEnvelope
+    connect?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+  }
+
+  export type ProductUpdateManyWithoutCategoryNestedInput = {
+    create?: XOR<ProductCreateWithoutCategoryInput, ProductUncheckedCreateWithoutCategoryInput> | ProductCreateWithoutCategoryInput[] | ProductUncheckedCreateWithoutCategoryInput[]
+    connectOrCreate?: ProductCreateOrConnectWithoutCategoryInput | ProductCreateOrConnectWithoutCategoryInput[]
+    upsert?: ProductUpsertWithWhereUniqueWithoutCategoryInput | ProductUpsertWithWhereUniqueWithoutCategoryInput[]
+    createMany?: ProductCreateManyCategoryInputEnvelope
+    set?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+    disconnect?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+    delete?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+    connect?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+    update?: ProductUpdateWithWhereUniqueWithoutCategoryInput | ProductUpdateWithWhereUniqueWithoutCategoryInput[]
+    updateMany?: ProductUpdateManyWithWhereWithoutCategoryInput | ProductUpdateManyWithWhereWithoutCategoryInput[]
+    deleteMany?: ProductScalarWhereInput | ProductScalarWhereInput[]
+  }
+
+  export type ProductUncheckedUpdateManyWithoutCategoryNestedInput = {
+    create?: XOR<ProductCreateWithoutCategoryInput, ProductUncheckedCreateWithoutCategoryInput> | ProductCreateWithoutCategoryInput[] | ProductUncheckedCreateWithoutCategoryInput[]
+    connectOrCreate?: ProductCreateOrConnectWithoutCategoryInput | ProductCreateOrConnectWithoutCategoryInput[]
+    upsert?: ProductUpsertWithWhereUniqueWithoutCategoryInput | ProductUpsertWithWhereUniqueWithoutCategoryInput[]
+    createMany?: ProductCreateManyCategoryInputEnvelope
+    set?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+    disconnect?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+    delete?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+    connect?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+    update?: ProductUpdateWithWhereUniqueWithoutCategoryInput | ProductUpdateWithWhereUniqueWithoutCategoryInput[]
+    updateMany?: ProductUpdateManyWithWhereWithoutCategoryInput | ProductUpdateManyWithWhereWithoutCategoryInput[]
+    deleteMany?: ProductScalarWhereInput | ProductScalarWhereInput[]
   }
 
   export type CustomerCreateNestedOneWithoutTransactionsInput = {
@@ -42752,14 +44777,6 @@ export namespace Prisma {
     not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
-  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
-  }
-
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
@@ -42785,6 +44802,14 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type NestedDateTimeFilter<$PrismaModel = never> = {
@@ -42919,6 +44944,26 @@ export namespace Prisma {
     sessionActive?: BoolFilter<"UserCart"> | boolean
     createdAt?: DateTimeFilter<"UserCart"> | Date | string
     updatedAt?: DateTimeFilter<"UserCart"> | Date | string
+  }
+
+  export type CatalogCategoryCreateWithoutProductsInput = {
+    name: string
+    slug: string
+    active?: boolean
+    version?: number
+  }
+
+  export type CatalogCategoryUncheckedCreateWithoutProductsInput = {
+    id?: number
+    name: string
+    slug: string
+    active?: boolean
+    version?: number
+  }
+
+  export type CatalogCategoryCreateOrConnectWithoutProductsInput = {
+    where: CatalogCategoryWhereUniqueInput
+    create: XOR<CatalogCategoryCreateWithoutProductsInput, CatalogCategoryUncheckedCreateWithoutProductsInput>
   }
 
   export type ProductUnitCreateWithoutProductInput = {
@@ -43069,6 +45114,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantCreateWithoutProductInput = {
+    retailPublished?: boolean
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
     mtoStatus?: string | null
     mtoMin?: number | null
     mtoMax?: number | null
@@ -43082,6 +45132,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantUncheckedCreateWithoutProductInput = {
+    retailPublished?: boolean
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
     mtoStatus?: string | null
     mtoMin?: number | null
     mtoMax?: number | null
@@ -43128,6 +45183,32 @@ export namespace Prisma {
   export type TarifPengrajinCreateManyProductInputEnvelope = {
     data: TarifPengrajinCreateManyProductInput | TarifPengrajinCreateManyProductInput[]
     skipDuplicates?: boolean
+  }
+
+  export type CatalogCategoryUpsertWithoutProductsInput = {
+    update: XOR<CatalogCategoryUpdateWithoutProductsInput, CatalogCategoryUncheckedUpdateWithoutProductsInput>
+    create: XOR<CatalogCategoryCreateWithoutProductsInput, CatalogCategoryUncheckedCreateWithoutProductsInput>
+    where?: CatalogCategoryWhereInput
+  }
+
+  export type CatalogCategoryUpdateToOneWithWhereWithoutProductsInput = {
+    where?: CatalogCategoryWhereInput
+    data: XOR<CatalogCategoryUpdateWithoutProductsInput, CatalogCategoryUncheckedUpdateWithoutProductsInput>
+  }
+
+  export type CatalogCategoryUpdateWithoutProductsInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CatalogCategoryUncheckedUpdateWithoutProductsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
   }
 
   export type ProductUnitUpsertWithWhereUniqueWithoutProductInput = {
@@ -43283,6 +45364,11 @@ export namespace Prisma {
     AND?: ProductVariantScalarWhereInput | ProductVariantScalarWhereInput[]
     OR?: ProductVariantScalarWhereInput[]
     NOT?: ProductVariantScalarWhereInput | ProductVariantScalarWhereInput[]
+    retailPublished?: BoolFilter<"ProductVariant"> | boolean
+    weightGrams?: IntNullableFilter<"ProductVariant"> | number | null
+    lengthMm?: IntNullableFilter<"ProductVariant"> | number | null
+    widthMm?: IntNullableFilter<"ProductVariant"> | number | null
+    heightMm?: IntNullableFilter<"ProductVariant"> | number | null
     mtoStatus?: StringNullableFilter<"ProductVariant"> | string | null
     mtoMin?: IntNullableFilter<"ProductVariant"> | number | null
     mtoMax?: IntNullableFilter<"ProductVariant"> | number | null
@@ -43352,6 +45438,16 @@ export namespace Prisma {
   }
 
   export type ProductCreateWithoutVariantsInput = {
+    catalogSlug?: string | null
+    catalogDescription?: string | null
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: number
     fulfillment?: string
     mtoStockUnknown?: boolean
     mtoStatus?: string | null
@@ -43367,6 +45463,7 @@ export namespace Prisma {
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
+    category?: CatalogCategoryCreateNestedOneWithoutProductsInput
     retailUnits?: ProductUnitCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemCreateNestedManyWithoutProductInput
@@ -43375,6 +45472,17 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedCreateWithoutVariantsInput = {
+    categoryId?: number | null
+    catalogSlug?: string | null
+    catalogDescription?: string | null
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: number
     fulfillment?: string
     mtoStockUnknown?: boolean
     mtoStatus?: string | null
@@ -43445,6 +45553,16 @@ export namespace Prisma {
   }
 
   export type ProductUpdateWithoutVariantsInput = {
+    catalogSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
+    posEnabled?: BoolFieldUpdateOperationsInput | boolean
+    retailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    catalogSlugLocked?: BoolFieldUpdateOperationsInput | boolean
+    catalogVersion?: IntFieldUpdateOperationsInput | number
     fulfillment?: StringFieldUpdateOperationsInput | string
     mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
     mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -43460,6 +45578,7 @@ export namespace Prisma {
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    category?: CatalogCategoryUpdateOneWithoutProductsNestedInput
     retailUnits?: ProductUnitUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
@@ -43468,6 +45587,17 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedUpdateWithoutVariantsInput = {
+    categoryId?: NullableIntFieldUpdateOperationsInput | number | null
+    catalogSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
+    posEnabled?: BoolFieldUpdateOperationsInput | boolean
+    retailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    catalogSlugLocked?: BoolFieldUpdateOperationsInput | boolean
+    catalogVersion?: IntFieldUpdateOperationsInput | number
     fulfillment?: StringFieldUpdateOperationsInput | string
     mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
     mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -43489,6 +45619,134 @@ export namespace Prisma {
     cartItems?: UserCartItemUncheckedUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
     tarifPengrajin?: TarifPengrajinUncheckedUpdateManyWithoutProductNestedInput
+  }
+
+  export type ProductCreateWithoutCategoryInput = {
+    catalogSlug?: string | null
+    catalogDescription?: string | null
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: number
+    fulfillment?: string
+    mtoStockUnknown?: boolean
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
+    nama_produk: string
+    harga: number
+    satuanHarga?: string
+    stok: number
+    barcode?: string | null
+    gambar?: string | null
+    gambarTambahan?: ProductCreategambarTambahanInput | string[]
+    gambarPosX?: number
+    gambarPosY?: number
+    isArchived?: boolean
+    retailUnits?: ProductUnitCreateNestedManyWithoutProductInput
+    TransactionItems?: TransactionItemCreateNestedManyWithoutProductInput
+    cartItems?: UserCartItemCreateNestedManyWithoutProductInput
+    orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
+    variants?: ProductVariantCreateNestedManyWithoutProductInput
+    tarifPengrajin?: TarifPengrajinCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductUncheckedCreateWithoutCategoryInput = {
+    catalogSlug?: string | null
+    catalogDescription?: string | null
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: number
+    fulfillment?: string
+    mtoStockUnknown?: boolean
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
+    id?: number
+    nama_produk: string
+    harga: number
+    satuanHarga?: string
+    stok: number
+    barcode?: string | null
+    gambar?: string | null
+    gambarTambahan?: ProductCreategambarTambahanInput | string[]
+    gambarPosX?: number
+    gambarPosY?: number
+    isArchived?: boolean
+    retailUnits?: ProductUnitUncheckedCreateNestedManyWithoutProductInput
+    TransactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
+    cartItems?: UserCartItemUncheckedCreateNestedManyWithoutProductInput
+    orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
+    variants?: ProductVariantUncheckedCreateNestedManyWithoutProductInput
+    tarifPengrajin?: TarifPengrajinUncheckedCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductCreateOrConnectWithoutCategoryInput = {
+    where: ProductWhereUniqueInput
+    create: XOR<ProductCreateWithoutCategoryInput, ProductUncheckedCreateWithoutCategoryInput>
+  }
+
+  export type ProductCreateManyCategoryInputEnvelope = {
+    data: ProductCreateManyCategoryInput | ProductCreateManyCategoryInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProductUpsertWithWhereUniqueWithoutCategoryInput = {
+    where: ProductWhereUniqueInput
+    update: XOR<ProductUpdateWithoutCategoryInput, ProductUncheckedUpdateWithoutCategoryInput>
+    create: XOR<ProductCreateWithoutCategoryInput, ProductUncheckedCreateWithoutCategoryInput>
+  }
+
+  export type ProductUpdateWithWhereUniqueWithoutCategoryInput = {
+    where: ProductWhereUniqueInput
+    data: XOR<ProductUpdateWithoutCategoryInput, ProductUncheckedUpdateWithoutCategoryInput>
+  }
+
+  export type ProductUpdateManyWithWhereWithoutCategoryInput = {
+    where: ProductScalarWhereInput
+    data: XOR<ProductUpdateManyMutationInput, ProductUncheckedUpdateManyWithoutCategoryInput>
+  }
+
+  export type ProductScalarWhereInput = {
+    AND?: ProductScalarWhereInput | ProductScalarWhereInput[]
+    OR?: ProductScalarWhereInput[]
+    NOT?: ProductScalarWhereInput | ProductScalarWhereInput[]
+    categoryId?: IntNullableFilter<"Product"> | number | null
+    catalogSlug?: StringNullableFilter<"Product"> | string | null
+    catalogDescription?: StringNullableFilter<"Product"> | string | null
+    weightGrams?: IntNullableFilter<"Product"> | number | null
+    lengthMm?: IntNullableFilter<"Product"> | number | null
+    widthMm?: IntNullableFilter<"Product"> | number | null
+    heightMm?: IntNullableFilter<"Product"> | number | null
+    posEnabled?: BoolFilter<"Product"> | boolean
+    retailEnabled?: BoolFilter<"Product"> | boolean
+    catalogSlugLocked?: BoolFilter<"Product"> | boolean
+    catalogVersion?: IntFilter<"Product"> | number
+    fulfillment?: StringFilter<"Product"> | string
+    mtoStockUnknown?: BoolFilter<"Product"> | boolean
+    mtoStatus?: StringNullableFilter<"Product"> | string | null
+    mtoMin?: IntNullableFilter<"Product"> | number | null
+    mtoMax?: IntNullableFilter<"Product"> | number | null
+    id?: IntFilter<"Product"> | number
+    nama_produk?: StringFilter<"Product"> | string
+    harga?: IntFilter<"Product"> | number
+    satuanHarga?: StringFilter<"Product"> | string
+    stok?: IntFilter<"Product"> | number
+    barcode?: StringNullableFilter<"Product"> | string | null
+    gambar?: StringNullableFilter<"Product"> | string | null
+    gambarTambahan?: StringNullableListFilter<"Product">
+    gambarPosX?: IntFilter<"Product"> | number
+    gambarPosY?: IntFilter<"Product"> | number
+    isArchived?: BoolFilter<"Product"> | boolean
   }
 
   export type CustomerCreateWithoutTransactionsInput = {
@@ -43930,6 +46188,16 @@ export namespace Prisma {
   }
 
   export type ProductCreateWithoutTransactionItemsInput = {
+    catalogSlug?: string | null
+    catalogDescription?: string | null
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: number
     fulfillment?: string
     mtoStockUnknown?: boolean
     mtoStatus?: string | null
@@ -43945,6 +46213,7 @@ export namespace Prisma {
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
+    category?: CatalogCategoryCreateNestedOneWithoutProductsInput
     retailUnits?: ProductUnitCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
@@ -43953,6 +46222,17 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedCreateWithoutTransactionItemsInput = {
+    categoryId?: number | null
+    catalogSlug?: string | null
+    catalogDescription?: string | null
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: number
     fulfillment?: string
     mtoStockUnknown?: boolean
     mtoStatus?: string | null
@@ -44072,6 +46352,16 @@ export namespace Prisma {
   }
 
   export type ProductUpdateWithoutTransactionItemsInput = {
+    catalogSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
+    posEnabled?: BoolFieldUpdateOperationsInput | boolean
+    retailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    catalogSlugLocked?: BoolFieldUpdateOperationsInput | boolean
+    catalogVersion?: IntFieldUpdateOperationsInput | number
     fulfillment?: StringFieldUpdateOperationsInput | string
     mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
     mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -44087,6 +46377,7 @@ export namespace Prisma {
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    category?: CatalogCategoryUpdateOneWithoutProductsNestedInput
     retailUnits?: ProductUnitUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
@@ -44095,6 +46386,17 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedUpdateWithoutTransactionItemsInput = {
+    categoryId?: NullableIntFieldUpdateOperationsInput | number | null
+    catalogSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
+    posEnabled?: BoolFieldUpdateOperationsInput | boolean
+    retailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    catalogSlugLocked?: BoolFieldUpdateOperationsInput | boolean
+    catalogVersion?: IntFieldUpdateOperationsInput | number
     fulfillment?: StringFieldUpdateOperationsInput | string
     mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
     mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -44720,6 +47022,16 @@ export namespace Prisma {
   }
 
   export type ProductCreateWithoutTarifPengrajinInput = {
+    catalogSlug?: string | null
+    catalogDescription?: string | null
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: number
     fulfillment?: string
     mtoStockUnknown?: boolean
     mtoStatus?: string | null
@@ -44735,6 +47047,7 @@ export namespace Prisma {
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
+    category?: CatalogCategoryCreateNestedOneWithoutProductsInput
     retailUnits?: ProductUnitCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemCreateNestedManyWithoutProductInput
@@ -44743,6 +47056,17 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedCreateWithoutTarifPengrajinInput = {
+    categoryId?: number | null
+    catalogSlug?: string | null
+    catalogDescription?: string | null
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: number
     fulfillment?: string
     mtoStockUnknown?: boolean
     mtoStatus?: string | null
@@ -44827,6 +47151,16 @@ export namespace Prisma {
   }
 
   export type ProductUpdateWithoutTarifPengrajinInput = {
+    catalogSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
+    posEnabled?: BoolFieldUpdateOperationsInput | boolean
+    retailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    catalogSlugLocked?: BoolFieldUpdateOperationsInput | boolean
+    catalogVersion?: IntFieldUpdateOperationsInput | number
     fulfillment?: StringFieldUpdateOperationsInput | string
     mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
     mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -44842,6 +47176,7 @@ export namespace Prisma {
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    category?: CatalogCategoryUpdateOneWithoutProductsNestedInput
     retailUnits?: ProductUnitUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
@@ -44850,6 +47185,17 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedUpdateWithoutTarifPengrajinInput = {
+    categoryId?: NullableIntFieldUpdateOperationsInput | number | null
+    catalogSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
+    posEnabled?: BoolFieldUpdateOperationsInput | boolean
+    retailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    catalogSlugLocked?: BoolFieldUpdateOperationsInput | boolean
+    catalogVersion?: IntFieldUpdateOperationsInput | number
     fulfillment?: StringFieldUpdateOperationsInput | string
     mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
     mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -45819,6 +48165,16 @@ export namespace Prisma {
   }
 
   export type ProductCreateWithoutCartItemsInput = {
+    catalogSlug?: string | null
+    catalogDescription?: string | null
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: number
     fulfillment?: string
     mtoStockUnknown?: boolean
     mtoStatus?: string | null
@@ -45834,6 +48190,7 @@ export namespace Prisma {
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
+    category?: CatalogCategoryCreateNestedOneWithoutProductsInput
     retailUnits?: ProductUnitCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
@@ -45842,6 +48199,17 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedCreateWithoutCartItemsInput = {
+    categoryId?: number | null
+    catalogSlug?: string | null
+    catalogDescription?: string | null
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: number
     fulfillment?: string
     mtoStockUnknown?: boolean
     mtoStatus?: string | null
@@ -45914,6 +48282,16 @@ export namespace Prisma {
   }
 
   export type ProductUpdateWithoutCartItemsInput = {
+    catalogSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
+    posEnabled?: BoolFieldUpdateOperationsInput | boolean
+    retailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    catalogSlugLocked?: BoolFieldUpdateOperationsInput | boolean
+    catalogVersion?: IntFieldUpdateOperationsInput | number
     fulfillment?: StringFieldUpdateOperationsInput | string
     mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
     mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -45929,6 +48307,7 @@ export namespace Prisma {
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    category?: CatalogCategoryUpdateOneWithoutProductsNestedInput
     retailUnits?: ProductUnitUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
@@ -45937,6 +48316,17 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedUpdateWithoutCartItemsInput = {
+    categoryId?: NullableIntFieldUpdateOperationsInput | number | null
+    catalogSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
+    posEnabled?: BoolFieldUpdateOperationsInput | boolean
+    retailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    catalogSlugLocked?: BoolFieldUpdateOperationsInput | boolean
+    catalogVersion?: IntFieldUpdateOperationsInput | number
     fulfillment?: StringFieldUpdateOperationsInput | string
     mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
     mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -46246,6 +48636,16 @@ export namespace Prisma {
   }
 
   export type ProductCreateWithoutOrderRequestItemsInput = {
+    catalogSlug?: string | null
+    catalogDescription?: string | null
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: number
     fulfillment?: string
     mtoStockUnknown?: boolean
     mtoStatus?: string | null
@@ -46261,6 +48661,7 @@ export namespace Prisma {
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
+    category?: CatalogCategoryCreateNestedOneWithoutProductsInput
     retailUnits?: ProductUnitCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemCreateNestedManyWithoutProductInput
@@ -46269,6 +48670,17 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedCreateWithoutOrderRequestItemsInput = {
+    categoryId?: number | null
+    catalogSlug?: string | null
+    catalogDescription?: string | null
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: number
     fulfillment?: string
     mtoStockUnknown?: boolean
     mtoStatus?: string | null
@@ -46347,6 +48759,16 @@ export namespace Prisma {
   }
 
   export type ProductUpdateWithoutOrderRequestItemsInput = {
+    catalogSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
+    posEnabled?: BoolFieldUpdateOperationsInput | boolean
+    retailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    catalogSlugLocked?: BoolFieldUpdateOperationsInput | boolean
+    catalogVersion?: IntFieldUpdateOperationsInput | number
     fulfillment?: StringFieldUpdateOperationsInput | string
     mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
     mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -46362,6 +48784,7 @@ export namespace Prisma {
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    category?: CatalogCategoryUpdateOneWithoutProductsNestedInput
     retailUnits?: ProductUnitUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
@@ -46370,6 +48793,17 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedUpdateWithoutOrderRequestItemsInput = {
+    categoryId?: NullableIntFieldUpdateOperationsInput | number | null
+    catalogSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
+    posEnabled?: BoolFieldUpdateOperationsInput | boolean
+    retailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    catalogSlugLocked?: BoolFieldUpdateOperationsInput | boolean
+    catalogVersion?: IntFieldUpdateOperationsInput | number
     fulfillment?: StringFieldUpdateOperationsInput | string
     mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
     mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -46394,6 +48828,16 @@ export namespace Prisma {
   }
 
   export type ProductCreateWithoutRetailUnitsInput = {
+    catalogSlug?: string | null
+    catalogDescription?: string | null
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: number
     fulfillment?: string
     mtoStockUnknown?: boolean
     mtoStatus?: string | null
@@ -46409,6 +48853,7 @@ export namespace Prisma {
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
+    category?: CatalogCategoryCreateNestedOneWithoutProductsInput
     TransactionItems?: TransactionItemCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
@@ -46417,6 +48862,17 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedCreateWithoutRetailUnitsInput = {
+    categoryId?: number | null
+    catalogSlug?: string | null
+    catalogDescription?: string | null
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: number
     fulfillment?: string
     mtoStockUnknown?: boolean
     mtoStatus?: string | null
@@ -46484,6 +48940,16 @@ export namespace Prisma {
   }
 
   export type ProductUpdateWithoutRetailUnitsInput = {
+    catalogSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
+    posEnabled?: BoolFieldUpdateOperationsInput | boolean
+    retailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    catalogSlugLocked?: BoolFieldUpdateOperationsInput | boolean
+    catalogVersion?: IntFieldUpdateOperationsInput | number
     fulfillment?: StringFieldUpdateOperationsInput | string
     mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
     mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -46499,6 +48965,7 @@ export namespace Prisma {
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    category?: CatalogCategoryUpdateOneWithoutProductsNestedInput
     TransactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
@@ -46507,6 +48974,17 @@ export namespace Prisma {
   }
 
   export type ProductUncheckedUpdateWithoutRetailUnitsInput = {
+    categoryId?: NullableIntFieldUpdateOperationsInput | number | null
+    catalogSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
+    posEnabled?: BoolFieldUpdateOperationsInput | boolean
+    retailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    catalogSlugLocked?: BoolFieldUpdateOperationsInput | boolean
+    catalogVersion?: IntFieldUpdateOperationsInput | number
     fulfillment?: StringFieldUpdateOperationsInput | string
     mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
     mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -46568,6 +49046,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantCreateWithoutRetailPricesInput = {
+    retailPublished?: boolean
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
     mtoStatus?: string | null
     mtoMin?: number | null
     mtoMax?: number | null
@@ -46581,6 +49064,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantUncheckedCreateWithoutRetailPricesInput = {
+    retailPublished?: boolean
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
     mtoStatus?: string | null
     mtoMin?: number | null
     mtoMax?: number | null
@@ -46638,6 +49126,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantUpdateWithoutRetailPricesInput = {
+    retailPublished?: BoolFieldUpdateOperationsInput | boolean
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
     mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
     mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
     mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
@@ -46651,6 +49144,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantUncheckedUpdateWithoutRetailPricesInput = {
+    retailPublished?: BoolFieldUpdateOperationsInput | boolean
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
     mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
     mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
     mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
@@ -46759,6 +49257,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantCreateManyProductInput = {
+    retailPublished?: boolean
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
     mtoStatus?: string | null
     mtoMin?: number | null
     mtoMax?: number | null
@@ -46940,6 +49443,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantUpdateWithoutProductInput = {
+    retailPublished?: BoolFieldUpdateOperationsInput | boolean
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
     mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
     mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
     mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
@@ -46953,6 +49461,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantUncheckedUpdateWithoutProductInput = {
+    retailPublished?: BoolFieldUpdateOperationsInput | boolean
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
     mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
     mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
     mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
@@ -46967,6 +49480,11 @@ export namespace Prisma {
   }
 
   export type ProductVariantUncheckedUpdateManyWithoutProductInput = {
+    retailPublished?: BoolFieldUpdateOperationsInput | boolean
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
     mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
     mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
     mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
@@ -47035,6 +49553,133 @@ export namespace Prisma {
     mode?: StringFieldUpdateOperationsInput | string
     amount?: NullableIntFieldUpdateOperationsInput | number | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductCreateManyCategoryInput = {
+    catalogSlug?: string | null
+    catalogDescription?: string | null
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: number
+    fulfillment?: string
+    mtoStockUnknown?: boolean
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
+    id?: number
+    nama_produk: string
+    harga: number
+    satuanHarga?: string
+    stok: number
+    barcode?: string | null
+    gambar?: string | null
+    gambarTambahan?: ProductCreategambarTambahanInput | string[]
+    gambarPosX?: number
+    gambarPosY?: number
+    isArchived?: boolean
+  }
+
+  export type ProductUpdateWithoutCategoryInput = {
+    catalogSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
+    posEnabled?: BoolFieldUpdateOperationsInput | boolean
+    retailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    catalogSlugLocked?: BoolFieldUpdateOperationsInput | boolean
+    catalogVersion?: IntFieldUpdateOperationsInput | number
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
+    nama_produk?: StringFieldUpdateOperationsInput | string
+    harga?: IntFieldUpdateOperationsInput | number
+    satuanHarga?: StringFieldUpdateOperationsInput | string
+    stok?: IntFieldUpdateOperationsInput | number
+    barcode?: NullableStringFieldUpdateOperationsInput | string | null
+    gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    gambarTambahan?: ProductUpdategambarTambahanInput | string[]
+    gambarPosX?: IntFieldUpdateOperationsInput | number
+    gambarPosY?: IntFieldUpdateOperationsInput | number
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    retailUnits?: ProductUnitUpdateManyWithoutProductNestedInput
+    TransactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
+    cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
+    orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
+    variants?: ProductVariantUpdateManyWithoutProductNestedInput
+    tarifPengrajin?: TarifPengrajinUpdateManyWithoutProductNestedInput
+  }
+
+  export type ProductUncheckedUpdateWithoutCategoryInput = {
+    catalogSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
+    posEnabled?: BoolFieldUpdateOperationsInput | boolean
+    retailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    catalogSlugLocked?: BoolFieldUpdateOperationsInput | boolean
+    catalogVersion?: IntFieldUpdateOperationsInput | number
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
+    id?: IntFieldUpdateOperationsInput | number
+    nama_produk?: StringFieldUpdateOperationsInput | string
+    harga?: IntFieldUpdateOperationsInput | number
+    satuanHarga?: StringFieldUpdateOperationsInput | string
+    stok?: IntFieldUpdateOperationsInput | number
+    barcode?: NullableStringFieldUpdateOperationsInput | string | null
+    gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    gambarTambahan?: ProductUpdategambarTambahanInput | string[]
+    gambarPosX?: IntFieldUpdateOperationsInput | number
+    gambarPosY?: IntFieldUpdateOperationsInput | number
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    retailUnits?: ProductUnitUncheckedUpdateManyWithoutProductNestedInput
+    TransactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
+    cartItems?: UserCartItemUncheckedUpdateManyWithoutProductNestedInput
+    orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
+    variants?: ProductVariantUncheckedUpdateManyWithoutProductNestedInput
+    tarifPengrajin?: TarifPengrajinUncheckedUpdateManyWithoutProductNestedInput
+  }
+
+  export type ProductUncheckedUpdateManyWithoutCategoryInput = {
+    catalogSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
+    posEnabled?: BoolFieldUpdateOperationsInput | boolean
+    retailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    catalogSlugLocked?: BoolFieldUpdateOperationsInput | boolean
+    catalogVersion?: IntFieldUpdateOperationsInput | number
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
+    id?: IntFieldUpdateOperationsInput | number
+    nama_produk?: StringFieldUpdateOperationsInput | string
+    harga?: IntFieldUpdateOperationsInput | number
+    satuanHarga?: StringFieldUpdateOperationsInput | string
+    stok?: IntFieldUpdateOperationsInput | number
+    barcode?: NullableStringFieldUpdateOperationsInput | string | null
+    gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    gambarTambahan?: ProductUpdategambarTambahanInput | string[]
+    gambarPosX?: IntFieldUpdateOperationsInput | number
+    gambarPosY?: IntFieldUpdateOperationsInput | number
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type TransactionItemCreateManyTransactionInput = {

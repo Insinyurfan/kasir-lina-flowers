@@ -51,7 +51,7 @@ function bacaVarian(input: unknown, lama: VarianLama[] = [], fotoLama: string[] 
 
 export async function GET(request: Request) {
   try {
-    const mode = singleMode(new URL(request.url).searchParams, ["public", "arsip", "tamu"]);
+    const mode = singleMode(new URL(request.url).searchParams, ["public", "arsip", "tamu", "pos"]);
     if (mode === false) return invalidMode();
     const showArsip = mode === "arsip";
     if (mode !== "public") {
@@ -107,7 +107,7 @@ export async function GET(request: Request) {
     }
 
     const products = await prisma.product.findMany({
-      where: { isArchived: showArsip },
+      where: { isArchived: showArsip, ...(mode === "pos" && {posEnabled:true}) },
       orderBy: { id: "desc" },
       include: {
         variants: varianProduk

@@ -7,9 +7,13 @@ type Input = Record<string, unknown>;
 const protectedKeys = ["fulfillment","mtoMin","mtoMax","mtoStatus","mtoStockUnknown","confirmStock","mto"];
 export function ownerFields(data: Input, role: string) {
   const retailKeys = ["retail","retailPrices","retailUnits","retailPrice","hargaRetail","prices","units","unitCode","factor","pcsFactor","channel","amount","mode","version","rules"];
+  const catalogKeys = ["categoryId","category","catalogSlug","catalogDescription","weightGrams","lengthMm","widthMm","heightMm","posEnabled","retailEnabled","retailPublished","catalogSlugLocked","catalogVersion","readiness"];
   const rows = [data, ...(Array.isArray(data.variants) ? data.variants : [])];
   if (rows.some(row => row && typeof row === "object" && retailKeys.some(key => key in row))) {
     throw new ProductConflict(role === "Owner" ? 400 : 403, "Gunakan pengaturan khusus harga retail.");
+  }
+  if (rows.some(row => row && typeof row === "object" && catalogKeys.some(key => key in row))) {
+    throw new ProductConflict(role === "Owner" ? 400 : 403, "Gunakan pengaturan khusus katalog produk.");
   }
   if (role === "Owner") return;
   if (rows.some(row =>

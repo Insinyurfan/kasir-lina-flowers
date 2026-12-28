@@ -1,6 +1,6 @@
 import { amount, checkSelection, quantity as readQuantity, shopDays } from "@/lib/mtoServer";
 import { availability, orderable, sameMto, type Mto } from "@/lib/mto";
-import { lockProducts, productError } from "@/lib/integritasProduk";
+import { assertPosEnabled, lockProducts, productError } from "@/lib/integritasProduk";
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { computeCartRowId, hitungHargaSatuan } from "@/lib/satuan";
@@ -104,7 +104,8 @@ const getCartItems = async (userId: number, scope: CartScope) => {
       COALESCE(p."satuanHarga", 'pcs') AS "satuanHarga",
       COALESCE(ci."satuanPesan", 'pcs') AS "satuanPesan",
       ci.mto,
-      CASE WHEN p.fulfillment = 'LEGACY' AND ci.mto IS NULL THEN LEAST(ci."quantity", p."stok")
+      CASE WHEN p.fulfillment = 'LEGACY' AND ci.mto IS NULL AND NOT (${scope} = 'pos' AND p."posEnabled" = false)
+        THEN LEAST(ci."quantity", p."stok")
         ELSE ci."quantity" END AS "quantity",
       p."stok"::int AS "stok",
       p."barcode",
@@ -115,7 +116,8 @@ const getCartItems = async (userId: number, scope: CartScope) => {
     LEFT JOIN "ProductVariant" v ON v."id" = ci."variantId" AND v."productId" = p."id"
     WHERE c."userId" = ${userId}
       AND c."scope" = ${scope}
-      AND (p.fulfillment <> 'LEGACY' OR ci.mto IS NOT NULL OR p."stok" > 0)
+      AND (p.fulfillment <> 'LEGACY' OR ci.mto IS NOT NULL OR p."stok" > 0
+        OR (${scope} = 'pos' AND p."posEnabled" = false))
     ORDER BY ci."updatedAt" ASC, ci."id" ASC
   `;
 
@@ -127,7 +129,7 @@ const getCartItems = async (userId: number, scope: CartScope) => {
     const p = products.find(p=>p.id===row.productId);
     const variant = p?.variants.find(v=>v.id===row.variantId);
     const current = p && availability(p,variant,days);
-    const stale = !p || p.isArchived || (row.variantId && !variant) ||
+    const stale = !p || p.isArchived || (scope === "pos" && !p.posEnabled) || (row.variantId && !variant) ||
       (current && p.variants.length && !variant) || !orderable(current) || !sameMto(row.mto,current);
     return {
       ...row, stale:Boolean(stale), current,
@@ -251,6 +253,7 @@ export async function PUT(request: Request) {
     }
     const rejected = await prisma.$transaction(async (tx) => {
       const catalog = await lockProducts(tx, normalizedItems);
+      if (scope === "pos") assertPosEnabled(catalog,normalizedItems);
       const days = await shopDays(tx,true);
       for (const row of normalizedItems) {
         const p = catalog.products.get(row.productId)!;

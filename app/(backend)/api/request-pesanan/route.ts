@@ -2,7 +2,7 @@ import { faktorPcs } from "@/lib/satuan";
 import { availability, sameMto, orderable } from "@/lib/mto";
 import { amount, checkSelection, quantity, shopDays } from "@/lib/mtoServer";
 import { ProductConflict } from "@/lib/integritasProduk";
-import { lockProducts, productError } from "@/lib/integritasProduk";
+import { assertPosEnabled, lockProducts, productError } from "@/lib/integritasProduk";
 import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import type { Prisma } from "@/lib/generated/prisma";
@@ -700,6 +700,7 @@ export async function PATCH(request: Request) {
     const accepted = await prisma.$transaction(async (tx) => {
       await claimOrder(tx, orderRequest);
       const catalog = await lockProducts(tx, orderRequest.items);
+      assertPosEnabled(catalog,orderRequest.items);
       const days = await shopDays(tx,true);
       const totals = new Map<number,number>();
       for (const item of orderRequest.items) {

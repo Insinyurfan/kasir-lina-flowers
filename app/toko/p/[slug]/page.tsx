@@ -6,12 +6,18 @@ import { useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { GaleriProduk } from "@/components/GaleriProduk";
 import { RetailHeader } from "@/components/RetailHeader";
+import { useRetailCart } from "@/lib/RetailCartProvider";
+import { validRetailQuantity } from "@/lib/retailCart";
 import { optionStatus, preferredOption, productionText, retailGallery, rupiah, type RetailOption } from "@/lib/retailStorefront";
 import { useRetailCatalog } from "@/lib/useRetailCatalog";
 
 function ProductDetails({ product }: { product: NonNullable<ReturnType<typeof useRetailCatalog>["products"]>[number] }) {
+  const { add, loaded } = useRetailCart();
   const initial = preferredOption(product);
   const [selectedId, setSelectedId] = useState<number | null>(initial.id);
+  const [quantity, setQuantity] = useState("1");
+  const [pending, setPending] = useState(false);
+  const [feedback, setFeedback] = useState("");
   const selected = product.options.find(option => option.id === selectedId) ?? initial;
   const galleryProduct = retailGallery(product);
   const galleryOption = { name: selected.name, gambar: selected.photo };
@@ -32,6 +38,20 @@ function ProductDetails({ product }: { product: NonNullable<ReturnType<typeof us
           <p className={`mt-3 font-bold ${selected.available ? "text-emerald-700" : "text-slate-600"}`}>{optionStatus(selected)}</p>
           {productionText(selected) && <p className="mt-1 text-sm text-slate-700">{productionText(selected)}</p>}
           <p className="mt-3 text-xs text-slate-500">Estimasi di atas adalah waktu produksi dalam hari kalender, bukan waktu pengiriman.</p>
+        </div>
+        <div className="mt-5 rounded-2xl border border-pink-100 bg-white p-5">
+          <label className="block text-sm font-bold text-slate-900" htmlFor="retail-quantity">Jumlah (pcs)</label>
+          <input id="retail-quantity" type="number" inputMode="numeric" min="1" step="1" value={quantity} onChange={event => { setQuantity(event.target.value); setFeedback(""); }} className="mt-2 w-28 rounded-xl border border-slate-300 px-3 py-2" />
+          <button type="button" disabled={!selected.available || !loaded || pending} onClick={async () => {
+            const value = Number(quantity);
+            if (!validRetailQuantity(value)) { setFeedback("Jumlah harus bilangan bulat positif."); return; }
+            setPending(true);
+            const result = await add(product.id, selected.id, value);
+            setFeedback(result.message);
+            setPending(false);
+          }} className="ml-3 rounded-xl bg-pink-600 px-5 py-2.5 font-bold text-white disabled:cursor-not-allowed disabled:bg-slate-300">{pending ? "Memeriksa…" : "Tambah ke keranjang"}</button>
+          {!selected.available && <p className="mt-2 text-sm text-slate-600">Pilihan ini sementara tidak dapat dimasukkan ke keranjang.</p>}
+          {feedback && <p role="status" className="mt-2 text-sm text-slate-700">{feedback} {feedback.startsWith("Produk ditambahkan") && <Link href="/toko/keranjang" className="font-bold text-pink-700 underline">Lihat keranjang</Link>}</p>}
         </div>
         <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950"><p className="font-bold">Pembelian retail segera hadir</p><p className="mt-1">Checkout retail dan perhitungan ongkir otomatis belum tersedia. Biaya pengiriman akan dihitung pada tahap checkout mendatang.</p><p className="mt-2">Untuk permintaan manual atau grosir, gunakan <Link href="/" className="font-bold underline">katalog permintaan manual</Link>.</p></div>
       </div>

@@ -24,7 +24,7 @@ Pembanding lokal dc04ef2. Panduan Next.js lokal Route Handlers serta Server and 
 
 ## Urutan penerapan
 
-Verifikasi target dan cadangan menurut [prosedur pemulihan](../../../docs/baseline/verifikasi-dan-pemulihan.md). Skema histori 0.3 harus berlaku sebelum MTO 1.1, kemudian baru [skema retail](../../../prisma/scripts/harga-retail.sql). Rilis kode dan pengisian harga oleh Owner dilakukan terpisah. Pengisian harga tidak menerbitkan produk. Pemilihan kanal ada di Phase 1.3. Jika ada selisih, tahan penyuntingan baru dan cocokkan transaksi sejak cadangan sebelum memulihkan data. Pengujian ini tidak mengubah basis data produksi.
+Verifikasi target dan cadangan menurut [prosedur pemulihan](../../../../docs/baseline/verifikasi-dan-pemulihan.md). Skema histori 0.3 harus berlaku sebelum MTO 1.1, kemudian baru [skema retail](../../../../prisma/scripts/harga-retail.sql). Rilis kode dan pengisian harga oleh Owner dilakukan terpisah. Pengisian harga tidak menerbitkan produk. Pemilihan kanal ada di Phase 1.3. Jika ada selisih, tahan penyuntingan baru dan cocokkan transaksi sejak cadangan sebelum memulihkan data. Pengujian ini tidak mengubah basis data produksi.
 
 ## Pemeriksaan akhir
 

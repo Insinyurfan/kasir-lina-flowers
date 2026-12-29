@@ -18,4 +18,4 @@
 
 - [x] 4.1 Tahan pemenuhan saat refund terbuka, sediakan penutupan order melalui keputusan Owner dan ringkasan terbatas untuk tamu; uji izin, pengiriman, refund parsial dan histori.
 - [x] 4.2 Jalankan regresi PostgreSQL, browser, TypeScript, lint terarah, build dan OpenSpec; catat keterbatasan metode serta provider nyata.
-- [ ] 4.3 Cadangkan target, rehearsal dan migrasi bila aman, sinkronkan spec, arsipkan, push cabang dan periksa Preview; pastikan checkout, pembayaran serta refund publik tetap bergate mati.
+- [x] 4.3 Cadangkan target, rehearsal dan migrasi bila aman, sinkronkan spec, arsipkan, push cabang dan periksa Preview; pastikan checkout, pembayaran serta refund publik tetap bergate mati.

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, Flower2, Trash2 } from "lucide-react";
 import { RetailHeader } from "@/components/RetailHeader";
 import RetailShippingDestinationForm from "@/components/RetailShippingDestinationForm";
@@ -61,6 +61,15 @@ export default function RetailCartPage() {
   const { rows, loaded, clear } = useRetailCart();
   const { products, state, reload } = useRetailCatalog();
   const [message, setMessage] = useState("");
+  const [checkoutAvailable, setCheckoutAvailable] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/checkout-retail/status", { cache: "no-store", signal: controller.signal })
+      .then(async response => response.ok ? response.json() : { enabled: false })
+      .then(data => { if (!controller.signal.aborted) setCheckoutAvailable(data.enabled === true); })
+      .catch(() => { if (!controller.signal.aborted) setCheckoutAvailable(false); });
+    return () => controller.abort();
+  }, []);
   const total = products ? retailCartTotal(rows, products) : null;
   const availableCount = products ? rows.reduce((count, row) => count + (findCartOption(products, row)?.option.available ? row.quantity : 0), 0) : 0;
   const quoteKey = products ? JSON.stringify(rows.map(row => {
@@ -68,6 +77,10 @@ export default function RetailCartPage() {
     return [row.productId, row.variantId, row.quantity, current?.option.price, current?.option.available,
       current?.option.status, current?.option.estimate];
   })) : "";
+  const checkoutReady = checkoutAvailable && products && total !== null && rows.every(row => {
+    const option = findCartOption(products, row)?.option;
+    return option?.available && !optionChanged(row.seen, option);
+  });
 
   return <div className="min-h-screen bg-gradient-to-b from-pink-50 to-white text-slate-800"><RetailHeader />
     <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
@@ -84,7 +97,8 @@ export default function RetailCartPage() {
         <section className="mt-6 rounded-2xl border border-pink-100 bg-white p-5" aria-label="Ringkasan keranjang">
           <div className="flex justify-between gap-4"><span>Jumlah pcs tersedia</span><strong>{availableCount}</strong></div>
           <div className="mt-3 flex justify-between gap-4 text-lg"><span>Subtotal sementara</span><strong>{total === null ? "Periksa jumlah" : rupiah(total)}</strong></div>
-          <p className="mt-3 text-sm text-slate-600">Subtotal berasal dari harga retail per pcs saat ini. Ongkir dapat diperiksa setelah alamat dan pin diisi. Checkout dan pembayaran retail belum tersedia.</p>
+          <p className="mt-3 text-sm text-slate-600">Subtotal berasal dari harga retail per pcs saat ini. Ongkir dapat diperiksa setelah alamat dan pin diisi. {checkoutAvailable ? "Rincian akhir akan diperiksa ulang di checkout." : "Checkout dan pembayaran retail belum tersedia."}</p>
+          {checkoutReady && <Link href="/toko/checkout" className="mt-4 inline-block rounded-xl bg-pink-600 px-5 py-2.5 font-bold text-white">Lanjut ke checkout</Link>}
         </section>
         <RetailShippingDestinationForm key={quoteKey}
           rows={rows.map(row => ({ productId: row.productId, variantId: row.variantId, quantity: row.quantity }))} />

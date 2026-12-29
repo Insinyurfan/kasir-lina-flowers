@@ -44,6 +44,9 @@ async function main() {
       .replace(/model RetailPackingRule \{[^]*?\n\}/,"")
       .replace(/model RetailQuoteBudget \{[^]*?\n\}/,"")
       .replace(/model RetailPackingFeePolicy \{[^]*?\n\}/,"")
+      .replace(/model OnlineOrder \{[^]*?\n\}/,"")
+      .replace(/model OnlineOrderItem \{[^]*?\n\}/,"")
+      .replace(/model OnlineOrderStatusHistory \{[^]*?\n\}/,"")
       .replace(/^ +(?:categoryId|category |catalogSlug|catalogDescription|weightGrams|lengthMm|widthMm|heightMm|posEnabled|retailEnabled|catalogSlugLocked|catalogVersion|retailPublished|packingRules) +.*$/gm,"");
     assert.notEqual(catalogFree,schema);
     const mto = catalogFree.replace(/model ProductUnit \{[^]*?\n\}/,"").replace(/model ProductPrice \{[^]*?\n\}/,"")
@@ -154,6 +157,11 @@ async function main() {
     migrate("biaya-kemasan-retail.sql");
     migrate("biaya-kemasan-retail.sql");
     assert.equal(await db.retailPackingFeePolicy.count(),0);
+    migrate("pesanan-online-retail.sql");
+    migrate("pesanan-online-retail.sql");
+    assert.equal(await db.onlineOrder.count(),0);
+    assert.equal(await db.onlineOrderItem.count(),0);
+    assert.equal(await db.onlineOrderStatusHistory.count(),0);
     setDatabase(db);
     const hash = await bcrypt.hash(pwd, 4);
     for (const [i, role] of ["Owner","Admin","Tamu","Asing","Admin"].entries()) {
@@ -569,6 +577,7 @@ async function suite() {
   await require("./uji-asal-pengiriman-api.cjs")({db,call,get,post,patch,assert});
   await require("./uji-aturan-kemasan-api.cjs")({db,call,get,post,patch,request,assert});
   await require("./uji-biaya-kemasan-api.cjs")({db,request,assert});
+  await require("./uji-checkout-retail-api.cjs")({db,request,call,assert});
   const missing = [...rules.keys()].filter(k=>!seen.has(k) && !k.startsWith("upload/"));
   assert.deepEqual(missing,[]);
   console.log(checked,"pemeriksaan status,",rules.size-2,"operasi berhasil dengan PostgreSQL");
@@ -582,7 +591,7 @@ async function browserChecks({phone,code,trx,saleId}) {
   const baseURL = "http://"+host+":"+(port-10000);
   const server = require("node:child_process").spawn(process.execPath,
     [require.resolve("next/dist/bin/next"),"start","-H",host,"-p",String(port-10000)],
-    {cwd:path.join(__dirname,".."),stdio:"ignore",windowsHide:true,env:{...process.env,NEXT_TELEMETRY_DISABLED:"1"}});
+    {cwd:path.join(__dirname,".."),stdio:"ignore",windowsHide:true,env:{...process.env,NEXT_TELEMETRY_DISABLED:"1",RETAIL_CHECKOUT_ENABLED:"true"}});
   let browser;
   try {
     browser = await chromium.launch({headless:true,
@@ -812,7 +821,13 @@ async function browserChecks({phone,code,trx,saleId}) {
     await page.getByText(/Belum ada kebijakan/).waitFor();
     await page.unroute(feeApi);
     await page.reload();
-    await page.getByText("Versi 2 · Nonaktif").waitFor();
+    try { await page.getByText("Versi 2 · Nonaktif").waitFor({timeout:15000}); }
+    catch (error) {
+      const feeResponse=await context.request.get("/api/biaya-kemasan-retail");
+      console.error("Status kebijakan packing di browser:",await page.locator("main").innerText(),
+        "API:",feeResponse.status(),await feeResponse.text());
+      throw error;
+    }
     await page.getByLabel("Dasar perhitungan").selectOption("PARCEL");
     await page.getByLabel("Batas total per order (Rp2.000–Rp10.000)").fill("4000");
     await page.getByLabel("Biaya tingkat (Rp)").first().fill("3500");
@@ -1025,6 +1040,8 @@ async function retailBrowserChecks(browser,baseURL) {
       let failed=false;
       try {
         await page.goto("/toko");
+        await page.evaluate(()=>localStorage.removeItem("lina_retail_cart_v1"));
+        await page.reload();
         await page.getByRole("heading",{name:published.find(product=>product.slug==="katalog-uji").name}).waitFor();
         const manualCartBefore = await page.evaluate(()=>localStorage.getItem("lina_katalog_keranjang"));
         assert(!page.url().includes("/login"));
@@ -1094,6 +1111,50 @@ async function retailBrowserChecks(browser,baseURL) {
         assert.match(await page.locator("main").innerText(),/15\.000/);
         await page.getByRole("button",{name:"Tambah jumlah Uji Varian"}).click();
         assert.equal(await page.getByText("SiCepat reguler").count(),0);
+        await page.getByRole("link",{name:"Lanjut ke checkout"}).click();
+        await page.getByRole("heading",{name:"Checkout retail"}).waitFor();
+        let previewFailed=true;
+        await page.route("**/api/checkout-retail/pratinjau",route=>route.fulfill({status:previewFailed?503:200,
+          contentType:"application/json",body:JSON.stringify(previewFailed?{error:"Tarif sementara gagal."}:{
+            status:"READY",itemSubtotal:24000,packingFee:2000,parcelCount:1,
+            checkedAt:"2026-12-29T12:00:00.000Z",requiresRecheckBeforeBilling:true,
+            regular:{status:"READY",mode:"REGULAR",options:[{courierCode:"sicepat",courierName:"SiCepat",
+              serviceCode:"reg",serviceName:"REG",duration:"1 hari",price:15000,currency:"IDR"}]},
+            instant:{status:"NO_SERVICE",mode:"INSTANT"}})}));
+        let submitted=null;
+        await page.route("**/api/checkout-retail/pesanan",async route=>{
+          submitted=route.request().postDataJSON();
+          await route.fulfill({status:201,contentType:"application/json",
+            body:JSON.stringify({code:"LF-ABCDEF123456",status:"WAITING_PAYMENT",guestToken:"fixture-secret"})});
+        });
+        await page.getByLabel("Email pembeli").fill("pembeli@example.test");
+        await page.getByLabel("Nama penerima").fill("Pembeli Uji");
+        await page.getByLabel("Nomor telepon/WhatsApp").fill("081234567890");
+        await page.getByLabel("Provinsi").fill("DKI Jakarta");
+        await page.getByLabel("Kota/kabupaten").fill("Jakarta Pusat");
+        await page.getByLabel("Kecamatan").fill("Gambir");
+        await page.getByLabel("Kode pos").fill("10110");
+        await page.getByLabel("Alamat lengkap").fill("Jalan Uji nomor 1");
+        await page.getByLabel("Latitude").fill("-6.1");
+        await page.getByLabel("Longitude").fill("106.8");
+        await page.getByRole("button",{name:"Periksa rincian checkout"}).click();
+        await page.getByRole("alert").getByText("Tarif sementara gagal.").waitFor();
+        previewFailed=false;
+        await page.getByRole("button",{name:"Periksa rincian checkout"}).click();
+        await page.getByText("SiCepat · REG").waitFor();
+        await page.getByLabel("Alamat lengkap").fill("Jalan Uji nomor 2");
+        assert.equal(await page.getByText("SiCepat · REG").count(),0);
+        await page.getByRole("button",{name:"Periksa rincian checkout"}).click();
+        await page.getByText("SiCepat · REG").waitFor();
+        await page.getByRole("radio",{name:/SiCepat/}).check();
+        assert.match(await page.locator("main").innerText(),/24\.000.*2\.000.*15\.000.*41\.000/s);
+        await page.getByRole("checkbox",{name:"Saya menyetujui rincian ini"}).check();
+        await page.getByRole("button",{name:"Buat pesanan"}).click();
+        await page.getByText("LF-ABCDEF123456").waitFor();
+        assert.equal(submitted.accepted.total,41000);
+        assert.equal(submitted.destination.address,"Jalan Uji nomor 2");
+        assert.equal(submitted.rows[0].quantity,2);
+        assert(!JSON.stringify(await page.evaluate(()=>Object.entries(localStorage))).includes("pembeli@example.test"));
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
         assert.equal(await page.evaluate(()=>localStorage.getItem("lina_katalog_keranjang")),manualCartBefore);
         await page.goto("/toko/p/etalase-uji-tanpa-varian");

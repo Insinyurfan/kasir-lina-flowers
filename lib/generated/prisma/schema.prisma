@@ -152,6 +152,67 @@ model RetailPackingFeePolicy {
   updatedAt   DateTime @updatedAt
 }
 
+model OnlineOrder {
+  id                      String                     @id @db.Uuid
+  code                    String                     @unique
+  idempotencyHash         String                     @unique
+  requestHash             String
+  guestAccessHash         String                     @unique
+  status                  String
+  buyerEmail              String
+  destination             Json
+  origin                  Json
+  service                 Json
+  parcels                 Json
+  packageVersion          String
+  packingFeePolicyVersion Int
+  itemSubtotal            Int
+  discountGoods           Int                        @default(0)
+  packingFee              Int
+  shippingFee             Int
+  discountShipping        Int                        @default(0)
+  total                   Int
+  createdAt               DateTime                   @default(now())
+  updatedAt               DateTime                   @updatedAt
+  items                   OnlineOrderItem[]
+  history                 OnlineOrderStatusHistory[]
+
+  @@index([createdAt])
+  @@index([status, createdAt])
+}
+
+model OnlineOrderItem {
+  id            Int         @id @default(autoincrement())
+  onlineOrderId String      @db.Uuid
+  order         OnlineOrder @relation(fields: [onlineOrderId], references: [id], onDelete: Restrict)
+  productId     Int
+  variantId     Int?
+  productName   String
+  variantName   String?
+  quantity      Int
+  unitPrice     Int
+  subtotal      Int
+  fulfillment   String
+  mtoMin        Int?
+  mtoMax        Int?
+  measurements  Json
+
+  @@index([onlineOrderId])
+}
+
+model OnlineOrderStatusHistory {
+  id            Int         @id @default(autoincrement())
+  onlineOrderId String      @db.Uuid
+  order         OnlineOrder @relation(fields: [onlineOrderId], references: [id], onDelete: Restrict)
+  fromStatus    String?
+  toStatus      String
+  actor         String
+  reason        String?
+  createdAt     DateTime    @default(now())
+
+  @@index([onlineOrderId, createdAt])
+}
+
 model Transaction {
   id                Int               @id @default(autoincrement())
   trxNumber         Int?              @unique

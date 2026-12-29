@@ -1,14 +1,9 @@
 import { NextResponse } from "next/server";
-import { Prisma } from "@/lib/generated/prisma";
-import prisma from "@/lib/prisma";
-import { readiness } from "@/lib/katalogRetail";
-import { shopDays } from "@/lib/mtoServer";
 import { checkRateLimit, getClientIp, recordHit } from "@/lib/rateLimit";
-import { MAX_RETAIL_CART_LINES, MAX_RETAIL_PIECES, planRetailPacking } from "@/lib/retailPackingRule";
+import { MAX_RETAIL_CART_LINES, MAX_RETAIL_PIECES } from "@/lib/retailPackingRule";
 import { readRetailShippingDestination } from "@/lib/retailShippingDestination";
-import { quoteRetailShipping } from "@/lib/retailShippingQuote";
 import { reserveRetailQuoteBudget, RetailQuoteBudgetError } from "@/lib/retailQuoteBudget";
-import type { MeasuredLine } from "@/lib/shippingPackage";
+import { evaluateRetailQuote, loadRetailQuoteSnapshot, planRetailQuote, RetailQuoteServerError } from "@/lib/retailQuoteServer";
 
 const headers = { "Cache-Control": "no-store" };
 const rule = { limit: 6, windowMs: 60_000 };
@@ -58,51 +53,19 @@ export async function POST(request: Request) {
     if (limit.limited) return NextResponse.json({ error: "Terlalu banyak cek ongkir. Coba lagi sebentar." },
       { status: 429, headers: { ...headers, "Retry-After": String(limit.retryAfterSeconds) } });
 
-    const productIds = [...new Set(rows.map(row => row.productId))];
-    const snapshot = await prisma.$transaction(async tx => {
-      const products = await tx.product.findMany({ where: { id: { in: productIds }, retailEnabled: true, isArchived: false },
-        include: { category: true, variants: true, retailUnits: true } });
-      if (products.length !== productIds.length) throw new QuoteInputError(409, "Keranjang berubah. Tinjau produk kembali.");
-      const days = await shopDays(tx);
-      const prices = await tx.productPrice.findMany({ where: { productId: { in: productIds }, channel: "RETAIL", unitCode: "pcs" } });
-      const origin = await tx.retailShippingOrigin.findFirst({ where: { isDefault: true, active: true } });
-      const rules = await tx.retailPackingRule.findMany({ where: { productId: { in: productIds }, active: true } });
-      const selections: { line: MeasuredLine; price: number }[] = [];
-      let subtotal = 0;
-      for (const row of rows) {
-        const product = products.find(item => item.id === row.productId)!;
-        const option = readiness(product, prices.filter(price => price.productId === row.productId), days)
-          .options.find(item => item.variantId === row.variantId);
-        if (!option?.buyable || !positive(option.price, 2147483647) ||
-          row.quantity > Math.floor((2147483647 - subtotal) / option.price)) {
-          throw new QuoteInputError(409, "Harga atau ketersediaan berubah. Tinjau keranjang kembali.");
-        }
-        subtotal += row.quantity * option.price;
-        selections.push({ line: { productId: row.productId, variantId: row.variantId, quantity: row.quantity,
-          measurements: option.measurements }, price: option.price });
-      }
-      return { origin, rules, selections, subtotal };
-    }, { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead });
+    const snapshot = await loadRetailQuoteSnapshot(rows);
     if (!snapshot.origin) return NextResponse.json({ status: "NOT_READY", reasons: ["Asal pengiriman default belum diatur."] }, { headers });
-    const lines = snapshot.selections.map(item => item.line);
-    const packing = planRetailPacking(lines, snapshot.rules);
-    if (packing.status === "NOT_READY") return NextResponse.json(packing, { headers });
-    const declaredValues = packing.drafts.map(draft => draft.allocations.reduce((sum, allocation) => {
-      const selected = snapshot.selections.find(item => item.line.productId === allocation.productId &&
-        item.line.variantId === allocation.variantId)!;
-      return sum + selected.price * allocation.quantity;
-    }, 0));
+    const plan = planRetailQuote(snapshot);
+    if (plan.status === "NOT_READY") return NextResponse.json(plan, { headers });
     recordHit(key, rule);
     if (process.env.BITESHIP_API_KEY) await reserveRetailQuoteBudget(getClientIp(request));
-    const quote = await quoteRetailShipping({ lines, drafts: packing.drafts, declaredValues,
-      declaredValue: snapshot.subtotal,
-      origin: { active: snapshot.origin.active, postalCode: snapshot.origin.postalCode,
-        latitude: snapshot.origin.latitude, longitude: snapshot.origin.longitude },
-      destination: { postalCode: destination.value.postalCode,
-        latitude: destination.value.latitude, longitude: destination.value.longitude } }, process.env.BITESHIP_API_KEY);
+    const result = await evaluateRetailQuote(snapshot, destination.value, process.env.BITESHIP_API_KEY);
+    if (result.status === "NOT_READY") return NextResponse.json(result, { headers });
+    const quote = result.quote;
     return NextResponse.json({ ...quote, subtotal: snapshot.subtotal }, { headers });
   } catch (error) {
     if (error instanceof QuoteInputError) return NextResponse.json({ error: error.message }, { status: error.status, headers });
+    if (error instanceof RetailQuoteServerError) return NextResponse.json({ error: error.message }, { status: error.status, headers });
     if (error instanceof RetailQuoteBudgetError) return NextResponse.json({ error: error.message },
       { status: error.status, headers: { ...headers, ...(error.retryAfterSeconds > 0 && { "Retry-After": String(error.retryAfterSeconds) }) } });
     return NextResponse.json({ error: "Ongkir belum dapat diperiksa." }, { status: 500, headers });

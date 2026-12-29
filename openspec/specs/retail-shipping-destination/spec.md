@@ -33,3 +33,11 @@ Sistem MUST NOT menyimpan data pribadi tujuan sebagai pesanan, menampilkan tarif
 - **WHEN** pembeli memuat ulang halaman setelah mengisi data tujuan
 - **THEN** isian tujuan kembali kosong, sedangkan keranjang retail mengikuti mekanisme penyimpanannya sendiri
 - **AND** belum ada pesanan atau ongkir yang dibuat
+
+### Requirement: Tujuan checkout diperiksa ulang
+
+Saat checkout diaktifkan, sistem MUST memeriksa ulang seluruh kontak, alamat, kode pos, dan titik tujuan di server sebelum menyimpan snapshot pesanan. Isian yang masih ada di memori keranjang MUST NOT dianggap sebagai bukti kepemilikan pesanan atau harga ongkir final.
+
+#### Scenario: Alamat berubah sesudah cek ongkir
+- **WHEN** pelanggan mengubah tujuan sebelum menyetujui tagihan
+- **THEN** penawaran lama dibatalkan dan tujuan baru diperiksa ulang sebelum pesanan dibuat

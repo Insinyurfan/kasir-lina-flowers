@@ -54,6 +54,21 @@ export type RetailQuoteBudget = $Result.DefaultSelection<Prisma.$RetailQuoteBudg
  */
 export type RetailPackingFeePolicy = $Result.DefaultSelection<Prisma.$RetailPackingFeePolicyPayload>
 /**
+ * Model OnlineOrder
+ * 
+ */
+export type OnlineOrder = $Result.DefaultSelection<Prisma.$OnlineOrderPayload>
+/**
+ * Model OnlineOrderItem
+ * 
+ */
+export type OnlineOrderItem = $Result.DefaultSelection<Prisma.$OnlineOrderItemPayload>
+/**
+ * Model OnlineOrderStatusHistory
+ * 
+ */
+export type OnlineOrderStatusHistory = $Result.DefaultSelection<Prisma.$OnlineOrderStatusHistoryPayload>
+/**
  * Model Transaction
  * 
  */
@@ -366,6 +381,36 @@ export class PrismaClient<
     * ```
     */
   get retailPackingFeePolicy(): Prisma.RetailPackingFeePolicyDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.onlineOrder`: Exposes CRUD operations for the **OnlineOrder** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more OnlineOrders
+    * const onlineOrders = await prisma.onlineOrder.findMany()
+    * ```
+    */
+  get onlineOrder(): Prisma.OnlineOrderDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.onlineOrderItem`: Exposes CRUD operations for the **OnlineOrderItem** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more OnlineOrderItems
+    * const onlineOrderItems = await prisma.onlineOrderItem.findMany()
+    * ```
+    */
+  get onlineOrderItem(): Prisma.OnlineOrderItemDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.onlineOrderStatusHistory`: Exposes CRUD operations for the **OnlineOrderStatusHistory** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more OnlineOrderStatusHistories
+    * const onlineOrderStatusHistories = await prisma.onlineOrderStatusHistory.findMany()
+    * ```
+    */
+  get onlineOrderStatusHistory(): Prisma.OnlineOrderStatusHistoryDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.transaction`: Exposes CRUD operations for the **Transaction** model.
@@ -1045,6 +1090,9 @@ export namespace Prisma {
     RetailPackingRule: 'RetailPackingRule',
     RetailQuoteBudget: 'RetailQuoteBudget',
     RetailPackingFeePolicy: 'RetailPackingFeePolicy',
+    OnlineOrder: 'OnlineOrder',
+    OnlineOrderItem: 'OnlineOrderItem',
+    OnlineOrderStatusHistory: 'OnlineOrderStatusHistory',
     Transaction: 'Transaction',
     Payment: 'Payment',
     Expense: 'Expense',
@@ -1086,7 +1134,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "product" | "productVariant" | "catalogCategory" | "retailShippingOrigin" | "retailPackingRule" | "retailQuoteBudget" | "retailPackingFeePolicy" | "transaction" | "payment" | "expense" | "transactionItem" | "kelompok" | "pengrajin" | "tarifPengrajin" | "penugasan" | "setoran" | "penarikan" | "storeSetting" | "customerPrice" | "customer" | "customerCode" | "notification" | "activityLog" | "userCart" | "userCartItem" | "orderRequest" | "orderStatusHistory" | "orderRequestItem" | "productUnit" | "productPrice"
+      modelProps: "user" | "product" | "productVariant" | "catalogCategory" | "retailShippingOrigin" | "retailPackingRule" | "retailQuoteBudget" | "retailPackingFeePolicy" | "onlineOrder" | "onlineOrderItem" | "onlineOrderStatusHistory" | "transaction" | "payment" | "expense" | "transactionItem" | "kelompok" | "pengrajin" | "tarifPengrajin" | "penugasan" | "setoran" | "penarikan" | "storeSetting" | "customerPrice" | "customer" | "customerCode" | "notification" | "activityLog" | "userCart" | "userCartItem" | "orderRequest" | "orderStatusHistory" | "orderRequestItem" | "productUnit" | "productPrice"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1679,6 +1727,228 @@ export namespace Prisma {
           count: {
             args: Prisma.RetailPackingFeePolicyCountArgs<ExtArgs>
             result: $Utils.Optional<RetailPackingFeePolicyCountAggregateOutputType> | number
+          }
+        }
+      }
+      OnlineOrder: {
+        payload: Prisma.$OnlineOrderPayload<ExtArgs>
+        fields: Prisma.OnlineOrderFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.OnlineOrderFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.OnlineOrderFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderPayload>
+          }
+          findFirst: {
+            args: Prisma.OnlineOrderFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.OnlineOrderFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderPayload>
+          }
+          findMany: {
+            args: Prisma.OnlineOrderFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderPayload>[]
+          }
+          create: {
+            args: Prisma.OnlineOrderCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderPayload>
+          }
+          createMany: {
+            args: Prisma.OnlineOrderCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.OnlineOrderCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderPayload>[]
+          }
+          delete: {
+            args: Prisma.OnlineOrderDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderPayload>
+          }
+          update: {
+            args: Prisma.OnlineOrderUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderPayload>
+          }
+          deleteMany: {
+            args: Prisma.OnlineOrderDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.OnlineOrderUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.OnlineOrderUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderPayload>[]
+          }
+          upsert: {
+            args: Prisma.OnlineOrderUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderPayload>
+          }
+          aggregate: {
+            args: Prisma.OnlineOrderAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOnlineOrder>
+          }
+          groupBy: {
+            args: Prisma.OnlineOrderGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OnlineOrderGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.OnlineOrderCountArgs<ExtArgs>
+            result: $Utils.Optional<OnlineOrderCountAggregateOutputType> | number
+          }
+        }
+      }
+      OnlineOrderItem: {
+        payload: Prisma.$OnlineOrderItemPayload<ExtArgs>
+        fields: Prisma.OnlineOrderItemFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.OnlineOrderItemFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderItemPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.OnlineOrderItemFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderItemPayload>
+          }
+          findFirst: {
+            args: Prisma.OnlineOrderItemFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderItemPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.OnlineOrderItemFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderItemPayload>
+          }
+          findMany: {
+            args: Prisma.OnlineOrderItemFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderItemPayload>[]
+          }
+          create: {
+            args: Prisma.OnlineOrderItemCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderItemPayload>
+          }
+          createMany: {
+            args: Prisma.OnlineOrderItemCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.OnlineOrderItemCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderItemPayload>[]
+          }
+          delete: {
+            args: Prisma.OnlineOrderItemDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderItemPayload>
+          }
+          update: {
+            args: Prisma.OnlineOrderItemUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderItemPayload>
+          }
+          deleteMany: {
+            args: Prisma.OnlineOrderItemDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.OnlineOrderItemUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.OnlineOrderItemUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderItemPayload>[]
+          }
+          upsert: {
+            args: Prisma.OnlineOrderItemUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderItemPayload>
+          }
+          aggregate: {
+            args: Prisma.OnlineOrderItemAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOnlineOrderItem>
+          }
+          groupBy: {
+            args: Prisma.OnlineOrderItemGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OnlineOrderItemGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.OnlineOrderItemCountArgs<ExtArgs>
+            result: $Utils.Optional<OnlineOrderItemCountAggregateOutputType> | number
+          }
+        }
+      }
+      OnlineOrderStatusHistory: {
+        payload: Prisma.$OnlineOrderStatusHistoryPayload<ExtArgs>
+        fields: Prisma.OnlineOrderStatusHistoryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.OnlineOrderStatusHistoryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderStatusHistoryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.OnlineOrderStatusHistoryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderStatusHistoryPayload>
+          }
+          findFirst: {
+            args: Prisma.OnlineOrderStatusHistoryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderStatusHistoryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.OnlineOrderStatusHistoryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderStatusHistoryPayload>
+          }
+          findMany: {
+            args: Prisma.OnlineOrderStatusHistoryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderStatusHistoryPayload>[]
+          }
+          create: {
+            args: Prisma.OnlineOrderStatusHistoryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderStatusHistoryPayload>
+          }
+          createMany: {
+            args: Prisma.OnlineOrderStatusHistoryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.OnlineOrderStatusHistoryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderStatusHistoryPayload>[]
+          }
+          delete: {
+            args: Prisma.OnlineOrderStatusHistoryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderStatusHistoryPayload>
+          }
+          update: {
+            args: Prisma.OnlineOrderStatusHistoryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderStatusHistoryPayload>
+          }
+          deleteMany: {
+            args: Prisma.OnlineOrderStatusHistoryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.OnlineOrderStatusHistoryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.OnlineOrderStatusHistoryUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderStatusHistoryPayload>[]
+          }
+          upsert: {
+            args: Prisma.OnlineOrderStatusHistoryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OnlineOrderStatusHistoryPayload>
+          }
+          aggregate: {
+            args: Prisma.OnlineOrderStatusHistoryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOnlineOrderStatusHistory>
+          }
+          groupBy: {
+            args: Prisma.OnlineOrderStatusHistoryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OnlineOrderStatusHistoryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.OnlineOrderStatusHistoryCountArgs<ExtArgs>
+            result: $Utils.Optional<OnlineOrderStatusHistoryCountAggregateOutputType> | number
           }
         }
       }
@@ -3488,6 +3758,9 @@ export namespace Prisma {
     retailPackingRule?: RetailPackingRuleOmit
     retailQuoteBudget?: RetailQuoteBudgetOmit
     retailPackingFeePolicy?: RetailPackingFeePolicyOmit
+    onlineOrder?: OnlineOrderOmit
+    onlineOrderItem?: OnlineOrderItemOmit
+    onlineOrderStatusHistory?: OnlineOrderStatusHistoryOmit
     transaction?: TransactionOmit
     payment?: PaymentOmit
     expense?: ExpenseOmit
@@ -3770,6 +4043,46 @@ export namespace Prisma {
    */
   export type CatalogCategoryCountOutputTypeCountProductsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ProductWhereInput
+  }
+
+
+  /**
+   * Count Type OnlineOrderCountOutputType
+   */
+
+  export type OnlineOrderCountOutputType = {
+    items: number
+    history: number
+  }
+
+  export type OnlineOrderCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    items?: boolean | OnlineOrderCountOutputTypeCountItemsArgs
+    history?: boolean | OnlineOrderCountOutputTypeCountHistoryArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * OnlineOrderCountOutputType without action
+   */
+  export type OnlineOrderCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderCountOutputType
+     */
+    select?: OnlineOrderCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * OnlineOrderCountOutputType without action
+   */
+  export type OnlineOrderCountOutputTypeCountItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OnlineOrderItemWhereInput
+  }
+
+  /**
+   * OnlineOrderCountOutputType without action
+   */
+  export type OnlineOrderCountOutputTypeCountHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OnlineOrderStatusHistoryWhereInput
   }
 
 
@@ -13832,6 +14145,3692 @@ export namespace Prisma {
      * Omit specific fields from the RetailPackingFeePolicy
      */
     omit?: RetailPackingFeePolicyOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model OnlineOrder
+   */
+
+  export type AggregateOnlineOrder = {
+    _count: OnlineOrderCountAggregateOutputType | null
+    _avg: OnlineOrderAvgAggregateOutputType | null
+    _sum: OnlineOrderSumAggregateOutputType | null
+    _min: OnlineOrderMinAggregateOutputType | null
+    _max: OnlineOrderMaxAggregateOutputType | null
+  }
+
+  export type OnlineOrderAvgAggregateOutputType = {
+    packingFeePolicyVersion: number | null
+    itemSubtotal: number | null
+    discountGoods: number | null
+    packingFee: number | null
+    shippingFee: number | null
+    discountShipping: number | null
+    total: number | null
+  }
+
+  export type OnlineOrderSumAggregateOutputType = {
+    packingFeePolicyVersion: number | null
+    itemSubtotal: number | null
+    discountGoods: number | null
+    packingFee: number | null
+    shippingFee: number | null
+    discountShipping: number | null
+    total: number | null
+  }
+
+  export type OnlineOrderMinAggregateOutputType = {
+    id: string | null
+    code: string | null
+    idempotencyHash: string | null
+    requestHash: string | null
+    guestAccessHash: string | null
+    status: string | null
+    buyerEmail: string | null
+    packageVersion: string | null
+    packingFeePolicyVersion: number | null
+    itemSubtotal: number | null
+    discountGoods: number | null
+    packingFee: number | null
+    shippingFee: number | null
+    discountShipping: number | null
+    total: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type OnlineOrderMaxAggregateOutputType = {
+    id: string | null
+    code: string | null
+    idempotencyHash: string | null
+    requestHash: string | null
+    guestAccessHash: string | null
+    status: string | null
+    buyerEmail: string | null
+    packageVersion: string | null
+    packingFeePolicyVersion: number | null
+    itemSubtotal: number | null
+    discountGoods: number | null
+    packingFee: number | null
+    shippingFee: number | null
+    discountShipping: number | null
+    total: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type OnlineOrderCountAggregateOutputType = {
+    id: number
+    code: number
+    idempotencyHash: number
+    requestHash: number
+    guestAccessHash: number
+    status: number
+    buyerEmail: number
+    destination: number
+    origin: number
+    service: number
+    parcels: number
+    packageVersion: number
+    packingFeePolicyVersion: number
+    itemSubtotal: number
+    discountGoods: number
+    packingFee: number
+    shippingFee: number
+    discountShipping: number
+    total: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type OnlineOrderAvgAggregateInputType = {
+    packingFeePolicyVersion?: true
+    itemSubtotal?: true
+    discountGoods?: true
+    packingFee?: true
+    shippingFee?: true
+    discountShipping?: true
+    total?: true
+  }
+
+  export type OnlineOrderSumAggregateInputType = {
+    packingFeePolicyVersion?: true
+    itemSubtotal?: true
+    discountGoods?: true
+    packingFee?: true
+    shippingFee?: true
+    discountShipping?: true
+    total?: true
+  }
+
+  export type OnlineOrderMinAggregateInputType = {
+    id?: true
+    code?: true
+    idempotencyHash?: true
+    requestHash?: true
+    guestAccessHash?: true
+    status?: true
+    buyerEmail?: true
+    packageVersion?: true
+    packingFeePolicyVersion?: true
+    itemSubtotal?: true
+    discountGoods?: true
+    packingFee?: true
+    shippingFee?: true
+    discountShipping?: true
+    total?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type OnlineOrderMaxAggregateInputType = {
+    id?: true
+    code?: true
+    idempotencyHash?: true
+    requestHash?: true
+    guestAccessHash?: true
+    status?: true
+    buyerEmail?: true
+    packageVersion?: true
+    packingFeePolicyVersion?: true
+    itemSubtotal?: true
+    discountGoods?: true
+    packingFee?: true
+    shippingFee?: true
+    discountShipping?: true
+    total?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type OnlineOrderCountAggregateInputType = {
+    id?: true
+    code?: true
+    idempotencyHash?: true
+    requestHash?: true
+    guestAccessHash?: true
+    status?: true
+    buyerEmail?: true
+    destination?: true
+    origin?: true
+    service?: true
+    parcels?: true
+    packageVersion?: true
+    packingFeePolicyVersion?: true
+    itemSubtotal?: true
+    discountGoods?: true
+    packingFee?: true
+    shippingFee?: true
+    discountShipping?: true
+    total?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type OnlineOrderAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OnlineOrder to aggregate.
+     */
+    where?: OnlineOrderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OnlineOrders to fetch.
+     */
+    orderBy?: OnlineOrderOrderByWithRelationInput | OnlineOrderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: OnlineOrderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OnlineOrders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OnlineOrders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned OnlineOrders
+    **/
+    _count?: true | OnlineOrderCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: OnlineOrderAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: OnlineOrderSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OnlineOrderMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OnlineOrderMaxAggregateInputType
+  }
+
+  export type GetOnlineOrderAggregateType<T extends OnlineOrderAggregateArgs> = {
+        [P in keyof T & keyof AggregateOnlineOrder]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOnlineOrder[P]>
+      : GetScalarType<T[P], AggregateOnlineOrder[P]>
+  }
+
+
+
+
+  export type OnlineOrderGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OnlineOrderWhereInput
+    orderBy?: OnlineOrderOrderByWithAggregationInput | OnlineOrderOrderByWithAggregationInput[]
+    by: OnlineOrderScalarFieldEnum[] | OnlineOrderScalarFieldEnum
+    having?: OnlineOrderScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OnlineOrderCountAggregateInputType | true
+    _avg?: OnlineOrderAvgAggregateInputType
+    _sum?: OnlineOrderSumAggregateInputType
+    _min?: OnlineOrderMinAggregateInputType
+    _max?: OnlineOrderMaxAggregateInputType
+  }
+
+  export type OnlineOrderGroupByOutputType = {
+    id: string
+    code: string
+    idempotencyHash: string
+    requestHash: string
+    guestAccessHash: string
+    status: string
+    buyerEmail: string
+    destination: JsonValue
+    origin: JsonValue
+    service: JsonValue
+    parcels: JsonValue
+    packageVersion: string
+    packingFeePolicyVersion: number
+    itemSubtotal: number
+    discountGoods: number
+    packingFee: number
+    shippingFee: number
+    discountShipping: number
+    total: number
+    createdAt: Date
+    updatedAt: Date
+    _count: OnlineOrderCountAggregateOutputType | null
+    _avg: OnlineOrderAvgAggregateOutputType | null
+    _sum: OnlineOrderSumAggregateOutputType | null
+    _min: OnlineOrderMinAggregateOutputType | null
+    _max: OnlineOrderMaxAggregateOutputType | null
+  }
+
+  type GetOnlineOrderGroupByPayload<T extends OnlineOrderGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OnlineOrderGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OnlineOrderGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OnlineOrderGroupByOutputType[P]>
+            : GetScalarType<T[P], OnlineOrderGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type OnlineOrderSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    idempotencyHash?: boolean
+    requestHash?: boolean
+    guestAccessHash?: boolean
+    status?: boolean
+    buyerEmail?: boolean
+    destination?: boolean
+    origin?: boolean
+    service?: boolean
+    parcels?: boolean
+    packageVersion?: boolean
+    packingFeePolicyVersion?: boolean
+    itemSubtotal?: boolean
+    discountGoods?: boolean
+    packingFee?: boolean
+    shippingFee?: boolean
+    discountShipping?: boolean
+    total?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    items?: boolean | OnlineOrder$itemsArgs<ExtArgs>
+    history?: boolean | OnlineOrder$historyArgs<ExtArgs>
+    _count?: boolean | OnlineOrderCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["onlineOrder"]>
+
+  export type OnlineOrderSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    idempotencyHash?: boolean
+    requestHash?: boolean
+    guestAccessHash?: boolean
+    status?: boolean
+    buyerEmail?: boolean
+    destination?: boolean
+    origin?: boolean
+    service?: boolean
+    parcels?: boolean
+    packageVersion?: boolean
+    packingFeePolicyVersion?: boolean
+    itemSubtotal?: boolean
+    discountGoods?: boolean
+    packingFee?: boolean
+    shippingFee?: boolean
+    discountShipping?: boolean
+    total?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["onlineOrder"]>
+
+  export type OnlineOrderSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    idempotencyHash?: boolean
+    requestHash?: boolean
+    guestAccessHash?: boolean
+    status?: boolean
+    buyerEmail?: boolean
+    destination?: boolean
+    origin?: boolean
+    service?: boolean
+    parcels?: boolean
+    packageVersion?: boolean
+    packingFeePolicyVersion?: boolean
+    itemSubtotal?: boolean
+    discountGoods?: boolean
+    packingFee?: boolean
+    shippingFee?: boolean
+    discountShipping?: boolean
+    total?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["onlineOrder"]>
+
+  export type OnlineOrderSelectScalar = {
+    id?: boolean
+    code?: boolean
+    idempotencyHash?: boolean
+    requestHash?: boolean
+    guestAccessHash?: boolean
+    status?: boolean
+    buyerEmail?: boolean
+    destination?: boolean
+    origin?: boolean
+    service?: boolean
+    parcels?: boolean
+    packageVersion?: boolean
+    packingFeePolicyVersion?: boolean
+    itemSubtotal?: boolean
+    discountGoods?: boolean
+    packingFee?: boolean
+    shippingFee?: boolean
+    discountShipping?: boolean
+    total?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type OnlineOrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "idempotencyHash" | "requestHash" | "guestAccessHash" | "status" | "buyerEmail" | "destination" | "origin" | "service" | "parcels" | "packageVersion" | "packingFeePolicyVersion" | "itemSubtotal" | "discountGoods" | "packingFee" | "shippingFee" | "discountShipping" | "total" | "createdAt" | "updatedAt", ExtArgs["result"]["onlineOrder"]>
+  export type OnlineOrderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    items?: boolean | OnlineOrder$itemsArgs<ExtArgs>
+    history?: boolean | OnlineOrder$historyArgs<ExtArgs>
+    _count?: boolean | OnlineOrderCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type OnlineOrderIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type OnlineOrderIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $OnlineOrderPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "OnlineOrder"
+    objects: {
+      items: Prisma.$OnlineOrderItemPayload<ExtArgs>[]
+      history: Prisma.$OnlineOrderStatusHistoryPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      code: string
+      idempotencyHash: string
+      requestHash: string
+      guestAccessHash: string
+      status: string
+      buyerEmail: string
+      destination: Prisma.JsonValue
+      origin: Prisma.JsonValue
+      service: Prisma.JsonValue
+      parcels: Prisma.JsonValue
+      packageVersion: string
+      packingFeePolicyVersion: number
+      itemSubtotal: number
+      discountGoods: number
+      packingFee: number
+      shippingFee: number
+      discountShipping: number
+      total: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["onlineOrder"]>
+    composites: {}
+  }
+
+  type OnlineOrderGetPayload<S extends boolean | null | undefined | OnlineOrderDefaultArgs> = $Result.GetResult<Prisma.$OnlineOrderPayload, S>
+
+  type OnlineOrderCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OnlineOrderFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OnlineOrderCountAggregateInputType | true
+    }
+
+  export interface OnlineOrderDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['OnlineOrder'], meta: { name: 'OnlineOrder' } }
+    /**
+     * Find zero or one OnlineOrder that matches the filter.
+     * @param {OnlineOrderFindUniqueArgs} args - Arguments to find a OnlineOrder
+     * @example
+     * // Get one OnlineOrder
+     * const onlineOrder = await prisma.onlineOrder.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends OnlineOrderFindUniqueArgs>(args: SelectSubset<T, OnlineOrderFindUniqueArgs<ExtArgs>>): Prisma__OnlineOrderClient<$Result.GetResult<Prisma.$OnlineOrderPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one OnlineOrder that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {OnlineOrderFindUniqueOrThrowArgs} args - Arguments to find a OnlineOrder
+     * @example
+     * // Get one OnlineOrder
+     * const onlineOrder = await prisma.onlineOrder.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends OnlineOrderFindUniqueOrThrowArgs>(args: SelectSubset<T, OnlineOrderFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OnlineOrderClient<$Result.GetResult<Prisma.$OnlineOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OnlineOrder that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OnlineOrderFindFirstArgs} args - Arguments to find a OnlineOrder
+     * @example
+     * // Get one OnlineOrder
+     * const onlineOrder = await prisma.onlineOrder.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends OnlineOrderFindFirstArgs>(args?: SelectSubset<T, OnlineOrderFindFirstArgs<ExtArgs>>): Prisma__OnlineOrderClient<$Result.GetResult<Prisma.$OnlineOrderPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OnlineOrder that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OnlineOrderFindFirstOrThrowArgs} args - Arguments to find a OnlineOrder
+     * @example
+     * // Get one OnlineOrder
+     * const onlineOrder = await prisma.onlineOrder.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends OnlineOrderFindFirstOrThrowArgs>(args?: SelectSubset<T, OnlineOrderFindFirstOrThrowArgs<ExtArgs>>): Prisma__OnlineOrderClient<$Result.GetResult<Prisma.$OnlineOrderPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more OnlineOrders that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OnlineOrderFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all OnlineOrders
+     * const onlineOrders = await prisma.onlineOrder.findMany()
+     * 
+     * // Get first 10 OnlineOrders
+     * const onlineOrders = await prisma.onlineOrder.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const onlineOrderWithIdOnly = await prisma.onlineOrder.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends OnlineOrderFindManyArgs>(args?: SelectSubset<T, OnlineOrderFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OnlineOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a OnlineOrder.
+     * @param {OnlineOrderCreateArgs} args - Arguments to create a OnlineOrder.
+     * @example
+     * // Create one OnlineOrder
+     * const OnlineOrder = await prisma.onlineOrder.create({
+     *   data: {
+     *     // ... data to create a OnlineOrder
+     *   }
+     * })
+     * 
+     */
+    create<T extends OnlineOrderCreateArgs>(args: SelectSubset<T, OnlineOrderCreateArgs<ExtArgs>>): Prisma__OnlineOrderClient<$Result.GetResult<Prisma.$OnlineOrderPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many OnlineOrders.
+     * @param {OnlineOrderCreateManyArgs} args - Arguments to create many OnlineOrders.
+     * @example
+     * // Create many OnlineOrders
+     * const onlineOrder = await prisma.onlineOrder.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends OnlineOrderCreateManyArgs>(args?: SelectSubset<T, OnlineOrderCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many OnlineOrders and returns the data saved in the database.
+     * @param {OnlineOrderCreateManyAndReturnArgs} args - Arguments to create many OnlineOrders.
+     * @example
+     * // Create many OnlineOrders
+     * const onlineOrder = await prisma.onlineOrder.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many OnlineOrders and only return the `id`
+     * const onlineOrderWithIdOnly = await prisma.onlineOrder.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends OnlineOrderCreateManyAndReturnArgs>(args?: SelectSubset<T, OnlineOrderCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OnlineOrderPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a OnlineOrder.
+     * @param {OnlineOrderDeleteArgs} args - Arguments to delete one OnlineOrder.
+     * @example
+     * // Delete one OnlineOrder
+     * const OnlineOrder = await prisma.onlineOrder.delete({
+     *   where: {
+     *     // ... filter to delete one OnlineOrder
+     *   }
+     * })
+     * 
+     */
+    delete<T extends OnlineOrderDeleteArgs>(args: SelectSubset<T, OnlineOrderDeleteArgs<ExtArgs>>): Prisma__OnlineOrderClient<$Result.GetResult<Prisma.$OnlineOrderPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one OnlineOrder.
+     * @param {OnlineOrderUpdateArgs} args - Arguments to update one OnlineOrder.
+     * @example
+     * // Update one OnlineOrder
+     * const onlineOrder = await prisma.onlineOrder.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends OnlineOrderUpdateArgs>(args: SelectSubset<T, OnlineOrderUpdateArgs<ExtArgs>>): Prisma__OnlineOrderClient<$Result.GetResult<Prisma.$OnlineOrderPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more OnlineOrders.
+     * @param {OnlineOrderDeleteManyArgs} args - Arguments to filter OnlineOrders to delete.
+     * @example
+     * // Delete a few OnlineOrders
+     * const { count } = await prisma.onlineOrder.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends OnlineOrderDeleteManyArgs>(args?: SelectSubset<T, OnlineOrderDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OnlineOrders.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OnlineOrderUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many OnlineOrders
+     * const onlineOrder = await prisma.onlineOrder.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends OnlineOrderUpdateManyArgs>(args: SelectSubset<T, OnlineOrderUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OnlineOrders and returns the data updated in the database.
+     * @param {OnlineOrderUpdateManyAndReturnArgs} args - Arguments to update many OnlineOrders.
+     * @example
+     * // Update many OnlineOrders
+     * const onlineOrder = await prisma.onlineOrder.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more OnlineOrders and only return the `id`
+     * const onlineOrderWithIdOnly = await prisma.onlineOrder.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends OnlineOrderUpdateManyAndReturnArgs>(args: SelectSubset<T, OnlineOrderUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OnlineOrderPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one OnlineOrder.
+     * @param {OnlineOrderUpsertArgs} args - Arguments to update or create a OnlineOrder.
+     * @example
+     * // Update or create a OnlineOrder
+     * const onlineOrder = await prisma.onlineOrder.upsert({
+     *   create: {
+     *     // ... data to create a OnlineOrder
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the OnlineOrder we want to update
+     *   }
+     * })
+     */
+    upsert<T extends OnlineOrderUpsertArgs>(args: SelectSubset<T, OnlineOrderUpsertArgs<ExtArgs>>): Prisma__OnlineOrderClient<$Result.GetResult<Prisma.$OnlineOrderPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of OnlineOrders.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OnlineOrderCountArgs} args - Arguments to filter OnlineOrders to count.
+     * @example
+     * // Count the number of OnlineOrders
+     * const count = await prisma.onlineOrder.count({
+     *   where: {
+     *     // ... the filter for the OnlineOrders we want to count
+     *   }
+     * })
+    **/
+    count<T extends OnlineOrderCountArgs>(
+      args?: Subset<T, OnlineOrderCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OnlineOrderCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a OnlineOrder.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OnlineOrderAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OnlineOrderAggregateArgs>(args: Subset<T, OnlineOrderAggregateArgs>): Prisma.PrismaPromise<GetOnlineOrderAggregateType<T>>
+
+    /**
+     * Group by OnlineOrder.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OnlineOrderGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends OnlineOrderGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: OnlineOrderGroupByArgs['orderBy'] }
+        : { orderBy?: OnlineOrderGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, OnlineOrderGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOnlineOrderGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the OnlineOrder model
+   */
+  readonly fields: OnlineOrderFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for OnlineOrder.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__OnlineOrderClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    items<T extends OnlineOrder$itemsArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrder$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OnlineOrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    history<T extends OnlineOrder$historyArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrder$historyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OnlineOrderStatusHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the OnlineOrder model
+   */
+  interface OnlineOrderFieldRefs {
+    readonly id: FieldRef<"OnlineOrder", 'String'>
+    readonly code: FieldRef<"OnlineOrder", 'String'>
+    readonly idempotencyHash: FieldRef<"OnlineOrder", 'String'>
+    readonly requestHash: FieldRef<"OnlineOrder", 'String'>
+    readonly guestAccessHash: FieldRef<"OnlineOrder", 'String'>
+    readonly status: FieldRef<"OnlineOrder", 'String'>
+    readonly buyerEmail: FieldRef<"OnlineOrder", 'String'>
+    readonly destination: FieldRef<"OnlineOrder", 'Json'>
+    readonly origin: FieldRef<"OnlineOrder", 'Json'>
+    readonly service: FieldRef<"OnlineOrder", 'Json'>
+    readonly parcels: FieldRef<"OnlineOrder", 'Json'>
+    readonly packageVersion: FieldRef<"OnlineOrder", 'String'>
+    readonly packingFeePolicyVersion: FieldRef<"OnlineOrder", 'Int'>
+    readonly itemSubtotal: FieldRef<"OnlineOrder", 'Int'>
+    readonly discountGoods: FieldRef<"OnlineOrder", 'Int'>
+    readonly packingFee: FieldRef<"OnlineOrder", 'Int'>
+    readonly shippingFee: FieldRef<"OnlineOrder", 'Int'>
+    readonly discountShipping: FieldRef<"OnlineOrder", 'Int'>
+    readonly total: FieldRef<"OnlineOrder", 'Int'>
+    readonly createdAt: FieldRef<"OnlineOrder", 'DateTime'>
+    readonly updatedAt: FieldRef<"OnlineOrder", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * OnlineOrder findUnique
+   */
+  export type OnlineOrderFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrder
+     */
+    select?: OnlineOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrder
+     */
+    omit?: OnlineOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderInclude<ExtArgs> | null
+    /**
+     * Filter, which OnlineOrder to fetch.
+     */
+    where: OnlineOrderWhereUniqueInput
+  }
+
+  /**
+   * OnlineOrder findUniqueOrThrow
+   */
+  export type OnlineOrderFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrder
+     */
+    select?: OnlineOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrder
+     */
+    omit?: OnlineOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderInclude<ExtArgs> | null
+    /**
+     * Filter, which OnlineOrder to fetch.
+     */
+    where: OnlineOrderWhereUniqueInput
+  }
+
+  /**
+   * OnlineOrder findFirst
+   */
+  export type OnlineOrderFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrder
+     */
+    select?: OnlineOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrder
+     */
+    omit?: OnlineOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderInclude<ExtArgs> | null
+    /**
+     * Filter, which OnlineOrder to fetch.
+     */
+    where?: OnlineOrderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OnlineOrders to fetch.
+     */
+    orderBy?: OnlineOrderOrderByWithRelationInput | OnlineOrderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OnlineOrders.
+     */
+    cursor?: OnlineOrderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OnlineOrders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OnlineOrders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OnlineOrders.
+     */
+    distinct?: OnlineOrderScalarFieldEnum | OnlineOrderScalarFieldEnum[]
+  }
+
+  /**
+   * OnlineOrder findFirstOrThrow
+   */
+  export type OnlineOrderFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrder
+     */
+    select?: OnlineOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrder
+     */
+    omit?: OnlineOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderInclude<ExtArgs> | null
+    /**
+     * Filter, which OnlineOrder to fetch.
+     */
+    where?: OnlineOrderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OnlineOrders to fetch.
+     */
+    orderBy?: OnlineOrderOrderByWithRelationInput | OnlineOrderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OnlineOrders.
+     */
+    cursor?: OnlineOrderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OnlineOrders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OnlineOrders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OnlineOrders.
+     */
+    distinct?: OnlineOrderScalarFieldEnum | OnlineOrderScalarFieldEnum[]
+  }
+
+  /**
+   * OnlineOrder findMany
+   */
+  export type OnlineOrderFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrder
+     */
+    select?: OnlineOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrder
+     */
+    omit?: OnlineOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderInclude<ExtArgs> | null
+    /**
+     * Filter, which OnlineOrders to fetch.
+     */
+    where?: OnlineOrderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OnlineOrders to fetch.
+     */
+    orderBy?: OnlineOrderOrderByWithRelationInput | OnlineOrderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing OnlineOrders.
+     */
+    cursor?: OnlineOrderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OnlineOrders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OnlineOrders.
+     */
+    skip?: number
+    distinct?: OnlineOrderScalarFieldEnum | OnlineOrderScalarFieldEnum[]
+  }
+
+  /**
+   * OnlineOrder create
+   */
+  export type OnlineOrderCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrder
+     */
+    select?: OnlineOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrder
+     */
+    omit?: OnlineOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderInclude<ExtArgs> | null
+    /**
+     * The data needed to create a OnlineOrder.
+     */
+    data: XOR<OnlineOrderCreateInput, OnlineOrderUncheckedCreateInput>
+  }
+
+  /**
+   * OnlineOrder createMany
+   */
+  export type OnlineOrderCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many OnlineOrders.
+     */
+    data: OnlineOrderCreateManyInput | OnlineOrderCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OnlineOrder createManyAndReturn
+   */
+  export type OnlineOrderCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrder
+     */
+    select?: OnlineOrderSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrder
+     */
+    omit?: OnlineOrderOmit<ExtArgs> | null
+    /**
+     * The data used to create many OnlineOrders.
+     */
+    data: OnlineOrderCreateManyInput | OnlineOrderCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OnlineOrder update
+   */
+  export type OnlineOrderUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrder
+     */
+    select?: OnlineOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrder
+     */
+    omit?: OnlineOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderInclude<ExtArgs> | null
+    /**
+     * The data needed to update a OnlineOrder.
+     */
+    data: XOR<OnlineOrderUpdateInput, OnlineOrderUncheckedUpdateInput>
+    /**
+     * Choose, which OnlineOrder to update.
+     */
+    where: OnlineOrderWhereUniqueInput
+  }
+
+  /**
+   * OnlineOrder updateMany
+   */
+  export type OnlineOrderUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update OnlineOrders.
+     */
+    data: XOR<OnlineOrderUpdateManyMutationInput, OnlineOrderUncheckedUpdateManyInput>
+    /**
+     * Filter which OnlineOrders to update
+     */
+    where?: OnlineOrderWhereInput
+    /**
+     * Limit how many OnlineOrders to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OnlineOrder updateManyAndReturn
+   */
+  export type OnlineOrderUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrder
+     */
+    select?: OnlineOrderSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrder
+     */
+    omit?: OnlineOrderOmit<ExtArgs> | null
+    /**
+     * The data used to update OnlineOrders.
+     */
+    data: XOR<OnlineOrderUpdateManyMutationInput, OnlineOrderUncheckedUpdateManyInput>
+    /**
+     * Filter which OnlineOrders to update
+     */
+    where?: OnlineOrderWhereInput
+    /**
+     * Limit how many OnlineOrders to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OnlineOrder upsert
+   */
+  export type OnlineOrderUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrder
+     */
+    select?: OnlineOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrder
+     */
+    omit?: OnlineOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderInclude<ExtArgs> | null
+    /**
+     * The filter to search for the OnlineOrder to update in case it exists.
+     */
+    where: OnlineOrderWhereUniqueInput
+    /**
+     * In case the OnlineOrder found by the `where` argument doesn't exist, create a new OnlineOrder with this data.
+     */
+    create: XOR<OnlineOrderCreateInput, OnlineOrderUncheckedCreateInput>
+    /**
+     * In case the OnlineOrder was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<OnlineOrderUpdateInput, OnlineOrderUncheckedUpdateInput>
+  }
+
+  /**
+   * OnlineOrder delete
+   */
+  export type OnlineOrderDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrder
+     */
+    select?: OnlineOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrder
+     */
+    omit?: OnlineOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderInclude<ExtArgs> | null
+    /**
+     * Filter which OnlineOrder to delete.
+     */
+    where: OnlineOrderWhereUniqueInput
+  }
+
+  /**
+   * OnlineOrder deleteMany
+   */
+  export type OnlineOrderDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OnlineOrders to delete
+     */
+    where?: OnlineOrderWhereInput
+    /**
+     * Limit how many OnlineOrders to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * OnlineOrder.items
+   */
+  export type OnlineOrder$itemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderItem
+     */
+    select?: OnlineOrderItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderItem
+     */
+    omit?: OnlineOrderItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderItemInclude<ExtArgs> | null
+    where?: OnlineOrderItemWhereInput
+    orderBy?: OnlineOrderItemOrderByWithRelationInput | OnlineOrderItemOrderByWithRelationInput[]
+    cursor?: OnlineOrderItemWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OnlineOrderItemScalarFieldEnum | OnlineOrderItemScalarFieldEnum[]
+  }
+
+  /**
+   * OnlineOrder.history
+   */
+  export type OnlineOrder$historyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderStatusHistory
+     */
+    select?: OnlineOrderStatusHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderStatusHistory
+     */
+    omit?: OnlineOrderStatusHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderStatusHistoryInclude<ExtArgs> | null
+    where?: OnlineOrderStatusHistoryWhereInput
+    orderBy?: OnlineOrderStatusHistoryOrderByWithRelationInput | OnlineOrderStatusHistoryOrderByWithRelationInput[]
+    cursor?: OnlineOrderStatusHistoryWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OnlineOrderStatusHistoryScalarFieldEnum | OnlineOrderStatusHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * OnlineOrder without action
+   */
+  export type OnlineOrderDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrder
+     */
+    select?: OnlineOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrder
+     */
+    omit?: OnlineOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model OnlineOrderItem
+   */
+
+  export type AggregateOnlineOrderItem = {
+    _count: OnlineOrderItemCountAggregateOutputType | null
+    _avg: OnlineOrderItemAvgAggregateOutputType | null
+    _sum: OnlineOrderItemSumAggregateOutputType | null
+    _min: OnlineOrderItemMinAggregateOutputType | null
+    _max: OnlineOrderItemMaxAggregateOutputType | null
+  }
+
+  export type OnlineOrderItemAvgAggregateOutputType = {
+    id: number | null
+    productId: number | null
+    variantId: number | null
+    quantity: number | null
+    unitPrice: number | null
+    subtotal: number | null
+    mtoMin: number | null
+    mtoMax: number | null
+  }
+
+  export type OnlineOrderItemSumAggregateOutputType = {
+    id: number | null
+    productId: number | null
+    variantId: number | null
+    quantity: number | null
+    unitPrice: number | null
+    subtotal: number | null
+    mtoMin: number | null
+    mtoMax: number | null
+  }
+
+  export type OnlineOrderItemMinAggregateOutputType = {
+    id: number | null
+    onlineOrderId: string | null
+    productId: number | null
+    variantId: number | null
+    productName: string | null
+    variantName: string | null
+    quantity: number | null
+    unitPrice: number | null
+    subtotal: number | null
+    fulfillment: string | null
+    mtoMin: number | null
+    mtoMax: number | null
+  }
+
+  export type OnlineOrderItemMaxAggregateOutputType = {
+    id: number | null
+    onlineOrderId: string | null
+    productId: number | null
+    variantId: number | null
+    productName: string | null
+    variantName: string | null
+    quantity: number | null
+    unitPrice: number | null
+    subtotal: number | null
+    fulfillment: string | null
+    mtoMin: number | null
+    mtoMax: number | null
+  }
+
+  export type OnlineOrderItemCountAggregateOutputType = {
+    id: number
+    onlineOrderId: number
+    productId: number
+    variantId: number
+    productName: number
+    variantName: number
+    quantity: number
+    unitPrice: number
+    subtotal: number
+    fulfillment: number
+    mtoMin: number
+    mtoMax: number
+    measurements: number
+    _all: number
+  }
+
+
+  export type OnlineOrderItemAvgAggregateInputType = {
+    id?: true
+    productId?: true
+    variantId?: true
+    quantity?: true
+    unitPrice?: true
+    subtotal?: true
+    mtoMin?: true
+    mtoMax?: true
+  }
+
+  export type OnlineOrderItemSumAggregateInputType = {
+    id?: true
+    productId?: true
+    variantId?: true
+    quantity?: true
+    unitPrice?: true
+    subtotal?: true
+    mtoMin?: true
+    mtoMax?: true
+  }
+
+  export type OnlineOrderItemMinAggregateInputType = {
+    id?: true
+    onlineOrderId?: true
+    productId?: true
+    variantId?: true
+    productName?: true
+    variantName?: true
+    quantity?: true
+    unitPrice?: true
+    subtotal?: true
+    fulfillment?: true
+    mtoMin?: true
+    mtoMax?: true
+  }
+
+  export type OnlineOrderItemMaxAggregateInputType = {
+    id?: true
+    onlineOrderId?: true
+    productId?: true
+    variantId?: true
+    productName?: true
+    variantName?: true
+    quantity?: true
+    unitPrice?: true
+    subtotal?: true
+    fulfillment?: true
+    mtoMin?: true
+    mtoMax?: true
+  }
+
+  export type OnlineOrderItemCountAggregateInputType = {
+    id?: true
+    onlineOrderId?: true
+    productId?: true
+    variantId?: true
+    productName?: true
+    variantName?: true
+    quantity?: true
+    unitPrice?: true
+    subtotal?: true
+    fulfillment?: true
+    mtoMin?: true
+    mtoMax?: true
+    measurements?: true
+    _all?: true
+  }
+
+  export type OnlineOrderItemAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OnlineOrderItem to aggregate.
+     */
+    where?: OnlineOrderItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OnlineOrderItems to fetch.
+     */
+    orderBy?: OnlineOrderItemOrderByWithRelationInput | OnlineOrderItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: OnlineOrderItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OnlineOrderItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OnlineOrderItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned OnlineOrderItems
+    **/
+    _count?: true | OnlineOrderItemCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: OnlineOrderItemAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: OnlineOrderItemSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OnlineOrderItemMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OnlineOrderItemMaxAggregateInputType
+  }
+
+  export type GetOnlineOrderItemAggregateType<T extends OnlineOrderItemAggregateArgs> = {
+        [P in keyof T & keyof AggregateOnlineOrderItem]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOnlineOrderItem[P]>
+      : GetScalarType<T[P], AggregateOnlineOrderItem[P]>
+  }
+
+
+
+
+  export type OnlineOrderItemGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OnlineOrderItemWhereInput
+    orderBy?: OnlineOrderItemOrderByWithAggregationInput | OnlineOrderItemOrderByWithAggregationInput[]
+    by: OnlineOrderItemScalarFieldEnum[] | OnlineOrderItemScalarFieldEnum
+    having?: OnlineOrderItemScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OnlineOrderItemCountAggregateInputType | true
+    _avg?: OnlineOrderItemAvgAggregateInputType
+    _sum?: OnlineOrderItemSumAggregateInputType
+    _min?: OnlineOrderItemMinAggregateInputType
+    _max?: OnlineOrderItemMaxAggregateInputType
+  }
+
+  export type OnlineOrderItemGroupByOutputType = {
+    id: number
+    onlineOrderId: string
+    productId: number
+    variantId: number | null
+    productName: string
+    variantName: string | null
+    quantity: number
+    unitPrice: number
+    subtotal: number
+    fulfillment: string
+    mtoMin: number | null
+    mtoMax: number | null
+    measurements: JsonValue
+    _count: OnlineOrderItemCountAggregateOutputType | null
+    _avg: OnlineOrderItemAvgAggregateOutputType | null
+    _sum: OnlineOrderItemSumAggregateOutputType | null
+    _min: OnlineOrderItemMinAggregateOutputType | null
+    _max: OnlineOrderItemMaxAggregateOutputType | null
+  }
+
+  type GetOnlineOrderItemGroupByPayload<T extends OnlineOrderItemGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OnlineOrderItemGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OnlineOrderItemGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OnlineOrderItemGroupByOutputType[P]>
+            : GetScalarType<T[P], OnlineOrderItemGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type OnlineOrderItemSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    onlineOrderId?: boolean
+    productId?: boolean
+    variantId?: boolean
+    productName?: boolean
+    variantName?: boolean
+    quantity?: boolean
+    unitPrice?: boolean
+    subtotal?: boolean
+    fulfillment?: boolean
+    mtoMin?: boolean
+    mtoMax?: boolean
+    measurements?: boolean
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["onlineOrderItem"]>
+
+  export type OnlineOrderItemSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    onlineOrderId?: boolean
+    productId?: boolean
+    variantId?: boolean
+    productName?: boolean
+    variantName?: boolean
+    quantity?: boolean
+    unitPrice?: boolean
+    subtotal?: boolean
+    fulfillment?: boolean
+    mtoMin?: boolean
+    mtoMax?: boolean
+    measurements?: boolean
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["onlineOrderItem"]>
+
+  export type OnlineOrderItemSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    onlineOrderId?: boolean
+    productId?: boolean
+    variantId?: boolean
+    productName?: boolean
+    variantName?: boolean
+    quantity?: boolean
+    unitPrice?: boolean
+    subtotal?: boolean
+    fulfillment?: boolean
+    mtoMin?: boolean
+    mtoMax?: boolean
+    measurements?: boolean
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["onlineOrderItem"]>
+
+  export type OnlineOrderItemSelectScalar = {
+    id?: boolean
+    onlineOrderId?: boolean
+    productId?: boolean
+    variantId?: boolean
+    productName?: boolean
+    variantName?: boolean
+    quantity?: boolean
+    unitPrice?: boolean
+    subtotal?: boolean
+    fulfillment?: boolean
+    mtoMin?: boolean
+    mtoMax?: boolean
+    measurements?: boolean
+  }
+
+  export type OnlineOrderItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "onlineOrderId" | "productId" | "variantId" | "productName" | "variantName" | "quantity" | "unitPrice" | "subtotal" | "fulfillment" | "mtoMin" | "mtoMax" | "measurements", ExtArgs["result"]["onlineOrderItem"]>
+  export type OnlineOrderItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }
+  export type OnlineOrderItemIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }
+  export type OnlineOrderItemIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }
+
+  export type $OnlineOrderItemPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "OnlineOrderItem"
+    objects: {
+      order: Prisma.$OnlineOrderPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      onlineOrderId: string
+      productId: number
+      variantId: number | null
+      productName: string
+      variantName: string | null
+      quantity: number
+      unitPrice: number
+      subtotal: number
+      fulfillment: string
+      mtoMin: number | null
+      mtoMax: number | null
+      measurements: Prisma.JsonValue
+    }, ExtArgs["result"]["onlineOrderItem"]>
+    composites: {}
+  }
+
+  type OnlineOrderItemGetPayload<S extends boolean | null | undefined | OnlineOrderItemDefaultArgs> = $Result.GetResult<Prisma.$OnlineOrderItemPayload, S>
+
+  type OnlineOrderItemCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OnlineOrderItemFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OnlineOrderItemCountAggregateInputType | true
+    }
+
+  export interface OnlineOrderItemDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['OnlineOrderItem'], meta: { name: 'OnlineOrderItem' } }
+    /**
+     * Find zero or one OnlineOrderItem that matches the filter.
+     * @param {OnlineOrderItemFindUniqueArgs} args - Arguments to find a OnlineOrderItem
+     * @example
+     * // Get one OnlineOrderItem
+     * const onlineOrderItem = await prisma.onlineOrderItem.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends OnlineOrderItemFindUniqueArgs>(args: SelectSubset<T, OnlineOrderItemFindUniqueArgs<ExtArgs>>): Prisma__OnlineOrderItemClient<$Result.GetResult<Prisma.$OnlineOrderItemPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one OnlineOrderItem that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {OnlineOrderItemFindUniqueOrThrowArgs} args - Arguments to find a OnlineOrderItem
+     * @example
+     * // Get one OnlineOrderItem
+     * const onlineOrderItem = await prisma.onlineOrderItem.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends OnlineOrderItemFindUniqueOrThrowArgs>(args: SelectSubset<T, OnlineOrderItemFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OnlineOrderItemClient<$Result.GetResult<Prisma.$OnlineOrderItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OnlineOrderItem that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OnlineOrderItemFindFirstArgs} args - Arguments to find a OnlineOrderItem
+     * @example
+     * // Get one OnlineOrderItem
+     * const onlineOrderItem = await prisma.onlineOrderItem.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends OnlineOrderItemFindFirstArgs>(args?: SelectSubset<T, OnlineOrderItemFindFirstArgs<ExtArgs>>): Prisma__OnlineOrderItemClient<$Result.GetResult<Prisma.$OnlineOrderItemPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OnlineOrderItem that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OnlineOrderItemFindFirstOrThrowArgs} args - Arguments to find a OnlineOrderItem
+     * @example
+     * // Get one OnlineOrderItem
+     * const onlineOrderItem = await prisma.onlineOrderItem.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends OnlineOrderItemFindFirstOrThrowArgs>(args?: SelectSubset<T, OnlineOrderItemFindFirstOrThrowArgs<ExtArgs>>): Prisma__OnlineOrderItemClient<$Result.GetResult<Prisma.$OnlineOrderItemPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more OnlineOrderItems that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OnlineOrderItemFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all OnlineOrderItems
+     * const onlineOrderItems = await prisma.onlineOrderItem.findMany()
+     * 
+     * // Get first 10 OnlineOrderItems
+     * const onlineOrderItems = await prisma.onlineOrderItem.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const onlineOrderItemWithIdOnly = await prisma.onlineOrderItem.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends OnlineOrderItemFindManyArgs>(args?: SelectSubset<T, OnlineOrderItemFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OnlineOrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a OnlineOrderItem.
+     * @param {OnlineOrderItemCreateArgs} args - Arguments to create a OnlineOrderItem.
+     * @example
+     * // Create one OnlineOrderItem
+     * const OnlineOrderItem = await prisma.onlineOrderItem.create({
+     *   data: {
+     *     // ... data to create a OnlineOrderItem
+     *   }
+     * })
+     * 
+     */
+    create<T extends OnlineOrderItemCreateArgs>(args: SelectSubset<T, OnlineOrderItemCreateArgs<ExtArgs>>): Prisma__OnlineOrderItemClient<$Result.GetResult<Prisma.$OnlineOrderItemPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many OnlineOrderItems.
+     * @param {OnlineOrderItemCreateManyArgs} args - Arguments to create many OnlineOrderItems.
+     * @example
+     * // Create many OnlineOrderItems
+     * const onlineOrderItem = await prisma.onlineOrderItem.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends OnlineOrderItemCreateManyArgs>(args?: SelectSubset<T, OnlineOrderItemCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many OnlineOrderItems and returns the data saved in the database.
+     * @param {OnlineOrderItemCreateManyAndReturnArgs} args - Arguments to create many OnlineOrderItems.
+     * @example
+     * // Create many OnlineOrderItems
+     * const onlineOrderItem = await prisma.onlineOrderItem.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many OnlineOrderItems and only return the `id`
+     * const onlineOrderItemWithIdOnly = await prisma.onlineOrderItem.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends OnlineOrderItemCreateManyAndReturnArgs>(args?: SelectSubset<T, OnlineOrderItemCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OnlineOrderItemPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a OnlineOrderItem.
+     * @param {OnlineOrderItemDeleteArgs} args - Arguments to delete one OnlineOrderItem.
+     * @example
+     * // Delete one OnlineOrderItem
+     * const OnlineOrderItem = await prisma.onlineOrderItem.delete({
+     *   where: {
+     *     // ... filter to delete one OnlineOrderItem
+     *   }
+     * })
+     * 
+     */
+    delete<T extends OnlineOrderItemDeleteArgs>(args: SelectSubset<T, OnlineOrderItemDeleteArgs<ExtArgs>>): Prisma__OnlineOrderItemClient<$Result.GetResult<Prisma.$OnlineOrderItemPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one OnlineOrderItem.
+     * @param {OnlineOrderItemUpdateArgs} args - Arguments to update one OnlineOrderItem.
+     * @example
+     * // Update one OnlineOrderItem
+     * const onlineOrderItem = await prisma.onlineOrderItem.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends OnlineOrderItemUpdateArgs>(args: SelectSubset<T, OnlineOrderItemUpdateArgs<ExtArgs>>): Prisma__OnlineOrderItemClient<$Result.GetResult<Prisma.$OnlineOrderItemPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more OnlineOrderItems.
+     * @param {OnlineOrderItemDeleteManyArgs} args - Arguments to filter OnlineOrderItems to delete.
+     * @example
+     * // Delete a few OnlineOrderItems
+     * const { count } = await prisma.onlineOrderItem.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends OnlineOrderItemDeleteManyArgs>(args?: SelectSubset<T, OnlineOrderItemDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OnlineOrderItems.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OnlineOrderItemUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many OnlineOrderItems
+     * const onlineOrderItem = await prisma.onlineOrderItem.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends OnlineOrderItemUpdateManyArgs>(args: SelectSubset<T, OnlineOrderItemUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OnlineOrderItems and returns the data updated in the database.
+     * @param {OnlineOrderItemUpdateManyAndReturnArgs} args - Arguments to update many OnlineOrderItems.
+     * @example
+     * // Update many OnlineOrderItems
+     * const onlineOrderItem = await prisma.onlineOrderItem.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more OnlineOrderItems and only return the `id`
+     * const onlineOrderItemWithIdOnly = await prisma.onlineOrderItem.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends OnlineOrderItemUpdateManyAndReturnArgs>(args: SelectSubset<T, OnlineOrderItemUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OnlineOrderItemPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one OnlineOrderItem.
+     * @param {OnlineOrderItemUpsertArgs} args - Arguments to update or create a OnlineOrderItem.
+     * @example
+     * // Update or create a OnlineOrderItem
+     * const onlineOrderItem = await prisma.onlineOrderItem.upsert({
+     *   create: {
+     *     // ... data to create a OnlineOrderItem
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the OnlineOrderItem we want to update
+     *   }
+     * })
+     */
+    upsert<T extends OnlineOrderItemUpsertArgs>(args: SelectSubset<T, OnlineOrderItemUpsertArgs<ExtArgs>>): Prisma__OnlineOrderItemClient<$Result.GetResult<Prisma.$OnlineOrderItemPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of OnlineOrderItems.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OnlineOrderItemCountArgs} args - Arguments to filter OnlineOrderItems to count.
+     * @example
+     * // Count the number of OnlineOrderItems
+     * const count = await prisma.onlineOrderItem.count({
+     *   where: {
+     *     // ... the filter for the OnlineOrderItems we want to count
+     *   }
+     * })
+    **/
+    count<T extends OnlineOrderItemCountArgs>(
+      args?: Subset<T, OnlineOrderItemCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OnlineOrderItemCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a OnlineOrderItem.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OnlineOrderItemAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OnlineOrderItemAggregateArgs>(args: Subset<T, OnlineOrderItemAggregateArgs>): Prisma.PrismaPromise<GetOnlineOrderItemAggregateType<T>>
+
+    /**
+     * Group by OnlineOrderItem.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OnlineOrderItemGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends OnlineOrderItemGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: OnlineOrderItemGroupByArgs['orderBy'] }
+        : { orderBy?: OnlineOrderItemGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, OnlineOrderItemGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOnlineOrderItemGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the OnlineOrderItem model
+   */
+  readonly fields: OnlineOrderItemFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for OnlineOrderItem.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__OnlineOrderItemClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    order<T extends OnlineOrderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrderDefaultArgs<ExtArgs>>): Prisma__OnlineOrderClient<$Result.GetResult<Prisma.$OnlineOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the OnlineOrderItem model
+   */
+  interface OnlineOrderItemFieldRefs {
+    readonly id: FieldRef<"OnlineOrderItem", 'Int'>
+    readonly onlineOrderId: FieldRef<"OnlineOrderItem", 'String'>
+    readonly productId: FieldRef<"OnlineOrderItem", 'Int'>
+    readonly variantId: FieldRef<"OnlineOrderItem", 'Int'>
+    readonly productName: FieldRef<"OnlineOrderItem", 'String'>
+    readonly variantName: FieldRef<"OnlineOrderItem", 'String'>
+    readonly quantity: FieldRef<"OnlineOrderItem", 'Int'>
+    readonly unitPrice: FieldRef<"OnlineOrderItem", 'Int'>
+    readonly subtotal: FieldRef<"OnlineOrderItem", 'Int'>
+    readonly fulfillment: FieldRef<"OnlineOrderItem", 'String'>
+    readonly mtoMin: FieldRef<"OnlineOrderItem", 'Int'>
+    readonly mtoMax: FieldRef<"OnlineOrderItem", 'Int'>
+    readonly measurements: FieldRef<"OnlineOrderItem", 'Json'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * OnlineOrderItem findUnique
+   */
+  export type OnlineOrderItemFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderItem
+     */
+    select?: OnlineOrderItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderItem
+     */
+    omit?: OnlineOrderItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderItemInclude<ExtArgs> | null
+    /**
+     * Filter, which OnlineOrderItem to fetch.
+     */
+    where: OnlineOrderItemWhereUniqueInput
+  }
+
+  /**
+   * OnlineOrderItem findUniqueOrThrow
+   */
+  export type OnlineOrderItemFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderItem
+     */
+    select?: OnlineOrderItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderItem
+     */
+    omit?: OnlineOrderItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderItemInclude<ExtArgs> | null
+    /**
+     * Filter, which OnlineOrderItem to fetch.
+     */
+    where: OnlineOrderItemWhereUniqueInput
+  }
+
+  /**
+   * OnlineOrderItem findFirst
+   */
+  export type OnlineOrderItemFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderItem
+     */
+    select?: OnlineOrderItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderItem
+     */
+    omit?: OnlineOrderItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderItemInclude<ExtArgs> | null
+    /**
+     * Filter, which OnlineOrderItem to fetch.
+     */
+    where?: OnlineOrderItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OnlineOrderItems to fetch.
+     */
+    orderBy?: OnlineOrderItemOrderByWithRelationInput | OnlineOrderItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OnlineOrderItems.
+     */
+    cursor?: OnlineOrderItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OnlineOrderItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OnlineOrderItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OnlineOrderItems.
+     */
+    distinct?: OnlineOrderItemScalarFieldEnum | OnlineOrderItemScalarFieldEnum[]
+  }
+
+  /**
+   * OnlineOrderItem findFirstOrThrow
+   */
+  export type OnlineOrderItemFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderItem
+     */
+    select?: OnlineOrderItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderItem
+     */
+    omit?: OnlineOrderItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderItemInclude<ExtArgs> | null
+    /**
+     * Filter, which OnlineOrderItem to fetch.
+     */
+    where?: OnlineOrderItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OnlineOrderItems to fetch.
+     */
+    orderBy?: OnlineOrderItemOrderByWithRelationInput | OnlineOrderItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OnlineOrderItems.
+     */
+    cursor?: OnlineOrderItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OnlineOrderItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OnlineOrderItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OnlineOrderItems.
+     */
+    distinct?: OnlineOrderItemScalarFieldEnum | OnlineOrderItemScalarFieldEnum[]
+  }
+
+  /**
+   * OnlineOrderItem findMany
+   */
+  export type OnlineOrderItemFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderItem
+     */
+    select?: OnlineOrderItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderItem
+     */
+    omit?: OnlineOrderItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderItemInclude<ExtArgs> | null
+    /**
+     * Filter, which OnlineOrderItems to fetch.
+     */
+    where?: OnlineOrderItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OnlineOrderItems to fetch.
+     */
+    orderBy?: OnlineOrderItemOrderByWithRelationInput | OnlineOrderItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing OnlineOrderItems.
+     */
+    cursor?: OnlineOrderItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OnlineOrderItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OnlineOrderItems.
+     */
+    skip?: number
+    distinct?: OnlineOrderItemScalarFieldEnum | OnlineOrderItemScalarFieldEnum[]
+  }
+
+  /**
+   * OnlineOrderItem create
+   */
+  export type OnlineOrderItemCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderItem
+     */
+    select?: OnlineOrderItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderItem
+     */
+    omit?: OnlineOrderItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderItemInclude<ExtArgs> | null
+    /**
+     * The data needed to create a OnlineOrderItem.
+     */
+    data: XOR<OnlineOrderItemCreateInput, OnlineOrderItemUncheckedCreateInput>
+  }
+
+  /**
+   * OnlineOrderItem createMany
+   */
+  export type OnlineOrderItemCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many OnlineOrderItems.
+     */
+    data: OnlineOrderItemCreateManyInput | OnlineOrderItemCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OnlineOrderItem createManyAndReturn
+   */
+  export type OnlineOrderItemCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderItem
+     */
+    select?: OnlineOrderItemSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderItem
+     */
+    omit?: OnlineOrderItemOmit<ExtArgs> | null
+    /**
+     * The data used to create many OnlineOrderItems.
+     */
+    data: OnlineOrderItemCreateManyInput | OnlineOrderItemCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderItemIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * OnlineOrderItem update
+   */
+  export type OnlineOrderItemUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderItem
+     */
+    select?: OnlineOrderItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderItem
+     */
+    omit?: OnlineOrderItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderItemInclude<ExtArgs> | null
+    /**
+     * The data needed to update a OnlineOrderItem.
+     */
+    data: XOR<OnlineOrderItemUpdateInput, OnlineOrderItemUncheckedUpdateInput>
+    /**
+     * Choose, which OnlineOrderItem to update.
+     */
+    where: OnlineOrderItemWhereUniqueInput
+  }
+
+  /**
+   * OnlineOrderItem updateMany
+   */
+  export type OnlineOrderItemUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update OnlineOrderItems.
+     */
+    data: XOR<OnlineOrderItemUpdateManyMutationInput, OnlineOrderItemUncheckedUpdateManyInput>
+    /**
+     * Filter which OnlineOrderItems to update
+     */
+    where?: OnlineOrderItemWhereInput
+    /**
+     * Limit how many OnlineOrderItems to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OnlineOrderItem updateManyAndReturn
+   */
+  export type OnlineOrderItemUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderItem
+     */
+    select?: OnlineOrderItemSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderItem
+     */
+    omit?: OnlineOrderItemOmit<ExtArgs> | null
+    /**
+     * The data used to update OnlineOrderItems.
+     */
+    data: XOR<OnlineOrderItemUpdateManyMutationInput, OnlineOrderItemUncheckedUpdateManyInput>
+    /**
+     * Filter which OnlineOrderItems to update
+     */
+    where?: OnlineOrderItemWhereInput
+    /**
+     * Limit how many OnlineOrderItems to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderItemIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * OnlineOrderItem upsert
+   */
+  export type OnlineOrderItemUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderItem
+     */
+    select?: OnlineOrderItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderItem
+     */
+    omit?: OnlineOrderItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderItemInclude<ExtArgs> | null
+    /**
+     * The filter to search for the OnlineOrderItem to update in case it exists.
+     */
+    where: OnlineOrderItemWhereUniqueInput
+    /**
+     * In case the OnlineOrderItem found by the `where` argument doesn't exist, create a new OnlineOrderItem with this data.
+     */
+    create: XOR<OnlineOrderItemCreateInput, OnlineOrderItemUncheckedCreateInput>
+    /**
+     * In case the OnlineOrderItem was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<OnlineOrderItemUpdateInput, OnlineOrderItemUncheckedUpdateInput>
+  }
+
+  /**
+   * OnlineOrderItem delete
+   */
+  export type OnlineOrderItemDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderItem
+     */
+    select?: OnlineOrderItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderItem
+     */
+    omit?: OnlineOrderItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderItemInclude<ExtArgs> | null
+    /**
+     * Filter which OnlineOrderItem to delete.
+     */
+    where: OnlineOrderItemWhereUniqueInput
+  }
+
+  /**
+   * OnlineOrderItem deleteMany
+   */
+  export type OnlineOrderItemDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OnlineOrderItems to delete
+     */
+    where?: OnlineOrderItemWhereInput
+    /**
+     * Limit how many OnlineOrderItems to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * OnlineOrderItem without action
+   */
+  export type OnlineOrderItemDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderItem
+     */
+    select?: OnlineOrderItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderItem
+     */
+    omit?: OnlineOrderItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderItemInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model OnlineOrderStatusHistory
+   */
+
+  export type AggregateOnlineOrderStatusHistory = {
+    _count: OnlineOrderStatusHistoryCountAggregateOutputType | null
+    _avg: OnlineOrderStatusHistoryAvgAggregateOutputType | null
+    _sum: OnlineOrderStatusHistorySumAggregateOutputType | null
+    _min: OnlineOrderStatusHistoryMinAggregateOutputType | null
+    _max: OnlineOrderStatusHistoryMaxAggregateOutputType | null
+  }
+
+  export type OnlineOrderStatusHistoryAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type OnlineOrderStatusHistorySumAggregateOutputType = {
+    id: number | null
+  }
+
+  export type OnlineOrderStatusHistoryMinAggregateOutputType = {
+    id: number | null
+    onlineOrderId: string | null
+    fromStatus: string | null
+    toStatus: string | null
+    actor: string | null
+    reason: string | null
+    createdAt: Date | null
+  }
+
+  export type OnlineOrderStatusHistoryMaxAggregateOutputType = {
+    id: number | null
+    onlineOrderId: string | null
+    fromStatus: string | null
+    toStatus: string | null
+    actor: string | null
+    reason: string | null
+    createdAt: Date | null
+  }
+
+  export type OnlineOrderStatusHistoryCountAggregateOutputType = {
+    id: number
+    onlineOrderId: number
+    fromStatus: number
+    toStatus: number
+    actor: number
+    reason: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type OnlineOrderStatusHistoryAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type OnlineOrderStatusHistorySumAggregateInputType = {
+    id?: true
+  }
+
+  export type OnlineOrderStatusHistoryMinAggregateInputType = {
+    id?: true
+    onlineOrderId?: true
+    fromStatus?: true
+    toStatus?: true
+    actor?: true
+    reason?: true
+    createdAt?: true
+  }
+
+  export type OnlineOrderStatusHistoryMaxAggregateInputType = {
+    id?: true
+    onlineOrderId?: true
+    fromStatus?: true
+    toStatus?: true
+    actor?: true
+    reason?: true
+    createdAt?: true
+  }
+
+  export type OnlineOrderStatusHistoryCountAggregateInputType = {
+    id?: true
+    onlineOrderId?: true
+    fromStatus?: true
+    toStatus?: true
+    actor?: true
+    reason?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type OnlineOrderStatusHistoryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OnlineOrderStatusHistory to aggregate.
+     */
+    where?: OnlineOrderStatusHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OnlineOrderStatusHistories to fetch.
+     */
+    orderBy?: OnlineOrderStatusHistoryOrderByWithRelationInput | OnlineOrderStatusHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: OnlineOrderStatusHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OnlineOrderStatusHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OnlineOrderStatusHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned OnlineOrderStatusHistories
+    **/
+    _count?: true | OnlineOrderStatusHistoryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: OnlineOrderStatusHistoryAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: OnlineOrderStatusHistorySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OnlineOrderStatusHistoryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OnlineOrderStatusHistoryMaxAggregateInputType
+  }
+
+  export type GetOnlineOrderStatusHistoryAggregateType<T extends OnlineOrderStatusHistoryAggregateArgs> = {
+        [P in keyof T & keyof AggregateOnlineOrderStatusHistory]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOnlineOrderStatusHistory[P]>
+      : GetScalarType<T[P], AggregateOnlineOrderStatusHistory[P]>
+  }
+
+
+
+
+  export type OnlineOrderStatusHistoryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OnlineOrderStatusHistoryWhereInput
+    orderBy?: OnlineOrderStatusHistoryOrderByWithAggregationInput | OnlineOrderStatusHistoryOrderByWithAggregationInput[]
+    by: OnlineOrderStatusHistoryScalarFieldEnum[] | OnlineOrderStatusHistoryScalarFieldEnum
+    having?: OnlineOrderStatusHistoryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OnlineOrderStatusHistoryCountAggregateInputType | true
+    _avg?: OnlineOrderStatusHistoryAvgAggregateInputType
+    _sum?: OnlineOrderStatusHistorySumAggregateInputType
+    _min?: OnlineOrderStatusHistoryMinAggregateInputType
+    _max?: OnlineOrderStatusHistoryMaxAggregateInputType
+  }
+
+  export type OnlineOrderStatusHistoryGroupByOutputType = {
+    id: number
+    onlineOrderId: string
+    fromStatus: string | null
+    toStatus: string
+    actor: string
+    reason: string | null
+    createdAt: Date
+    _count: OnlineOrderStatusHistoryCountAggregateOutputType | null
+    _avg: OnlineOrderStatusHistoryAvgAggregateOutputType | null
+    _sum: OnlineOrderStatusHistorySumAggregateOutputType | null
+    _min: OnlineOrderStatusHistoryMinAggregateOutputType | null
+    _max: OnlineOrderStatusHistoryMaxAggregateOutputType | null
+  }
+
+  type GetOnlineOrderStatusHistoryGroupByPayload<T extends OnlineOrderStatusHistoryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OnlineOrderStatusHistoryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OnlineOrderStatusHistoryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OnlineOrderStatusHistoryGroupByOutputType[P]>
+            : GetScalarType<T[P], OnlineOrderStatusHistoryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type OnlineOrderStatusHistorySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    onlineOrderId?: boolean
+    fromStatus?: boolean
+    toStatus?: boolean
+    actor?: boolean
+    reason?: boolean
+    createdAt?: boolean
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["onlineOrderStatusHistory"]>
+
+  export type OnlineOrderStatusHistorySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    onlineOrderId?: boolean
+    fromStatus?: boolean
+    toStatus?: boolean
+    actor?: boolean
+    reason?: boolean
+    createdAt?: boolean
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["onlineOrderStatusHistory"]>
+
+  export type OnlineOrderStatusHistorySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    onlineOrderId?: boolean
+    fromStatus?: boolean
+    toStatus?: boolean
+    actor?: boolean
+    reason?: boolean
+    createdAt?: boolean
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["onlineOrderStatusHistory"]>
+
+  export type OnlineOrderStatusHistorySelectScalar = {
+    id?: boolean
+    onlineOrderId?: boolean
+    fromStatus?: boolean
+    toStatus?: boolean
+    actor?: boolean
+    reason?: boolean
+    createdAt?: boolean
+  }
+
+  export type OnlineOrderStatusHistoryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "onlineOrderId" | "fromStatus" | "toStatus" | "actor" | "reason" | "createdAt", ExtArgs["result"]["onlineOrderStatusHistory"]>
+  export type OnlineOrderStatusHistoryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }
+  export type OnlineOrderStatusHistoryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }
+  export type OnlineOrderStatusHistoryIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }
+
+  export type $OnlineOrderStatusHistoryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "OnlineOrderStatusHistory"
+    objects: {
+      order: Prisma.$OnlineOrderPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      onlineOrderId: string
+      fromStatus: string | null
+      toStatus: string
+      actor: string
+      reason: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["onlineOrderStatusHistory"]>
+    composites: {}
+  }
+
+  type OnlineOrderStatusHistoryGetPayload<S extends boolean | null | undefined | OnlineOrderStatusHistoryDefaultArgs> = $Result.GetResult<Prisma.$OnlineOrderStatusHistoryPayload, S>
+
+  type OnlineOrderStatusHistoryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OnlineOrderStatusHistoryFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OnlineOrderStatusHistoryCountAggregateInputType | true
+    }
+
+  export interface OnlineOrderStatusHistoryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['OnlineOrderStatusHistory'], meta: { name: 'OnlineOrderStatusHistory' } }
+    /**
+     * Find zero or one OnlineOrderStatusHistory that matches the filter.
+     * @param {OnlineOrderStatusHistoryFindUniqueArgs} args - Arguments to find a OnlineOrderStatusHistory
+     * @example
+     * // Get one OnlineOrderStatusHistory
+     * const onlineOrderStatusHistory = await prisma.onlineOrderStatusHistory.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends OnlineOrderStatusHistoryFindUniqueArgs>(args: SelectSubset<T, OnlineOrderStatusHistoryFindUniqueArgs<ExtArgs>>): Prisma__OnlineOrderStatusHistoryClient<$Result.GetResult<Prisma.$OnlineOrderStatusHistoryPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one OnlineOrderStatusHistory that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {OnlineOrderStatusHistoryFindUniqueOrThrowArgs} args - Arguments to find a OnlineOrderStatusHistory
+     * @example
+     * // Get one OnlineOrderStatusHistory
+     * const onlineOrderStatusHistory = await prisma.onlineOrderStatusHistory.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends OnlineOrderStatusHistoryFindUniqueOrThrowArgs>(args: SelectSubset<T, OnlineOrderStatusHistoryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OnlineOrderStatusHistoryClient<$Result.GetResult<Prisma.$OnlineOrderStatusHistoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OnlineOrderStatusHistory that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OnlineOrderStatusHistoryFindFirstArgs} args - Arguments to find a OnlineOrderStatusHistory
+     * @example
+     * // Get one OnlineOrderStatusHistory
+     * const onlineOrderStatusHistory = await prisma.onlineOrderStatusHistory.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends OnlineOrderStatusHistoryFindFirstArgs>(args?: SelectSubset<T, OnlineOrderStatusHistoryFindFirstArgs<ExtArgs>>): Prisma__OnlineOrderStatusHistoryClient<$Result.GetResult<Prisma.$OnlineOrderStatusHistoryPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OnlineOrderStatusHistory that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OnlineOrderStatusHistoryFindFirstOrThrowArgs} args - Arguments to find a OnlineOrderStatusHistory
+     * @example
+     * // Get one OnlineOrderStatusHistory
+     * const onlineOrderStatusHistory = await prisma.onlineOrderStatusHistory.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends OnlineOrderStatusHistoryFindFirstOrThrowArgs>(args?: SelectSubset<T, OnlineOrderStatusHistoryFindFirstOrThrowArgs<ExtArgs>>): Prisma__OnlineOrderStatusHistoryClient<$Result.GetResult<Prisma.$OnlineOrderStatusHistoryPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more OnlineOrderStatusHistories that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OnlineOrderStatusHistoryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all OnlineOrderStatusHistories
+     * const onlineOrderStatusHistories = await prisma.onlineOrderStatusHistory.findMany()
+     * 
+     * // Get first 10 OnlineOrderStatusHistories
+     * const onlineOrderStatusHistories = await prisma.onlineOrderStatusHistory.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const onlineOrderStatusHistoryWithIdOnly = await prisma.onlineOrderStatusHistory.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends OnlineOrderStatusHistoryFindManyArgs>(args?: SelectSubset<T, OnlineOrderStatusHistoryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OnlineOrderStatusHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a OnlineOrderStatusHistory.
+     * @param {OnlineOrderStatusHistoryCreateArgs} args - Arguments to create a OnlineOrderStatusHistory.
+     * @example
+     * // Create one OnlineOrderStatusHistory
+     * const OnlineOrderStatusHistory = await prisma.onlineOrderStatusHistory.create({
+     *   data: {
+     *     // ... data to create a OnlineOrderStatusHistory
+     *   }
+     * })
+     * 
+     */
+    create<T extends OnlineOrderStatusHistoryCreateArgs>(args: SelectSubset<T, OnlineOrderStatusHistoryCreateArgs<ExtArgs>>): Prisma__OnlineOrderStatusHistoryClient<$Result.GetResult<Prisma.$OnlineOrderStatusHistoryPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many OnlineOrderStatusHistories.
+     * @param {OnlineOrderStatusHistoryCreateManyArgs} args - Arguments to create many OnlineOrderStatusHistories.
+     * @example
+     * // Create many OnlineOrderStatusHistories
+     * const onlineOrderStatusHistory = await prisma.onlineOrderStatusHistory.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends OnlineOrderStatusHistoryCreateManyArgs>(args?: SelectSubset<T, OnlineOrderStatusHistoryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many OnlineOrderStatusHistories and returns the data saved in the database.
+     * @param {OnlineOrderStatusHistoryCreateManyAndReturnArgs} args - Arguments to create many OnlineOrderStatusHistories.
+     * @example
+     * // Create many OnlineOrderStatusHistories
+     * const onlineOrderStatusHistory = await prisma.onlineOrderStatusHistory.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many OnlineOrderStatusHistories and only return the `id`
+     * const onlineOrderStatusHistoryWithIdOnly = await prisma.onlineOrderStatusHistory.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends OnlineOrderStatusHistoryCreateManyAndReturnArgs>(args?: SelectSubset<T, OnlineOrderStatusHistoryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OnlineOrderStatusHistoryPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a OnlineOrderStatusHistory.
+     * @param {OnlineOrderStatusHistoryDeleteArgs} args - Arguments to delete one OnlineOrderStatusHistory.
+     * @example
+     * // Delete one OnlineOrderStatusHistory
+     * const OnlineOrderStatusHistory = await prisma.onlineOrderStatusHistory.delete({
+     *   where: {
+     *     // ... filter to delete one OnlineOrderStatusHistory
+     *   }
+     * })
+     * 
+     */
+    delete<T extends OnlineOrderStatusHistoryDeleteArgs>(args: SelectSubset<T, OnlineOrderStatusHistoryDeleteArgs<ExtArgs>>): Prisma__OnlineOrderStatusHistoryClient<$Result.GetResult<Prisma.$OnlineOrderStatusHistoryPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one OnlineOrderStatusHistory.
+     * @param {OnlineOrderStatusHistoryUpdateArgs} args - Arguments to update one OnlineOrderStatusHistory.
+     * @example
+     * // Update one OnlineOrderStatusHistory
+     * const onlineOrderStatusHistory = await prisma.onlineOrderStatusHistory.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends OnlineOrderStatusHistoryUpdateArgs>(args: SelectSubset<T, OnlineOrderStatusHistoryUpdateArgs<ExtArgs>>): Prisma__OnlineOrderStatusHistoryClient<$Result.GetResult<Prisma.$OnlineOrderStatusHistoryPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more OnlineOrderStatusHistories.
+     * @param {OnlineOrderStatusHistoryDeleteManyArgs} args - Arguments to filter OnlineOrderStatusHistories to delete.
+     * @example
+     * // Delete a few OnlineOrderStatusHistories
+     * const { count } = await prisma.onlineOrderStatusHistory.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends OnlineOrderStatusHistoryDeleteManyArgs>(args?: SelectSubset<T, OnlineOrderStatusHistoryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OnlineOrderStatusHistories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OnlineOrderStatusHistoryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many OnlineOrderStatusHistories
+     * const onlineOrderStatusHistory = await prisma.onlineOrderStatusHistory.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends OnlineOrderStatusHistoryUpdateManyArgs>(args: SelectSubset<T, OnlineOrderStatusHistoryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OnlineOrderStatusHistories and returns the data updated in the database.
+     * @param {OnlineOrderStatusHistoryUpdateManyAndReturnArgs} args - Arguments to update many OnlineOrderStatusHistories.
+     * @example
+     * // Update many OnlineOrderStatusHistories
+     * const onlineOrderStatusHistory = await prisma.onlineOrderStatusHistory.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more OnlineOrderStatusHistories and only return the `id`
+     * const onlineOrderStatusHistoryWithIdOnly = await prisma.onlineOrderStatusHistory.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends OnlineOrderStatusHistoryUpdateManyAndReturnArgs>(args: SelectSubset<T, OnlineOrderStatusHistoryUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OnlineOrderStatusHistoryPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one OnlineOrderStatusHistory.
+     * @param {OnlineOrderStatusHistoryUpsertArgs} args - Arguments to update or create a OnlineOrderStatusHistory.
+     * @example
+     * // Update or create a OnlineOrderStatusHistory
+     * const onlineOrderStatusHistory = await prisma.onlineOrderStatusHistory.upsert({
+     *   create: {
+     *     // ... data to create a OnlineOrderStatusHistory
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the OnlineOrderStatusHistory we want to update
+     *   }
+     * })
+     */
+    upsert<T extends OnlineOrderStatusHistoryUpsertArgs>(args: SelectSubset<T, OnlineOrderStatusHistoryUpsertArgs<ExtArgs>>): Prisma__OnlineOrderStatusHistoryClient<$Result.GetResult<Prisma.$OnlineOrderStatusHistoryPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of OnlineOrderStatusHistories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OnlineOrderStatusHistoryCountArgs} args - Arguments to filter OnlineOrderStatusHistories to count.
+     * @example
+     * // Count the number of OnlineOrderStatusHistories
+     * const count = await prisma.onlineOrderStatusHistory.count({
+     *   where: {
+     *     // ... the filter for the OnlineOrderStatusHistories we want to count
+     *   }
+     * })
+    **/
+    count<T extends OnlineOrderStatusHistoryCountArgs>(
+      args?: Subset<T, OnlineOrderStatusHistoryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OnlineOrderStatusHistoryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a OnlineOrderStatusHistory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OnlineOrderStatusHistoryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OnlineOrderStatusHistoryAggregateArgs>(args: Subset<T, OnlineOrderStatusHistoryAggregateArgs>): Prisma.PrismaPromise<GetOnlineOrderStatusHistoryAggregateType<T>>
+
+    /**
+     * Group by OnlineOrderStatusHistory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OnlineOrderStatusHistoryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends OnlineOrderStatusHistoryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: OnlineOrderStatusHistoryGroupByArgs['orderBy'] }
+        : { orderBy?: OnlineOrderStatusHistoryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, OnlineOrderStatusHistoryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOnlineOrderStatusHistoryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the OnlineOrderStatusHistory model
+   */
+  readonly fields: OnlineOrderStatusHistoryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for OnlineOrderStatusHistory.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__OnlineOrderStatusHistoryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    order<T extends OnlineOrderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrderDefaultArgs<ExtArgs>>): Prisma__OnlineOrderClient<$Result.GetResult<Prisma.$OnlineOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the OnlineOrderStatusHistory model
+   */
+  interface OnlineOrderStatusHistoryFieldRefs {
+    readonly id: FieldRef<"OnlineOrderStatusHistory", 'Int'>
+    readonly onlineOrderId: FieldRef<"OnlineOrderStatusHistory", 'String'>
+    readonly fromStatus: FieldRef<"OnlineOrderStatusHistory", 'String'>
+    readonly toStatus: FieldRef<"OnlineOrderStatusHistory", 'String'>
+    readonly actor: FieldRef<"OnlineOrderStatusHistory", 'String'>
+    readonly reason: FieldRef<"OnlineOrderStatusHistory", 'String'>
+    readonly createdAt: FieldRef<"OnlineOrderStatusHistory", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * OnlineOrderStatusHistory findUnique
+   */
+  export type OnlineOrderStatusHistoryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderStatusHistory
+     */
+    select?: OnlineOrderStatusHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderStatusHistory
+     */
+    omit?: OnlineOrderStatusHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderStatusHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which OnlineOrderStatusHistory to fetch.
+     */
+    where: OnlineOrderStatusHistoryWhereUniqueInput
+  }
+
+  /**
+   * OnlineOrderStatusHistory findUniqueOrThrow
+   */
+  export type OnlineOrderStatusHistoryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderStatusHistory
+     */
+    select?: OnlineOrderStatusHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderStatusHistory
+     */
+    omit?: OnlineOrderStatusHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderStatusHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which OnlineOrderStatusHistory to fetch.
+     */
+    where: OnlineOrderStatusHistoryWhereUniqueInput
+  }
+
+  /**
+   * OnlineOrderStatusHistory findFirst
+   */
+  export type OnlineOrderStatusHistoryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderStatusHistory
+     */
+    select?: OnlineOrderStatusHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderStatusHistory
+     */
+    omit?: OnlineOrderStatusHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderStatusHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which OnlineOrderStatusHistory to fetch.
+     */
+    where?: OnlineOrderStatusHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OnlineOrderStatusHistories to fetch.
+     */
+    orderBy?: OnlineOrderStatusHistoryOrderByWithRelationInput | OnlineOrderStatusHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OnlineOrderStatusHistories.
+     */
+    cursor?: OnlineOrderStatusHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OnlineOrderStatusHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OnlineOrderStatusHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OnlineOrderStatusHistories.
+     */
+    distinct?: OnlineOrderStatusHistoryScalarFieldEnum | OnlineOrderStatusHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * OnlineOrderStatusHistory findFirstOrThrow
+   */
+  export type OnlineOrderStatusHistoryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderStatusHistory
+     */
+    select?: OnlineOrderStatusHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderStatusHistory
+     */
+    omit?: OnlineOrderStatusHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderStatusHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which OnlineOrderStatusHistory to fetch.
+     */
+    where?: OnlineOrderStatusHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OnlineOrderStatusHistories to fetch.
+     */
+    orderBy?: OnlineOrderStatusHistoryOrderByWithRelationInput | OnlineOrderStatusHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OnlineOrderStatusHistories.
+     */
+    cursor?: OnlineOrderStatusHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OnlineOrderStatusHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OnlineOrderStatusHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OnlineOrderStatusHistories.
+     */
+    distinct?: OnlineOrderStatusHistoryScalarFieldEnum | OnlineOrderStatusHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * OnlineOrderStatusHistory findMany
+   */
+  export type OnlineOrderStatusHistoryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderStatusHistory
+     */
+    select?: OnlineOrderStatusHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderStatusHistory
+     */
+    omit?: OnlineOrderStatusHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderStatusHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which OnlineOrderStatusHistories to fetch.
+     */
+    where?: OnlineOrderStatusHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OnlineOrderStatusHistories to fetch.
+     */
+    orderBy?: OnlineOrderStatusHistoryOrderByWithRelationInput | OnlineOrderStatusHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing OnlineOrderStatusHistories.
+     */
+    cursor?: OnlineOrderStatusHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OnlineOrderStatusHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OnlineOrderStatusHistories.
+     */
+    skip?: number
+    distinct?: OnlineOrderStatusHistoryScalarFieldEnum | OnlineOrderStatusHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * OnlineOrderStatusHistory create
+   */
+  export type OnlineOrderStatusHistoryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderStatusHistory
+     */
+    select?: OnlineOrderStatusHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderStatusHistory
+     */
+    omit?: OnlineOrderStatusHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderStatusHistoryInclude<ExtArgs> | null
+    /**
+     * The data needed to create a OnlineOrderStatusHistory.
+     */
+    data: XOR<OnlineOrderStatusHistoryCreateInput, OnlineOrderStatusHistoryUncheckedCreateInput>
+  }
+
+  /**
+   * OnlineOrderStatusHistory createMany
+   */
+  export type OnlineOrderStatusHistoryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many OnlineOrderStatusHistories.
+     */
+    data: OnlineOrderStatusHistoryCreateManyInput | OnlineOrderStatusHistoryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OnlineOrderStatusHistory createManyAndReturn
+   */
+  export type OnlineOrderStatusHistoryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderStatusHistory
+     */
+    select?: OnlineOrderStatusHistorySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderStatusHistory
+     */
+    omit?: OnlineOrderStatusHistoryOmit<ExtArgs> | null
+    /**
+     * The data used to create many OnlineOrderStatusHistories.
+     */
+    data: OnlineOrderStatusHistoryCreateManyInput | OnlineOrderStatusHistoryCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderStatusHistoryIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * OnlineOrderStatusHistory update
+   */
+  export type OnlineOrderStatusHistoryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderStatusHistory
+     */
+    select?: OnlineOrderStatusHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderStatusHistory
+     */
+    omit?: OnlineOrderStatusHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderStatusHistoryInclude<ExtArgs> | null
+    /**
+     * The data needed to update a OnlineOrderStatusHistory.
+     */
+    data: XOR<OnlineOrderStatusHistoryUpdateInput, OnlineOrderStatusHistoryUncheckedUpdateInput>
+    /**
+     * Choose, which OnlineOrderStatusHistory to update.
+     */
+    where: OnlineOrderStatusHistoryWhereUniqueInput
+  }
+
+  /**
+   * OnlineOrderStatusHistory updateMany
+   */
+  export type OnlineOrderStatusHistoryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update OnlineOrderStatusHistories.
+     */
+    data: XOR<OnlineOrderStatusHistoryUpdateManyMutationInput, OnlineOrderStatusHistoryUncheckedUpdateManyInput>
+    /**
+     * Filter which OnlineOrderStatusHistories to update
+     */
+    where?: OnlineOrderStatusHistoryWhereInput
+    /**
+     * Limit how many OnlineOrderStatusHistories to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OnlineOrderStatusHistory updateManyAndReturn
+   */
+  export type OnlineOrderStatusHistoryUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderStatusHistory
+     */
+    select?: OnlineOrderStatusHistorySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderStatusHistory
+     */
+    omit?: OnlineOrderStatusHistoryOmit<ExtArgs> | null
+    /**
+     * The data used to update OnlineOrderStatusHistories.
+     */
+    data: XOR<OnlineOrderStatusHistoryUpdateManyMutationInput, OnlineOrderStatusHistoryUncheckedUpdateManyInput>
+    /**
+     * Filter which OnlineOrderStatusHistories to update
+     */
+    where?: OnlineOrderStatusHistoryWhereInput
+    /**
+     * Limit how many OnlineOrderStatusHistories to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderStatusHistoryIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * OnlineOrderStatusHistory upsert
+   */
+  export type OnlineOrderStatusHistoryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderStatusHistory
+     */
+    select?: OnlineOrderStatusHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderStatusHistory
+     */
+    omit?: OnlineOrderStatusHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderStatusHistoryInclude<ExtArgs> | null
+    /**
+     * The filter to search for the OnlineOrderStatusHistory to update in case it exists.
+     */
+    where: OnlineOrderStatusHistoryWhereUniqueInput
+    /**
+     * In case the OnlineOrderStatusHistory found by the `where` argument doesn't exist, create a new OnlineOrderStatusHistory with this data.
+     */
+    create: XOR<OnlineOrderStatusHistoryCreateInput, OnlineOrderStatusHistoryUncheckedCreateInput>
+    /**
+     * In case the OnlineOrderStatusHistory was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<OnlineOrderStatusHistoryUpdateInput, OnlineOrderStatusHistoryUncheckedUpdateInput>
+  }
+
+  /**
+   * OnlineOrderStatusHistory delete
+   */
+  export type OnlineOrderStatusHistoryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderStatusHistory
+     */
+    select?: OnlineOrderStatusHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderStatusHistory
+     */
+    omit?: OnlineOrderStatusHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderStatusHistoryInclude<ExtArgs> | null
+    /**
+     * Filter which OnlineOrderStatusHistory to delete.
+     */
+    where: OnlineOrderStatusHistoryWhereUniqueInput
+  }
+
+  /**
+   * OnlineOrderStatusHistory deleteMany
+   */
+  export type OnlineOrderStatusHistoryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OnlineOrderStatusHistories to delete
+     */
+    where?: OnlineOrderStatusHistoryWhereInput
+    /**
+     * Limit how many OnlineOrderStatusHistories to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * OnlineOrderStatusHistory without action
+   */
+  export type OnlineOrderStatusHistoryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderStatusHistory
+     */
+    select?: OnlineOrderStatusHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderStatusHistory
+     */
+    omit?: OnlineOrderStatusHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderStatusHistoryInclude<ExtArgs> | null
   }
 
 
@@ -41001,6 +45000,65 @@ export namespace Prisma {
   export type RetailPackingFeePolicyScalarFieldEnum = (typeof RetailPackingFeePolicyScalarFieldEnum)[keyof typeof RetailPackingFeePolicyScalarFieldEnum]
 
 
+  export const OnlineOrderScalarFieldEnum: {
+    id: 'id',
+    code: 'code',
+    idempotencyHash: 'idempotencyHash',
+    requestHash: 'requestHash',
+    guestAccessHash: 'guestAccessHash',
+    status: 'status',
+    buyerEmail: 'buyerEmail',
+    destination: 'destination',
+    origin: 'origin',
+    service: 'service',
+    parcels: 'parcels',
+    packageVersion: 'packageVersion',
+    packingFeePolicyVersion: 'packingFeePolicyVersion',
+    itemSubtotal: 'itemSubtotal',
+    discountGoods: 'discountGoods',
+    packingFee: 'packingFee',
+    shippingFee: 'shippingFee',
+    discountShipping: 'discountShipping',
+    total: 'total',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type OnlineOrderScalarFieldEnum = (typeof OnlineOrderScalarFieldEnum)[keyof typeof OnlineOrderScalarFieldEnum]
+
+
+  export const OnlineOrderItemScalarFieldEnum: {
+    id: 'id',
+    onlineOrderId: 'onlineOrderId',
+    productId: 'productId',
+    variantId: 'variantId',
+    productName: 'productName',
+    variantName: 'variantName',
+    quantity: 'quantity',
+    unitPrice: 'unitPrice',
+    subtotal: 'subtotal',
+    fulfillment: 'fulfillment',
+    mtoMin: 'mtoMin',
+    mtoMax: 'mtoMax',
+    measurements: 'measurements'
+  };
+
+  export type OnlineOrderItemScalarFieldEnum = (typeof OnlineOrderItemScalarFieldEnum)[keyof typeof OnlineOrderItemScalarFieldEnum]
+
+
+  export const OnlineOrderStatusHistoryScalarFieldEnum: {
+    id: 'id',
+    onlineOrderId: 'onlineOrderId',
+    fromStatus: 'fromStatus',
+    toStatus: 'toStatus',
+    actor: 'actor',
+    reason: 'reason',
+    createdAt: 'createdAt'
+  };
+
+  export type OnlineOrderStatusHistoryScalarFieldEnum = (typeof OnlineOrderStatusHistoryScalarFieldEnum)[keyof typeof OnlineOrderStatusHistoryScalarFieldEnum]
+
+
   export const TransactionScalarFieldEnum: {
     id: 'id',
     trxNumber: 'trxNumber',
@@ -42226,6 +46284,310 @@ export namespace Prisma {
     tiers?: JsonWithAggregatesFilter<"RetailPackingFeePolicy">
     createdAt?: DateTimeWithAggregatesFilter<"RetailPackingFeePolicy"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"RetailPackingFeePolicy"> | Date | string
+  }
+
+  export type OnlineOrderWhereInput = {
+    AND?: OnlineOrderWhereInput | OnlineOrderWhereInput[]
+    OR?: OnlineOrderWhereInput[]
+    NOT?: OnlineOrderWhereInput | OnlineOrderWhereInput[]
+    id?: UuidFilter<"OnlineOrder"> | string
+    code?: StringFilter<"OnlineOrder"> | string
+    idempotencyHash?: StringFilter<"OnlineOrder"> | string
+    requestHash?: StringFilter<"OnlineOrder"> | string
+    guestAccessHash?: StringFilter<"OnlineOrder"> | string
+    status?: StringFilter<"OnlineOrder"> | string
+    buyerEmail?: StringFilter<"OnlineOrder"> | string
+    destination?: JsonFilter<"OnlineOrder">
+    origin?: JsonFilter<"OnlineOrder">
+    service?: JsonFilter<"OnlineOrder">
+    parcels?: JsonFilter<"OnlineOrder">
+    packageVersion?: StringFilter<"OnlineOrder"> | string
+    packingFeePolicyVersion?: IntFilter<"OnlineOrder"> | number
+    itemSubtotal?: IntFilter<"OnlineOrder"> | number
+    discountGoods?: IntFilter<"OnlineOrder"> | number
+    packingFee?: IntFilter<"OnlineOrder"> | number
+    shippingFee?: IntFilter<"OnlineOrder"> | number
+    discountShipping?: IntFilter<"OnlineOrder"> | number
+    total?: IntFilter<"OnlineOrder"> | number
+    createdAt?: DateTimeFilter<"OnlineOrder"> | Date | string
+    updatedAt?: DateTimeFilter<"OnlineOrder"> | Date | string
+    items?: OnlineOrderItemListRelationFilter
+    history?: OnlineOrderStatusHistoryListRelationFilter
+  }
+
+  export type OnlineOrderOrderByWithRelationInput = {
+    id?: SortOrder
+    code?: SortOrder
+    idempotencyHash?: SortOrder
+    requestHash?: SortOrder
+    guestAccessHash?: SortOrder
+    status?: SortOrder
+    buyerEmail?: SortOrder
+    destination?: SortOrder
+    origin?: SortOrder
+    service?: SortOrder
+    parcels?: SortOrder
+    packageVersion?: SortOrder
+    packingFeePolicyVersion?: SortOrder
+    itemSubtotal?: SortOrder
+    discountGoods?: SortOrder
+    packingFee?: SortOrder
+    shippingFee?: SortOrder
+    discountShipping?: SortOrder
+    total?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    items?: OnlineOrderItemOrderByRelationAggregateInput
+    history?: OnlineOrderStatusHistoryOrderByRelationAggregateInput
+  }
+
+  export type OnlineOrderWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    code?: string
+    idempotencyHash?: string
+    guestAccessHash?: string
+    AND?: OnlineOrderWhereInput | OnlineOrderWhereInput[]
+    OR?: OnlineOrderWhereInput[]
+    NOT?: OnlineOrderWhereInput | OnlineOrderWhereInput[]
+    requestHash?: StringFilter<"OnlineOrder"> | string
+    status?: StringFilter<"OnlineOrder"> | string
+    buyerEmail?: StringFilter<"OnlineOrder"> | string
+    destination?: JsonFilter<"OnlineOrder">
+    origin?: JsonFilter<"OnlineOrder">
+    service?: JsonFilter<"OnlineOrder">
+    parcels?: JsonFilter<"OnlineOrder">
+    packageVersion?: StringFilter<"OnlineOrder"> | string
+    packingFeePolicyVersion?: IntFilter<"OnlineOrder"> | number
+    itemSubtotal?: IntFilter<"OnlineOrder"> | number
+    discountGoods?: IntFilter<"OnlineOrder"> | number
+    packingFee?: IntFilter<"OnlineOrder"> | number
+    shippingFee?: IntFilter<"OnlineOrder"> | number
+    discountShipping?: IntFilter<"OnlineOrder"> | number
+    total?: IntFilter<"OnlineOrder"> | number
+    createdAt?: DateTimeFilter<"OnlineOrder"> | Date | string
+    updatedAt?: DateTimeFilter<"OnlineOrder"> | Date | string
+    items?: OnlineOrderItemListRelationFilter
+    history?: OnlineOrderStatusHistoryListRelationFilter
+  }, "id" | "code" | "idempotencyHash" | "guestAccessHash">
+
+  export type OnlineOrderOrderByWithAggregationInput = {
+    id?: SortOrder
+    code?: SortOrder
+    idempotencyHash?: SortOrder
+    requestHash?: SortOrder
+    guestAccessHash?: SortOrder
+    status?: SortOrder
+    buyerEmail?: SortOrder
+    destination?: SortOrder
+    origin?: SortOrder
+    service?: SortOrder
+    parcels?: SortOrder
+    packageVersion?: SortOrder
+    packingFeePolicyVersion?: SortOrder
+    itemSubtotal?: SortOrder
+    discountGoods?: SortOrder
+    packingFee?: SortOrder
+    shippingFee?: SortOrder
+    discountShipping?: SortOrder
+    total?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: OnlineOrderCountOrderByAggregateInput
+    _avg?: OnlineOrderAvgOrderByAggregateInput
+    _max?: OnlineOrderMaxOrderByAggregateInput
+    _min?: OnlineOrderMinOrderByAggregateInput
+    _sum?: OnlineOrderSumOrderByAggregateInput
+  }
+
+  export type OnlineOrderScalarWhereWithAggregatesInput = {
+    AND?: OnlineOrderScalarWhereWithAggregatesInput | OnlineOrderScalarWhereWithAggregatesInput[]
+    OR?: OnlineOrderScalarWhereWithAggregatesInput[]
+    NOT?: OnlineOrderScalarWhereWithAggregatesInput | OnlineOrderScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"OnlineOrder"> | string
+    code?: StringWithAggregatesFilter<"OnlineOrder"> | string
+    idempotencyHash?: StringWithAggregatesFilter<"OnlineOrder"> | string
+    requestHash?: StringWithAggregatesFilter<"OnlineOrder"> | string
+    guestAccessHash?: StringWithAggregatesFilter<"OnlineOrder"> | string
+    status?: StringWithAggregatesFilter<"OnlineOrder"> | string
+    buyerEmail?: StringWithAggregatesFilter<"OnlineOrder"> | string
+    destination?: JsonWithAggregatesFilter<"OnlineOrder">
+    origin?: JsonWithAggregatesFilter<"OnlineOrder">
+    service?: JsonWithAggregatesFilter<"OnlineOrder">
+    parcels?: JsonWithAggregatesFilter<"OnlineOrder">
+    packageVersion?: StringWithAggregatesFilter<"OnlineOrder"> | string
+    packingFeePolicyVersion?: IntWithAggregatesFilter<"OnlineOrder"> | number
+    itemSubtotal?: IntWithAggregatesFilter<"OnlineOrder"> | number
+    discountGoods?: IntWithAggregatesFilter<"OnlineOrder"> | number
+    packingFee?: IntWithAggregatesFilter<"OnlineOrder"> | number
+    shippingFee?: IntWithAggregatesFilter<"OnlineOrder"> | number
+    discountShipping?: IntWithAggregatesFilter<"OnlineOrder"> | number
+    total?: IntWithAggregatesFilter<"OnlineOrder"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"OnlineOrder"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"OnlineOrder"> | Date | string
+  }
+
+  export type OnlineOrderItemWhereInput = {
+    AND?: OnlineOrderItemWhereInput | OnlineOrderItemWhereInput[]
+    OR?: OnlineOrderItemWhereInput[]
+    NOT?: OnlineOrderItemWhereInput | OnlineOrderItemWhereInput[]
+    id?: IntFilter<"OnlineOrderItem"> | number
+    onlineOrderId?: UuidFilter<"OnlineOrderItem"> | string
+    productId?: IntFilter<"OnlineOrderItem"> | number
+    variantId?: IntNullableFilter<"OnlineOrderItem"> | number | null
+    productName?: StringFilter<"OnlineOrderItem"> | string
+    variantName?: StringNullableFilter<"OnlineOrderItem"> | string | null
+    quantity?: IntFilter<"OnlineOrderItem"> | number
+    unitPrice?: IntFilter<"OnlineOrderItem"> | number
+    subtotal?: IntFilter<"OnlineOrderItem"> | number
+    fulfillment?: StringFilter<"OnlineOrderItem"> | string
+    mtoMin?: IntNullableFilter<"OnlineOrderItem"> | number | null
+    mtoMax?: IntNullableFilter<"OnlineOrderItem"> | number | null
+    measurements?: JsonFilter<"OnlineOrderItem">
+    order?: XOR<OnlineOrderScalarRelationFilter, OnlineOrderWhereInput>
+  }
+
+  export type OnlineOrderItemOrderByWithRelationInput = {
+    id?: SortOrder
+    onlineOrderId?: SortOrder
+    productId?: SortOrder
+    variantId?: SortOrderInput | SortOrder
+    productName?: SortOrder
+    variantName?: SortOrderInput | SortOrder
+    quantity?: SortOrder
+    unitPrice?: SortOrder
+    subtotal?: SortOrder
+    fulfillment?: SortOrder
+    mtoMin?: SortOrderInput | SortOrder
+    mtoMax?: SortOrderInput | SortOrder
+    measurements?: SortOrder
+    order?: OnlineOrderOrderByWithRelationInput
+  }
+
+  export type OnlineOrderItemWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: OnlineOrderItemWhereInput | OnlineOrderItemWhereInput[]
+    OR?: OnlineOrderItemWhereInput[]
+    NOT?: OnlineOrderItemWhereInput | OnlineOrderItemWhereInput[]
+    onlineOrderId?: UuidFilter<"OnlineOrderItem"> | string
+    productId?: IntFilter<"OnlineOrderItem"> | number
+    variantId?: IntNullableFilter<"OnlineOrderItem"> | number | null
+    productName?: StringFilter<"OnlineOrderItem"> | string
+    variantName?: StringNullableFilter<"OnlineOrderItem"> | string | null
+    quantity?: IntFilter<"OnlineOrderItem"> | number
+    unitPrice?: IntFilter<"OnlineOrderItem"> | number
+    subtotal?: IntFilter<"OnlineOrderItem"> | number
+    fulfillment?: StringFilter<"OnlineOrderItem"> | string
+    mtoMin?: IntNullableFilter<"OnlineOrderItem"> | number | null
+    mtoMax?: IntNullableFilter<"OnlineOrderItem"> | number | null
+    measurements?: JsonFilter<"OnlineOrderItem">
+    order?: XOR<OnlineOrderScalarRelationFilter, OnlineOrderWhereInput>
+  }, "id">
+
+  export type OnlineOrderItemOrderByWithAggregationInput = {
+    id?: SortOrder
+    onlineOrderId?: SortOrder
+    productId?: SortOrder
+    variantId?: SortOrderInput | SortOrder
+    productName?: SortOrder
+    variantName?: SortOrderInput | SortOrder
+    quantity?: SortOrder
+    unitPrice?: SortOrder
+    subtotal?: SortOrder
+    fulfillment?: SortOrder
+    mtoMin?: SortOrderInput | SortOrder
+    mtoMax?: SortOrderInput | SortOrder
+    measurements?: SortOrder
+    _count?: OnlineOrderItemCountOrderByAggregateInput
+    _avg?: OnlineOrderItemAvgOrderByAggregateInput
+    _max?: OnlineOrderItemMaxOrderByAggregateInput
+    _min?: OnlineOrderItemMinOrderByAggregateInput
+    _sum?: OnlineOrderItemSumOrderByAggregateInput
+  }
+
+  export type OnlineOrderItemScalarWhereWithAggregatesInput = {
+    AND?: OnlineOrderItemScalarWhereWithAggregatesInput | OnlineOrderItemScalarWhereWithAggregatesInput[]
+    OR?: OnlineOrderItemScalarWhereWithAggregatesInput[]
+    NOT?: OnlineOrderItemScalarWhereWithAggregatesInput | OnlineOrderItemScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"OnlineOrderItem"> | number
+    onlineOrderId?: UuidWithAggregatesFilter<"OnlineOrderItem"> | string
+    productId?: IntWithAggregatesFilter<"OnlineOrderItem"> | number
+    variantId?: IntNullableWithAggregatesFilter<"OnlineOrderItem"> | number | null
+    productName?: StringWithAggregatesFilter<"OnlineOrderItem"> | string
+    variantName?: StringNullableWithAggregatesFilter<"OnlineOrderItem"> | string | null
+    quantity?: IntWithAggregatesFilter<"OnlineOrderItem"> | number
+    unitPrice?: IntWithAggregatesFilter<"OnlineOrderItem"> | number
+    subtotal?: IntWithAggregatesFilter<"OnlineOrderItem"> | number
+    fulfillment?: StringWithAggregatesFilter<"OnlineOrderItem"> | string
+    mtoMin?: IntNullableWithAggregatesFilter<"OnlineOrderItem"> | number | null
+    mtoMax?: IntNullableWithAggregatesFilter<"OnlineOrderItem"> | number | null
+    measurements?: JsonWithAggregatesFilter<"OnlineOrderItem">
+  }
+
+  export type OnlineOrderStatusHistoryWhereInput = {
+    AND?: OnlineOrderStatusHistoryWhereInput | OnlineOrderStatusHistoryWhereInput[]
+    OR?: OnlineOrderStatusHistoryWhereInput[]
+    NOT?: OnlineOrderStatusHistoryWhereInput | OnlineOrderStatusHistoryWhereInput[]
+    id?: IntFilter<"OnlineOrderStatusHistory"> | number
+    onlineOrderId?: UuidFilter<"OnlineOrderStatusHistory"> | string
+    fromStatus?: StringNullableFilter<"OnlineOrderStatusHistory"> | string | null
+    toStatus?: StringFilter<"OnlineOrderStatusHistory"> | string
+    actor?: StringFilter<"OnlineOrderStatusHistory"> | string
+    reason?: StringNullableFilter<"OnlineOrderStatusHistory"> | string | null
+    createdAt?: DateTimeFilter<"OnlineOrderStatusHistory"> | Date | string
+    order?: XOR<OnlineOrderScalarRelationFilter, OnlineOrderWhereInput>
+  }
+
+  export type OnlineOrderStatusHistoryOrderByWithRelationInput = {
+    id?: SortOrder
+    onlineOrderId?: SortOrder
+    fromStatus?: SortOrderInput | SortOrder
+    toStatus?: SortOrder
+    actor?: SortOrder
+    reason?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    order?: OnlineOrderOrderByWithRelationInput
+  }
+
+  export type OnlineOrderStatusHistoryWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: OnlineOrderStatusHistoryWhereInput | OnlineOrderStatusHistoryWhereInput[]
+    OR?: OnlineOrderStatusHistoryWhereInput[]
+    NOT?: OnlineOrderStatusHistoryWhereInput | OnlineOrderStatusHistoryWhereInput[]
+    onlineOrderId?: UuidFilter<"OnlineOrderStatusHistory"> | string
+    fromStatus?: StringNullableFilter<"OnlineOrderStatusHistory"> | string | null
+    toStatus?: StringFilter<"OnlineOrderStatusHistory"> | string
+    actor?: StringFilter<"OnlineOrderStatusHistory"> | string
+    reason?: StringNullableFilter<"OnlineOrderStatusHistory"> | string | null
+    createdAt?: DateTimeFilter<"OnlineOrderStatusHistory"> | Date | string
+    order?: XOR<OnlineOrderScalarRelationFilter, OnlineOrderWhereInput>
+  }, "id">
+
+  export type OnlineOrderStatusHistoryOrderByWithAggregationInput = {
+    id?: SortOrder
+    onlineOrderId?: SortOrder
+    fromStatus?: SortOrderInput | SortOrder
+    toStatus?: SortOrder
+    actor?: SortOrder
+    reason?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: OnlineOrderStatusHistoryCountOrderByAggregateInput
+    _avg?: OnlineOrderStatusHistoryAvgOrderByAggregateInput
+    _max?: OnlineOrderStatusHistoryMaxOrderByAggregateInput
+    _min?: OnlineOrderStatusHistoryMinOrderByAggregateInput
+    _sum?: OnlineOrderStatusHistorySumOrderByAggregateInput
+  }
+
+  export type OnlineOrderStatusHistoryScalarWhereWithAggregatesInput = {
+    AND?: OnlineOrderStatusHistoryScalarWhereWithAggregatesInput | OnlineOrderStatusHistoryScalarWhereWithAggregatesInput[]
+    OR?: OnlineOrderStatusHistoryScalarWhereWithAggregatesInput[]
+    NOT?: OnlineOrderStatusHistoryScalarWhereWithAggregatesInput | OnlineOrderStatusHistoryScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"OnlineOrderStatusHistory"> | number
+    onlineOrderId?: UuidWithAggregatesFilter<"OnlineOrderStatusHistory"> | string
+    fromStatus?: StringNullableWithAggregatesFilter<"OnlineOrderStatusHistory"> | string | null
+    toStatus?: StringWithAggregatesFilter<"OnlineOrderStatusHistory"> | string
+    actor?: StringWithAggregatesFilter<"OnlineOrderStatusHistory"> | string
+    reason?: StringNullableWithAggregatesFilter<"OnlineOrderStatusHistory"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"OnlineOrderStatusHistory"> | Date | string
   }
 
   export type TransactionWhereInput = {
@@ -44911,6 +49273,356 @@ export namespace Prisma {
     tiers?: JsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OnlineOrderCreateInput = {
+    id: string
+    code: string
+    idempotencyHash: string
+    requestHash: string
+    guestAccessHash: string
+    status: string
+    buyerEmail: string
+    destination: JsonNullValueInput | InputJsonValue
+    origin: JsonNullValueInput | InputJsonValue
+    service: JsonNullValueInput | InputJsonValue
+    parcels: JsonNullValueInput | InputJsonValue
+    packageVersion: string
+    packingFeePolicyVersion: number
+    itemSubtotal: number
+    discountGoods?: number
+    packingFee: number
+    shippingFee: number
+    discountShipping?: number
+    total: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: OnlineOrderItemCreateNestedManyWithoutOrderInput
+    history?: OnlineOrderStatusHistoryCreateNestedManyWithoutOrderInput
+  }
+
+  export type OnlineOrderUncheckedCreateInput = {
+    id: string
+    code: string
+    idempotencyHash: string
+    requestHash: string
+    guestAccessHash: string
+    status: string
+    buyerEmail: string
+    destination: JsonNullValueInput | InputJsonValue
+    origin: JsonNullValueInput | InputJsonValue
+    service: JsonNullValueInput | InputJsonValue
+    parcels: JsonNullValueInput | InputJsonValue
+    packageVersion: string
+    packingFeePolicyVersion: number
+    itemSubtotal: number
+    discountGoods?: number
+    packingFee: number
+    shippingFee: number
+    discountShipping?: number
+    total: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: OnlineOrderItemUncheckedCreateNestedManyWithoutOrderInput
+    history?: OnlineOrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
+  }
+
+  export type OnlineOrderUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    idempotencyHash?: StringFieldUpdateOperationsInput | string
+    requestHash?: StringFieldUpdateOperationsInput | string
+    guestAccessHash?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    buyerEmail?: StringFieldUpdateOperationsInput | string
+    destination?: JsonNullValueInput | InputJsonValue
+    origin?: JsonNullValueInput | InputJsonValue
+    service?: JsonNullValueInput | InputJsonValue
+    parcels?: JsonNullValueInput | InputJsonValue
+    packageVersion?: StringFieldUpdateOperationsInput | string
+    packingFeePolicyVersion?: IntFieldUpdateOperationsInput | number
+    itemSubtotal?: IntFieldUpdateOperationsInput | number
+    discountGoods?: IntFieldUpdateOperationsInput | number
+    packingFee?: IntFieldUpdateOperationsInput | number
+    shippingFee?: IntFieldUpdateOperationsInput | number
+    discountShipping?: IntFieldUpdateOperationsInput | number
+    total?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: OnlineOrderItemUpdateManyWithoutOrderNestedInput
+    history?: OnlineOrderStatusHistoryUpdateManyWithoutOrderNestedInput
+  }
+
+  export type OnlineOrderUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    idempotencyHash?: StringFieldUpdateOperationsInput | string
+    requestHash?: StringFieldUpdateOperationsInput | string
+    guestAccessHash?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    buyerEmail?: StringFieldUpdateOperationsInput | string
+    destination?: JsonNullValueInput | InputJsonValue
+    origin?: JsonNullValueInput | InputJsonValue
+    service?: JsonNullValueInput | InputJsonValue
+    parcels?: JsonNullValueInput | InputJsonValue
+    packageVersion?: StringFieldUpdateOperationsInput | string
+    packingFeePolicyVersion?: IntFieldUpdateOperationsInput | number
+    itemSubtotal?: IntFieldUpdateOperationsInput | number
+    discountGoods?: IntFieldUpdateOperationsInput | number
+    packingFee?: IntFieldUpdateOperationsInput | number
+    shippingFee?: IntFieldUpdateOperationsInput | number
+    discountShipping?: IntFieldUpdateOperationsInput | number
+    total?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: OnlineOrderItemUncheckedUpdateManyWithoutOrderNestedInput
+    history?: OnlineOrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
+  }
+
+  export type OnlineOrderCreateManyInput = {
+    id: string
+    code: string
+    idempotencyHash: string
+    requestHash: string
+    guestAccessHash: string
+    status: string
+    buyerEmail: string
+    destination: JsonNullValueInput | InputJsonValue
+    origin: JsonNullValueInput | InputJsonValue
+    service: JsonNullValueInput | InputJsonValue
+    parcels: JsonNullValueInput | InputJsonValue
+    packageVersion: string
+    packingFeePolicyVersion: number
+    itemSubtotal: number
+    discountGoods?: number
+    packingFee: number
+    shippingFee: number
+    discountShipping?: number
+    total: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OnlineOrderUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    idempotencyHash?: StringFieldUpdateOperationsInput | string
+    requestHash?: StringFieldUpdateOperationsInput | string
+    guestAccessHash?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    buyerEmail?: StringFieldUpdateOperationsInput | string
+    destination?: JsonNullValueInput | InputJsonValue
+    origin?: JsonNullValueInput | InputJsonValue
+    service?: JsonNullValueInput | InputJsonValue
+    parcels?: JsonNullValueInput | InputJsonValue
+    packageVersion?: StringFieldUpdateOperationsInput | string
+    packingFeePolicyVersion?: IntFieldUpdateOperationsInput | number
+    itemSubtotal?: IntFieldUpdateOperationsInput | number
+    discountGoods?: IntFieldUpdateOperationsInput | number
+    packingFee?: IntFieldUpdateOperationsInput | number
+    shippingFee?: IntFieldUpdateOperationsInput | number
+    discountShipping?: IntFieldUpdateOperationsInput | number
+    total?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OnlineOrderUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    idempotencyHash?: StringFieldUpdateOperationsInput | string
+    requestHash?: StringFieldUpdateOperationsInput | string
+    guestAccessHash?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    buyerEmail?: StringFieldUpdateOperationsInput | string
+    destination?: JsonNullValueInput | InputJsonValue
+    origin?: JsonNullValueInput | InputJsonValue
+    service?: JsonNullValueInput | InputJsonValue
+    parcels?: JsonNullValueInput | InputJsonValue
+    packageVersion?: StringFieldUpdateOperationsInput | string
+    packingFeePolicyVersion?: IntFieldUpdateOperationsInput | number
+    itemSubtotal?: IntFieldUpdateOperationsInput | number
+    discountGoods?: IntFieldUpdateOperationsInput | number
+    packingFee?: IntFieldUpdateOperationsInput | number
+    shippingFee?: IntFieldUpdateOperationsInput | number
+    discountShipping?: IntFieldUpdateOperationsInput | number
+    total?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OnlineOrderItemCreateInput = {
+    productId: number
+    variantId?: number | null
+    productName: string
+    variantName?: string | null
+    quantity: number
+    unitPrice: number
+    subtotal: number
+    fulfillment: string
+    mtoMin?: number | null
+    mtoMax?: number | null
+    measurements: JsonNullValueInput | InputJsonValue
+    order: OnlineOrderCreateNestedOneWithoutItemsInput
+  }
+
+  export type OnlineOrderItemUncheckedCreateInput = {
+    id?: number
+    onlineOrderId: string
+    productId: number
+    variantId?: number | null
+    productName: string
+    variantName?: string | null
+    quantity: number
+    unitPrice: number
+    subtotal: number
+    fulfillment: string
+    mtoMin?: number | null
+    mtoMax?: number | null
+    measurements: JsonNullValueInput | InputJsonValue
+  }
+
+  export type OnlineOrderItemUpdateInput = {
+    productId?: IntFieldUpdateOperationsInput | number
+    variantId?: NullableIntFieldUpdateOperationsInput | number | null
+    productName?: StringFieldUpdateOperationsInput | string
+    variantName?: NullableStringFieldUpdateOperationsInput | string | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPrice?: IntFieldUpdateOperationsInput | number
+    subtotal?: IntFieldUpdateOperationsInput | number
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
+    measurements?: JsonNullValueInput | InputJsonValue
+    order?: OnlineOrderUpdateOneRequiredWithoutItemsNestedInput
+  }
+
+  export type OnlineOrderItemUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    onlineOrderId?: StringFieldUpdateOperationsInput | string
+    productId?: IntFieldUpdateOperationsInput | number
+    variantId?: NullableIntFieldUpdateOperationsInput | number | null
+    productName?: StringFieldUpdateOperationsInput | string
+    variantName?: NullableStringFieldUpdateOperationsInput | string | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPrice?: IntFieldUpdateOperationsInput | number
+    subtotal?: IntFieldUpdateOperationsInput | number
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
+    measurements?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type OnlineOrderItemCreateManyInput = {
+    id?: number
+    onlineOrderId: string
+    productId: number
+    variantId?: number | null
+    productName: string
+    variantName?: string | null
+    quantity: number
+    unitPrice: number
+    subtotal: number
+    fulfillment: string
+    mtoMin?: number | null
+    mtoMax?: number | null
+    measurements: JsonNullValueInput | InputJsonValue
+  }
+
+  export type OnlineOrderItemUpdateManyMutationInput = {
+    productId?: IntFieldUpdateOperationsInput | number
+    variantId?: NullableIntFieldUpdateOperationsInput | number | null
+    productName?: StringFieldUpdateOperationsInput | string
+    variantName?: NullableStringFieldUpdateOperationsInput | string | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPrice?: IntFieldUpdateOperationsInput | number
+    subtotal?: IntFieldUpdateOperationsInput | number
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
+    measurements?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type OnlineOrderItemUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    onlineOrderId?: StringFieldUpdateOperationsInput | string
+    productId?: IntFieldUpdateOperationsInput | number
+    variantId?: NullableIntFieldUpdateOperationsInput | number | null
+    productName?: StringFieldUpdateOperationsInput | string
+    variantName?: NullableStringFieldUpdateOperationsInput | string | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPrice?: IntFieldUpdateOperationsInput | number
+    subtotal?: IntFieldUpdateOperationsInput | number
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
+    measurements?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type OnlineOrderStatusHistoryCreateInput = {
+    fromStatus?: string | null
+    toStatus: string
+    actor: string
+    reason?: string | null
+    createdAt?: Date | string
+    order: OnlineOrderCreateNestedOneWithoutHistoryInput
+  }
+
+  export type OnlineOrderStatusHistoryUncheckedCreateInput = {
+    id?: number
+    onlineOrderId: string
+    fromStatus?: string | null
+    toStatus: string
+    actor: string
+    reason?: string | null
+    createdAt?: Date | string
+  }
+
+  export type OnlineOrderStatusHistoryUpdateInput = {
+    fromStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    toStatus?: StringFieldUpdateOperationsInput | string
+    actor?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: OnlineOrderUpdateOneRequiredWithoutHistoryNestedInput
+  }
+
+  export type OnlineOrderStatusHistoryUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    onlineOrderId?: StringFieldUpdateOperationsInput | string
+    fromStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    toStatus?: StringFieldUpdateOperationsInput | string
+    actor?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OnlineOrderStatusHistoryCreateManyInput = {
+    id?: number
+    onlineOrderId: string
+    fromStatus?: string | null
+    toStatus: string
+    actor: string
+    reason?: string | null
+    createdAt?: Date | string
+  }
+
+  export type OnlineOrderStatusHistoryUpdateManyMutationInput = {
+    fromStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    toStatus?: StringFieldUpdateOperationsInput | string
+    actor?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OnlineOrderStatusHistoryUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    onlineOrderId?: StringFieldUpdateOperationsInput | string
+    fromStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    toStatus?: StringFieldUpdateOperationsInput | string
+    actor?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TransactionCreateInput = {
@@ -47683,6 +52395,248 @@ export namespace Prisma {
     _max?: NestedJsonFilter<$PrismaModel>
   }
 
+  export type UuidFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidFilter<$PrismaModel> | string
+  }
+
+  export type OnlineOrderItemListRelationFilter = {
+    every?: OnlineOrderItemWhereInput
+    some?: OnlineOrderItemWhereInput
+    none?: OnlineOrderItemWhereInput
+  }
+
+  export type OnlineOrderStatusHistoryListRelationFilter = {
+    every?: OnlineOrderStatusHistoryWhereInput
+    some?: OnlineOrderStatusHistoryWhereInput
+    none?: OnlineOrderStatusHistoryWhereInput
+  }
+
+  export type OnlineOrderItemOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type OnlineOrderStatusHistoryOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type OnlineOrderCountOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    idempotencyHash?: SortOrder
+    requestHash?: SortOrder
+    guestAccessHash?: SortOrder
+    status?: SortOrder
+    buyerEmail?: SortOrder
+    destination?: SortOrder
+    origin?: SortOrder
+    service?: SortOrder
+    parcels?: SortOrder
+    packageVersion?: SortOrder
+    packingFeePolicyVersion?: SortOrder
+    itemSubtotal?: SortOrder
+    discountGoods?: SortOrder
+    packingFee?: SortOrder
+    shippingFee?: SortOrder
+    discountShipping?: SortOrder
+    total?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type OnlineOrderAvgOrderByAggregateInput = {
+    packingFeePolicyVersion?: SortOrder
+    itemSubtotal?: SortOrder
+    discountGoods?: SortOrder
+    packingFee?: SortOrder
+    shippingFee?: SortOrder
+    discountShipping?: SortOrder
+    total?: SortOrder
+  }
+
+  export type OnlineOrderMaxOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    idempotencyHash?: SortOrder
+    requestHash?: SortOrder
+    guestAccessHash?: SortOrder
+    status?: SortOrder
+    buyerEmail?: SortOrder
+    packageVersion?: SortOrder
+    packingFeePolicyVersion?: SortOrder
+    itemSubtotal?: SortOrder
+    discountGoods?: SortOrder
+    packingFee?: SortOrder
+    shippingFee?: SortOrder
+    discountShipping?: SortOrder
+    total?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type OnlineOrderMinOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    idempotencyHash?: SortOrder
+    requestHash?: SortOrder
+    guestAccessHash?: SortOrder
+    status?: SortOrder
+    buyerEmail?: SortOrder
+    packageVersion?: SortOrder
+    packingFeePolicyVersion?: SortOrder
+    itemSubtotal?: SortOrder
+    discountGoods?: SortOrder
+    packingFee?: SortOrder
+    shippingFee?: SortOrder
+    discountShipping?: SortOrder
+    total?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type OnlineOrderSumOrderByAggregateInput = {
+    packingFeePolicyVersion?: SortOrder
+    itemSubtotal?: SortOrder
+    discountGoods?: SortOrder
+    packingFee?: SortOrder
+    shippingFee?: SortOrder
+    discountShipping?: SortOrder
+    total?: SortOrder
+  }
+
+  export type UuidWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidWithAggregatesFilter<$PrismaModel> | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
+  }
+
+  export type OnlineOrderScalarRelationFilter = {
+    is?: OnlineOrderWhereInput
+    isNot?: OnlineOrderWhereInput
+  }
+
+  export type OnlineOrderItemCountOrderByAggregateInput = {
+    id?: SortOrder
+    onlineOrderId?: SortOrder
+    productId?: SortOrder
+    variantId?: SortOrder
+    productName?: SortOrder
+    variantName?: SortOrder
+    quantity?: SortOrder
+    unitPrice?: SortOrder
+    subtotal?: SortOrder
+    fulfillment?: SortOrder
+    mtoMin?: SortOrder
+    mtoMax?: SortOrder
+    measurements?: SortOrder
+  }
+
+  export type OnlineOrderItemAvgOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    variantId?: SortOrder
+    quantity?: SortOrder
+    unitPrice?: SortOrder
+    subtotal?: SortOrder
+    mtoMin?: SortOrder
+    mtoMax?: SortOrder
+  }
+
+  export type OnlineOrderItemMaxOrderByAggregateInput = {
+    id?: SortOrder
+    onlineOrderId?: SortOrder
+    productId?: SortOrder
+    variantId?: SortOrder
+    productName?: SortOrder
+    variantName?: SortOrder
+    quantity?: SortOrder
+    unitPrice?: SortOrder
+    subtotal?: SortOrder
+    fulfillment?: SortOrder
+    mtoMin?: SortOrder
+    mtoMax?: SortOrder
+  }
+
+  export type OnlineOrderItemMinOrderByAggregateInput = {
+    id?: SortOrder
+    onlineOrderId?: SortOrder
+    productId?: SortOrder
+    variantId?: SortOrder
+    productName?: SortOrder
+    variantName?: SortOrder
+    quantity?: SortOrder
+    unitPrice?: SortOrder
+    subtotal?: SortOrder
+    fulfillment?: SortOrder
+    mtoMin?: SortOrder
+    mtoMax?: SortOrder
+  }
+
+  export type OnlineOrderItemSumOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    variantId?: SortOrder
+    quantity?: SortOrder
+    unitPrice?: SortOrder
+    subtotal?: SortOrder
+    mtoMin?: SortOrder
+    mtoMax?: SortOrder
+  }
+
+  export type OnlineOrderStatusHistoryCountOrderByAggregateInput = {
+    id?: SortOrder
+    onlineOrderId?: SortOrder
+    fromStatus?: SortOrder
+    toStatus?: SortOrder
+    actor?: SortOrder
+    reason?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type OnlineOrderStatusHistoryAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type OnlineOrderStatusHistoryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    onlineOrderId?: SortOrder
+    fromStatus?: SortOrder
+    toStatus?: SortOrder
+    actor?: SortOrder
+    reason?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type OnlineOrderStatusHistoryMinOrderByAggregateInput = {
+    id?: SortOrder
+    onlineOrderId?: SortOrder
+    fromStatus?: SortOrder
+    toStatus?: SortOrder
+    actor?: SortOrder
+    reason?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type OnlineOrderStatusHistorySumOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
   export type CustomerNullableScalarRelationFilter = {
     is?: CustomerWhereInput | null
     isNot?: CustomerWhereInput | null
@@ -49642,6 +54596,118 @@ export namespace Prisma {
     update?: XOR<XOR<ProductVariantUpdateToOneWithWhereWithoutPackingRulesInput, ProductVariantUpdateWithoutPackingRulesInput>, ProductVariantUncheckedUpdateWithoutPackingRulesInput>
   }
 
+  export type OnlineOrderItemCreateNestedManyWithoutOrderInput = {
+    create?: XOR<OnlineOrderItemCreateWithoutOrderInput, OnlineOrderItemUncheckedCreateWithoutOrderInput> | OnlineOrderItemCreateWithoutOrderInput[] | OnlineOrderItemUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: OnlineOrderItemCreateOrConnectWithoutOrderInput | OnlineOrderItemCreateOrConnectWithoutOrderInput[]
+    createMany?: OnlineOrderItemCreateManyOrderInputEnvelope
+    connect?: OnlineOrderItemWhereUniqueInput | OnlineOrderItemWhereUniqueInput[]
+  }
+
+  export type OnlineOrderStatusHistoryCreateNestedManyWithoutOrderInput = {
+    create?: XOR<OnlineOrderStatusHistoryCreateWithoutOrderInput, OnlineOrderStatusHistoryUncheckedCreateWithoutOrderInput> | OnlineOrderStatusHistoryCreateWithoutOrderInput[] | OnlineOrderStatusHistoryUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: OnlineOrderStatusHistoryCreateOrConnectWithoutOrderInput | OnlineOrderStatusHistoryCreateOrConnectWithoutOrderInput[]
+    createMany?: OnlineOrderStatusHistoryCreateManyOrderInputEnvelope
+    connect?: OnlineOrderStatusHistoryWhereUniqueInput | OnlineOrderStatusHistoryWhereUniqueInput[]
+  }
+
+  export type OnlineOrderItemUncheckedCreateNestedManyWithoutOrderInput = {
+    create?: XOR<OnlineOrderItemCreateWithoutOrderInput, OnlineOrderItemUncheckedCreateWithoutOrderInput> | OnlineOrderItemCreateWithoutOrderInput[] | OnlineOrderItemUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: OnlineOrderItemCreateOrConnectWithoutOrderInput | OnlineOrderItemCreateOrConnectWithoutOrderInput[]
+    createMany?: OnlineOrderItemCreateManyOrderInputEnvelope
+    connect?: OnlineOrderItemWhereUniqueInput | OnlineOrderItemWhereUniqueInput[]
+  }
+
+  export type OnlineOrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput = {
+    create?: XOR<OnlineOrderStatusHistoryCreateWithoutOrderInput, OnlineOrderStatusHistoryUncheckedCreateWithoutOrderInput> | OnlineOrderStatusHistoryCreateWithoutOrderInput[] | OnlineOrderStatusHistoryUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: OnlineOrderStatusHistoryCreateOrConnectWithoutOrderInput | OnlineOrderStatusHistoryCreateOrConnectWithoutOrderInput[]
+    createMany?: OnlineOrderStatusHistoryCreateManyOrderInputEnvelope
+    connect?: OnlineOrderStatusHistoryWhereUniqueInput | OnlineOrderStatusHistoryWhereUniqueInput[]
+  }
+
+  export type OnlineOrderItemUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<OnlineOrderItemCreateWithoutOrderInput, OnlineOrderItemUncheckedCreateWithoutOrderInput> | OnlineOrderItemCreateWithoutOrderInput[] | OnlineOrderItemUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: OnlineOrderItemCreateOrConnectWithoutOrderInput | OnlineOrderItemCreateOrConnectWithoutOrderInput[]
+    upsert?: OnlineOrderItemUpsertWithWhereUniqueWithoutOrderInput | OnlineOrderItemUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: OnlineOrderItemCreateManyOrderInputEnvelope
+    set?: OnlineOrderItemWhereUniqueInput | OnlineOrderItemWhereUniqueInput[]
+    disconnect?: OnlineOrderItemWhereUniqueInput | OnlineOrderItemWhereUniqueInput[]
+    delete?: OnlineOrderItemWhereUniqueInput | OnlineOrderItemWhereUniqueInput[]
+    connect?: OnlineOrderItemWhereUniqueInput | OnlineOrderItemWhereUniqueInput[]
+    update?: OnlineOrderItemUpdateWithWhereUniqueWithoutOrderInput | OnlineOrderItemUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: OnlineOrderItemUpdateManyWithWhereWithoutOrderInput | OnlineOrderItemUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: OnlineOrderItemScalarWhereInput | OnlineOrderItemScalarWhereInput[]
+  }
+
+  export type OnlineOrderStatusHistoryUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<OnlineOrderStatusHistoryCreateWithoutOrderInput, OnlineOrderStatusHistoryUncheckedCreateWithoutOrderInput> | OnlineOrderStatusHistoryCreateWithoutOrderInput[] | OnlineOrderStatusHistoryUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: OnlineOrderStatusHistoryCreateOrConnectWithoutOrderInput | OnlineOrderStatusHistoryCreateOrConnectWithoutOrderInput[]
+    upsert?: OnlineOrderStatusHistoryUpsertWithWhereUniqueWithoutOrderInput | OnlineOrderStatusHistoryUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: OnlineOrderStatusHistoryCreateManyOrderInputEnvelope
+    set?: OnlineOrderStatusHistoryWhereUniqueInput | OnlineOrderStatusHistoryWhereUniqueInput[]
+    disconnect?: OnlineOrderStatusHistoryWhereUniqueInput | OnlineOrderStatusHistoryWhereUniqueInput[]
+    delete?: OnlineOrderStatusHistoryWhereUniqueInput | OnlineOrderStatusHistoryWhereUniqueInput[]
+    connect?: OnlineOrderStatusHistoryWhereUniqueInput | OnlineOrderStatusHistoryWhereUniqueInput[]
+    update?: OnlineOrderStatusHistoryUpdateWithWhereUniqueWithoutOrderInput | OnlineOrderStatusHistoryUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: OnlineOrderStatusHistoryUpdateManyWithWhereWithoutOrderInput | OnlineOrderStatusHistoryUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: OnlineOrderStatusHistoryScalarWhereInput | OnlineOrderStatusHistoryScalarWhereInput[]
+  }
+
+  export type OnlineOrderItemUncheckedUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<OnlineOrderItemCreateWithoutOrderInput, OnlineOrderItemUncheckedCreateWithoutOrderInput> | OnlineOrderItemCreateWithoutOrderInput[] | OnlineOrderItemUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: OnlineOrderItemCreateOrConnectWithoutOrderInput | OnlineOrderItemCreateOrConnectWithoutOrderInput[]
+    upsert?: OnlineOrderItemUpsertWithWhereUniqueWithoutOrderInput | OnlineOrderItemUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: OnlineOrderItemCreateManyOrderInputEnvelope
+    set?: OnlineOrderItemWhereUniqueInput | OnlineOrderItemWhereUniqueInput[]
+    disconnect?: OnlineOrderItemWhereUniqueInput | OnlineOrderItemWhereUniqueInput[]
+    delete?: OnlineOrderItemWhereUniqueInput | OnlineOrderItemWhereUniqueInput[]
+    connect?: OnlineOrderItemWhereUniqueInput | OnlineOrderItemWhereUniqueInput[]
+    update?: OnlineOrderItemUpdateWithWhereUniqueWithoutOrderInput | OnlineOrderItemUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: OnlineOrderItemUpdateManyWithWhereWithoutOrderInput | OnlineOrderItemUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: OnlineOrderItemScalarWhereInput | OnlineOrderItemScalarWhereInput[]
+  }
+
+  export type OnlineOrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<OnlineOrderStatusHistoryCreateWithoutOrderInput, OnlineOrderStatusHistoryUncheckedCreateWithoutOrderInput> | OnlineOrderStatusHistoryCreateWithoutOrderInput[] | OnlineOrderStatusHistoryUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: OnlineOrderStatusHistoryCreateOrConnectWithoutOrderInput | OnlineOrderStatusHistoryCreateOrConnectWithoutOrderInput[]
+    upsert?: OnlineOrderStatusHistoryUpsertWithWhereUniqueWithoutOrderInput | OnlineOrderStatusHistoryUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: OnlineOrderStatusHistoryCreateManyOrderInputEnvelope
+    set?: OnlineOrderStatusHistoryWhereUniqueInput | OnlineOrderStatusHistoryWhereUniqueInput[]
+    disconnect?: OnlineOrderStatusHistoryWhereUniqueInput | OnlineOrderStatusHistoryWhereUniqueInput[]
+    delete?: OnlineOrderStatusHistoryWhereUniqueInput | OnlineOrderStatusHistoryWhereUniqueInput[]
+    connect?: OnlineOrderStatusHistoryWhereUniqueInput | OnlineOrderStatusHistoryWhereUniqueInput[]
+    update?: OnlineOrderStatusHistoryUpdateWithWhereUniqueWithoutOrderInput | OnlineOrderStatusHistoryUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: OnlineOrderStatusHistoryUpdateManyWithWhereWithoutOrderInput | OnlineOrderStatusHistoryUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: OnlineOrderStatusHistoryScalarWhereInput | OnlineOrderStatusHistoryScalarWhereInput[]
+  }
+
+  export type OnlineOrderCreateNestedOneWithoutItemsInput = {
+    create?: XOR<OnlineOrderCreateWithoutItemsInput, OnlineOrderUncheckedCreateWithoutItemsInput>
+    connectOrCreate?: OnlineOrderCreateOrConnectWithoutItemsInput
+    connect?: OnlineOrderWhereUniqueInput
+  }
+
+  export type OnlineOrderUpdateOneRequiredWithoutItemsNestedInput = {
+    create?: XOR<OnlineOrderCreateWithoutItemsInput, OnlineOrderUncheckedCreateWithoutItemsInput>
+    connectOrCreate?: OnlineOrderCreateOrConnectWithoutItemsInput
+    upsert?: OnlineOrderUpsertWithoutItemsInput
+    connect?: OnlineOrderWhereUniqueInput
+    update?: XOR<XOR<OnlineOrderUpdateToOneWithWhereWithoutItemsInput, OnlineOrderUpdateWithoutItemsInput>, OnlineOrderUncheckedUpdateWithoutItemsInput>
+  }
+
+  export type OnlineOrderCreateNestedOneWithoutHistoryInput = {
+    create?: XOR<OnlineOrderCreateWithoutHistoryInput, OnlineOrderUncheckedCreateWithoutHistoryInput>
+    connectOrCreate?: OnlineOrderCreateOrConnectWithoutHistoryInput
+    connect?: OnlineOrderWhereUniqueInput
+  }
+
+  export type OnlineOrderUpdateOneRequiredWithoutHistoryNestedInput = {
+    create?: XOR<OnlineOrderCreateWithoutHistoryInput, OnlineOrderUncheckedCreateWithoutHistoryInput>
+    connectOrCreate?: OnlineOrderCreateOrConnectWithoutHistoryInput
+    upsert?: OnlineOrderUpsertWithoutHistoryInput
+    connect?: OnlineOrderWhereUniqueInput
+    update?: XOR<XOR<OnlineOrderUpdateToOneWithWhereWithoutHistoryInput, OnlineOrderUpdateWithoutHistoryInput>, OnlineOrderUncheckedUpdateWithoutHistoryInput>
+  }
+
   export type CustomerCreateNestedOneWithoutTransactionsInput = {
     create?: XOR<CustomerCreateWithoutTransactionsInput, CustomerUncheckedCreateWithoutTransactionsInput>
     connectOrCreate?: CustomerCreateOrConnectWithoutTransactionsInput
@@ -51017,6 +56083,31 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
+  export type NestedUuidFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedUuidFilter<$PrismaModel> | string
+  }
+
+  export type NestedUuidWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedUuidWithAggregatesFilter<$PrismaModel> | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
+  }
+
   export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -52310,6 +57401,368 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     retailPrices?: ProductPriceUncheckedUpdateManyWithoutVariantNestedInput
+  }
+
+  export type OnlineOrderItemCreateWithoutOrderInput = {
+    productId: number
+    variantId?: number | null
+    productName: string
+    variantName?: string | null
+    quantity: number
+    unitPrice: number
+    subtotal: number
+    fulfillment: string
+    mtoMin?: number | null
+    mtoMax?: number | null
+    measurements: JsonNullValueInput | InputJsonValue
+  }
+
+  export type OnlineOrderItemUncheckedCreateWithoutOrderInput = {
+    id?: number
+    productId: number
+    variantId?: number | null
+    productName: string
+    variantName?: string | null
+    quantity: number
+    unitPrice: number
+    subtotal: number
+    fulfillment: string
+    mtoMin?: number | null
+    mtoMax?: number | null
+    measurements: JsonNullValueInput | InputJsonValue
+  }
+
+  export type OnlineOrderItemCreateOrConnectWithoutOrderInput = {
+    where: OnlineOrderItemWhereUniqueInput
+    create: XOR<OnlineOrderItemCreateWithoutOrderInput, OnlineOrderItemUncheckedCreateWithoutOrderInput>
+  }
+
+  export type OnlineOrderItemCreateManyOrderInputEnvelope = {
+    data: OnlineOrderItemCreateManyOrderInput | OnlineOrderItemCreateManyOrderInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OnlineOrderStatusHistoryCreateWithoutOrderInput = {
+    fromStatus?: string | null
+    toStatus: string
+    actor: string
+    reason?: string | null
+    createdAt?: Date | string
+  }
+
+  export type OnlineOrderStatusHistoryUncheckedCreateWithoutOrderInput = {
+    id?: number
+    fromStatus?: string | null
+    toStatus: string
+    actor: string
+    reason?: string | null
+    createdAt?: Date | string
+  }
+
+  export type OnlineOrderStatusHistoryCreateOrConnectWithoutOrderInput = {
+    where: OnlineOrderStatusHistoryWhereUniqueInput
+    create: XOR<OnlineOrderStatusHistoryCreateWithoutOrderInput, OnlineOrderStatusHistoryUncheckedCreateWithoutOrderInput>
+  }
+
+  export type OnlineOrderStatusHistoryCreateManyOrderInputEnvelope = {
+    data: OnlineOrderStatusHistoryCreateManyOrderInput | OnlineOrderStatusHistoryCreateManyOrderInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OnlineOrderItemUpsertWithWhereUniqueWithoutOrderInput = {
+    where: OnlineOrderItemWhereUniqueInput
+    update: XOR<OnlineOrderItemUpdateWithoutOrderInput, OnlineOrderItemUncheckedUpdateWithoutOrderInput>
+    create: XOR<OnlineOrderItemCreateWithoutOrderInput, OnlineOrderItemUncheckedCreateWithoutOrderInput>
+  }
+
+  export type OnlineOrderItemUpdateWithWhereUniqueWithoutOrderInput = {
+    where: OnlineOrderItemWhereUniqueInput
+    data: XOR<OnlineOrderItemUpdateWithoutOrderInput, OnlineOrderItemUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type OnlineOrderItemUpdateManyWithWhereWithoutOrderInput = {
+    where: OnlineOrderItemScalarWhereInput
+    data: XOR<OnlineOrderItemUpdateManyMutationInput, OnlineOrderItemUncheckedUpdateManyWithoutOrderInput>
+  }
+
+  export type OnlineOrderItemScalarWhereInput = {
+    AND?: OnlineOrderItemScalarWhereInput | OnlineOrderItemScalarWhereInput[]
+    OR?: OnlineOrderItemScalarWhereInput[]
+    NOT?: OnlineOrderItemScalarWhereInput | OnlineOrderItemScalarWhereInput[]
+    id?: IntFilter<"OnlineOrderItem"> | number
+    onlineOrderId?: UuidFilter<"OnlineOrderItem"> | string
+    productId?: IntFilter<"OnlineOrderItem"> | number
+    variantId?: IntNullableFilter<"OnlineOrderItem"> | number | null
+    productName?: StringFilter<"OnlineOrderItem"> | string
+    variantName?: StringNullableFilter<"OnlineOrderItem"> | string | null
+    quantity?: IntFilter<"OnlineOrderItem"> | number
+    unitPrice?: IntFilter<"OnlineOrderItem"> | number
+    subtotal?: IntFilter<"OnlineOrderItem"> | number
+    fulfillment?: StringFilter<"OnlineOrderItem"> | string
+    mtoMin?: IntNullableFilter<"OnlineOrderItem"> | number | null
+    mtoMax?: IntNullableFilter<"OnlineOrderItem"> | number | null
+    measurements?: JsonFilter<"OnlineOrderItem">
+  }
+
+  export type OnlineOrderStatusHistoryUpsertWithWhereUniqueWithoutOrderInput = {
+    where: OnlineOrderStatusHistoryWhereUniqueInput
+    update: XOR<OnlineOrderStatusHistoryUpdateWithoutOrderInput, OnlineOrderStatusHistoryUncheckedUpdateWithoutOrderInput>
+    create: XOR<OnlineOrderStatusHistoryCreateWithoutOrderInput, OnlineOrderStatusHistoryUncheckedCreateWithoutOrderInput>
+  }
+
+  export type OnlineOrderStatusHistoryUpdateWithWhereUniqueWithoutOrderInput = {
+    where: OnlineOrderStatusHistoryWhereUniqueInput
+    data: XOR<OnlineOrderStatusHistoryUpdateWithoutOrderInput, OnlineOrderStatusHistoryUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type OnlineOrderStatusHistoryUpdateManyWithWhereWithoutOrderInput = {
+    where: OnlineOrderStatusHistoryScalarWhereInput
+    data: XOR<OnlineOrderStatusHistoryUpdateManyMutationInput, OnlineOrderStatusHistoryUncheckedUpdateManyWithoutOrderInput>
+  }
+
+  export type OnlineOrderStatusHistoryScalarWhereInput = {
+    AND?: OnlineOrderStatusHistoryScalarWhereInput | OnlineOrderStatusHistoryScalarWhereInput[]
+    OR?: OnlineOrderStatusHistoryScalarWhereInput[]
+    NOT?: OnlineOrderStatusHistoryScalarWhereInput | OnlineOrderStatusHistoryScalarWhereInput[]
+    id?: IntFilter<"OnlineOrderStatusHistory"> | number
+    onlineOrderId?: UuidFilter<"OnlineOrderStatusHistory"> | string
+    fromStatus?: StringNullableFilter<"OnlineOrderStatusHistory"> | string | null
+    toStatus?: StringFilter<"OnlineOrderStatusHistory"> | string
+    actor?: StringFilter<"OnlineOrderStatusHistory"> | string
+    reason?: StringNullableFilter<"OnlineOrderStatusHistory"> | string | null
+    createdAt?: DateTimeFilter<"OnlineOrderStatusHistory"> | Date | string
+  }
+
+  export type OnlineOrderCreateWithoutItemsInput = {
+    id: string
+    code: string
+    idempotencyHash: string
+    requestHash: string
+    guestAccessHash: string
+    status: string
+    buyerEmail: string
+    destination: JsonNullValueInput | InputJsonValue
+    origin: JsonNullValueInput | InputJsonValue
+    service: JsonNullValueInput | InputJsonValue
+    parcels: JsonNullValueInput | InputJsonValue
+    packageVersion: string
+    packingFeePolicyVersion: number
+    itemSubtotal: number
+    discountGoods?: number
+    packingFee: number
+    shippingFee: number
+    discountShipping?: number
+    total: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    history?: OnlineOrderStatusHistoryCreateNestedManyWithoutOrderInput
+  }
+
+  export type OnlineOrderUncheckedCreateWithoutItemsInput = {
+    id: string
+    code: string
+    idempotencyHash: string
+    requestHash: string
+    guestAccessHash: string
+    status: string
+    buyerEmail: string
+    destination: JsonNullValueInput | InputJsonValue
+    origin: JsonNullValueInput | InputJsonValue
+    service: JsonNullValueInput | InputJsonValue
+    parcels: JsonNullValueInput | InputJsonValue
+    packageVersion: string
+    packingFeePolicyVersion: number
+    itemSubtotal: number
+    discountGoods?: number
+    packingFee: number
+    shippingFee: number
+    discountShipping?: number
+    total: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    history?: OnlineOrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
+  }
+
+  export type OnlineOrderCreateOrConnectWithoutItemsInput = {
+    where: OnlineOrderWhereUniqueInput
+    create: XOR<OnlineOrderCreateWithoutItemsInput, OnlineOrderUncheckedCreateWithoutItemsInput>
+  }
+
+  export type OnlineOrderUpsertWithoutItemsInput = {
+    update: XOR<OnlineOrderUpdateWithoutItemsInput, OnlineOrderUncheckedUpdateWithoutItemsInput>
+    create: XOR<OnlineOrderCreateWithoutItemsInput, OnlineOrderUncheckedCreateWithoutItemsInput>
+    where?: OnlineOrderWhereInput
+  }
+
+  export type OnlineOrderUpdateToOneWithWhereWithoutItemsInput = {
+    where?: OnlineOrderWhereInput
+    data: XOR<OnlineOrderUpdateWithoutItemsInput, OnlineOrderUncheckedUpdateWithoutItemsInput>
+  }
+
+  export type OnlineOrderUpdateWithoutItemsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    idempotencyHash?: StringFieldUpdateOperationsInput | string
+    requestHash?: StringFieldUpdateOperationsInput | string
+    guestAccessHash?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    buyerEmail?: StringFieldUpdateOperationsInput | string
+    destination?: JsonNullValueInput | InputJsonValue
+    origin?: JsonNullValueInput | InputJsonValue
+    service?: JsonNullValueInput | InputJsonValue
+    parcels?: JsonNullValueInput | InputJsonValue
+    packageVersion?: StringFieldUpdateOperationsInput | string
+    packingFeePolicyVersion?: IntFieldUpdateOperationsInput | number
+    itemSubtotal?: IntFieldUpdateOperationsInput | number
+    discountGoods?: IntFieldUpdateOperationsInput | number
+    packingFee?: IntFieldUpdateOperationsInput | number
+    shippingFee?: IntFieldUpdateOperationsInput | number
+    discountShipping?: IntFieldUpdateOperationsInput | number
+    total?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    history?: OnlineOrderStatusHistoryUpdateManyWithoutOrderNestedInput
+  }
+
+  export type OnlineOrderUncheckedUpdateWithoutItemsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    idempotencyHash?: StringFieldUpdateOperationsInput | string
+    requestHash?: StringFieldUpdateOperationsInput | string
+    guestAccessHash?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    buyerEmail?: StringFieldUpdateOperationsInput | string
+    destination?: JsonNullValueInput | InputJsonValue
+    origin?: JsonNullValueInput | InputJsonValue
+    service?: JsonNullValueInput | InputJsonValue
+    parcels?: JsonNullValueInput | InputJsonValue
+    packageVersion?: StringFieldUpdateOperationsInput | string
+    packingFeePolicyVersion?: IntFieldUpdateOperationsInput | number
+    itemSubtotal?: IntFieldUpdateOperationsInput | number
+    discountGoods?: IntFieldUpdateOperationsInput | number
+    packingFee?: IntFieldUpdateOperationsInput | number
+    shippingFee?: IntFieldUpdateOperationsInput | number
+    discountShipping?: IntFieldUpdateOperationsInput | number
+    total?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    history?: OnlineOrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
+  }
+
+  export type OnlineOrderCreateWithoutHistoryInput = {
+    id: string
+    code: string
+    idempotencyHash: string
+    requestHash: string
+    guestAccessHash: string
+    status: string
+    buyerEmail: string
+    destination: JsonNullValueInput | InputJsonValue
+    origin: JsonNullValueInput | InputJsonValue
+    service: JsonNullValueInput | InputJsonValue
+    parcels: JsonNullValueInput | InputJsonValue
+    packageVersion: string
+    packingFeePolicyVersion: number
+    itemSubtotal: number
+    discountGoods?: number
+    packingFee: number
+    shippingFee: number
+    discountShipping?: number
+    total: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: OnlineOrderItemCreateNestedManyWithoutOrderInput
+  }
+
+  export type OnlineOrderUncheckedCreateWithoutHistoryInput = {
+    id: string
+    code: string
+    idempotencyHash: string
+    requestHash: string
+    guestAccessHash: string
+    status: string
+    buyerEmail: string
+    destination: JsonNullValueInput | InputJsonValue
+    origin: JsonNullValueInput | InputJsonValue
+    service: JsonNullValueInput | InputJsonValue
+    parcels: JsonNullValueInput | InputJsonValue
+    packageVersion: string
+    packingFeePolicyVersion: number
+    itemSubtotal: number
+    discountGoods?: number
+    packingFee: number
+    shippingFee: number
+    discountShipping?: number
+    total: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: OnlineOrderItemUncheckedCreateNestedManyWithoutOrderInput
+  }
+
+  export type OnlineOrderCreateOrConnectWithoutHistoryInput = {
+    where: OnlineOrderWhereUniqueInput
+    create: XOR<OnlineOrderCreateWithoutHistoryInput, OnlineOrderUncheckedCreateWithoutHistoryInput>
+  }
+
+  export type OnlineOrderUpsertWithoutHistoryInput = {
+    update: XOR<OnlineOrderUpdateWithoutHistoryInput, OnlineOrderUncheckedUpdateWithoutHistoryInput>
+    create: XOR<OnlineOrderCreateWithoutHistoryInput, OnlineOrderUncheckedCreateWithoutHistoryInput>
+    where?: OnlineOrderWhereInput
+  }
+
+  export type OnlineOrderUpdateToOneWithWhereWithoutHistoryInput = {
+    where?: OnlineOrderWhereInput
+    data: XOR<OnlineOrderUpdateWithoutHistoryInput, OnlineOrderUncheckedUpdateWithoutHistoryInput>
+  }
+
+  export type OnlineOrderUpdateWithoutHistoryInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    idempotencyHash?: StringFieldUpdateOperationsInput | string
+    requestHash?: StringFieldUpdateOperationsInput | string
+    guestAccessHash?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    buyerEmail?: StringFieldUpdateOperationsInput | string
+    destination?: JsonNullValueInput | InputJsonValue
+    origin?: JsonNullValueInput | InputJsonValue
+    service?: JsonNullValueInput | InputJsonValue
+    parcels?: JsonNullValueInput | InputJsonValue
+    packageVersion?: StringFieldUpdateOperationsInput | string
+    packingFeePolicyVersion?: IntFieldUpdateOperationsInput | number
+    itemSubtotal?: IntFieldUpdateOperationsInput | number
+    discountGoods?: IntFieldUpdateOperationsInput | number
+    packingFee?: IntFieldUpdateOperationsInput | number
+    shippingFee?: IntFieldUpdateOperationsInput | number
+    discountShipping?: IntFieldUpdateOperationsInput | number
+    total?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: OnlineOrderItemUpdateManyWithoutOrderNestedInput
+  }
+
+  export type OnlineOrderUncheckedUpdateWithoutHistoryInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    idempotencyHash?: StringFieldUpdateOperationsInput | string
+    requestHash?: StringFieldUpdateOperationsInput | string
+    guestAccessHash?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    buyerEmail?: StringFieldUpdateOperationsInput | string
+    destination?: JsonNullValueInput | InputJsonValue
+    origin?: JsonNullValueInput | InputJsonValue
+    service?: JsonNullValueInput | InputJsonValue
+    parcels?: JsonNullValueInput | InputJsonValue
+    packageVersion?: StringFieldUpdateOperationsInput | string
+    packingFeePolicyVersion?: IntFieldUpdateOperationsInput | number
+    itemSubtotal?: IntFieldUpdateOperationsInput | number
+    discountGoods?: IntFieldUpdateOperationsInput | number
+    packingFee?: IntFieldUpdateOperationsInput | number
+    shippingFee?: IntFieldUpdateOperationsInput | number
+    discountShipping?: IntFieldUpdateOperationsInput | number
+    total?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: OnlineOrderItemUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type CustomerCreateWithoutTransactionsInput = {
@@ -56378,6 +61831,100 @@ export namespace Prisma {
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type OnlineOrderItemCreateManyOrderInput = {
+    id?: number
+    productId: number
+    variantId?: number | null
+    productName: string
+    variantName?: string | null
+    quantity: number
+    unitPrice: number
+    subtotal: number
+    fulfillment: string
+    mtoMin?: number | null
+    mtoMax?: number | null
+    measurements: JsonNullValueInput | InputJsonValue
+  }
+
+  export type OnlineOrderStatusHistoryCreateManyOrderInput = {
+    id?: number
+    fromStatus?: string | null
+    toStatus: string
+    actor: string
+    reason?: string | null
+    createdAt?: Date | string
+  }
+
+  export type OnlineOrderItemUpdateWithoutOrderInput = {
+    productId?: IntFieldUpdateOperationsInput | number
+    variantId?: NullableIntFieldUpdateOperationsInput | number | null
+    productName?: StringFieldUpdateOperationsInput | string
+    variantName?: NullableStringFieldUpdateOperationsInput | string | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPrice?: IntFieldUpdateOperationsInput | number
+    subtotal?: IntFieldUpdateOperationsInput | number
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
+    measurements?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type OnlineOrderItemUncheckedUpdateWithoutOrderInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    productId?: IntFieldUpdateOperationsInput | number
+    variantId?: NullableIntFieldUpdateOperationsInput | number | null
+    productName?: StringFieldUpdateOperationsInput | string
+    variantName?: NullableStringFieldUpdateOperationsInput | string | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPrice?: IntFieldUpdateOperationsInput | number
+    subtotal?: IntFieldUpdateOperationsInput | number
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
+    measurements?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type OnlineOrderItemUncheckedUpdateManyWithoutOrderInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    productId?: IntFieldUpdateOperationsInput | number
+    variantId?: NullableIntFieldUpdateOperationsInput | number | null
+    productName?: StringFieldUpdateOperationsInput | string
+    variantName?: NullableStringFieldUpdateOperationsInput | string | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPrice?: IntFieldUpdateOperationsInput | number
+    subtotal?: IntFieldUpdateOperationsInput | number
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
+    measurements?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type OnlineOrderStatusHistoryUpdateWithoutOrderInput = {
+    fromStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    toStatus?: StringFieldUpdateOperationsInput | string
+    actor?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OnlineOrderStatusHistoryUncheckedUpdateWithoutOrderInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    fromStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    toStatus?: StringFieldUpdateOperationsInput | string
+    actor?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OnlineOrderStatusHistoryUncheckedUpdateManyWithoutOrderInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    fromStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    toStatus?: StringFieldUpdateOperationsInput | string
+    actor?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TransactionItemCreateManyTransactionInput = {

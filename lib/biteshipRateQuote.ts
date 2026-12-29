@@ -23,7 +23,7 @@ export type RateResult =
   | { status: "NO_SERVICE"; mode: RateMode }
   | { status: "READY"; mode: RateMode; options: RateOption[] };
 
-type FetchLike = (url: string, init: RequestInit) => Promise<Pick<Response, "ok" | "json">>;
+export type RateFetcher = (url: string, init: RequestInit) => Promise<Pick<Response, "ok" | "json">>;
 type RequestItem = { name: string; value: number; weight: number; length: number; width: number; height: number; quantity: 1 };
 type ProviderBody = {
   couriers: string;
@@ -106,7 +106,7 @@ function parseOptions(value: unknown, mode: RateMode): RateOption[] | null {
 }
 
 export async function quoteBiteshipRates(input: RateInput, mode: RateMode, apiKey: string | undefined,
-  fetcher: FetchLike = fetch): Promise<RateResult> {
+  fetcher: RateFetcher = fetch): Promise<RateResult> {
   const prepared = prepareBiteshipRateRequest(input, mode);
   if (prepared.status === "NOT_READY") return prepared;
   if (!apiKey || !/^biteship_(?:test|live)\.[^\s\r\n]+$/.test(apiKey)) return { status: "UNAVAILABLE", mode };

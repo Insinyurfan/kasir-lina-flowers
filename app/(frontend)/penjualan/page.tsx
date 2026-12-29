@@ -10,6 +10,7 @@ import { toast } from "@/lib/toast";
 import { cetakGambar, periksaDukungan, pesanGalat } from "@/lib/printerTermal";
 import { renderStrukKeImageData, siapkanKanvasLogo } from "@/lib/strukTermalCanvas";
 import { formatQtySatuan, formatUnitPriceSatuan } from "@/lib/satuan";
+import { retailSaleRows } from "@/lib/retailSaleDisplay";
 import { JEDA_POLLING, useIntervalSaatTerlihat } from "@/lib/pollingHemat";
 import { compressProductImage } from "@/lib/compressProductImage";
 // Pembuat dokumen Nota/Surat Jalan dipindah ke lib supaya halaman pintasan
@@ -41,6 +42,8 @@ const getTimeFromISO = (isoString: string): string => {
 // `total_harga` saja keliru untuk transaksi yang dibayar dicicil.
 const sisaTagihanTrx = (t: { total_harga: number; payments?: { nominal: number }[] }) =>
   Math.max(0, t.total_harga - (t.payments ?? []).reduce((jumlah, bayar) => jumlah + bayar.nominal, 0));
+const kodePenjualan = (t: { id: number; trxNumber?: number | null; retailCode?: string | null }) =>
+  formatTransactionCode(t.retailCode ?? t.trxNumber ?? t.id);
 
 const MOBILE_TRANSACTION_BATCH_SIZE = 25;
 const pengirimanOptions = ["Diproses", "Siap Kirim", "Dikirim", "Selesai"];
@@ -80,6 +83,9 @@ type PrintTransactionItem = {
 type PrintTransaction = {
   id: number;
   trxNumber?: number | null;
+  retailCode?: string | null;
+  channel?: string;
+  retailBreakdown?: unknown;
   tanggal: string;
   total_harga: number;
   nama_kasir?: string | null;
@@ -467,7 +473,7 @@ export default function RiwayatPenjualanPage() {
   };
 
   const handleDeleteOne = async (transaction: any) => {
-    if (!confirm(`Apakah Anda yakin ingin menghapus TRX-${(transaction.trxNumber ?? transaction.id).toString().padStart(4, "0")}?`)) return;
+    if (!confirm(`Apakah Anda yakin ingin menghapus ${kodePenjualan(transaction)}?`)) return;
 
     try {
       const res = await fetch("/api/transaksi", {
@@ -486,7 +492,7 @@ export default function RiwayatPenjualanPage() {
   };
 
   const handleSelectAll = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.checked) setSelectedIds(filteredTransaksi.map((t) => t.id));
+    if (e.target.checked) setSelectedIds(filteredTransaksi.filter((t) => t.channel !== "RETAIL").map((t) => t.id));
     else setSelectedIds([]);
   };
 
@@ -526,7 +532,7 @@ export default function RiwayatPenjualanPage() {
   };
 
   const getPrintFileName = (extension = "jpg") =>
-    `${printType === "struk" ? "struk" : printType === "nota" ? "nota" : "surat-jalan"}-TRX-${(selectedTrx?.trxNumber ?? selectedTrx?.id)?.toString().padStart(4, "0") || "0000"}.${extension}`;
+    `${printType === "struk" ? "struk" : printType === "nota" ? "nota" : "surat-jalan"}-${selectedTrx ? kodePenjualan(selectedTrx) : "TRX-0000"}.${extension}`;
 
   // Dipisah dari createReceiptImageBlob: kanvas yang sama dipakai dua arah —
   // diunduh sebagai PDF/JPG, atau dikirim ke printer termal Bluetooth. Tata
@@ -548,7 +554,8 @@ export default function RiwayatPenjualanPage() {
     const totalFont = isThermal ? 20 : 28;
     const itemGap = isThermal ? 32 : 42;
     const estimatedHeight =
-      (isThermal ? 340 : 560) + (selectedTrx.items?.length || 0) * (isThermal ? 70 : 95) + (storeInfo.footer?.length || 0) * 2;
+      (isThermal ? 340 : 560) + (selectedTrx.items?.length || 0) * (isThermal ? 70 : 95) +
+      retailSaleRows(selectedTrx.retailBreakdown).length * 32 + (storeInfo.footer?.length || 0) * 2;
     const draftCanvas = document.createElement("canvas");
     draftCanvas.width = width;
     draftCanvas.height = Math.max(isThermal ? 640 : 1100, estimatedHeight);
@@ -623,7 +630,7 @@ export default function RiwayatPenjualanPage() {
     y += bodyLineHeight + 2;
     ctx.fillText(`PELANGGAN : ${selectedTrx.nama_pembeli?.toUpperCase() || "-" || "-"}`, margin, y);
     y += bodyLineHeight + 2;
-    ctx.fillText(`NO TRX    : TRX-${(selectedTrx.trxNumber ?? selectedTrx.id).toString().padStart(4, "0")}`, margin, y);
+    ctx.fillText(`NO TRX    : ${kodePenjualan(selectedTrx)}`, margin, y);
     y += isThermal ? 28 : 36;
 
     drawDashedLine(ctx, y, width, margin);
@@ -659,6 +666,14 @@ export default function RiwayatPenjualanPage() {
     y += isThermal ? 17 : 26;
 
     if (printType === "struk") {
+      ctx.font = `${bodyFont}px 'Courier New', monospace`;
+      for (const row of retailSaleRows(selectedTrx.retailBreakdown)) {
+        ctx.fillText(row.label, margin, y);
+        ctx.textAlign = "right";
+        ctx.fillText(`${row.amount < 0 ? "-" : ""}Rp ${Math.abs(row.amount).toLocaleString("id-ID")}`, width - margin, y);
+        ctx.textAlign = "left";
+        y += 32;
+      }
       ctx.font = `bold ${totalFont}px 'Courier New', monospace`;
       ctx.fillText("TOTAL", margin, y);
       ctx.textAlign = "right";
@@ -718,6 +733,8 @@ export default function RiwayatPenjualanPage() {
         transaksi: {
           id: trx.id,
           trxNumber: trx.trxNumber,
+          retailCode: trx.retailCode,
+          retailBreakdown: trx.retailBreakdown,
           tanggal: trx.tanggal,
           total_harga: trx.total_harga,
           nama_kasir: trx.nama_kasir,
@@ -818,7 +835,7 @@ export default function RiwayatPenjualanPage() {
       </tr>`;
     }).join("");
 
-    printWindow.document.write(`<!doctype html><html><head><title>${escapeHtml(documentTitle)} ${formatTransactionCode(t.trxNumber ?? t.id)}</title><meta charset="UTF-8"><style>
+    printWindow.document.write(`<!doctype html><html><head><title>${escapeHtml(documentTitle)} ${kodePenjualan(t)}</title><meta charset="UTF-8"><style>
       *{box-sizing:border-box}
       body{font-family:Arial,sans-serif;color:#1e293b;margin:0;background:#f8fafc}
       .sheet{width:210mm;min-height:297mm;margin:0 auto;background:#fff;padding:16mm 18mm}
@@ -850,11 +867,11 @@ export default function RiwayatPenjualanPage() {
           </div>
           <div class="doc-title">
             <h2>${escapeHtml(documentTitle)}</h2>
-            <p>${formatTransactionCode(t.trxNumber ?? t.id)}</p>
+            <p>${kodePenjualan(t)}</p>
           </div>
         </section>
         <section class="meta">
-          <div class="meta-cell"><b>No. Transaksi</b>${formatTransactionCode(t.trxNumber ?? t.id)}</div>
+          <div class="meta-cell"><b>No. Transaksi</b>${kodePenjualan(t)}</div>
           <div class="meta-cell"><b>Tanggal</b>${escapeHtml(transactionDate.toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric", timeZone: "Asia/Jakarta" }))}</div>
           <div class="meta-cell"><b>Pelanggan</b>${escapeHtml(t.nama_pembeli || "-")}</div>
           <div class="meta-cell"><b>Kasir</b>${escapeHtml(t.nama_kasir || "-")}</div>
@@ -865,6 +882,7 @@ export default function RiwayatPenjualanPage() {
           </thead>
           <tbody>${itemRows}</tbody>
         </table>
+        ${isNota && retailSaleRows(t.retailBreakdown).length ? `<div style="margin-top:12px;padding:8px 14px;border:1px solid #e2e8f0;border-radius:8px">${retailSaleRows(t.retailBreakdown).map(row => `<div style="display:flex;justify-content:space-between;padding:4px 0"><span>${escapeHtml(row.label)}</span><b>${row.amount < 0 ? "-" : ""}Rp ${Math.abs(row.amount).toLocaleString("id-ID")}</b></div>`).join("")}</div>` : ""}
         ${isNota ? `<div class="total-row"><span>Total Pesanan</span><span>Rp ${Number(t.total_harga || 0).toLocaleString("id-ID")}</span></div>` : ""}
         <div class="notes"><b>${isNota ? "Catatan" : "Catatan Pengiriman"}:</b></div>
         ${storeInfo.footer ? `<div class="footer-text">${escapeHtml(storeInfo.footer)}</div>` : ""}
@@ -1105,11 +1123,13 @@ export default function RiwayatPenjualanPage() {
         const trxCode = `trx-${paddedTransactionId}`;
         const compactTrxCode = `trx${paddedTransactionId}`;
         const requestCode = String(t.orderRequest?.code || "").toLowerCase();
+        const retailCode = String(t.retailCode || "").toLowerCase();
         const requestPhone = user?.role === "Owner" ? String(t.orderRequest?.phone || "").toLowerCase() : "";
 
         return (
           buyerName.includes(keyword) ||
           requestCode.includes(keyword) ||
+          retailCode.includes(keyword) ||
           requestPhone.includes(keyword) ||
           trxCode.includes(keyword) ||
           compactTrxCode.includes(compactKeyword) ||
@@ -1168,7 +1188,8 @@ export default function RiwayatPenjualanPage() {
   }, [filterMetode, filterPelanggan, quickSort.direction, quickSort.key, search, sortOrder, startDate, endDate]);
 
   const allVisibleTransactionsSelected =
-    filteredTransaksi.length > 0 && filteredTransaksi.every((t) => selectedIds.includes(t.id));
+    filteredTransaksi.some((t) => t.channel !== "RETAIL") &&
+    filteredTransaksi.filter((t) => t.channel !== "RETAIL").every((t) => selectedIds.includes(t.id));
 
   useEffect(() => {
     setActiveMobileMonth((current) => {
@@ -1402,7 +1423,7 @@ export default function RiwayatPenjualanPage() {
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        {user?.role === "Owner" && (
+                        {user?.role === "Owner" && t.channel !== "RETAIL" && (
                           <input
                             type="checkbox"
                             checked={selectedIds.includes(t.id)}
@@ -1410,13 +1431,15 @@ export default function RiwayatPenjualanPage() {
                             className="w-4 h-4 cursor-pointer accent-pink-600"
                           />
                         )}
-                        <p className="text-xs font-mono font-bold text-pink-600">TRX-{(t.trxNumber ?? t.id).toString().padStart(4, "0")}</p>
+                        <p className="text-xs font-mono font-bold text-pink-600">{kodePenjualan(t)}</p>
                       </div>
                       <h3 className="mt-1 text-base font-bold text-slate-800 leading-snug">{t.nama_pembeli || "Tanpa nama"}</h3>
                       <p className="mt-0.5 text-[11px] text-slate-500">
                         Kasir: <span className="font-semibold text-slate-700">{t.nama_kasir || "-"}</span>
                       </p>
                       {t.orderRequest?.code && <p className="mt-1 text-[11px] font-bold text-violet-600">REQ: {t.orderRequest.code}</p>}
+                      <p className="mt-1 text-[11px] font-bold text-slate-600">Kanal: {t.channel === "RETAIL" ? "Retail online" : t.channel === "MANUAL" ? "Permintaan manual" : t.channel === "POS" ? "Kasir" : "Belum diklasifikasikan"}</p>
+                      {t.channel === "RETAIL" && <p className="text-[11px] text-slate-600">Total awal termasuk ongkir dan kemasan; refund dicatat terpisah.</p>}
                       {user?.role === "Owner" && t.orderRequest?.phone && <p className="mt-1 text-[11px] font-bold text-slate-500">No. HP: {t.orderRequest.phone}</p>}
                     </div>
 
@@ -1466,7 +1489,7 @@ export default function RiwayatPenjualanPage() {
                   <div>
                     <div>
                       <p className="mb-1 text-[11px] font-bold uppercase tracking-wide text-slate-400">Metode</p>
-                      {user?.role === "Owner" ? (
+                      {user?.role === "Owner" && t.channel !== "RETAIL" ? (
                         <select
                           value={t.metode_pembayaran}
                           onChange={(e) => updateStatusTransaksi(t.id, "metode_pembayaran", e.target.value)}
@@ -1495,7 +1518,7 @@ export default function RiwayatPenjualanPage() {
                           Catat Pembayaran · sisa Rp {sisaTagihanTrx(t).toLocaleString("id-ID")}
                         </Link>
                       ) : (
-                        user?.role === "Owner" && (t.payments?.length ?? 0) > 0 && (
+                        user?.role === "Owner" && t.channel !== "RETAIL" && (t.payments?.length ?? 0) > 0 && (
                           <button
                             type="button"
                             onClick={() => batalkanPelunasan(t)}
@@ -1509,7 +1532,7 @@ export default function RiwayatPenjualanPage() {
                   </div>
 
                   <div className="flex flex-wrap justify-end gap-2 border-t border-white pt-3">
-                    {user?.role === "Owner" && (
+                    {user?.role === "Owner" && t.channel !== "RETAIL" && (
                       <>
                         <button
                           type="button"
@@ -1555,7 +1578,7 @@ export default function RiwayatPenjualanPage() {
                 {user?.role === "Owner" && (
                   <input
                     type="checkbox"
-                    checked={filteredTransaksi.length > 0 && selectedIds.length === filteredTransaksi.length}
+                    checked={allVisibleTransactionsSelected}
                     onChange={handleSelectAll}
                     className="w-4 h-4 cursor-pointer accent-pink-600"
                   />
@@ -1619,7 +1642,7 @@ export default function RiwayatPenjualanPage() {
                     className={`${rowStyle} ${highlightedId === t.id ? "animate-[trx-highlight_1.2s_ease-in-out_2]" : ""}`}
                   >
                     <td className="p-4 text-center">
-                      {user?.role === "Owner" && (
+                      {user?.role === "Owner" && t.channel !== "RETAIL" && (
                         <input
                           type="checkbox"
                           checked={selectedIds.includes(t.id)}
@@ -1642,9 +1665,11 @@ export default function RiwayatPenjualanPage() {
                         <User size={14} className="text-slate-400" /> {t.nama_pembeli}
                       </div>
                       <div className="text-[10px] text-slate-500 font-mono mt-0.5">
-                        #TRX-{(t.trxNumber ?? t.id).toString().padStart(4, "0")}
+                        {kodePenjualan(t)}
                       </div>
                       {t.orderRequest?.code && <div className="mt-1 text-[10px] font-bold text-violet-600">{t.orderRequest.code}</div>}
+                      <div className="mt-1 text-[10px] font-bold text-slate-600">{t.channel === "RETAIL" ? "Retail online" : t.channel === "MANUAL" ? "Permintaan manual" : t.channel === "POS" ? "Kasir" : "Belum diklasifikasikan"}</div>
+                      {t.channel === "RETAIL" && <div className="mt-1 text-[10px] text-slate-500">Total awal termasuk ongkir dan kemasan; refund terpisah.</div>}
                       {user?.role === "Owner" && t.orderRequest?.phone && <div className="mt-1 text-[10px] font-bold text-slate-500">HP: {t.orderRequest.phone}</div>}
                     </td>
                     <td className="p-4">
@@ -1653,7 +1678,7 @@ export default function RiwayatPenjualanPage() {
                     </td>
                     <td className="p-4">
                       <div className="font-bold text-pink-600 mb-1">Rp {t.total_harga.toLocaleString("id-ID")}</div>
-                      {user?.role === "Owner" ? (
+                      {user?.role === "Owner" && t.channel !== "RETAIL" ? (
                         <select
                           value={t.metode_pembayaran}
                           onChange={(e) => updateStatusTransaksi(t.id, "metode_pembayaran", e.target.value)}
@@ -1680,7 +1705,7 @@ export default function RiwayatPenjualanPage() {
                           Catat Bayar · sisa Rp {sisaTagihanTrx(t).toLocaleString("id-ID")}
                         </Link>
                       ) : (
-                        user?.role === "Owner" && (t.payments?.length ?? 0) > 0 && (
+                        user?.role === "Owner" && t.channel !== "RETAIL" && (t.payments?.length ?? 0) > 0 && (
                           <button
                             type="button"
                             onClick={() => batalkanPelunasan(t)}
@@ -1726,7 +1751,7 @@ export default function RiwayatPenjualanPage() {
                         >
                           <Printer size={18} className="text-slate-600" />
                         </button>
-                        {user?.role === "Owner" && (
+                        {user?.role === "Owner" && t.channel !== "RETAIL" && (
                           <>
                             <button
                               type="button"
@@ -1888,7 +1913,7 @@ export default function RiwayatPenjualanPage() {
                       <div>TIME      : {new Date(selectedTrx.tanggal).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" })}</div>
                       <div>CASHIER   : {selectedTrx.nama_kasir?.toUpperCase() || "-"}</div>
                       <div>PELANGGAN : <span className="font-bold">{selectedTrx.nama_pembeli?.toUpperCase() || "-"}</span></div>
-                      <div>NO TRX    : TRX-{(selectedTrx.trxNumber ?? selectedTrx.id).toString().padStart(4, "0")}</div>
+                      <div>NO TRX    : {kodePenjualan(selectedTrx)}</div>
                     </div>
 
                     <div style={{ borderTop: "1.5px dashed #000", margin: "12px 0" }}></div>
@@ -1913,6 +1938,10 @@ export default function RiwayatPenjualanPage() {
                     </div>
 
                     <div style={{ borderTop: "1.5px dashed #000", margin: "12px 0" }}></div>
+                    {printType === "struk" && retailSaleRows(selectedTrx.retailBreakdown).map(row =>
+                      <div key={row.label} className="receipt-row flex justify-between text-[11px]">
+                        <span>{row.label}</span><span className="receipt-amount">{row.amount < 0 ? "-" : ""}Rp {Math.abs(row.amount).toLocaleString("id-ID")}</span>
+                      </div>)}
                     {printType === "struk" && (
                       <div className="receipt-row receipt-total-row flex justify-between font-bold text-[14px] mt-2 mb-2">
                         <span>TOTAL</span>
@@ -1944,14 +1973,14 @@ export default function RiwayatPenjualanPage() {
                         <h2 className="text-[13px] font-black uppercase tracking-wide text-slate-900">
                           {printType === "nota" ? "NOTA PESANAN" : "SURAT JALAN"}
                         </h2>
-                        <p className="mt-1 text-[10px] font-bold text-slate-500">{formatTransactionCode(selectedTrx.trxNumber ?? selectedTrx.id)}</p>
+                        <p className="mt-1 text-[10px] font-bold text-slate-500">{kodePenjualan(selectedTrx)}</p>
                       </div>
                     </div>
 
                     {/* META */}
                     <div className="grid grid-cols-2 gap-px bg-pink-100 border-b border-pink-100">
                       {([
-                        ["No. Transaksi", formatTransactionCode(selectedTrx.trxNumber ?? selectedTrx.id)],
+                        ["No. Transaksi", kodePenjualan(selectedTrx)],
                         ["Tanggal", new Date(selectedTrx.tanggal).toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric", timeZone: "Asia/Jakarta" })],
                         ["Pelanggan", selectedTrx.nama_pembeli?.toUpperCase() || "-" || "-"],
                         ["Kasir", selectedTrx.nama_kasir?.toUpperCase() || "-" || "-"],
@@ -1996,6 +2025,13 @@ export default function RiwayatPenjualanPage() {
                         })()}
                       </tbody>
                     </table>
+
+                    {printType === "nota" && retailSaleRows(selectedTrx.retailBreakdown).length > 0 &&
+                      <div className="space-y-1 border-t px-4 py-3 text-[10px]">
+                        {retailSaleRows(selectedTrx.retailBreakdown).map(row =>
+                          <div key={row.label} className="flex justify-between gap-3"><span>{row.label}</span>
+                            <span>{row.amount < 0 ? "-" : ""}Rp {Math.abs(row.amount).toLocaleString("id-ID")}</span></div>)}
+                      </div>}
 
                     {/* TOTAL (nota only) */}
                     {printType === "nota" && (

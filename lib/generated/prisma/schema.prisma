@@ -56,6 +56,7 @@ model Product {
   orderRequestItems  OrderRequestItem[]
   variants           ProductVariant[]
   tarifPengrajin     TarifPengrajin[]
+  onlineOrderItems   OnlineOrderItem[]
 }
 
 model ProductVariant {
@@ -186,6 +187,7 @@ model OnlineOrder {
   voucherClaim            RetailVoucherClaim?
   paymentAttempt          RetailPaymentAttempt?
   emails                  RetailEmailOutbox[]
+  sale                    Transaction?
 
   @@index([createdAt])
   @@index([status, createdAt])
@@ -196,6 +198,7 @@ model OnlineOrderItem {
   onlineOrderId String      @db.Uuid
   order         OnlineOrder @relation(fields: [onlineOrderId], references: [id], onDelete: Restrict)
   productId     Int
+  product       Product     @relation(fields: [productId], references: [id], onDelete: Restrict)
   variantId     Int?
   productName   String
   variantName   String?
@@ -203,6 +206,7 @@ model OnlineOrderItem {
   unitPrice     Int
   subtotal      Int
   fulfillment   String
+  mtoStatus     String?
   mtoMin        Int?
   mtoMax        Int?
   measurements  Json
@@ -405,6 +409,11 @@ model Transaction {
   nama_kasir        String?
   status_pengiriman String            @default("Diproses")
   nama_pengrajin    String?
+  channel           String            @default("LEGACY")
+  sourceOrderId     String?           @unique @db.Uuid
+  sourceOrder       OnlineOrder?      @relation(fields: [sourceOrderId], references: [id], onDelete: Restrict)
+  retailCode        String?           @unique
+  retailBreakdown   Json?
   items             TransactionItem[]
   notifications     Notification[]
   orderRequest      OrderRequest?

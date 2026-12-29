@@ -6,6 +6,7 @@
 // tidak mungkin melenceng satu sama lain.
 
 import { formatQtySatuan, formatUnitPriceSatuan } from "@/lib/satuan";
+import { retailSaleRows } from "@/lib/retailSaleDisplay";
 
 export type NotaStoreInfo = {
   brand: string;
@@ -29,16 +30,19 @@ export type NotaTransactionItem = {
 export type NotaTransaction = {
   id: number;
   trxNumber?: number | null;
+  retailCode?: string | null;
   tanggal: string;
   total_harga: number;
   nama_kasir?: string | null;
   nama_pembeli?: string | null;
+  retailBreakdown?: unknown;
   items?: NotaTransactionItem[];
 };
 
 export type PrintDocumentType = "nota" | "surat-jalan";
 
-export const formatTransactionCode = (id: number) => `TRX-${String(id).padStart(4, "0")}`;
+export const formatTransactionCode = (id: number | string) =>
+  typeof id === "string" && /^LF-[0-9A-F]{12}$/.test(id) ? id : `TRX-${String(id).padStart(4, "0")}`;
 
 // ===== MODE ANEKA (nota grup bernomor + kode produk) =====
 // Aktif lewat toggle saat cetak. Saat NONAKTIF, dokumen dirender persis seperti semula.
@@ -250,11 +254,12 @@ export const createA4DocumentBlob = async (
   const isNota = documentType === "nota";
   const notaMap = buildNotaMap(t.items || [], startNo);
   const docItems = aneka ? orderItemsAneka(t.items || [], notaMap) : (t.items || []);
+  const saleRows = isNota ? retailSaleRows(t.retailBreakdown) : [];
   // A4 at ~150 dpi: 210mm × 5.906px/mm ≈ 1240px wide
   const W = 1240;
   const MARGIN = 95;
   const CW = W - MARGIN * 2;
-  const estimatedH = 1754 + (t.items || []).length * 55;
+  const estimatedH = 1754 + (t.items || []).length * 55 + saleRows.length * 32;
 
   const canvas = document.createElement("canvas");
   canvas.width = W;
@@ -297,7 +302,7 @@ export const createA4DocumentBlob = async (
   ctx.fillText(docTitle, MARGIN + CW, headerTopY);
   ctx.font = "bold 20px Arial, sans-serif";
   ctx.fillStyle = "#64748b";
-  ctx.fillText(formatTransactionCode(t.trxNumber ?? t.id), MARGIN + CW, headerTopY + 38);
+  ctx.fillText(formatTransactionCode(t.retailCode ?? t.trxNumber ?? t.id), MARGIN + CW, headerTopY + 38);
   ctx.textAlign = "left";
 
   y = Math.max(headerTopY + LOGO_SIZE, brandBottomY) + 16;
@@ -311,7 +316,7 @@ export const createA4DocumentBlob = async (
   const META_CELL_H = 70;
   const COL_W = Math.floor(CW / 2);
   const metaFields: [string, string][] = [
-    ["No. Transaksi", formatTransactionCode(t.trxNumber ?? t.id)],
+    ["No. Transaksi", formatTransactionCode(t.retailCode ?? t.trxNumber ?? t.id)],
     ["Tanggal", new Date(t.tanggal).toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric", timeZone: "Asia/Jakarta" })],
     ["Pelanggan", t.nama_pembeli || "-"],
     ["Kasir", t.nama_kasir || "-"],
@@ -408,6 +413,19 @@ export const createA4DocumentBlob = async (
     y += ROW_H;
   });
 
+  if (saleRows.length) {
+    y += 10;
+    for (const row of saleRows) {
+      ctx.fillStyle = "#475569";
+      ctx.font = "16px Arial, sans-serif";
+      ctx.fillText(row.label, MARGIN + 14, y);
+      ctx.textAlign = "right";
+      ctx.fillText(`${row.amount < 0 ? "-" : ""}Rp ${Math.abs(row.amount).toLocaleString("id-ID")}`, MARGIN + CW - 14, y);
+      ctx.textAlign = "left";
+      y += 32;
+    }
+  }
+
   // total row
   if (isNota) {
     const TOTAL_H = 56;
@@ -472,10 +490,10 @@ export const createA4DocumentBlob = async (
 
 // Nama berkas: "nota-TRX-0012.pdf" / "surat-jalan-TRX-0012.jpg".
 export const notaFileName = (
-  t: Pick<NotaTransaction, "id" | "trxNumber">,
+  t: Pick<NotaTransaction, "id" | "trxNumber" | "retailCode">,
   documentType: PrintDocumentType,
   extension: string
-) => `${documentType}-${formatTransactionCode(t.trxNumber ?? t.id)}.${extension}`;
+) => `${documentType}-${formatTransactionCode(t.retailCode ?? t.trxNumber ?? t.id)}.${extension}`;
 
 // Dipakai halaman pintasan: sekali panggil langsung terunduh.
 export const downloadNotaAsJpg = async (

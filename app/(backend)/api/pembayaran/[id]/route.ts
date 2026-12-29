@@ -35,11 +35,13 @@ export async function DELETE(
           id: true,
           nominal: true,
           transactionId: true,
-          transaction: { select: { id: true, trxNumber: true, total_harga: true, nama_pembeli: true } },
+          transaction: { select: { id: true, trxNumber: true, total_harga: true, nama_pembeli: true, channel: true } },
         },
       });
 
       if (!pembayaran) return { gagal: "Pembayaran tidak ditemukan." as const };
+      if (pembayaran.transaction.channel === "RETAIL") return { gagal:
+        "Pembayaran retail tidak dapat dibatalkan melalui kasir." as const, locked: true };
 
       await tx.payment.delete({ where: { id } });
 
@@ -64,7 +66,7 @@ export async function DELETE(
     });
 
     if ("gagal" in hasil) {
-      return NextResponse.json({ error: hasil.gagal }, { status: 404 });
+      return NextResponse.json({ error: hasil.gagal }, { status: "locked" in hasil ? 409 : 404 });
     }
 
     const transaksi = hasil.pembayaran.transaction;

@@ -64,6 +64,7 @@ async function main() {
       .replace(/^ +paymentAttempt +.*$/gm,"")
       .replace(/^ +refunds +.*$/gm,"")
       .replace(/^ +emails +.*$/gm,"")
+      .replace(/^ +(?:onlineOrderItems|sourceOrder|sourceOrderId|retailCode|retailBreakdown|channel|sale) +.*$/gm,"")
       .replace(/^ +(?:categoryId|category |catalogSlug|catalogDescription|weightGrams|lengthMm|widthMm|heightMm|posEnabled|retailEnabled|catalogSlugLocked|catalogVersion|retailPublished|packingRules) +.*$/gm,"");
     assert.notEqual(catalogFree,schema);
     const mto = catalogFree.replace(/model ProductUnit \{[^]*?\n\}/,"").replace(/model ProductPrice \{[^]*?\n\}/,"")
@@ -165,7 +166,7 @@ async function main() {
       await db.product.delete({where:{id:fixture.id}});
     }
     await db.storeSetting.delete({where:{id:1}});
-    await db.transaction.delete({where:{id:-1}});
+    await db.$executeRaw`DELETE FROM "Transaction" WHERE id=-1`;
     await db.product.delete({where:{id:-1}});
     migrate("aturan-kemasan-retail.sql");
     migrate("aturan-kemasan-retail.sql");
@@ -198,6 +199,10 @@ async function main() {
     migrate("email-outbox-retail.sql");
     migrate("email-outbox-retail.sql");
     assert.equal(await db.retailEmailOutbox.count(),0);
+    migrate("penjualan-online-pos.sql");
+    migrate("penjualan-online-pos.sql");
+    assert.match((await db.$queryRaw`SELECT column_default AS value FROM information_schema.columns
+      WHERE table_name='Transaction' AND column_name='channel'`)[0].value,/LEGACY/);
     setDatabase(db);
     const hash = await bcrypt.hash(pwd, 4);
     for (const [i, role] of ["Owner","Admin","Tamu","Asing","Admin"].entries()) {
@@ -460,6 +465,7 @@ async function suite() {
   assert.equal(winner.items[0].quantity,sold?2:4);
   assert.equal(winner.totalPrice,sold?14000:52000);
   assert.equal(await db.transaction.count(),sold?1:0);
+  if (sold) assert.equal((await db.transaction.findUniqueOrThrow({where:{id:winner.transactionId}})).channel,"MANUAL");
   assert.equal((await db.product.findUnique({where:{id:lain.id}})).stok,startStock-(sold?2:0));
   const pending = await submit();
   assert.equal(pending.items[0].unitSnapshot,"pcs");
@@ -1050,6 +1056,7 @@ async function browserChecks({phone,code,trx,saleId}) {
     await ownerRetailPaymentBrowserChecks(page);
     await ownerRetailRefundBrowserChecks(page);
     await ownerRetailEmailBrowserChecks(page);
+    await ownerRetailSaleBrowserChecks(page);
     await retailBrowserChecks(browser,baseURL);
     assert.deepEqual(errors,[]);
     console.log("Browser: keluar, pergantian pengguna, cart Tamu, WhatsApp simulasi, gagal muat dan login ulang OK");
@@ -1083,6 +1090,31 @@ async function ownerRetailPaymentBrowserChecks(page) {
     await page.setViewportSize({width:1440,height:900});
     console.log("Browser Owner rekonsiliasi pembayaran dan responsif OK");
   } finally { await page.unroute(pattern); }
+}
+
+async function ownerRetailSaleBrowserChecks(page) {
+  const sale=await db.transaction.findFirstOrThrow({where:{channel:"RETAIL"},orderBy:{id:"asc"}});
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto("/penjualan");
+  await page.getByPlaceholder("Cari nama atau No TRX...").fill(sale.retailCode);
+  const row=page.locator("tr").filter({hasText:sale.retailCode}).last();
+  await row.waitFor();
+  assert.equal(await row.locator('input[type="checkbox"]').count(),0);
+  assert.equal(await row.locator("button").count(),1);
+  await page.setViewportSize({width:390,height:844});
+  const card=page.locator("article").filter({hasText:sale.retailCode}).first();
+  await card.waitFor();
+  await card.getByText("Kanal: Retail online",{exact:true}).waitFor();
+  assert.equal(await card.getByRole("button",{name:"Edit"}).count(),0);
+  assert.equal(await card.getByRole("button",{name:"Hapus"}).count(),0);
+  await card.getByRole("button",{name:"Cetak"}).click();
+  await page.getByText("Ongkir",{exact:true}).first().waitFor();
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.goto(`/struk/${sale.id}?type=struk`);
+  await page.getByText(sale.retailCode).first().waitFor();
+  await page.getByText("Ongkir",{exact:true}).waitFor();
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  console.log("Browser histori retail, kode order, rincian dan proteksi edit responsif OK");
 }
 
 async function ownerRetailEmailBrowserChecks(page) {

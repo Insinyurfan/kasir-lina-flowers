@@ -134,7 +134,9 @@ module.exports = async function history({db,call,request,assert}) {
   await option(old.id,ambiguous.id,409);
   console.log("H1 transisi, penghentian, perlindungan nama dan pengulangan OK");
   const {load} = require("./uji-akses.cjs");
-  const {createA4DocumentBlob,anekaCode,anekaItemName} = load("@/lib/notaDocument");
+  const {createA4DocumentBlob,anekaCode,anekaItemName,formatTransactionCode,notaFileName} = load("@/lib/notaDocument");
+  assert.equal(formatTransactionCode("LF-ABCDEF123456"),"LF-ABCDEF123456");
+  assert.equal(notaFileName({id:1,retailCode:"LF-ABCDEF123456"},"nota","pdf"),"nota-LF-ABCDEF123456.pdf");
   const noCode = {...before.items[1],label:null,product:beta};
   assert.equal(anekaCode(noCode),"");
   assert.equal(anekaItemName(noCode,new Map()),"Beta (Merah)");
@@ -184,6 +186,7 @@ module.exports = async function history({db,call,request,assert}) {
   const manualRow = {...cart[1],quantity:3,harga:108000,satuanPesan:"setengah_gross",variantName:"Palsu",label:"A"};
   const manualCart = [manualRow,manualRow,{...manualRow,label:"B",harga:102000}];
   const manual = await request("transaksi","POST",1,{cart:manualCart,adjustStock:false,metode_pembayaran:"Belum Bayar",nama_pembeli:"Uji manual"},201);
+  assert.equal(manual.channel,"POS");
   assert.equal(manual.items[0].variantName,"Merah");
   assert.equal(manual.items[2].subtotal,306000);
   const originalDocs = await documents(manual.id);

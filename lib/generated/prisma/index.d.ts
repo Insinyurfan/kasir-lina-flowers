@@ -4721,6 +4721,7 @@ export namespace Prisma {
     orderRequestItems: number
     variants: number
     tarifPengrajin: number
+    onlineOrderItems: number
   }
 
   export type ProductCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4731,6 +4732,7 @@ export namespace Prisma {
     orderRequestItems?: boolean | ProductCountOutputTypeCountOrderRequestItemsArgs
     variants?: boolean | ProductCountOutputTypeCountVariantsArgs
     tarifPengrajin?: boolean | ProductCountOutputTypeCountTarifPengrajinArgs
+    onlineOrderItems?: boolean | ProductCountOutputTypeCountOnlineOrderItemsArgs
   }
 
   // Custom InputTypes
@@ -4791,6 +4793,13 @@ export namespace Prisma {
    */
   export type ProductCountOutputTypeCountTarifPengrajinArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: TarifPengrajinWhereInput
+  }
+
+  /**
+   * ProductCountOutputType without action
+   */
+  export type ProductCountOutputTypeCountOnlineOrderItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OnlineOrderItemWhereInput
   }
 
 
@@ -6932,6 +6941,7 @@ export namespace Prisma {
     orderRequestItems?: boolean | Product$orderRequestItemsArgs<ExtArgs>
     variants?: boolean | Product$variantsArgs<ExtArgs>
     tarifPengrajin?: boolean | Product$tarifPengrajinArgs<ExtArgs>
+    onlineOrderItems?: boolean | Product$onlineOrderItemsArgs<ExtArgs>
     _count?: boolean | ProductCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["product"]>
 
@@ -7037,6 +7047,7 @@ export namespace Prisma {
     orderRequestItems?: boolean | Product$orderRequestItemsArgs<ExtArgs>
     variants?: boolean | Product$variantsArgs<ExtArgs>
     tarifPengrajin?: boolean | Product$tarifPengrajinArgs<ExtArgs>
+    onlineOrderItems?: boolean | Product$onlineOrderItemsArgs<ExtArgs>
     _count?: boolean | ProductCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ProductIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -7057,6 +7068,7 @@ export namespace Prisma {
       orderRequestItems: Prisma.$OrderRequestItemPayload<ExtArgs>[]
       variants: Prisma.$ProductVariantPayload<ExtArgs>[]
       tarifPengrajin: Prisma.$TarifPengrajinPayload<ExtArgs>[]
+      onlineOrderItems: Prisma.$OnlineOrderItemPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       categoryId: number | null
@@ -7488,6 +7500,7 @@ export namespace Prisma {
     orderRequestItems<T extends Product$orderRequestItemsArgs<ExtArgs> = {}>(args?: Subset<T, Product$orderRequestItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderRequestItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     variants<T extends Product$variantsArgs<ExtArgs> = {}>(args?: Subset<T, Product$variantsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductVariantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tarifPengrajin<T extends Product$tarifPengrajinArgs<ExtArgs> = {}>(args?: Subset<T, Product$tarifPengrajinArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TarifPengrajinPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    onlineOrderItems<T extends Product$onlineOrderItemsArgs<ExtArgs> = {}>(args?: Subset<T, Product$onlineOrderItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OnlineOrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8124,6 +8137,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: TarifPengrajinScalarFieldEnum | TarifPengrajinScalarFieldEnum[]
+  }
+
+  /**
+   * Product.onlineOrderItems
+   */
+  export type Product$onlineOrderItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrderItem
+     */
+    select?: OnlineOrderItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrderItem
+     */
+    omit?: OnlineOrderItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderItemInclude<ExtArgs> | null
+    where?: OnlineOrderItemWhereInput
+    orderBy?: OnlineOrderItemOrderByWithRelationInput | OnlineOrderItemOrderByWithRelationInput[]
+    cursor?: OnlineOrderItemWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OnlineOrderItemScalarFieldEnum | OnlineOrderItemScalarFieldEnum[]
   }
 
   /**
@@ -15492,6 +15529,7 @@ export namespace Prisma {
     voucherClaim?: boolean | OnlineOrder$voucherClaimArgs<ExtArgs>
     paymentAttempt?: boolean | OnlineOrder$paymentAttemptArgs<ExtArgs>
     emails?: boolean | OnlineOrder$emailsArgs<ExtArgs>
+    sale?: boolean | OnlineOrder$saleArgs<ExtArgs>
     _count?: boolean | OnlineOrderCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["onlineOrder"]>
 
@@ -15593,6 +15631,7 @@ export namespace Prisma {
     voucherClaim?: boolean | OnlineOrder$voucherClaimArgs<ExtArgs>
     paymentAttempt?: boolean | OnlineOrder$paymentAttemptArgs<ExtArgs>
     emails?: boolean | OnlineOrder$emailsArgs<ExtArgs>
+    sale?: boolean | OnlineOrder$saleArgs<ExtArgs>
     _count?: boolean | OnlineOrderCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type OnlineOrderIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -15607,6 +15646,7 @@ export namespace Prisma {
       voucherClaim: Prisma.$RetailVoucherClaimPayload<ExtArgs> | null
       paymentAttempt: Prisma.$RetailPaymentAttemptPayload<ExtArgs> | null
       emails: Prisma.$RetailEmailOutboxPayload<ExtArgs>[]
+      sale: Prisma.$TransactionPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -16036,6 +16076,7 @@ export namespace Prisma {
     voucherClaim<T extends OnlineOrder$voucherClaimArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrder$voucherClaimArgs<ExtArgs>>): Prisma__RetailVoucherClaimClient<$Result.GetResult<Prisma.$RetailVoucherClaimPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     paymentAttempt<T extends OnlineOrder$paymentAttemptArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrder$paymentAttemptArgs<ExtArgs>>): Prisma__RetailPaymentAttemptClient<$Result.GetResult<Prisma.$RetailPaymentAttemptPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     emails<T extends OnlineOrder$emailsArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrder$emailsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailEmailOutboxPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    sale<T extends OnlineOrder$saleArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrder$saleArgs<ExtArgs>>): Prisma__TransactionClient<$Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -16614,6 +16655,25 @@ export namespace Prisma {
   }
 
   /**
+   * OnlineOrder.sale
+   */
+  export type OnlineOrder$saleArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Transaction
+     */
+    select?: TransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Transaction
+     */
+    omit?: TransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransactionInclude<ExtArgs> | null
+    where?: TransactionWhereInput
+  }
+
+  /**
    * OnlineOrder without action
    */
   export type OnlineOrderDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -16677,6 +16737,7 @@ export namespace Prisma {
     unitPrice: number | null
     subtotal: number | null
     fulfillment: string | null
+    mtoStatus: string | null
     mtoMin: number | null
     mtoMax: number | null
   }
@@ -16692,6 +16753,7 @@ export namespace Prisma {
     unitPrice: number | null
     subtotal: number | null
     fulfillment: string | null
+    mtoStatus: string | null
     mtoMin: number | null
     mtoMax: number | null
   }
@@ -16707,6 +16769,7 @@ export namespace Prisma {
     unitPrice: number
     subtotal: number
     fulfillment: number
+    mtoStatus: number
     mtoMin: number
     mtoMax: number
     measurements: number
@@ -16747,6 +16810,7 @@ export namespace Prisma {
     unitPrice?: true
     subtotal?: true
     fulfillment?: true
+    mtoStatus?: true
     mtoMin?: true
     mtoMax?: true
   }
@@ -16762,6 +16826,7 @@ export namespace Prisma {
     unitPrice?: true
     subtotal?: true
     fulfillment?: true
+    mtoStatus?: true
     mtoMin?: true
     mtoMax?: true
   }
@@ -16777,6 +16842,7 @@ export namespace Prisma {
     unitPrice?: true
     subtotal?: true
     fulfillment?: true
+    mtoStatus?: true
     mtoMin?: true
     mtoMax?: true
     measurements?: true
@@ -16880,6 +16946,7 @@ export namespace Prisma {
     unitPrice: number
     subtotal: number
     fulfillment: string
+    mtoStatus: string | null
     mtoMin: number | null
     mtoMax: number | null
     measurements: JsonValue
@@ -16915,10 +16982,12 @@ export namespace Prisma {
     unitPrice?: boolean
     subtotal?: boolean
     fulfillment?: boolean
+    mtoStatus?: boolean
     mtoMin?: boolean
     mtoMax?: boolean
     measurements?: boolean
     order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+    product?: boolean | ProductDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["onlineOrderItem"]>
 
   export type OnlineOrderItemSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -16932,10 +17001,12 @@ export namespace Prisma {
     unitPrice?: boolean
     subtotal?: boolean
     fulfillment?: boolean
+    mtoStatus?: boolean
     mtoMin?: boolean
     mtoMax?: boolean
     measurements?: boolean
     order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+    product?: boolean | ProductDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["onlineOrderItem"]>
 
   export type OnlineOrderItemSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -16949,10 +17020,12 @@ export namespace Prisma {
     unitPrice?: boolean
     subtotal?: boolean
     fulfillment?: boolean
+    mtoStatus?: boolean
     mtoMin?: boolean
     mtoMax?: boolean
     measurements?: boolean
     order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+    product?: boolean | ProductDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["onlineOrderItem"]>
 
   export type OnlineOrderItemSelectScalar = {
@@ -16966,26 +17039,31 @@ export namespace Prisma {
     unitPrice?: boolean
     subtotal?: boolean
     fulfillment?: boolean
+    mtoStatus?: boolean
     mtoMin?: boolean
     mtoMax?: boolean
     measurements?: boolean
   }
 
-  export type OnlineOrderItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "onlineOrderId" | "productId" | "variantId" | "productName" | "variantName" | "quantity" | "unitPrice" | "subtotal" | "fulfillment" | "mtoMin" | "mtoMax" | "measurements", ExtArgs["result"]["onlineOrderItem"]>
+  export type OnlineOrderItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "onlineOrderId" | "productId" | "variantId" | "productName" | "variantName" | "quantity" | "unitPrice" | "subtotal" | "fulfillment" | "mtoStatus" | "mtoMin" | "mtoMax" | "measurements", ExtArgs["result"]["onlineOrderItem"]>
   export type OnlineOrderItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+    product?: boolean | ProductDefaultArgs<ExtArgs>
   }
   export type OnlineOrderItemIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+    product?: boolean | ProductDefaultArgs<ExtArgs>
   }
   export type OnlineOrderItemIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+    product?: boolean | ProductDefaultArgs<ExtArgs>
   }
 
   export type $OnlineOrderItemPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "OnlineOrderItem"
     objects: {
       order: Prisma.$OnlineOrderPayload<ExtArgs>
+      product: Prisma.$ProductPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -16998,6 +17076,7 @@ export namespace Prisma {
       unitPrice: number
       subtotal: number
       fulfillment: string
+      mtoStatus: string | null
       mtoMin: number | null
       mtoMax: number | null
       measurements: Prisma.JsonValue
@@ -17396,6 +17475,7 @@ export namespace Prisma {
   export interface Prisma__OnlineOrderItemClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     order<T extends OnlineOrderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrderDefaultArgs<ExtArgs>>): Prisma__OnlineOrderClient<$Result.GetResult<Prisma.$OnlineOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    product<T extends ProductDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductDefaultArgs<ExtArgs>>): Prisma__ProductClient<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -17435,6 +17515,7 @@ export namespace Prisma {
     readonly unitPrice: FieldRef<"OnlineOrderItem", 'Int'>
     readonly subtotal: FieldRef<"OnlineOrderItem", 'Int'>
     readonly fulfillment: FieldRef<"OnlineOrderItem", 'String'>
+    readonly mtoStatus: FieldRef<"OnlineOrderItem", 'String'>
     readonly mtoMin: FieldRef<"OnlineOrderItem", 'Int'>
     readonly mtoMax: FieldRef<"OnlineOrderItem", 'Int'>
     readonly measurements: FieldRef<"OnlineOrderItem", 'Json'>
@@ -29842,6 +29923,9 @@ export namespace Prisma {
     nama_kasir: string | null
     status_pengiriman: string | null
     nama_pengrajin: string | null
+    channel: string | null
+    sourceOrderId: string | null
+    retailCode: string | null
   }
 
   export type TransactionMaxAggregateOutputType = {
@@ -29856,6 +29940,9 @@ export namespace Prisma {
     nama_kasir: string | null
     status_pengiriman: string | null
     nama_pengrajin: string | null
+    channel: string | null
+    sourceOrderId: string | null
+    retailCode: string | null
   }
 
   export type TransactionCountAggregateOutputType = {
@@ -29870,6 +29957,10 @@ export namespace Prisma {
     nama_kasir: number
     status_pengiriman: number
     nama_pengrajin: number
+    channel: number
+    sourceOrderId: number
+    retailCode: number
+    retailBreakdown: number
     _all: number
   }
 
@@ -29900,6 +29991,9 @@ export namespace Prisma {
     nama_kasir?: true
     status_pengiriman?: true
     nama_pengrajin?: true
+    channel?: true
+    sourceOrderId?: true
+    retailCode?: true
   }
 
   export type TransactionMaxAggregateInputType = {
@@ -29914,6 +30008,9 @@ export namespace Prisma {
     nama_kasir?: true
     status_pengiriman?: true
     nama_pengrajin?: true
+    channel?: true
+    sourceOrderId?: true
+    retailCode?: true
   }
 
   export type TransactionCountAggregateInputType = {
@@ -29928,6 +30025,10 @@ export namespace Prisma {
     nama_kasir?: true
     status_pengiriman?: true
     nama_pengrajin?: true
+    channel?: true
+    sourceOrderId?: true
+    retailCode?: true
+    retailBreakdown?: true
     _all?: true
   }
 
@@ -30029,6 +30130,10 @@ export namespace Prisma {
     nama_kasir: string | null
     status_pengiriman: string
     nama_pengrajin: string | null
+    channel: string
+    sourceOrderId: string | null
+    retailCode: string | null
+    retailBreakdown: JsonValue | null
     _count: TransactionCountAggregateOutputType | null
     _avg: TransactionAvgAggregateOutputType | null
     _sum: TransactionSumAggregateOutputType | null
@@ -30062,7 +30167,12 @@ export namespace Prisma {
     nama_kasir?: boolean
     status_pengiriman?: boolean
     nama_pengrajin?: boolean
+    channel?: boolean
+    sourceOrderId?: boolean
+    retailCode?: boolean
+    retailBreakdown?: boolean
     customer?: boolean | Transaction$customerArgs<ExtArgs>
+    sourceOrder?: boolean | Transaction$sourceOrderArgs<ExtArgs>
     items?: boolean | Transaction$itemsArgs<ExtArgs>
     notifications?: boolean | Transaction$notificationsArgs<ExtArgs>
     orderRequest?: boolean | Transaction$orderRequestArgs<ExtArgs>
@@ -30082,7 +30192,12 @@ export namespace Prisma {
     nama_kasir?: boolean
     status_pengiriman?: boolean
     nama_pengrajin?: boolean
+    channel?: boolean
+    sourceOrderId?: boolean
+    retailCode?: boolean
+    retailBreakdown?: boolean
     customer?: boolean | Transaction$customerArgs<ExtArgs>
+    sourceOrder?: boolean | Transaction$sourceOrderArgs<ExtArgs>
   }, ExtArgs["result"]["transaction"]>
 
   export type TransactionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -30097,7 +30212,12 @@ export namespace Prisma {
     nama_kasir?: boolean
     status_pengiriman?: boolean
     nama_pengrajin?: boolean
+    channel?: boolean
+    sourceOrderId?: boolean
+    retailCode?: boolean
+    retailBreakdown?: boolean
     customer?: boolean | Transaction$customerArgs<ExtArgs>
+    sourceOrder?: boolean | Transaction$sourceOrderArgs<ExtArgs>
   }, ExtArgs["result"]["transaction"]>
 
   export type TransactionSelectScalar = {
@@ -30112,11 +30232,16 @@ export namespace Prisma {
     nama_kasir?: boolean
     status_pengiriman?: boolean
     nama_pengrajin?: boolean
+    channel?: boolean
+    sourceOrderId?: boolean
+    retailCode?: boolean
+    retailBreakdown?: boolean
   }
 
-  export type TransactionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "trxNumber" | "tanggal" | "total_harga" | "metode_pembayaran" | "status" | "nama_pembeli" | "customerId" | "nama_kasir" | "status_pengiriman" | "nama_pengrajin", ExtArgs["result"]["transaction"]>
+  export type TransactionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "trxNumber" | "tanggal" | "total_harga" | "metode_pembayaran" | "status" | "nama_pembeli" | "customerId" | "nama_kasir" | "status_pengiriman" | "nama_pengrajin" | "channel" | "sourceOrderId" | "retailCode" | "retailBreakdown", ExtArgs["result"]["transaction"]>
   export type TransactionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     customer?: boolean | Transaction$customerArgs<ExtArgs>
+    sourceOrder?: boolean | Transaction$sourceOrderArgs<ExtArgs>
     items?: boolean | Transaction$itemsArgs<ExtArgs>
     notifications?: boolean | Transaction$notificationsArgs<ExtArgs>
     orderRequest?: boolean | Transaction$orderRequestArgs<ExtArgs>
@@ -30125,15 +30250,18 @@ export namespace Prisma {
   }
   export type TransactionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     customer?: boolean | Transaction$customerArgs<ExtArgs>
+    sourceOrder?: boolean | Transaction$sourceOrderArgs<ExtArgs>
   }
   export type TransactionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     customer?: boolean | Transaction$customerArgs<ExtArgs>
+    sourceOrder?: boolean | Transaction$sourceOrderArgs<ExtArgs>
   }
 
   export type $TransactionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Transaction"
     objects: {
       customer: Prisma.$CustomerPayload<ExtArgs> | null
+      sourceOrder: Prisma.$OnlineOrderPayload<ExtArgs> | null
       items: Prisma.$TransactionItemPayload<ExtArgs>[]
       notifications: Prisma.$NotificationPayload<ExtArgs>[]
       orderRequest: Prisma.$OrderRequestPayload<ExtArgs> | null
@@ -30151,6 +30279,10 @@ export namespace Prisma {
       nama_kasir: string | null
       status_pengiriman: string
       nama_pengrajin: string | null
+      channel: string
+      sourceOrderId: string | null
+      retailCode: string | null
+      retailBreakdown: Prisma.JsonValue | null
     }, ExtArgs["result"]["transaction"]>
     composites: {}
   }
@@ -30546,6 +30678,7 @@ export namespace Prisma {
   export interface Prisma__TransactionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     customer<T extends Transaction$customerArgs<ExtArgs> = {}>(args?: Subset<T, Transaction$customerArgs<ExtArgs>>): Prisma__CustomerClient<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    sourceOrder<T extends Transaction$sourceOrderArgs<ExtArgs> = {}>(args?: Subset<T, Transaction$sourceOrderArgs<ExtArgs>>): Prisma__OnlineOrderClient<$Result.GetResult<Prisma.$OnlineOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     items<T extends Transaction$itemsArgs<ExtArgs> = {}>(args?: Subset<T, Transaction$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransactionItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     notifications<T extends Transaction$notificationsArgs<ExtArgs> = {}>(args?: Subset<T, Transaction$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     orderRequest<T extends Transaction$orderRequestArgs<ExtArgs> = {}>(args?: Subset<T, Transaction$orderRequestArgs<ExtArgs>>): Prisma__OrderRequestClient<$Result.GetResult<Prisma.$OrderRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -30590,6 +30723,10 @@ export namespace Prisma {
     readonly nama_kasir: FieldRef<"Transaction", 'String'>
     readonly status_pengiriman: FieldRef<"Transaction", 'String'>
     readonly nama_pengrajin: FieldRef<"Transaction", 'String'>
+    readonly channel: FieldRef<"Transaction", 'String'>
+    readonly sourceOrderId: FieldRef<"Transaction", 'String'>
+    readonly retailCode: FieldRef<"Transaction", 'String'>
+    readonly retailBreakdown: FieldRef<"Transaction", 'Json'>
   }
     
 
@@ -31002,6 +31139,25 @@ export namespace Prisma {
      */
     include?: CustomerInclude<ExtArgs> | null
     where?: CustomerWhereInput
+  }
+
+  /**
+   * Transaction.sourceOrder
+   */
+  export type Transaction$sourceOrderArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OnlineOrder
+     */
+    select?: OnlineOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OnlineOrder
+     */
+    omit?: OnlineOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OnlineOrderInclude<ExtArgs> | null
+    where?: OnlineOrderWhereInput
   }
 
   /**
@@ -57014,6 +57170,7 @@ export namespace Prisma {
     unitPrice: 'unitPrice',
     subtotal: 'subtotal',
     fulfillment: 'fulfillment',
+    mtoStatus: 'mtoStatus',
     mtoMin: 'mtoMin',
     mtoMax: 'mtoMax',
     measurements: 'measurements'
@@ -57207,7 +57364,11 @@ export namespace Prisma {
     customerId: 'customerId',
     nama_kasir: 'nama_kasir',
     status_pengiriman: 'status_pengiriman',
-    nama_pengrajin: 'nama_pengrajin'
+    nama_pengrajin: 'nama_pengrajin',
+    channel: 'channel',
+    sourceOrderId: 'sourceOrderId',
+    retailCode: 'retailCode',
+    retailBreakdown: 'retailBreakdown'
   };
 
   export type TransactionScalarFieldEnum = (typeof TransactionScalarFieldEnum)[keyof typeof TransactionScalarFieldEnum]
@@ -57774,6 +57935,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemListRelationFilter
     variants?: ProductVariantListRelationFilter
     tarifPengrajin?: TarifPengrajinListRelationFilter
+    onlineOrderItems?: OnlineOrderItemListRelationFilter
   }
 
   export type ProductOrderByWithRelationInput = {
@@ -57812,6 +57974,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemOrderByRelationAggregateInput
     variants?: ProductVariantOrderByRelationAggregateInput
     tarifPengrajin?: TarifPengrajinOrderByRelationAggregateInput
+    onlineOrderItems?: OnlineOrderItemOrderByRelationAggregateInput
   }
 
   export type ProductWhereUniqueInput = Prisma.AtLeast<{
@@ -57853,6 +58016,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemListRelationFilter
     variants?: ProductVariantListRelationFilter
     tarifPengrajin?: TarifPengrajinListRelationFilter
+    onlineOrderItems?: OnlineOrderItemListRelationFilter
   }, "id" | "catalogSlug" | "barcode">
 
   export type ProductOrderByWithAggregationInput = {
@@ -58460,6 +58624,7 @@ export namespace Prisma {
     voucherClaim?: XOR<RetailVoucherClaimNullableScalarRelationFilter, RetailVoucherClaimWhereInput> | null
     paymentAttempt?: XOR<RetailPaymentAttemptNullableScalarRelationFilter, RetailPaymentAttemptWhereInput> | null
     emails?: RetailEmailOutboxListRelationFilter
+    sale?: XOR<TransactionNullableScalarRelationFilter, TransactionWhereInput> | null
   }
 
   export type OnlineOrderOrderByWithRelationInput = {
@@ -58496,6 +58661,7 @@ export namespace Prisma {
     voucherClaim?: RetailVoucherClaimOrderByWithRelationInput
     paymentAttempt?: RetailPaymentAttemptOrderByWithRelationInput
     emails?: RetailEmailOutboxOrderByRelationAggregateInput
+    sale?: TransactionOrderByWithRelationInput
   }
 
   export type OnlineOrderWhereUniqueInput = Prisma.AtLeast<{
@@ -58535,6 +58701,7 @@ export namespace Prisma {
     voucherClaim?: XOR<RetailVoucherClaimNullableScalarRelationFilter, RetailVoucherClaimWhereInput> | null
     paymentAttempt?: XOR<RetailPaymentAttemptNullableScalarRelationFilter, RetailPaymentAttemptWhereInput> | null
     emails?: RetailEmailOutboxListRelationFilter
+    sale?: XOR<TransactionNullableScalarRelationFilter, TransactionWhereInput> | null
   }, "id" | "code" | "idempotencyHash" | "guestAccessHash">
 
   export type OnlineOrderOrderByWithAggregationInput = {
@@ -58619,10 +58786,12 @@ export namespace Prisma {
     unitPrice?: IntFilter<"OnlineOrderItem"> | number
     subtotal?: IntFilter<"OnlineOrderItem"> | number
     fulfillment?: StringFilter<"OnlineOrderItem"> | string
+    mtoStatus?: StringNullableFilter<"OnlineOrderItem"> | string | null
     mtoMin?: IntNullableFilter<"OnlineOrderItem"> | number | null
     mtoMax?: IntNullableFilter<"OnlineOrderItem"> | number | null
     measurements?: JsonFilter<"OnlineOrderItem">
     order?: XOR<OnlineOrderScalarRelationFilter, OnlineOrderWhereInput>
+    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
   }
 
   export type OnlineOrderItemOrderByWithRelationInput = {
@@ -58636,10 +58805,12 @@ export namespace Prisma {
     unitPrice?: SortOrder
     subtotal?: SortOrder
     fulfillment?: SortOrder
+    mtoStatus?: SortOrderInput | SortOrder
     mtoMin?: SortOrderInput | SortOrder
     mtoMax?: SortOrderInput | SortOrder
     measurements?: SortOrder
     order?: OnlineOrderOrderByWithRelationInput
+    product?: ProductOrderByWithRelationInput
   }
 
   export type OnlineOrderItemWhereUniqueInput = Prisma.AtLeast<{
@@ -58656,10 +58827,12 @@ export namespace Prisma {
     unitPrice?: IntFilter<"OnlineOrderItem"> | number
     subtotal?: IntFilter<"OnlineOrderItem"> | number
     fulfillment?: StringFilter<"OnlineOrderItem"> | string
+    mtoStatus?: StringNullableFilter<"OnlineOrderItem"> | string | null
     mtoMin?: IntNullableFilter<"OnlineOrderItem"> | number | null
     mtoMax?: IntNullableFilter<"OnlineOrderItem"> | number | null
     measurements?: JsonFilter<"OnlineOrderItem">
     order?: XOR<OnlineOrderScalarRelationFilter, OnlineOrderWhereInput>
+    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
   }, "id">
 
   export type OnlineOrderItemOrderByWithAggregationInput = {
@@ -58673,6 +58846,7 @@ export namespace Prisma {
     unitPrice?: SortOrder
     subtotal?: SortOrder
     fulfillment?: SortOrder
+    mtoStatus?: SortOrderInput | SortOrder
     mtoMin?: SortOrderInput | SortOrder
     mtoMax?: SortOrderInput | SortOrder
     measurements?: SortOrder
@@ -58697,6 +58871,7 @@ export namespace Prisma {
     unitPrice?: IntWithAggregatesFilter<"OnlineOrderItem"> | number
     subtotal?: IntWithAggregatesFilter<"OnlineOrderItem"> | number
     fulfillment?: StringWithAggregatesFilter<"OnlineOrderItem"> | string
+    mtoStatus?: StringNullableWithAggregatesFilter<"OnlineOrderItem"> | string | null
     mtoMin?: IntNullableWithAggregatesFilter<"OnlineOrderItem"> | number | null
     mtoMax?: IntNullableWithAggregatesFilter<"OnlineOrderItem"> | number | null
     measurements?: JsonWithAggregatesFilter<"OnlineOrderItem">
@@ -59623,7 +59798,12 @@ export namespace Prisma {
     nama_kasir?: StringNullableFilter<"Transaction"> | string | null
     status_pengiriman?: StringFilter<"Transaction"> | string
     nama_pengrajin?: StringNullableFilter<"Transaction"> | string | null
+    channel?: StringFilter<"Transaction"> | string
+    sourceOrderId?: UuidNullableFilter<"Transaction"> | string | null
+    retailCode?: StringNullableFilter<"Transaction"> | string | null
+    retailBreakdown?: JsonNullableFilter<"Transaction">
     customer?: XOR<CustomerNullableScalarRelationFilter, CustomerWhereInput> | null
+    sourceOrder?: XOR<OnlineOrderNullableScalarRelationFilter, OnlineOrderWhereInput> | null
     items?: TransactionItemListRelationFilter
     notifications?: NotificationListRelationFilter
     orderRequest?: XOR<OrderRequestNullableScalarRelationFilter, OrderRequestWhereInput> | null
@@ -59642,7 +59822,12 @@ export namespace Prisma {
     nama_kasir?: SortOrderInput | SortOrder
     status_pengiriman?: SortOrder
     nama_pengrajin?: SortOrderInput | SortOrder
+    channel?: SortOrder
+    sourceOrderId?: SortOrderInput | SortOrder
+    retailCode?: SortOrderInput | SortOrder
+    retailBreakdown?: SortOrderInput | SortOrder
     customer?: CustomerOrderByWithRelationInput
+    sourceOrder?: OnlineOrderOrderByWithRelationInput
     items?: TransactionItemOrderByRelationAggregateInput
     notifications?: NotificationOrderByRelationAggregateInput
     orderRequest?: OrderRequestOrderByWithRelationInput
@@ -59652,6 +59837,8 @@ export namespace Prisma {
   export type TransactionWhereUniqueInput = Prisma.AtLeast<{
     id?: number
     trxNumber?: number
+    sourceOrderId?: string
+    retailCode?: string
     AND?: TransactionWhereInput | TransactionWhereInput[]
     OR?: TransactionWhereInput[]
     NOT?: TransactionWhereInput | TransactionWhereInput[]
@@ -59664,12 +59851,15 @@ export namespace Prisma {
     nama_kasir?: StringNullableFilter<"Transaction"> | string | null
     status_pengiriman?: StringFilter<"Transaction"> | string
     nama_pengrajin?: StringNullableFilter<"Transaction"> | string | null
+    channel?: StringFilter<"Transaction"> | string
+    retailBreakdown?: JsonNullableFilter<"Transaction">
     customer?: XOR<CustomerNullableScalarRelationFilter, CustomerWhereInput> | null
+    sourceOrder?: XOR<OnlineOrderNullableScalarRelationFilter, OnlineOrderWhereInput> | null
     items?: TransactionItemListRelationFilter
     notifications?: NotificationListRelationFilter
     orderRequest?: XOR<OrderRequestNullableScalarRelationFilter, OrderRequestWhereInput> | null
     payments?: PaymentListRelationFilter
-  }, "id" | "trxNumber">
+  }, "id" | "trxNumber" | "sourceOrderId" | "retailCode">
 
   export type TransactionOrderByWithAggregationInput = {
     id?: SortOrder
@@ -59683,6 +59873,10 @@ export namespace Prisma {
     nama_kasir?: SortOrderInput | SortOrder
     status_pengiriman?: SortOrder
     nama_pengrajin?: SortOrderInput | SortOrder
+    channel?: SortOrder
+    sourceOrderId?: SortOrderInput | SortOrder
+    retailCode?: SortOrderInput | SortOrder
+    retailBreakdown?: SortOrderInput | SortOrder
     _count?: TransactionCountOrderByAggregateInput
     _avg?: TransactionAvgOrderByAggregateInput
     _max?: TransactionMaxOrderByAggregateInput
@@ -59705,6 +59899,10 @@ export namespace Prisma {
     nama_kasir?: StringNullableWithAggregatesFilter<"Transaction"> | string | null
     status_pengiriman?: StringWithAggregatesFilter<"Transaction"> | string
     nama_pengrajin?: StringNullableWithAggregatesFilter<"Transaction"> | string | null
+    channel?: StringWithAggregatesFilter<"Transaction"> | string
+    sourceOrderId?: UuidNullableWithAggregatesFilter<"Transaction"> | string | null
+    retailCode?: StringNullableWithAggregatesFilter<"Transaction"> | string | null
+    retailBreakdown?: JsonNullableWithAggregatesFilter<"Transaction">
   }
 
   export type PaymentWhereInput = {
@@ -61543,6 +61741,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
     variants?: ProductVariantCreateNestedManyWithoutProductInput
     tarifPengrajin?: TarifPengrajinCreateNestedManyWithoutProductInput
+    onlineOrderItems?: OnlineOrderItemCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateInput = {
@@ -61580,6 +61779,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
     variants?: ProductVariantUncheckedCreateNestedManyWithoutProductInput
     tarifPengrajin?: TarifPengrajinUncheckedCreateNestedManyWithoutProductInput
+    onlineOrderItems?: OnlineOrderItemUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductUpdateInput = {
@@ -61616,6 +61816,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUpdateManyWithoutProductNestedInput
     tarifPengrajin?: TarifPengrajinUpdateManyWithoutProductNestedInput
+    onlineOrderItems?: OnlineOrderItemUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateInput = {
@@ -61653,6 +61854,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUncheckedUpdateManyWithoutProductNestedInput
     tarifPengrajin?: TarifPengrajinUncheckedUpdateManyWithoutProductNestedInput
+    onlineOrderItems?: OnlineOrderItemUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductCreateManyInput = {
@@ -62327,6 +62529,7 @@ export namespace Prisma {
     voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxCreateNestedManyWithoutOrderInput
+    sale?: TransactionCreateNestedOneWithoutSourceOrderInput
   }
 
   export type OnlineOrderUncheckedCreateInput = {
@@ -62363,6 +62566,7 @@ export namespace Prisma {
     voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxUncheckedCreateNestedManyWithoutOrderInput
+    sale?: TransactionUncheckedCreateNestedOneWithoutSourceOrderInput
   }
 
   export type OnlineOrderUpdateInput = {
@@ -62399,6 +62603,7 @@ export namespace Prisma {
     voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUpdateManyWithoutOrderNestedInput
+    sale?: TransactionUpdateOneWithoutSourceOrderNestedInput
   }
 
   export type OnlineOrderUncheckedUpdateInput = {
@@ -62435,6 +62640,7 @@ export namespace Prisma {
     voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUncheckedUpdateManyWithoutOrderNestedInput
+    sale?: TransactionUncheckedUpdateOneWithoutSourceOrderNestedInput
   }
 
   export type OnlineOrderCreateManyInput = {
@@ -62528,7 +62734,6 @@ export namespace Prisma {
   }
 
   export type OnlineOrderItemCreateInput = {
-    productId: number
     variantId?: number | null
     productName: string
     variantName?: string | null
@@ -62536,10 +62741,12 @@ export namespace Prisma {
     unitPrice: number
     subtotal: number
     fulfillment: string
+    mtoStatus?: string | null
     mtoMin?: number | null
     mtoMax?: number | null
     measurements: JsonNullValueInput | InputJsonValue
     order: OnlineOrderCreateNestedOneWithoutItemsInput
+    product: ProductCreateNestedOneWithoutOnlineOrderItemsInput
   }
 
   export type OnlineOrderItemUncheckedCreateInput = {
@@ -62553,13 +62760,13 @@ export namespace Prisma {
     unitPrice: number
     subtotal: number
     fulfillment: string
+    mtoStatus?: string | null
     mtoMin?: number | null
     mtoMax?: number | null
     measurements: JsonNullValueInput | InputJsonValue
   }
 
   export type OnlineOrderItemUpdateInput = {
-    productId?: IntFieldUpdateOperationsInput | number
     variantId?: NullableIntFieldUpdateOperationsInput | number | null
     productName?: StringFieldUpdateOperationsInput | string
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -62567,10 +62774,12 @@ export namespace Prisma {
     unitPrice?: IntFieldUpdateOperationsInput | number
     subtotal?: IntFieldUpdateOperationsInput | number
     fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
     mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
     mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     measurements?: JsonNullValueInput | InputJsonValue
     order?: OnlineOrderUpdateOneRequiredWithoutItemsNestedInput
+    product?: ProductUpdateOneRequiredWithoutOnlineOrderItemsNestedInput
   }
 
   export type OnlineOrderItemUncheckedUpdateInput = {
@@ -62584,6 +62793,7 @@ export namespace Prisma {
     unitPrice?: IntFieldUpdateOperationsInput | number
     subtotal?: IntFieldUpdateOperationsInput | number
     fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
     mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
     mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     measurements?: JsonNullValueInput | InputJsonValue
@@ -62600,13 +62810,13 @@ export namespace Prisma {
     unitPrice: number
     subtotal: number
     fulfillment: string
+    mtoStatus?: string | null
     mtoMin?: number | null
     mtoMax?: number | null
     measurements: JsonNullValueInput | InputJsonValue
   }
 
   export type OnlineOrderItemUpdateManyMutationInput = {
-    productId?: IntFieldUpdateOperationsInput | number
     variantId?: NullableIntFieldUpdateOperationsInput | number | null
     productName?: StringFieldUpdateOperationsInput | string
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -62614,6 +62824,7 @@ export namespace Prisma {
     unitPrice?: IntFieldUpdateOperationsInput | number
     subtotal?: IntFieldUpdateOperationsInput | number
     fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
     mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
     mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     measurements?: JsonNullValueInput | InputJsonValue
@@ -62630,6 +62841,7 @@ export namespace Prisma {
     unitPrice?: IntFieldUpdateOperationsInput | number
     subtotal?: IntFieldUpdateOperationsInput | number
     fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
     mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
     mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     measurements?: JsonNullValueInput | InputJsonValue
@@ -63642,7 +63854,11 @@ export namespace Prisma {
     nama_kasir?: string | null
     status_pengiriman?: string
     nama_pengrajin?: string | null
+    channel?: string
+    retailCode?: string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
     customer?: CustomerCreateNestedOneWithoutTransactionsInput
+    sourceOrder?: OnlineOrderCreateNestedOneWithoutSaleInput
     items?: TransactionItemCreateNestedManyWithoutTransactionInput
     notifications?: NotificationCreateNestedManyWithoutTransactionInput
     orderRequest?: OrderRequestCreateNestedOneWithoutTransactionInput
@@ -63661,6 +63877,10 @@ export namespace Prisma {
     nama_kasir?: string | null
     status_pengiriman?: string
     nama_pengrajin?: string | null
+    channel?: string
+    sourceOrderId?: string | null
+    retailCode?: string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
     items?: TransactionItemUncheckedCreateNestedManyWithoutTransactionInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutTransactionInput
     orderRequest?: OrderRequestUncheckedCreateNestedOneWithoutTransactionInput
@@ -63677,7 +63897,11 @@ export namespace Prisma {
     nama_kasir?: NullableStringFieldUpdateOperationsInput | string | null
     status_pengiriman?: StringFieldUpdateOperationsInput | string
     nama_pengrajin?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    retailCode?: NullableStringFieldUpdateOperationsInput | string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
     customer?: CustomerUpdateOneWithoutTransactionsNestedInput
+    sourceOrder?: OnlineOrderUpdateOneWithoutSaleNestedInput
     items?: TransactionItemUpdateManyWithoutTransactionNestedInput
     notifications?: NotificationUpdateManyWithoutTransactionNestedInput
     orderRequest?: OrderRequestUpdateOneWithoutTransactionNestedInput
@@ -63696,6 +63920,10 @@ export namespace Prisma {
     nama_kasir?: NullableStringFieldUpdateOperationsInput | string | null
     status_pengiriman?: StringFieldUpdateOperationsInput | string
     nama_pengrajin?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    sourceOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    retailCode?: NullableStringFieldUpdateOperationsInput | string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
     items?: TransactionItemUncheckedUpdateManyWithoutTransactionNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutTransactionNestedInput
     orderRequest?: OrderRequestUncheckedUpdateOneWithoutTransactionNestedInput
@@ -63714,6 +63942,10 @@ export namespace Prisma {
     nama_kasir?: string | null
     status_pengiriman?: string
     nama_pengrajin?: string | null
+    channel?: string
+    sourceOrderId?: string | null
+    retailCode?: string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
   }
 
   export type TransactionUpdateManyMutationInput = {
@@ -63726,6 +63958,9 @@ export namespace Prisma {
     nama_kasir?: NullableStringFieldUpdateOperationsInput | string | null
     status_pengiriman?: StringFieldUpdateOperationsInput | string
     nama_pengrajin?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    retailCode?: NullableStringFieldUpdateOperationsInput | string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
   }
 
   export type TransactionUncheckedUpdateManyInput = {
@@ -63740,6 +63975,10 @@ export namespace Prisma {
     nama_kasir?: NullableStringFieldUpdateOperationsInput | string | null
     status_pengiriman?: StringFieldUpdateOperationsInput | string
     nama_pengrajin?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    sourceOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    retailCode?: NullableStringFieldUpdateOperationsInput | string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
   }
 
   export type PaymentCreateInput = {
@@ -65755,6 +65994,12 @@ export namespace Prisma {
     none?: TarifPengrajinWhereInput
   }
 
+  export type OnlineOrderItemListRelationFilter = {
+    every?: OnlineOrderItemWhereInput
+    some?: OnlineOrderItemWhereInput
+    none?: OnlineOrderItemWhereInput
+  }
+
   export type ProductUnitOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -65780,6 +66025,10 @@ export namespace Prisma {
   }
 
   export type TarifPengrajinOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type OnlineOrderItemOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -66414,12 +66663,6 @@ export namespace Prisma {
     not?: NestedUuidFilter<$PrismaModel> | string
   }
 
-  export type OnlineOrderItemListRelationFilter = {
-    every?: OnlineOrderItemWhereInput
-    some?: OnlineOrderItemWhereInput
-    none?: OnlineOrderItemWhereInput
-  }
-
   export type OnlineOrderStatusHistoryListRelationFilter = {
     every?: OnlineOrderStatusHistoryWhereInput
     some?: OnlineOrderStatusHistoryWhereInput
@@ -66448,8 +66691,9 @@ export namespace Prisma {
     none?: RetailEmailOutboxWhereInput
   }
 
-  export type OnlineOrderItemOrderByRelationAggregateInput = {
-    _count?: SortOrder
+  export type TransactionNullableScalarRelationFilter = {
+    is?: TransactionWhereInput | null
+    isNot?: TransactionWhereInput | null
   }
 
   export type OnlineOrderStatusHistoryOrderByRelationAggregateInput = {
@@ -66601,6 +66845,7 @@ export namespace Prisma {
     unitPrice?: SortOrder
     subtotal?: SortOrder
     fulfillment?: SortOrder
+    mtoStatus?: SortOrder
     mtoMin?: SortOrder
     mtoMax?: SortOrder
     measurements?: SortOrder
@@ -66628,6 +66873,7 @@ export namespace Prisma {
     unitPrice?: SortOrder
     subtotal?: SortOrder
     fulfillment?: SortOrder
+    mtoStatus?: SortOrder
     mtoMin?: SortOrder
     mtoMax?: SortOrder
   }
@@ -66643,6 +66889,7 @@ export namespace Prisma {
     unitPrice?: SortOrder
     subtotal?: SortOrder
     fulfillment?: SortOrder
+    mtoStatus?: SortOrder
     mtoMin?: SortOrder
     mtoMax?: SortOrder
   }
@@ -67297,9 +67544,49 @@ export namespace Prisma {
     attemptCount?: SortOrder
   }
 
+  export type UuidNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidNullableFilter<$PrismaModel> | string | null
+  }
+  export type JsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
   export type CustomerNullableScalarRelationFilter = {
     is?: CustomerWhereInput | null
     isNot?: CustomerWhereInput | null
+  }
+
+  export type OnlineOrderNullableScalarRelationFilter = {
+    is?: OnlineOrderWhereInput | null
+    isNot?: OnlineOrderWhereInput | null
   }
 
   export type NotificationListRelationFilter = {
@@ -67339,6 +67626,10 @@ export namespace Prisma {
     nama_kasir?: SortOrder
     status_pengiriman?: SortOrder
     nama_pengrajin?: SortOrder
+    channel?: SortOrder
+    sourceOrderId?: SortOrder
+    retailCode?: SortOrder
+    retailBreakdown?: SortOrder
   }
 
   export type TransactionAvgOrderByAggregateInput = {
@@ -67360,6 +67651,9 @@ export namespace Prisma {
     nama_kasir?: SortOrder
     status_pengiriman?: SortOrder
     nama_pengrajin?: SortOrder
+    channel?: SortOrder
+    sourceOrderId?: SortOrder
+    retailCode?: SortOrder
   }
 
   export type TransactionMinOrderByAggregateInput = {
@@ -67374,6 +67668,9 @@ export namespace Prisma {
     nama_kasir?: SortOrder
     status_pengiriman?: SortOrder
     nama_pengrajin?: SortOrder
+    channel?: SortOrder
+    sourceOrderId?: SortOrder
+    retailCode?: SortOrder
   }
 
   export type TransactionSumOrderByAggregateInput = {
@@ -67381,6 +67678,47 @@ export namespace Prisma {
     trxNumber?: SortOrder
     total_harga?: SortOrder
     customerId?: SortOrder
+  }
+
+  export type UuidNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
   }
 
   export type TransactionScalarRelationFilter = {
@@ -67491,29 +67829,6 @@ export namespace Prisma {
     nominal?: SortOrder
     pencatatId?: SortOrder
   }
-  export type JsonNullableFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
 
   export type PenugasanListRelationFilter = {
     every?: PenugasanWhereInput
@@ -67608,32 +67923,6 @@ export namespace Prisma {
     priceModifier?: SortOrder
     jumlah?: SortOrder
     subtotal?: SortOrder
-  }
-  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedJsonNullableFilter<$PrismaModel>
-    _max?: NestedJsonNullableFilter<$PrismaModel>
   }
 
   export type PengrajinNullableScalarRelationFilter = {
@@ -68178,11 +68467,6 @@ export namespace Prisma {
 
   export type CustomerCodeSumOrderByAggregateInput = {
     id?: SortOrder
-  }
-
-  export type TransactionNullableScalarRelationFilter = {
-    is?: TransactionWhereInput | null
-    isNot?: TransactionWhereInput | null
   }
 
   export type NotificationTransactionIdTargetRoleSenderRoleStatusPengirimanCompoundUniqueInput = {
@@ -68777,6 +69061,13 @@ export namespace Prisma {
     connect?: TarifPengrajinWhereUniqueInput | TarifPengrajinWhereUniqueInput[]
   }
 
+  export type OnlineOrderItemCreateNestedManyWithoutProductInput = {
+    create?: XOR<OnlineOrderItemCreateWithoutProductInput, OnlineOrderItemUncheckedCreateWithoutProductInput> | OnlineOrderItemCreateWithoutProductInput[] | OnlineOrderItemUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: OnlineOrderItemCreateOrConnectWithoutProductInput | OnlineOrderItemCreateOrConnectWithoutProductInput[]
+    createMany?: OnlineOrderItemCreateManyProductInputEnvelope
+    connect?: OnlineOrderItemWhereUniqueInput | OnlineOrderItemWhereUniqueInput[]
+  }
+
   export type ProductUnitUncheckedCreateNestedManyWithoutProductInput = {
     create?: XOR<ProductUnitCreateWithoutProductInput, ProductUnitUncheckedCreateWithoutProductInput> | ProductUnitCreateWithoutProductInput[] | ProductUnitUncheckedCreateWithoutProductInput[]
     connectOrCreate?: ProductUnitCreateOrConnectWithoutProductInput | ProductUnitCreateOrConnectWithoutProductInput[]
@@ -68824,6 +69115,13 @@ export namespace Prisma {
     connectOrCreate?: TarifPengrajinCreateOrConnectWithoutProductInput | TarifPengrajinCreateOrConnectWithoutProductInput[]
     createMany?: TarifPengrajinCreateManyProductInputEnvelope
     connect?: TarifPengrajinWhereUniqueInput | TarifPengrajinWhereUniqueInput[]
+  }
+
+  export type OnlineOrderItemUncheckedCreateNestedManyWithoutProductInput = {
+    create?: XOR<OnlineOrderItemCreateWithoutProductInput, OnlineOrderItemUncheckedCreateWithoutProductInput> | OnlineOrderItemCreateWithoutProductInput[] | OnlineOrderItemUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: OnlineOrderItemCreateOrConnectWithoutProductInput | OnlineOrderItemCreateOrConnectWithoutProductInput[]
+    createMany?: OnlineOrderItemCreateManyProductInputEnvelope
+    connect?: OnlineOrderItemWhereUniqueInput | OnlineOrderItemWhereUniqueInput[]
   }
 
   export type NullableIntFieldUpdateOperationsInput = {
@@ -68951,6 +69249,20 @@ export namespace Prisma {
     deleteMany?: TarifPengrajinScalarWhereInput | TarifPengrajinScalarWhereInput[]
   }
 
+  export type OnlineOrderItemUpdateManyWithoutProductNestedInput = {
+    create?: XOR<OnlineOrderItemCreateWithoutProductInput, OnlineOrderItemUncheckedCreateWithoutProductInput> | OnlineOrderItemCreateWithoutProductInput[] | OnlineOrderItemUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: OnlineOrderItemCreateOrConnectWithoutProductInput | OnlineOrderItemCreateOrConnectWithoutProductInput[]
+    upsert?: OnlineOrderItemUpsertWithWhereUniqueWithoutProductInput | OnlineOrderItemUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: OnlineOrderItemCreateManyProductInputEnvelope
+    set?: OnlineOrderItemWhereUniqueInput | OnlineOrderItemWhereUniqueInput[]
+    disconnect?: OnlineOrderItemWhereUniqueInput | OnlineOrderItemWhereUniqueInput[]
+    delete?: OnlineOrderItemWhereUniqueInput | OnlineOrderItemWhereUniqueInput[]
+    connect?: OnlineOrderItemWhereUniqueInput | OnlineOrderItemWhereUniqueInput[]
+    update?: OnlineOrderItemUpdateWithWhereUniqueWithoutProductInput | OnlineOrderItemUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: OnlineOrderItemUpdateManyWithWhereWithoutProductInput | OnlineOrderItemUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: OnlineOrderItemScalarWhereInput | OnlineOrderItemScalarWhereInput[]
+  }
+
   export type ProductUnitUncheckedUpdateManyWithoutProductNestedInput = {
     create?: XOR<ProductUnitCreateWithoutProductInput, ProductUnitUncheckedCreateWithoutProductInput> | ProductUnitCreateWithoutProductInput[] | ProductUnitUncheckedCreateWithoutProductInput[]
     connectOrCreate?: ProductUnitCreateOrConnectWithoutProductInput | ProductUnitCreateOrConnectWithoutProductInput[]
@@ -69047,6 +69359,20 @@ export namespace Prisma {
     update?: TarifPengrajinUpdateWithWhereUniqueWithoutProductInput | TarifPengrajinUpdateWithWhereUniqueWithoutProductInput[]
     updateMany?: TarifPengrajinUpdateManyWithWhereWithoutProductInput | TarifPengrajinUpdateManyWithWhereWithoutProductInput[]
     deleteMany?: TarifPengrajinScalarWhereInput | TarifPengrajinScalarWhereInput[]
+  }
+
+  export type OnlineOrderItemUncheckedUpdateManyWithoutProductNestedInput = {
+    create?: XOR<OnlineOrderItemCreateWithoutProductInput, OnlineOrderItemUncheckedCreateWithoutProductInput> | OnlineOrderItemCreateWithoutProductInput[] | OnlineOrderItemUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: OnlineOrderItemCreateOrConnectWithoutProductInput | OnlineOrderItemCreateOrConnectWithoutProductInput[]
+    upsert?: OnlineOrderItemUpsertWithWhereUniqueWithoutProductInput | OnlineOrderItemUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: OnlineOrderItemCreateManyProductInputEnvelope
+    set?: OnlineOrderItemWhereUniqueInput | OnlineOrderItemWhereUniqueInput[]
+    disconnect?: OnlineOrderItemWhereUniqueInput | OnlineOrderItemWhereUniqueInput[]
+    delete?: OnlineOrderItemWhereUniqueInput | OnlineOrderItemWhereUniqueInput[]
+    connect?: OnlineOrderItemWhereUniqueInput | OnlineOrderItemWhereUniqueInput[]
+    update?: OnlineOrderItemUpdateWithWhereUniqueWithoutProductInput | OnlineOrderItemUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: OnlineOrderItemUpdateManyWithWhereWithoutProductInput | OnlineOrderItemUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: OnlineOrderItemScalarWhereInput | OnlineOrderItemScalarWhereInput[]
   }
 
   export type ProductPriceCreateNestedManyWithoutVariantInput = {
@@ -69271,6 +69597,12 @@ export namespace Prisma {
     connect?: RetailEmailOutboxWhereUniqueInput | RetailEmailOutboxWhereUniqueInput[]
   }
 
+  export type TransactionCreateNestedOneWithoutSourceOrderInput = {
+    create?: XOR<TransactionCreateWithoutSourceOrderInput, TransactionUncheckedCreateWithoutSourceOrderInput>
+    connectOrCreate?: TransactionCreateOrConnectWithoutSourceOrderInput
+    connect?: TransactionWhereUniqueInput
+  }
+
   export type OnlineOrderItemUncheckedCreateNestedManyWithoutOrderInput = {
     create?: XOR<OnlineOrderItemCreateWithoutOrderInput, OnlineOrderItemUncheckedCreateWithoutOrderInput> | OnlineOrderItemCreateWithoutOrderInput[] | OnlineOrderItemUncheckedCreateWithoutOrderInput[]
     connectOrCreate?: OnlineOrderItemCreateOrConnectWithoutOrderInput | OnlineOrderItemCreateOrConnectWithoutOrderInput[]
@@ -69309,6 +69641,12 @@ export namespace Prisma {
     connectOrCreate?: RetailEmailOutboxCreateOrConnectWithoutOrderInput | RetailEmailOutboxCreateOrConnectWithoutOrderInput[]
     createMany?: RetailEmailOutboxCreateManyOrderInputEnvelope
     connect?: RetailEmailOutboxWhereUniqueInput | RetailEmailOutboxWhereUniqueInput[]
+  }
+
+  export type TransactionUncheckedCreateNestedOneWithoutSourceOrderInput = {
+    create?: XOR<TransactionCreateWithoutSourceOrderInput, TransactionUncheckedCreateWithoutSourceOrderInput>
+    connectOrCreate?: TransactionCreateOrConnectWithoutSourceOrderInput
+    connect?: TransactionWhereUniqueInput
   }
 
   export type OnlineOrderItemUpdateManyWithoutOrderNestedInput = {
@@ -69387,6 +69725,16 @@ export namespace Prisma {
     deleteMany?: RetailEmailOutboxScalarWhereInput | RetailEmailOutboxScalarWhereInput[]
   }
 
+  export type TransactionUpdateOneWithoutSourceOrderNestedInput = {
+    create?: XOR<TransactionCreateWithoutSourceOrderInput, TransactionUncheckedCreateWithoutSourceOrderInput>
+    connectOrCreate?: TransactionCreateOrConnectWithoutSourceOrderInput
+    upsert?: TransactionUpsertWithoutSourceOrderInput
+    disconnect?: TransactionWhereInput | boolean
+    delete?: TransactionWhereInput | boolean
+    connect?: TransactionWhereUniqueInput
+    update?: XOR<XOR<TransactionUpdateToOneWithWhereWithoutSourceOrderInput, TransactionUpdateWithoutSourceOrderInput>, TransactionUncheckedUpdateWithoutSourceOrderInput>
+  }
+
   export type OnlineOrderItemUncheckedUpdateManyWithoutOrderNestedInput = {
     create?: XOR<OnlineOrderItemCreateWithoutOrderInput, OnlineOrderItemUncheckedCreateWithoutOrderInput> | OnlineOrderItemCreateWithoutOrderInput[] | OnlineOrderItemUncheckedCreateWithoutOrderInput[]
     connectOrCreate?: OnlineOrderItemCreateOrConnectWithoutOrderInput | OnlineOrderItemCreateOrConnectWithoutOrderInput[]
@@ -69463,10 +69811,26 @@ export namespace Prisma {
     deleteMany?: RetailEmailOutboxScalarWhereInput | RetailEmailOutboxScalarWhereInput[]
   }
 
+  export type TransactionUncheckedUpdateOneWithoutSourceOrderNestedInput = {
+    create?: XOR<TransactionCreateWithoutSourceOrderInput, TransactionUncheckedCreateWithoutSourceOrderInput>
+    connectOrCreate?: TransactionCreateOrConnectWithoutSourceOrderInput
+    upsert?: TransactionUpsertWithoutSourceOrderInput
+    disconnect?: TransactionWhereInput | boolean
+    delete?: TransactionWhereInput | boolean
+    connect?: TransactionWhereUniqueInput
+    update?: XOR<XOR<TransactionUpdateToOneWithWhereWithoutSourceOrderInput, TransactionUpdateWithoutSourceOrderInput>, TransactionUncheckedUpdateWithoutSourceOrderInput>
+  }
+
   export type OnlineOrderCreateNestedOneWithoutItemsInput = {
     create?: XOR<OnlineOrderCreateWithoutItemsInput, OnlineOrderUncheckedCreateWithoutItemsInput>
     connectOrCreate?: OnlineOrderCreateOrConnectWithoutItemsInput
     connect?: OnlineOrderWhereUniqueInput
+  }
+
+  export type ProductCreateNestedOneWithoutOnlineOrderItemsInput = {
+    create?: XOR<ProductCreateWithoutOnlineOrderItemsInput, ProductUncheckedCreateWithoutOnlineOrderItemsInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutOnlineOrderItemsInput
+    connect?: ProductWhereUniqueInput
   }
 
   export type OnlineOrderUpdateOneRequiredWithoutItemsNestedInput = {
@@ -69475,6 +69839,14 @@ export namespace Prisma {
     upsert?: OnlineOrderUpsertWithoutItemsInput
     connect?: OnlineOrderWhereUniqueInput
     update?: XOR<XOR<OnlineOrderUpdateToOneWithWhereWithoutItemsInput, OnlineOrderUpdateWithoutItemsInput>, OnlineOrderUncheckedUpdateWithoutItemsInput>
+  }
+
+  export type ProductUpdateOneRequiredWithoutOnlineOrderItemsNestedInput = {
+    create?: XOR<ProductCreateWithoutOnlineOrderItemsInput, ProductUncheckedCreateWithoutOnlineOrderItemsInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutOnlineOrderItemsInput
+    upsert?: ProductUpsertWithoutOnlineOrderItemsInput
+    connect?: ProductWhereUniqueInput
+    update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutOnlineOrderItemsInput, ProductUpdateWithoutOnlineOrderItemsInput>, ProductUncheckedUpdateWithoutOnlineOrderItemsInput>
   }
 
   export type OnlineOrderCreateNestedOneWithoutHistoryInput = {
@@ -69837,6 +70209,12 @@ export namespace Prisma {
     connect?: CustomerWhereUniqueInput
   }
 
+  export type OnlineOrderCreateNestedOneWithoutSaleInput = {
+    create?: XOR<OnlineOrderCreateWithoutSaleInput, OnlineOrderUncheckedCreateWithoutSaleInput>
+    connectOrCreate?: OnlineOrderCreateOrConnectWithoutSaleInput
+    connect?: OnlineOrderWhereUniqueInput
+  }
+
   export type TransactionItemCreateNestedManyWithoutTransactionInput = {
     create?: XOR<TransactionItemCreateWithoutTransactionInput, TransactionItemUncheckedCreateWithoutTransactionInput> | TransactionItemCreateWithoutTransactionInput[] | TransactionItemUncheckedCreateWithoutTransactionInput[]
     connectOrCreate?: TransactionItemCreateOrConnectWithoutTransactionInput | TransactionItemCreateOrConnectWithoutTransactionInput[]
@@ -69899,6 +70277,16 @@ export namespace Prisma {
     delete?: CustomerWhereInput | boolean
     connect?: CustomerWhereUniqueInput
     update?: XOR<XOR<CustomerUpdateToOneWithWhereWithoutTransactionsInput, CustomerUpdateWithoutTransactionsInput>, CustomerUncheckedUpdateWithoutTransactionsInput>
+  }
+
+  export type OnlineOrderUpdateOneWithoutSaleNestedInput = {
+    create?: XOR<OnlineOrderCreateWithoutSaleInput, OnlineOrderUncheckedCreateWithoutSaleInput>
+    connectOrCreate?: OnlineOrderCreateOrConnectWithoutSaleInput
+    upsert?: OnlineOrderUpsertWithoutSaleInput
+    disconnect?: OnlineOrderWhereInput | boolean
+    delete?: OnlineOrderWhereInput | boolean
+    connect?: OnlineOrderWhereUniqueInput
+    update?: XOR<XOR<OnlineOrderUpdateToOneWithWhereWithoutSaleInput, OnlineOrderUpdateWithoutSaleInput>, OnlineOrderUncheckedUpdateWithoutSaleInput>
   }
 
   export type TransactionItemUpdateManyWithoutTransactionNestedInput = {
@@ -71251,6 +71639,31 @@ export namespace Prisma {
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
+
+  export type NestedUuidNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedUuidNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type NestedUuidNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedUuidNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
   export type NestedJsonNullableFilter<$PrismaModel = never> =
     | PatchUndefined<
         Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
@@ -71614,6 +72027,47 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type OnlineOrderItemCreateWithoutProductInput = {
+    variantId?: number | null
+    productName: string
+    variantName?: string | null
+    quantity: number
+    unitPrice: number
+    subtotal: number
+    fulfillment: string
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
+    measurements: JsonNullValueInput | InputJsonValue
+    order: OnlineOrderCreateNestedOneWithoutItemsInput
+  }
+
+  export type OnlineOrderItemUncheckedCreateWithoutProductInput = {
+    id?: number
+    onlineOrderId: string
+    variantId?: number | null
+    productName: string
+    variantName?: string | null
+    quantity: number
+    unitPrice: number
+    subtotal: number
+    fulfillment: string
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
+    measurements: JsonNullValueInput | InputJsonValue
+  }
+
+  export type OnlineOrderItemCreateOrConnectWithoutProductInput = {
+    where: OnlineOrderItemWhereUniqueInput
+    create: XOR<OnlineOrderItemCreateWithoutProductInput, OnlineOrderItemUncheckedCreateWithoutProductInput>
+  }
+
+  export type OnlineOrderItemCreateManyProductInputEnvelope = {
+    data: OnlineOrderItemCreateManyProductInput | OnlineOrderItemCreateManyProductInput[]
+    skipDuplicates?: boolean
+  }
+
   export type CatalogCategoryUpsertWithoutProductsInput = {
     update: XOR<CatalogCategoryUpdateWithoutProductsInput, CatalogCategoryUncheckedUpdateWithoutProductsInput>
     create: XOR<CatalogCategoryCreateWithoutProductsInput, CatalogCategoryUncheckedCreateWithoutProductsInput>
@@ -71873,6 +72327,42 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"TarifPengrajin"> | Date | string
   }
 
+  export type OnlineOrderItemUpsertWithWhereUniqueWithoutProductInput = {
+    where: OnlineOrderItemWhereUniqueInput
+    update: XOR<OnlineOrderItemUpdateWithoutProductInput, OnlineOrderItemUncheckedUpdateWithoutProductInput>
+    create: XOR<OnlineOrderItemCreateWithoutProductInput, OnlineOrderItemUncheckedCreateWithoutProductInput>
+  }
+
+  export type OnlineOrderItemUpdateWithWhereUniqueWithoutProductInput = {
+    where: OnlineOrderItemWhereUniqueInput
+    data: XOR<OnlineOrderItemUpdateWithoutProductInput, OnlineOrderItemUncheckedUpdateWithoutProductInput>
+  }
+
+  export type OnlineOrderItemUpdateManyWithWhereWithoutProductInput = {
+    where: OnlineOrderItemScalarWhereInput
+    data: XOR<OnlineOrderItemUpdateManyMutationInput, OnlineOrderItemUncheckedUpdateManyWithoutProductInput>
+  }
+
+  export type OnlineOrderItemScalarWhereInput = {
+    AND?: OnlineOrderItemScalarWhereInput | OnlineOrderItemScalarWhereInput[]
+    OR?: OnlineOrderItemScalarWhereInput[]
+    NOT?: OnlineOrderItemScalarWhereInput | OnlineOrderItemScalarWhereInput[]
+    id?: IntFilter<"OnlineOrderItem"> | number
+    onlineOrderId?: UuidFilter<"OnlineOrderItem"> | string
+    productId?: IntFilter<"OnlineOrderItem"> | number
+    variantId?: IntNullableFilter<"OnlineOrderItem"> | number | null
+    productName?: StringFilter<"OnlineOrderItem"> | string
+    variantName?: StringNullableFilter<"OnlineOrderItem"> | string | null
+    quantity?: IntFilter<"OnlineOrderItem"> | number
+    unitPrice?: IntFilter<"OnlineOrderItem"> | number
+    subtotal?: IntFilter<"OnlineOrderItem"> | number
+    fulfillment?: StringFilter<"OnlineOrderItem"> | string
+    mtoStatus?: StringNullableFilter<"OnlineOrderItem"> | string | null
+    mtoMin?: IntNullableFilter<"OnlineOrderItem"> | number | null
+    mtoMax?: IntNullableFilter<"OnlineOrderItem"> | number | null
+    measurements?: JsonFilter<"OnlineOrderItem">
+  }
+
   export type ProductPriceCreateWithoutVariantInput = {
     channel: string
     mode: string
@@ -71969,6 +72459,7 @@ export namespace Prisma {
     cartItems?: UserCartItemCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
     tarifPengrajin?: TarifPengrajinCreateNestedManyWithoutProductInput
+    onlineOrderItems?: OnlineOrderItemCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutVariantsInput = {
@@ -72005,6 +72496,7 @@ export namespace Prisma {
     cartItems?: UserCartItemUncheckedCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
     tarifPengrajin?: TarifPengrajinUncheckedCreateNestedManyWithoutProductInput
+    onlineOrderItems?: OnlineOrderItemUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutVariantsInput = {
@@ -72102,6 +72594,7 @@ export namespace Prisma {
     cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
     tarifPengrajin?: TarifPengrajinUpdateManyWithoutProductNestedInput
+    onlineOrderItems?: OnlineOrderItemUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutVariantsInput = {
@@ -72138,6 +72631,7 @@ export namespace Prisma {
     cartItems?: UserCartItemUncheckedUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
     tarifPengrajin?: TarifPengrajinUncheckedUpdateManyWithoutProductNestedInput
+    onlineOrderItems?: OnlineOrderItemUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductCreateWithoutCategoryInput = {
@@ -72173,6 +72667,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
     variants?: ProductVariantCreateNestedManyWithoutProductInput
     tarifPengrajin?: TarifPengrajinCreateNestedManyWithoutProductInput
+    onlineOrderItems?: OnlineOrderItemCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutCategoryInput = {
@@ -72209,6 +72704,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
     variants?: ProductVariantUncheckedCreateNestedManyWithoutProductInput
     tarifPengrajin?: TarifPengrajinUncheckedCreateNestedManyWithoutProductInput
+    onlineOrderItems?: OnlineOrderItemUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutCategoryInput = {
@@ -72303,6 +72799,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
     variants?: ProductVariantCreateNestedManyWithoutProductInput
     tarifPengrajin?: TarifPengrajinCreateNestedManyWithoutProductInput
+    onlineOrderItems?: OnlineOrderItemCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutPackingRulesInput = {
@@ -72339,6 +72836,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
     variants?: ProductVariantUncheckedCreateNestedManyWithoutProductInput
     tarifPengrajin?: TarifPengrajinUncheckedCreateNestedManyWithoutProductInput
+    onlineOrderItems?: OnlineOrderItemUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutPackingRulesInput = {
@@ -72434,6 +72932,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUpdateManyWithoutProductNestedInput
     tarifPengrajin?: TarifPengrajinUpdateManyWithoutProductNestedInput
+    onlineOrderItems?: OnlineOrderItemUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutPackingRulesInput = {
@@ -72470,6 +72969,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUncheckedUpdateManyWithoutProductNestedInput
     tarifPengrajin?: TarifPengrajinUncheckedUpdateManyWithoutProductNestedInput
+    onlineOrderItems?: OnlineOrderItemUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductVariantUpsertWithoutPackingRulesInput = {
@@ -72523,7 +73023,6 @@ export namespace Prisma {
   }
 
   export type OnlineOrderItemCreateWithoutOrderInput = {
-    productId: number
     variantId?: number | null
     productName: string
     variantName?: string | null
@@ -72531,9 +73030,11 @@ export namespace Prisma {
     unitPrice: number
     subtotal: number
     fulfillment: string
+    mtoStatus?: string | null
     mtoMin?: number | null
     mtoMax?: number | null
     measurements: JsonNullValueInput | InputJsonValue
+    product: ProductCreateNestedOneWithoutOnlineOrderItemsInput
   }
 
   export type OnlineOrderItemUncheckedCreateWithoutOrderInput = {
@@ -72546,6 +73047,7 @@ export namespace Prisma {
     unitPrice: number
     subtotal: number
     fulfillment: string
+    mtoStatus?: string | null
     mtoMin?: number | null
     mtoMax?: number | null
     measurements: JsonNullValueInput | InputJsonValue
@@ -72746,6 +73248,52 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type TransactionCreateWithoutSourceOrderInput = {
+    trxNumber?: number | null
+    tanggal?: Date | string
+    total_harga: number
+    metode_pembayaran: string
+    status?: string
+    nama_pembeli?: string | null
+    nama_kasir?: string | null
+    status_pengiriman?: string
+    nama_pengrajin?: string | null
+    channel?: string
+    retailCode?: string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
+    customer?: CustomerCreateNestedOneWithoutTransactionsInput
+    items?: TransactionItemCreateNestedManyWithoutTransactionInput
+    notifications?: NotificationCreateNestedManyWithoutTransactionInput
+    orderRequest?: OrderRequestCreateNestedOneWithoutTransactionInput
+    payments?: PaymentCreateNestedManyWithoutTransactionInput
+  }
+
+  export type TransactionUncheckedCreateWithoutSourceOrderInput = {
+    id?: number
+    trxNumber?: number | null
+    tanggal?: Date | string
+    total_harga: number
+    metode_pembayaran: string
+    status?: string
+    nama_pembeli?: string | null
+    customerId?: number | null
+    nama_kasir?: string | null
+    status_pengiriman?: string
+    nama_pengrajin?: string | null
+    channel?: string
+    retailCode?: string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
+    items?: TransactionItemUncheckedCreateNestedManyWithoutTransactionInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutTransactionInput
+    orderRequest?: OrderRequestUncheckedCreateNestedOneWithoutTransactionInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutTransactionInput
+  }
+
+  export type TransactionCreateOrConnectWithoutSourceOrderInput = {
+    where: TransactionWhereUniqueInput
+    create: XOR<TransactionCreateWithoutSourceOrderInput, TransactionUncheckedCreateWithoutSourceOrderInput>
+  }
+
   export type OnlineOrderItemUpsertWithWhereUniqueWithoutOrderInput = {
     where: OnlineOrderItemWhereUniqueInput
     update: XOR<OnlineOrderItemUpdateWithoutOrderInput, OnlineOrderItemUncheckedUpdateWithoutOrderInput>
@@ -72760,25 +73308,6 @@ export namespace Prisma {
   export type OnlineOrderItemUpdateManyWithWhereWithoutOrderInput = {
     where: OnlineOrderItemScalarWhereInput
     data: XOR<OnlineOrderItemUpdateManyMutationInput, OnlineOrderItemUncheckedUpdateManyWithoutOrderInput>
-  }
-
-  export type OnlineOrderItemScalarWhereInput = {
-    AND?: OnlineOrderItemScalarWhereInput | OnlineOrderItemScalarWhereInput[]
-    OR?: OnlineOrderItemScalarWhereInput[]
-    NOT?: OnlineOrderItemScalarWhereInput | OnlineOrderItemScalarWhereInput[]
-    id?: IntFilter<"OnlineOrderItem"> | number
-    onlineOrderId?: UuidFilter<"OnlineOrderItem"> | string
-    productId?: IntFilter<"OnlineOrderItem"> | number
-    variantId?: IntNullableFilter<"OnlineOrderItem"> | number | null
-    productName?: StringFilter<"OnlineOrderItem"> | string
-    variantName?: StringNullableFilter<"OnlineOrderItem"> | string | null
-    quantity?: IntFilter<"OnlineOrderItem"> | number
-    unitPrice?: IntFilter<"OnlineOrderItem"> | number
-    subtotal?: IntFilter<"OnlineOrderItem"> | number
-    fulfillment?: StringFilter<"OnlineOrderItem"> | string
-    mtoMin?: IntNullableFilter<"OnlineOrderItem"> | number | null
-    mtoMax?: IntNullableFilter<"OnlineOrderItem"> | number | null
-    measurements?: JsonFilter<"OnlineOrderItem">
   }
 
   export type OnlineOrderStatusHistoryUpsertWithWhereUniqueWithoutOrderInput = {
@@ -72967,6 +73496,58 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"RetailEmailOutbox"> | Date | string
   }
 
+  export type TransactionUpsertWithoutSourceOrderInput = {
+    update: XOR<TransactionUpdateWithoutSourceOrderInput, TransactionUncheckedUpdateWithoutSourceOrderInput>
+    create: XOR<TransactionCreateWithoutSourceOrderInput, TransactionUncheckedCreateWithoutSourceOrderInput>
+    where?: TransactionWhereInput
+  }
+
+  export type TransactionUpdateToOneWithWhereWithoutSourceOrderInput = {
+    where?: TransactionWhereInput
+    data: XOR<TransactionUpdateWithoutSourceOrderInput, TransactionUncheckedUpdateWithoutSourceOrderInput>
+  }
+
+  export type TransactionUpdateWithoutSourceOrderInput = {
+    trxNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
+    total_harga?: IntFieldUpdateOperationsInput | number
+    metode_pembayaran?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    nama_pembeli?: NullableStringFieldUpdateOperationsInput | string | null
+    nama_kasir?: NullableStringFieldUpdateOperationsInput | string | null
+    status_pengiriman?: StringFieldUpdateOperationsInput | string
+    nama_pengrajin?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    retailCode?: NullableStringFieldUpdateOperationsInput | string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
+    customer?: CustomerUpdateOneWithoutTransactionsNestedInput
+    items?: TransactionItemUpdateManyWithoutTransactionNestedInput
+    notifications?: NotificationUpdateManyWithoutTransactionNestedInput
+    orderRequest?: OrderRequestUpdateOneWithoutTransactionNestedInput
+    payments?: PaymentUpdateManyWithoutTransactionNestedInput
+  }
+
+  export type TransactionUncheckedUpdateWithoutSourceOrderInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    trxNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
+    total_harga?: IntFieldUpdateOperationsInput | number
+    metode_pembayaran?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    nama_pembeli?: NullableStringFieldUpdateOperationsInput | string | null
+    customerId?: NullableIntFieldUpdateOperationsInput | number | null
+    nama_kasir?: NullableStringFieldUpdateOperationsInput | string | null
+    status_pengiriman?: StringFieldUpdateOperationsInput | string
+    nama_pengrajin?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    retailCode?: NullableStringFieldUpdateOperationsInput | string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
+    items?: TransactionItemUncheckedUpdateManyWithoutTransactionNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutTransactionNestedInput
+    orderRequest?: OrderRequestUncheckedUpdateOneWithoutTransactionNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutTransactionNestedInput
+  }
+
   export type OnlineOrderCreateWithoutItemsInput = {
     id: string
     code: string
@@ -73000,6 +73581,7 @@ export namespace Prisma {
     voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxCreateNestedManyWithoutOrderInput
+    sale?: TransactionCreateNestedOneWithoutSourceOrderInput
   }
 
   export type OnlineOrderUncheckedCreateWithoutItemsInput = {
@@ -73035,11 +73617,90 @@ export namespace Prisma {
     voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxUncheckedCreateNestedManyWithoutOrderInput
+    sale?: TransactionUncheckedCreateNestedOneWithoutSourceOrderInput
   }
 
   export type OnlineOrderCreateOrConnectWithoutItemsInput = {
     where: OnlineOrderWhereUniqueInput
     create: XOR<OnlineOrderCreateWithoutItemsInput, OnlineOrderUncheckedCreateWithoutItemsInput>
+  }
+
+  export type ProductCreateWithoutOnlineOrderItemsInput = {
+    catalogSlug?: string | null
+    catalogDescription?: string | null
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: number
+    fulfillment?: string
+    mtoStockUnknown?: boolean
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
+    nama_produk: string
+    harga: number
+    satuanHarga?: string
+    stok: number
+    barcode?: string | null
+    gambar?: string | null
+    gambarTambahan?: ProductCreategambarTambahanInput | string[]
+    gambarPosX?: number
+    gambarPosY?: number
+    isArchived?: boolean
+    category?: CatalogCategoryCreateNestedOneWithoutProductsInput
+    retailUnits?: ProductUnitCreateNestedManyWithoutProductInput
+    packingRules?: RetailPackingRuleCreateNestedManyWithoutProductInput
+    TransactionItems?: TransactionItemCreateNestedManyWithoutProductInput
+    cartItems?: UserCartItemCreateNestedManyWithoutProductInput
+    orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
+    variants?: ProductVariantCreateNestedManyWithoutProductInput
+    tarifPengrajin?: TarifPengrajinCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductUncheckedCreateWithoutOnlineOrderItemsInput = {
+    categoryId?: number | null
+    catalogSlug?: string | null
+    catalogDescription?: string | null
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: number
+    fulfillment?: string
+    mtoStockUnknown?: boolean
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
+    id?: number
+    nama_produk: string
+    harga: number
+    satuanHarga?: string
+    stok: number
+    barcode?: string | null
+    gambar?: string | null
+    gambarTambahan?: ProductCreategambarTambahanInput | string[]
+    gambarPosX?: number
+    gambarPosY?: number
+    isArchived?: boolean
+    retailUnits?: ProductUnitUncheckedCreateNestedManyWithoutProductInput
+    packingRules?: RetailPackingRuleUncheckedCreateNestedManyWithoutProductInput
+    TransactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
+    cartItems?: UserCartItemUncheckedCreateNestedManyWithoutProductInput
+    orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
+    variants?: ProductVariantUncheckedCreateNestedManyWithoutProductInput
+    tarifPengrajin?: TarifPengrajinUncheckedCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductCreateOrConnectWithoutOnlineOrderItemsInput = {
+    where: ProductWhereUniqueInput
+    create: XOR<ProductCreateWithoutOnlineOrderItemsInput, ProductUncheckedCreateWithoutOnlineOrderItemsInput>
   }
 
   export type OnlineOrderUpsertWithoutItemsInput = {
@@ -73086,6 +73747,7 @@ export namespace Prisma {
     voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUpdateManyWithoutOrderNestedInput
+    sale?: TransactionUpdateOneWithoutSourceOrderNestedInput
   }
 
   export type OnlineOrderUncheckedUpdateWithoutItemsInput = {
@@ -73121,6 +73783,91 @@ export namespace Prisma {
     voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUncheckedUpdateManyWithoutOrderNestedInput
+    sale?: TransactionUncheckedUpdateOneWithoutSourceOrderNestedInput
+  }
+
+  export type ProductUpsertWithoutOnlineOrderItemsInput = {
+    update: XOR<ProductUpdateWithoutOnlineOrderItemsInput, ProductUncheckedUpdateWithoutOnlineOrderItemsInput>
+    create: XOR<ProductCreateWithoutOnlineOrderItemsInput, ProductUncheckedCreateWithoutOnlineOrderItemsInput>
+    where?: ProductWhereInput
+  }
+
+  export type ProductUpdateToOneWithWhereWithoutOnlineOrderItemsInput = {
+    where?: ProductWhereInput
+    data: XOR<ProductUpdateWithoutOnlineOrderItemsInput, ProductUncheckedUpdateWithoutOnlineOrderItemsInput>
+  }
+
+  export type ProductUpdateWithoutOnlineOrderItemsInput = {
+    catalogSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
+    posEnabled?: BoolFieldUpdateOperationsInput | boolean
+    retailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    catalogSlugLocked?: BoolFieldUpdateOperationsInput | boolean
+    catalogVersion?: IntFieldUpdateOperationsInput | number
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
+    nama_produk?: StringFieldUpdateOperationsInput | string
+    harga?: IntFieldUpdateOperationsInput | number
+    satuanHarga?: StringFieldUpdateOperationsInput | string
+    stok?: IntFieldUpdateOperationsInput | number
+    barcode?: NullableStringFieldUpdateOperationsInput | string | null
+    gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    gambarTambahan?: ProductUpdategambarTambahanInput | string[]
+    gambarPosX?: IntFieldUpdateOperationsInput | number
+    gambarPosY?: IntFieldUpdateOperationsInput | number
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    category?: CatalogCategoryUpdateOneWithoutProductsNestedInput
+    retailUnits?: ProductUnitUpdateManyWithoutProductNestedInput
+    packingRules?: RetailPackingRuleUpdateManyWithoutProductNestedInput
+    TransactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
+    cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
+    orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
+    variants?: ProductVariantUpdateManyWithoutProductNestedInput
+    tarifPengrajin?: TarifPengrajinUpdateManyWithoutProductNestedInput
+  }
+
+  export type ProductUncheckedUpdateWithoutOnlineOrderItemsInput = {
+    categoryId?: NullableIntFieldUpdateOperationsInput | number | null
+    catalogSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
+    posEnabled?: BoolFieldUpdateOperationsInput | boolean
+    retailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    catalogSlugLocked?: BoolFieldUpdateOperationsInput | boolean
+    catalogVersion?: IntFieldUpdateOperationsInput | number
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
+    id?: IntFieldUpdateOperationsInput | number
+    nama_produk?: StringFieldUpdateOperationsInput | string
+    harga?: IntFieldUpdateOperationsInput | number
+    satuanHarga?: StringFieldUpdateOperationsInput | string
+    stok?: IntFieldUpdateOperationsInput | number
+    barcode?: NullableStringFieldUpdateOperationsInput | string | null
+    gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    gambarTambahan?: ProductUpdategambarTambahanInput | string[]
+    gambarPosX?: IntFieldUpdateOperationsInput | number
+    gambarPosY?: IntFieldUpdateOperationsInput | number
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    retailUnits?: ProductUnitUncheckedUpdateManyWithoutProductNestedInput
+    packingRules?: RetailPackingRuleUncheckedUpdateManyWithoutProductNestedInput
+    TransactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
+    cartItems?: UserCartItemUncheckedUpdateManyWithoutProductNestedInput
+    orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
+    variants?: ProductVariantUncheckedUpdateManyWithoutProductNestedInput
+    tarifPengrajin?: TarifPengrajinUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type OnlineOrderCreateWithoutHistoryInput = {
@@ -73156,6 +73903,7 @@ export namespace Prisma {
     voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxCreateNestedManyWithoutOrderInput
+    sale?: TransactionCreateNestedOneWithoutSourceOrderInput
   }
 
   export type OnlineOrderUncheckedCreateWithoutHistoryInput = {
@@ -73191,6 +73939,7 @@ export namespace Prisma {
     voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxUncheckedCreateNestedManyWithoutOrderInput
+    sale?: TransactionUncheckedCreateNestedOneWithoutSourceOrderInput
   }
 
   export type OnlineOrderCreateOrConnectWithoutHistoryInput = {
@@ -73242,6 +73991,7 @@ export namespace Prisma {
     voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUpdateManyWithoutOrderNestedInput
+    sale?: TransactionUpdateOneWithoutSourceOrderNestedInput
   }
 
   export type OnlineOrderUncheckedUpdateWithoutHistoryInput = {
@@ -73277,6 +74027,7 @@ export namespace Prisma {
     voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUncheckedUpdateManyWithoutOrderNestedInput
+    sale?: TransactionUncheckedUpdateOneWithoutSourceOrderNestedInput
   }
 
   export type OnlineOrderCreateWithoutShipmentsInput = {
@@ -73312,6 +74063,7 @@ export namespace Prisma {
     voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxCreateNestedManyWithoutOrderInput
+    sale?: TransactionCreateNestedOneWithoutSourceOrderInput
   }
 
   export type OnlineOrderUncheckedCreateWithoutShipmentsInput = {
@@ -73347,6 +74099,7 @@ export namespace Prisma {
     voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxUncheckedCreateNestedManyWithoutOrderInput
+    sale?: TransactionUncheckedCreateNestedOneWithoutSourceOrderInput
   }
 
   export type OnlineOrderCreateOrConnectWithoutShipmentsInput = {
@@ -73398,6 +74151,7 @@ export namespace Prisma {
     voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUpdateManyWithoutOrderNestedInput
+    sale?: TransactionUpdateOneWithoutSourceOrderNestedInput
   }
 
   export type OnlineOrderUncheckedUpdateWithoutShipmentsInput = {
@@ -73433,6 +74187,7 @@ export namespace Prisma {
     voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUncheckedUpdateManyWithoutOrderNestedInput
+    sale?: TransactionUncheckedUpdateOneWithoutSourceOrderNestedInput
   }
 
   export type RetailVoucherClaimCreateWithoutVoucherInput = {
@@ -73564,6 +74319,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxCreateNestedManyWithoutOrderInput
+    sale?: TransactionCreateNestedOneWithoutSourceOrderInput
   }
 
   export type OnlineOrderUncheckedCreateWithoutVoucherClaimInput = {
@@ -73599,6 +74355,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxUncheckedCreateNestedManyWithoutOrderInput
+    sale?: TransactionUncheckedCreateNestedOneWithoutSourceOrderInput
   }
 
   export type OnlineOrderCreateOrConnectWithoutVoucherClaimInput = {
@@ -73690,6 +74447,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUpdateManyWithoutOrderNestedInput
+    sale?: TransactionUpdateOneWithoutSourceOrderNestedInput
   }
 
   export type OnlineOrderUncheckedUpdateWithoutVoucherClaimInput = {
@@ -73725,6 +74483,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUncheckedUpdateManyWithoutOrderNestedInput
+    sale?: TransactionUncheckedUpdateOneWithoutSourceOrderNestedInput
   }
 
   export type OnlineOrderCreateWithoutPaymentAttemptInput = {
@@ -73760,6 +74519,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxCreateNestedManyWithoutOrderInput
+    sale?: TransactionCreateNestedOneWithoutSourceOrderInput
   }
 
   export type OnlineOrderUncheckedCreateWithoutPaymentAttemptInput = {
@@ -73795,6 +74555,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxUncheckedCreateNestedManyWithoutOrderInput
+    sale?: TransactionUncheckedCreateNestedOneWithoutSourceOrderInput
   }
 
   export type OnlineOrderCreateOrConnectWithoutPaymentAttemptInput = {
@@ -73956,6 +74717,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUpdateManyWithoutOrderNestedInput
+    sale?: TransactionUpdateOneWithoutSourceOrderNestedInput
   }
 
   export type OnlineOrderUncheckedUpdateWithoutPaymentAttemptInput = {
@@ -73991,6 +74753,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUncheckedUpdateManyWithoutOrderNestedInput
+    sale?: TransactionUncheckedUpdateOneWithoutSourceOrderNestedInput
   }
 
   export type RetailPaymentEventUpsertWithWhereUniqueWithoutAttemptInput = {
@@ -74586,6 +75349,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
+    sale?: TransactionCreateNestedOneWithoutSourceOrderInput
   }
 
   export type OnlineOrderUncheckedCreateWithoutEmailsInput = {
@@ -74621,6 +75385,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
+    sale?: TransactionUncheckedCreateNestedOneWithoutSourceOrderInput
   }
 
   export type OnlineOrderCreateOrConnectWithoutEmailsInput = {
@@ -74672,6 +75437,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
+    sale?: TransactionUpdateOneWithoutSourceOrderNestedInput
   }
 
   export type OnlineOrderUncheckedUpdateWithoutEmailsInput = {
@@ -74707,6 +75473,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
+    sale?: TransactionUncheckedUpdateOneWithoutSourceOrderNestedInput
   }
 
   export type CustomerCreateWithoutTransactionsInput = {
@@ -74731,6 +75498,83 @@ export namespace Prisma {
   export type CustomerCreateOrConnectWithoutTransactionsInput = {
     where: CustomerWhereUniqueInput
     create: XOR<CustomerCreateWithoutTransactionsInput, CustomerUncheckedCreateWithoutTransactionsInput>
+  }
+
+  export type OnlineOrderCreateWithoutSaleInput = {
+    id: string
+    code: string
+    idempotencyHash: string
+    requestHash: string
+    guestAccessHash: string
+    guestAccessExpiresAt: Date | string
+    status: string
+    paymentHold?: boolean
+    buyerEmail: string
+    destination: JsonNullValueInput | InputJsonValue
+    origin: JsonNullValueInput | InputJsonValue
+    service: JsonNullValueInput | InputJsonValue
+    parcels: JsonNullValueInput | InputJsonValue
+    packageVersion: string
+    packingFeePolicyVersion: number
+    itemSubtotal: number
+    discountGoods?: number
+    packingFee: number
+    shippingFee: number
+    discountShipping?: number
+    total: number
+    voucherCode?: string | null
+    voucherKind?: string | null
+    voucherAmount?: number | null
+    voucherVersion?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: OnlineOrderItemCreateNestedManyWithoutOrderInput
+    history?: OnlineOrderStatusHistoryCreateNestedManyWithoutOrderInput
+    shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
+    voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
+    paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
+    emails?: RetailEmailOutboxCreateNestedManyWithoutOrderInput
+  }
+
+  export type OnlineOrderUncheckedCreateWithoutSaleInput = {
+    id: string
+    code: string
+    idempotencyHash: string
+    requestHash: string
+    guestAccessHash: string
+    guestAccessExpiresAt: Date | string
+    status: string
+    paymentHold?: boolean
+    buyerEmail: string
+    destination: JsonNullValueInput | InputJsonValue
+    origin: JsonNullValueInput | InputJsonValue
+    service: JsonNullValueInput | InputJsonValue
+    parcels: JsonNullValueInput | InputJsonValue
+    packageVersion: string
+    packingFeePolicyVersion: number
+    itemSubtotal: number
+    discountGoods?: number
+    packingFee: number
+    shippingFee: number
+    discountShipping?: number
+    total: number
+    voucherCode?: string | null
+    voucherKind?: string | null
+    voucherAmount?: number | null
+    voucherVersion?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: OnlineOrderItemUncheckedCreateNestedManyWithoutOrderInput
+    history?: OnlineOrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
+    shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
+    voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
+    paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
+    emails?: RetailEmailOutboxUncheckedCreateNestedManyWithoutOrderInput
+  }
+
+  export type OnlineOrderCreateOrConnectWithoutSaleInput = {
+    where: OnlineOrderWhereUniqueInput
+    create: XOR<OnlineOrderCreateWithoutSaleInput, OnlineOrderUncheckedCreateWithoutSaleInput>
   }
 
   export type TransactionItemCreateWithoutTransactionInput = {
@@ -74910,6 +75754,89 @@ export namespace Prisma {
     prices?: CustomerPriceUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
+  export type OnlineOrderUpsertWithoutSaleInput = {
+    update: XOR<OnlineOrderUpdateWithoutSaleInput, OnlineOrderUncheckedUpdateWithoutSaleInput>
+    create: XOR<OnlineOrderCreateWithoutSaleInput, OnlineOrderUncheckedCreateWithoutSaleInput>
+    where?: OnlineOrderWhereInput
+  }
+
+  export type OnlineOrderUpdateToOneWithWhereWithoutSaleInput = {
+    where?: OnlineOrderWhereInput
+    data: XOR<OnlineOrderUpdateWithoutSaleInput, OnlineOrderUncheckedUpdateWithoutSaleInput>
+  }
+
+  export type OnlineOrderUpdateWithoutSaleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    idempotencyHash?: StringFieldUpdateOperationsInput | string
+    requestHash?: StringFieldUpdateOperationsInput | string
+    guestAccessHash?: StringFieldUpdateOperationsInput | string
+    guestAccessExpiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    paymentHold?: BoolFieldUpdateOperationsInput | boolean
+    buyerEmail?: StringFieldUpdateOperationsInput | string
+    destination?: JsonNullValueInput | InputJsonValue
+    origin?: JsonNullValueInput | InputJsonValue
+    service?: JsonNullValueInput | InputJsonValue
+    parcels?: JsonNullValueInput | InputJsonValue
+    packageVersion?: StringFieldUpdateOperationsInput | string
+    packingFeePolicyVersion?: IntFieldUpdateOperationsInput | number
+    itemSubtotal?: IntFieldUpdateOperationsInput | number
+    discountGoods?: IntFieldUpdateOperationsInput | number
+    packingFee?: IntFieldUpdateOperationsInput | number
+    shippingFee?: IntFieldUpdateOperationsInput | number
+    discountShipping?: IntFieldUpdateOperationsInput | number
+    total?: IntFieldUpdateOperationsInput | number
+    voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherKind?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    voucherVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: OnlineOrderItemUpdateManyWithoutOrderNestedInput
+    history?: OnlineOrderStatusHistoryUpdateManyWithoutOrderNestedInput
+    shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
+    voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
+    paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
+    emails?: RetailEmailOutboxUpdateManyWithoutOrderNestedInput
+  }
+
+  export type OnlineOrderUncheckedUpdateWithoutSaleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    idempotencyHash?: StringFieldUpdateOperationsInput | string
+    requestHash?: StringFieldUpdateOperationsInput | string
+    guestAccessHash?: StringFieldUpdateOperationsInput | string
+    guestAccessExpiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    paymentHold?: BoolFieldUpdateOperationsInput | boolean
+    buyerEmail?: StringFieldUpdateOperationsInput | string
+    destination?: JsonNullValueInput | InputJsonValue
+    origin?: JsonNullValueInput | InputJsonValue
+    service?: JsonNullValueInput | InputJsonValue
+    parcels?: JsonNullValueInput | InputJsonValue
+    packageVersion?: StringFieldUpdateOperationsInput | string
+    packingFeePolicyVersion?: IntFieldUpdateOperationsInput | number
+    itemSubtotal?: IntFieldUpdateOperationsInput | number
+    discountGoods?: IntFieldUpdateOperationsInput | number
+    packingFee?: IntFieldUpdateOperationsInput | number
+    shippingFee?: IntFieldUpdateOperationsInput | number
+    discountShipping?: IntFieldUpdateOperationsInput | number
+    total?: IntFieldUpdateOperationsInput | number
+    voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherKind?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    voucherVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: OnlineOrderItemUncheckedUpdateManyWithoutOrderNestedInput
+    history?: OnlineOrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
+    shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
+    voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
+    paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
+    emails?: RetailEmailOutboxUncheckedUpdateManyWithoutOrderNestedInput
+  }
+
   export type TransactionItemUpsertWithWhereUniqueWithoutTransactionInput = {
     where: TransactionItemWhereUniqueInput
     update: XOR<TransactionItemUpdateWithoutTransactionInput, TransactionItemUncheckedUpdateWithoutTransactionInput>
@@ -75037,7 +75964,11 @@ export namespace Prisma {
     nama_kasir?: string | null
     status_pengiriman?: string
     nama_pengrajin?: string | null
+    channel?: string
+    retailCode?: string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
     customer?: CustomerCreateNestedOneWithoutTransactionsInput
+    sourceOrder?: OnlineOrderCreateNestedOneWithoutSaleInput
     items?: TransactionItemCreateNestedManyWithoutTransactionInput
     notifications?: NotificationCreateNestedManyWithoutTransactionInput
     orderRequest?: OrderRequestCreateNestedOneWithoutTransactionInput
@@ -75055,6 +75986,10 @@ export namespace Prisma {
     nama_kasir?: string | null
     status_pengiriman?: string
     nama_pengrajin?: string | null
+    channel?: string
+    sourceOrderId?: string | null
+    retailCode?: string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
     items?: TransactionItemUncheckedCreateNestedManyWithoutTransactionInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutTransactionInput
     orderRequest?: OrderRequestUncheckedCreateNestedOneWithoutTransactionInput
@@ -75086,7 +76021,11 @@ export namespace Prisma {
     nama_kasir?: NullableStringFieldUpdateOperationsInput | string | null
     status_pengiriman?: StringFieldUpdateOperationsInput | string
     nama_pengrajin?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    retailCode?: NullableStringFieldUpdateOperationsInput | string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
     customer?: CustomerUpdateOneWithoutTransactionsNestedInput
+    sourceOrder?: OnlineOrderUpdateOneWithoutSaleNestedInput
     items?: TransactionItemUpdateManyWithoutTransactionNestedInput
     notifications?: NotificationUpdateManyWithoutTransactionNestedInput
     orderRequest?: OrderRequestUpdateOneWithoutTransactionNestedInput
@@ -75104,6 +76043,10 @@ export namespace Prisma {
     nama_kasir?: NullableStringFieldUpdateOperationsInput | string | null
     status_pengiriman?: StringFieldUpdateOperationsInput | string
     nama_pengrajin?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    sourceOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    retailCode?: NullableStringFieldUpdateOperationsInput | string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
     items?: TransactionItemUncheckedUpdateManyWithoutTransactionNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutTransactionNestedInput
     orderRequest?: OrderRequestUncheckedUpdateOneWithoutTransactionNestedInput
@@ -75119,7 +76062,11 @@ export namespace Prisma {
     nama_kasir?: string | null
     status_pengiriman?: string
     nama_pengrajin?: string | null
+    channel?: string
+    retailCode?: string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
     customer?: CustomerCreateNestedOneWithoutTransactionsInput
+    sourceOrder?: OnlineOrderCreateNestedOneWithoutSaleInput
     notifications?: NotificationCreateNestedManyWithoutTransactionInput
     orderRequest?: OrderRequestCreateNestedOneWithoutTransactionInput
     payments?: PaymentCreateNestedManyWithoutTransactionInput
@@ -75137,6 +76084,10 @@ export namespace Prisma {
     nama_kasir?: string | null
     status_pengiriman?: string
     nama_pengrajin?: string | null
+    channel?: string
+    sourceOrderId?: string | null
+    retailCode?: string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
     notifications?: NotificationUncheckedCreateNestedManyWithoutTransactionInput
     orderRequest?: OrderRequestUncheckedCreateNestedOneWithoutTransactionInput
     payments?: PaymentUncheckedCreateNestedManyWithoutTransactionInput
@@ -75180,6 +76131,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
     variants?: ProductVariantCreateNestedManyWithoutProductInput
     tarifPengrajin?: TarifPengrajinCreateNestedManyWithoutProductInput
+    onlineOrderItems?: OnlineOrderItemCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutTransactionItemsInput = {
@@ -75216,6 +76168,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
     variants?: ProductVariantUncheckedCreateNestedManyWithoutProductInput
     tarifPengrajin?: TarifPengrajinUncheckedCreateNestedManyWithoutProductInput
+    onlineOrderItems?: OnlineOrderItemUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutTransactionItemsInput = {
@@ -75279,7 +76232,11 @@ export namespace Prisma {
     nama_kasir?: NullableStringFieldUpdateOperationsInput | string | null
     status_pengiriman?: StringFieldUpdateOperationsInput | string
     nama_pengrajin?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    retailCode?: NullableStringFieldUpdateOperationsInput | string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
     customer?: CustomerUpdateOneWithoutTransactionsNestedInput
+    sourceOrder?: OnlineOrderUpdateOneWithoutSaleNestedInput
     notifications?: NotificationUpdateManyWithoutTransactionNestedInput
     orderRequest?: OrderRequestUpdateOneWithoutTransactionNestedInput
     payments?: PaymentUpdateManyWithoutTransactionNestedInput
@@ -75297,6 +76254,10 @@ export namespace Prisma {
     nama_kasir?: NullableStringFieldUpdateOperationsInput | string | null
     status_pengiriman?: StringFieldUpdateOperationsInput | string
     nama_pengrajin?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    sourceOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    retailCode?: NullableStringFieldUpdateOperationsInput | string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
     notifications?: NotificationUncheckedUpdateManyWithoutTransactionNestedInput
     orderRequest?: OrderRequestUncheckedUpdateOneWithoutTransactionNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutTransactionNestedInput
@@ -75346,6 +76307,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUpdateManyWithoutProductNestedInput
     tarifPengrajin?: TarifPengrajinUpdateManyWithoutProductNestedInput
+    onlineOrderItems?: OnlineOrderItemUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutTransactionItemsInput = {
@@ -75382,6 +76344,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUncheckedUpdateManyWithoutProductNestedInput
     tarifPengrajin?: TarifPengrajinUncheckedUpdateManyWithoutProductNestedInput
+    onlineOrderItems?: OnlineOrderItemUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type PenugasanUpsertWithWhereUniqueWithoutTransactionItemInput = {
@@ -76018,6 +76981,7 @@ export namespace Prisma {
     cartItems?: UserCartItemCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
     variants?: ProductVariantCreateNestedManyWithoutProductInput
+    onlineOrderItems?: OnlineOrderItemCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutTarifPengrajinInput = {
@@ -76054,6 +77018,7 @@ export namespace Prisma {
     cartItems?: UserCartItemUncheckedCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
     variants?: ProductVariantUncheckedCreateNestedManyWithoutProductInput
+    onlineOrderItems?: OnlineOrderItemUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutTarifPengrajinInput = {
@@ -76149,6 +77114,7 @@ export namespace Prisma {
     cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUpdateManyWithoutProductNestedInput
+    onlineOrderItems?: OnlineOrderItemUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutTarifPengrajinInput = {
@@ -76185,6 +77151,7 @@ export namespace Prisma {
     cartItems?: UserCartItemUncheckedUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUncheckedUpdateManyWithoutProductNestedInput
+    onlineOrderItems?: OnlineOrderItemUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type TransactionItemCreateWithoutPenugasanInput = {
@@ -76827,6 +77794,10 @@ export namespace Prisma {
     nama_kasir?: string | null
     status_pengiriman?: string
     nama_pengrajin?: string | null
+    channel?: string
+    retailCode?: string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
+    sourceOrder?: OnlineOrderCreateNestedOneWithoutSaleInput
     items?: TransactionItemCreateNestedManyWithoutTransactionInput
     notifications?: NotificationCreateNestedManyWithoutTransactionInput
     orderRequest?: OrderRequestCreateNestedOneWithoutTransactionInput
@@ -76844,6 +77815,10 @@ export namespace Prisma {
     nama_kasir?: string | null
     status_pengiriman?: string
     nama_pengrajin?: string | null
+    channel?: string
+    sourceOrderId?: string | null
+    retailCode?: string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
     items?: TransactionItemUncheckedCreateNestedManyWithoutTransactionInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutTransactionInput
     orderRequest?: OrderRequestUncheckedCreateNestedOneWithoutTransactionInput
@@ -76921,6 +77896,10 @@ export namespace Prisma {
     nama_kasir?: StringNullableFilter<"Transaction"> | string | null
     status_pengiriman?: StringFilter<"Transaction"> | string
     nama_pengrajin?: StringNullableFilter<"Transaction"> | string | null
+    channel?: StringFilter<"Transaction"> | string
+    sourceOrderId?: UuidNullableFilter<"Transaction"> | string | null
+    retailCode?: StringNullableFilter<"Transaction"> | string | null
+    retailBreakdown?: JsonNullableFilter<"Transaction">
   }
 
   export type TransactionCreateWithoutNotificationsInput = {
@@ -76933,7 +77912,11 @@ export namespace Prisma {
     nama_kasir?: string | null
     status_pengiriman?: string
     nama_pengrajin?: string | null
+    channel?: string
+    retailCode?: string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
     customer?: CustomerCreateNestedOneWithoutTransactionsInput
+    sourceOrder?: OnlineOrderCreateNestedOneWithoutSaleInput
     items?: TransactionItemCreateNestedManyWithoutTransactionInput
     orderRequest?: OrderRequestCreateNestedOneWithoutTransactionInput
     payments?: PaymentCreateNestedManyWithoutTransactionInput
@@ -76951,6 +77934,10 @@ export namespace Prisma {
     nama_kasir?: string | null
     status_pengiriman?: string
     nama_pengrajin?: string | null
+    channel?: string
+    sourceOrderId?: string | null
+    retailCode?: string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
     items?: TransactionItemUncheckedCreateNestedManyWithoutTransactionInput
     orderRequest?: OrderRequestUncheckedCreateNestedOneWithoutTransactionInput
     payments?: PaymentUncheckedCreateNestedManyWithoutTransactionInput
@@ -76982,7 +77969,11 @@ export namespace Prisma {
     nama_kasir?: NullableStringFieldUpdateOperationsInput | string | null
     status_pengiriman?: StringFieldUpdateOperationsInput | string
     nama_pengrajin?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    retailCode?: NullableStringFieldUpdateOperationsInput | string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
     customer?: CustomerUpdateOneWithoutTransactionsNestedInput
+    sourceOrder?: OnlineOrderUpdateOneWithoutSaleNestedInput
     items?: TransactionItemUpdateManyWithoutTransactionNestedInput
     orderRequest?: OrderRequestUpdateOneWithoutTransactionNestedInput
     payments?: PaymentUpdateManyWithoutTransactionNestedInput
@@ -77000,6 +77991,10 @@ export namespace Prisma {
     nama_kasir?: NullableStringFieldUpdateOperationsInput | string | null
     status_pengiriman?: StringFieldUpdateOperationsInput | string
     nama_pengrajin?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    sourceOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    retailCode?: NullableStringFieldUpdateOperationsInput | string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
     items?: TransactionItemUncheckedUpdateManyWithoutTransactionNestedInput
     orderRequest?: OrderRequestUncheckedUpdateOneWithoutTransactionNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutTransactionNestedInput
@@ -77165,6 +78160,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
     variants?: ProductVariantCreateNestedManyWithoutProductInput
     tarifPengrajin?: TarifPengrajinCreateNestedManyWithoutProductInput
+    onlineOrderItems?: OnlineOrderItemCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutCartItemsInput = {
@@ -77201,6 +78197,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
     variants?: ProductVariantUncheckedCreateNestedManyWithoutProductInput
     tarifPengrajin?: TarifPengrajinUncheckedCreateNestedManyWithoutProductInput
+    onlineOrderItems?: OnlineOrderItemUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutCartItemsInput = {
@@ -77284,6 +78281,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUpdateManyWithoutProductNestedInput
     tarifPengrajin?: TarifPengrajinUpdateManyWithoutProductNestedInput
+    onlineOrderItems?: OnlineOrderItemUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutCartItemsInput = {
@@ -77320,6 +78318,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUncheckedUpdateManyWithoutProductNestedInput
     tarifPengrajin?: TarifPengrajinUncheckedUpdateManyWithoutProductNestedInput
+    onlineOrderItems?: OnlineOrderItemUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type TransactionCreateWithoutOrderRequestInput = {
@@ -77332,7 +78331,11 @@ export namespace Prisma {
     nama_kasir?: string | null
     status_pengiriman?: string
     nama_pengrajin?: string | null
+    channel?: string
+    retailCode?: string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
     customer?: CustomerCreateNestedOneWithoutTransactionsInput
+    sourceOrder?: OnlineOrderCreateNestedOneWithoutSaleInput
     items?: TransactionItemCreateNestedManyWithoutTransactionInput
     notifications?: NotificationCreateNestedManyWithoutTransactionInput
     payments?: PaymentCreateNestedManyWithoutTransactionInput
@@ -77350,6 +78353,10 @@ export namespace Prisma {
     nama_kasir?: string | null
     status_pengiriman?: string
     nama_pengrajin?: string | null
+    channel?: string
+    sourceOrderId?: string | null
+    retailCode?: string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
     items?: TransactionItemUncheckedCreateNestedManyWithoutTransactionInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutTransactionInput
     payments?: PaymentUncheckedCreateNestedManyWithoutTransactionInput
@@ -77439,7 +78446,11 @@ export namespace Prisma {
     nama_kasir?: NullableStringFieldUpdateOperationsInput | string | null
     status_pengiriman?: StringFieldUpdateOperationsInput | string
     nama_pengrajin?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    retailCode?: NullableStringFieldUpdateOperationsInput | string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
     customer?: CustomerUpdateOneWithoutTransactionsNestedInput
+    sourceOrder?: OnlineOrderUpdateOneWithoutSaleNestedInput
     items?: TransactionItemUpdateManyWithoutTransactionNestedInput
     notifications?: NotificationUpdateManyWithoutTransactionNestedInput
     payments?: PaymentUpdateManyWithoutTransactionNestedInput
@@ -77457,6 +78468,10 @@ export namespace Prisma {
     nama_kasir?: NullableStringFieldUpdateOperationsInput | string | null
     status_pengiriman?: StringFieldUpdateOperationsInput | string
     nama_pengrajin?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    sourceOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    retailCode?: NullableStringFieldUpdateOperationsInput | string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
     items?: TransactionItemUncheckedUpdateManyWithoutTransactionNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutTransactionNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutTransactionNestedInput
@@ -77640,6 +78655,7 @@ export namespace Prisma {
     cartItems?: UserCartItemCreateNestedManyWithoutProductInput
     variants?: ProductVariantCreateNestedManyWithoutProductInput
     tarifPengrajin?: TarifPengrajinCreateNestedManyWithoutProductInput
+    onlineOrderItems?: OnlineOrderItemCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutOrderRequestItemsInput = {
@@ -77676,6 +78692,7 @@ export namespace Prisma {
     cartItems?: UserCartItemUncheckedCreateNestedManyWithoutProductInput
     variants?: ProductVariantUncheckedCreateNestedManyWithoutProductInput
     tarifPengrajin?: TarifPengrajinUncheckedCreateNestedManyWithoutProductInput
+    onlineOrderItems?: OnlineOrderItemUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutOrderRequestItemsInput = {
@@ -77765,6 +78782,7 @@ export namespace Prisma {
     cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUpdateManyWithoutProductNestedInput
     tarifPengrajin?: TarifPengrajinUpdateManyWithoutProductNestedInput
+    onlineOrderItems?: OnlineOrderItemUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutOrderRequestItemsInput = {
@@ -77801,6 +78819,7 @@ export namespace Prisma {
     cartItems?: UserCartItemUncheckedUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUncheckedUpdateManyWithoutProductNestedInput
     tarifPengrajin?: TarifPengrajinUncheckedUpdateManyWithoutProductNestedInput
+    onlineOrderItems?: OnlineOrderItemUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductCreateWithoutRetailUnitsInput = {
@@ -77836,6 +78855,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
     variants?: ProductVariantCreateNestedManyWithoutProductInput
     tarifPengrajin?: TarifPengrajinCreateNestedManyWithoutProductInput
+    onlineOrderItems?: OnlineOrderItemCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutRetailUnitsInput = {
@@ -77872,6 +78892,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
     variants?: ProductVariantUncheckedCreateNestedManyWithoutProductInput
     tarifPengrajin?: TarifPengrajinUncheckedCreateNestedManyWithoutProductInput
+    onlineOrderItems?: OnlineOrderItemUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutRetailUnitsInput = {
@@ -77950,6 +78971,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUpdateManyWithoutProductNestedInput
     tarifPengrajin?: TarifPengrajinUpdateManyWithoutProductNestedInput
+    onlineOrderItems?: OnlineOrderItemUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutRetailUnitsInput = {
@@ -77986,6 +79008,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUncheckedUpdateManyWithoutProductNestedInput
     tarifPengrajin?: TarifPengrajinUncheckedUpdateManyWithoutProductNestedInput
+    onlineOrderItems?: OnlineOrderItemUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductPriceUpsertWithWhereUniqueWithoutUnitInput = {
@@ -78280,6 +79303,22 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type OnlineOrderItemCreateManyProductInput = {
+    id?: number
+    onlineOrderId: string
+    variantId?: number | null
+    productName: string
+    variantName?: string | null
+    quantity: number
+    unitPrice: number
+    subtotal: number
+    fulfillment: string
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
+    measurements: JsonNullValueInput | InputJsonValue
+  }
+
   export type ProductUnitUpdateWithoutProductInput = {
     code?: StringFieldUpdateOperationsInput | string
     factor?: IntFieldUpdateOperationsInput | number
@@ -78561,6 +79600,53 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type OnlineOrderItemUpdateWithoutProductInput = {
+    variantId?: NullableIntFieldUpdateOperationsInput | number | null
+    productName?: StringFieldUpdateOperationsInput | string
+    variantName?: NullableStringFieldUpdateOperationsInput | string | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPrice?: IntFieldUpdateOperationsInput | number
+    subtotal?: IntFieldUpdateOperationsInput | number
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
+    measurements?: JsonNullValueInput | InputJsonValue
+    order?: OnlineOrderUpdateOneRequiredWithoutItemsNestedInput
+  }
+
+  export type OnlineOrderItemUncheckedUpdateWithoutProductInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    onlineOrderId?: StringFieldUpdateOperationsInput | string
+    variantId?: NullableIntFieldUpdateOperationsInput | number | null
+    productName?: StringFieldUpdateOperationsInput | string
+    variantName?: NullableStringFieldUpdateOperationsInput | string | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPrice?: IntFieldUpdateOperationsInput | number
+    subtotal?: IntFieldUpdateOperationsInput | number
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
+    measurements?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type OnlineOrderItemUncheckedUpdateManyWithoutProductInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    onlineOrderId?: StringFieldUpdateOperationsInput | string
+    variantId?: NullableIntFieldUpdateOperationsInput | number | null
+    productName?: StringFieldUpdateOperationsInput | string
+    variantName?: NullableStringFieldUpdateOperationsInput | string | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPrice?: IntFieldUpdateOperationsInput | number
+    subtotal?: IntFieldUpdateOperationsInput | number
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
+    measurements?: JsonNullValueInput | InputJsonValue
+  }
+
   export type ProductPriceCreateManyVariantInput = {
     id?: number
     unitCode: string
@@ -78710,6 +79796,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUpdateManyWithoutProductNestedInput
     tarifPengrajin?: TarifPengrajinUpdateManyWithoutProductNestedInput
+    onlineOrderItems?: OnlineOrderItemUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutCategoryInput = {
@@ -78746,6 +79833,7 @@ export namespace Prisma {
     orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUncheckedUpdateManyWithoutProductNestedInput
     tarifPengrajin?: TarifPengrajinUncheckedUpdateManyWithoutProductNestedInput
+    onlineOrderItems?: OnlineOrderItemUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateManyWithoutCategoryInput = {
@@ -78787,6 +79875,7 @@ export namespace Prisma {
     unitPrice: number
     subtotal: number
     fulfillment: string
+    mtoStatus?: string | null
     mtoMin?: number | null
     mtoMax?: number | null
     measurements: JsonNullValueInput | InputJsonValue
@@ -78836,7 +79925,6 @@ export namespace Prisma {
   }
 
   export type OnlineOrderItemUpdateWithoutOrderInput = {
-    productId?: IntFieldUpdateOperationsInput | number
     variantId?: NullableIntFieldUpdateOperationsInput | number | null
     productName?: StringFieldUpdateOperationsInput | string
     variantName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -78844,9 +79932,11 @@ export namespace Prisma {
     unitPrice?: IntFieldUpdateOperationsInput | number
     subtotal?: IntFieldUpdateOperationsInput | number
     fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
     mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
     mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     measurements?: JsonNullValueInput | InputJsonValue
+    product?: ProductUpdateOneRequiredWithoutOnlineOrderItemsNestedInput
   }
 
   export type OnlineOrderItemUncheckedUpdateWithoutOrderInput = {
@@ -78859,6 +79949,7 @@ export namespace Prisma {
     unitPrice?: IntFieldUpdateOperationsInput | number
     subtotal?: IntFieldUpdateOperationsInput | number
     fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
     mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
     mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     measurements?: JsonNullValueInput | InputJsonValue
@@ -78874,6 +79965,7 @@ export namespace Prisma {
     unitPrice?: IntFieldUpdateOperationsInput | number
     subtotal?: IntFieldUpdateOperationsInput | number
     fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
     mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
     mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     measurements?: JsonNullValueInput | InputJsonValue
@@ -79840,6 +80932,10 @@ export namespace Prisma {
     nama_kasir?: string | null
     status_pengiriman?: string
     nama_pengrajin?: string | null
+    channel?: string
+    sourceOrderId?: string | null
+    retailCode?: string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
   }
 
   export type CustomerPriceUpdateWithoutCustomerInput = {
@@ -79881,6 +80977,10 @@ export namespace Prisma {
     nama_kasir?: NullableStringFieldUpdateOperationsInput | string | null
     status_pengiriman?: StringFieldUpdateOperationsInput | string
     nama_pengrajin?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    retailCode?: NullableStringFieldUpdateOperationsInput | string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
+    sourceOrder?: OnlineOrderUpdateOneWithoutSaleNestedInput
     items?: TransactionItemUpdateManyWithoutTransactionNestedInput
     notifications?: NotificationUpdateManyWithoutTransactionNestedInput
     orderRequest?: OrderRequestUpdateOneWithoutTransactionNestedInput
@@ -79898,6 +80998,10 @@ export namespace Prisma {
     nama_kasir?: NullableStringFieldUpdateOperationsInput | string | null
     status_pengiriman?: StringFieldUpdateOperationsInput | string
     nama_pengrajin?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    sourceOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    retailCode?: NullableStringFieldUpdateOperationsInput | string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
     items?: TransactionItemUncheckedUpdateManyWithoutTransactionNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutTransactionNestedInput
     orderRequest?: OrderRequestUncheckedUpdateOneWithoutTransactionNestedInput
@@ -79915,6 +81019,10 @@ export namespace Prisma {
     nama_kasir?: NullableStringFieldUpdateOperationsInput | string | null
     status_pengiriman?: StringFieldUpdateOperationsInput | string
     nama_pengrajin?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    sourceOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    retailCode?: NullableStringFieldUpdateOperationsInput | string | null
+    retailBreakdown?: NullableJsonNullValueInput | InputJsonValue
   }
 
   export type UserCartItemCreateManyCartInput = {

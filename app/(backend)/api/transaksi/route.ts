@@ -374,6 +374,7 @@ export async function POST(request: Request) {
         data: {
           ...(tanggal ? { tanggal: new Date(tanggal) } : {}),
           trxNumber: nextTrxNumber,
+          channel: "POS",
           total_harga,
           metode_pembayaran: metode,
           nama_pembeli,
@@ -480,6 +481,8 @@ export async function PATCH(request: Request) {
         where: { id: Number(id) },
         include: transactionInclude(),
       });
+      if (before?.channel === "RETAIL") return NextResponse.json({ error:
+        "Penjualan retail hanya dapat dikoreksi melalui alur refund atau anomali retail." }, { status: 409 });
 
       const dataToUpdate: Prisma.TransactionUpdateInput = {};
       // `status` dari body TIDAK dipakai — ia diturunkan dari pembayaran di bawah,
@@ -621,6 +624,8 @@ export async function DELETE(request: Request) {
       where: { id: Number(id) },
       include: transactionInclude(),
     });
+    if (transaction?.channel === "RETAIL") return NextResponse.json({ error:
+      "Penjualan retail tidak dapat dihapus melalui kasir." }, { status: 409 });
     await prisma.transaction.delete({ where: { id: Number(id) } });
     await recordActivityLog({
       action: "HAPUS",

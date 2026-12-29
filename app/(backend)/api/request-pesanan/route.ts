@@ -743,6 +743,7 @@ export async function PATCH(request: Request) {
       const transaction = await tx.transaction.create({
         data: {
           trxNumber: nextTrxNum,
+          channel: "MANUAL",
           total_harga: confirmedTotal,
           metode_pembayaran: "Belum Bayar",
           status: "Unpaid",

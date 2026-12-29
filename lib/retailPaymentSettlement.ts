@@ -3,6 +3,7 @@ import { Prisma } from "./generated/prisma";
 import prisma from "./prisma";
 import type { MidtransConfig, MidtransStatus } from "./midtransSnap";
 import { enqueueRetailEmail } from "./retailEmail";
+import { recordRetailSale } from "./retailSale";
 
 export type PaymentSource = "WEBHOOK" | "RECONCILE";
 export class RetailPaymentNotFound extends Error {}
@@ -40,10 +41,12 @@ export async function settleRetailPayment(attemptId: string, status: MidtransSta
       else if (order.status !== "WAITING_PAYMENT" || ["FAILED", "EXPIRED", "REVIEW"].includes(attempt.status) ||
         (order.voucherCode && order.voucherClaim?.status !== "RESERVED")) await anomaly("LATE_OR_CONFLICTING_PAYMENT");
       else {
+        const settledAt = new Date();
         await tx.onlineOrder.update({ where: { id: order.id }, data: { status: "PAID" } });
         await tx.retailPaymentAttempt.update({ where: { id: attemptId }, data: { status: "PAID",
           providerTransactionId: status.transactionId, paymentType: status.paymentType,
-          settledAt: new Date(), lastCheckedAt: new Date() } });
+          settledAt, lastCheckedAt: settledAt } });
+        await recordRetailSale(tx, order.id, settledAt);
         if (order.voucherClaim) await tx.retailVoucherClaim.update({ where: { id: order.voucherClaim.id },
           data: { status: "REDEEMED", settledAt: new Date() } });
         await tx.onlineOrderStatusHistory.create({ data: { onlineOrderId: order.id,

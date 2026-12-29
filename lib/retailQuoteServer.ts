@@ -27,7 +27,7 @@ export async function loadRetailQuoteSnapshot(rows: CheckoutChoice[], transactio
     const rules = await tx.retailPackingRule.findMany({ where: { productId: { in: productIds }, active: true } });
     const feePolicy = await tx.retailPackingFeePolicy.findUnique({ where: { id: 1 } });
     const selections: { line: MeasuredLine; price: number; name: string; variantName: string | null;
-      fulfillment: string; mtoMin: number | null; mtoMax: number | null; catalogVersion: number }[] = [];
+      fulfillment: string; mtoStatus: string | null; mtoMin: number | null; mtoMax: number | null; catalogVersion: number }[] = [];
     let subtotal = 0;
     for (const row of rows) {
       const product = products.find(item => item.id === row.productId)!;
@@ -41,6 +41,7 @@ export async function loadRetailQuoteSnapshot(rows: CheckoutChoice[], transactio
       selections.push({ line: { productId: row.productId, variantId: row.variantId, quantity: row.quantity,
         measurements: option.measurements }, price: option.price, name: product.nama_produk,
         variantName: row.variantId === null ? null : option.name, fulfillment: product.fulfillment,
+        mtoStatus: option.mto?.status ?? null,
         mtoMin: option.mto?.min ?? null, mtoMax: option.mto?.max ?? null, catalogVersion: product.catalogVersion });
     }
     return { origin, rules, feePolicy, selections, subtotal };

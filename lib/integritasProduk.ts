@@ -87,6 +87,9 @@ export async function assertRemovable(tx: Tx, product: Pick<Product, "id" | "isA
     await tx.orderRequestItem.findFirst({ where: removing ? {
       OR: [variant, { ...ambiguous, variantId: 0 }],
     } : ref, select: { id: true } }) ||
+    await tx.onlineOrderItem.findFirst({ where: removing ? {
+      productId, variantId: { in: variantIds },
+    } : { productId }, select: { id: true } }) ||
     await tx.userCartItem.findFirst({ where: ref, select: { id: true } }) ||
     await tx.productPrice.findFirst({ where: ref, select: { id: true } }) ||
     (!removing && await tx.productUnit.findFirst({where:{productId},select:{code:true}})) ||

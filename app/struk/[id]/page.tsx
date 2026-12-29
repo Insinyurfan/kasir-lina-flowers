@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { ArrowLeft, Bluetooth, Printer, Share2 } from "lucide-react";
 import { formatQtySatuan, formatUnitPriceSatuan } from "@/lib/satuan";
+import { retailSaleRows } from "@/lib/retailSaleDisplay";
 import { cetakGambar, periksaDukungan, pesanGalat } from "@/lib/printerTermal";
 import { renderStrukKeImageData } from "@/lib/strukTermalCanvas";
 
@@ -31,6 +32,8 @@ type TransactionItem = {
 type Transaction = {
   id: number;
   trxNumber?: number | null;
+  retailCode?: string | null;
+  retailBreakdown?: unknown;
   tanggal: string;
   total_harga: number;
   nama_kasir?: string | null;
@@ -81,7 +84,7 @@ export default function ReceiptPage() {
 
     return {
       title,
-      text: `TRX-${String(transaction.trxNumber ?? transaction.id).padStart(4, "0")} ${transaction.nama_pembeli || ""}`.trim(),
+      text: `${transaction.retailCode ?? `TRX-${String(transaction.trxNumber ?? transaction.id).padStart(4, "0")}`} ${transaction.nama_pembeli || ""}`.trim(),
       url: window.location.href,
     };
   }, [title, transaction]);
@@ -185,7 +188,7 @@ export default function ReceiptPage() {
           <div>
             PELANGGAN : <strong>{(transaction.nama_pembeli || "-").toUpperCase()}</strong>
           </div>
-          <div>NO TRX    : TRX-{String(transaction.trxNumber ?? transaction.id).padStart(4, "0")}</div>
+          <div>NO TRX    : {transaction.retailCode ?? `TRX-${String(transaction.trxNumber ?? transaction.id).padStart(4, "0")}`}</div>
         </div>
 
         <div className="dash" />
@@ -216,6 +219,9 @@ export default function ReceiptPage() {
 
         {receiptType === "struk" && (
           <>
+            {retailSaleRows(transaction.retailBreakdown).map(row =>
+              <div className="row receipt-row" key={row.label}><span>{row.label}</span>
+                <span className="receipt-amount">{row.amount < 0 ? "-" : ""}{formatCurrency(Math.abs(row.amount))}</span></div>)}
             <div className="row receipt-row total">
               <span>TOTAL</span>
               <span className="receipt-amount">{formatCurrency(transaction.total_harga)}</span>

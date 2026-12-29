@@ -99,7 +99,7 @@ export async function POST(request: Request) {
           items: { create: latest.selections.map(item => ({ productId: item.line.productId,
             variantId: item.line.variantId, productName: item.name, variantName: item.variantName,
             quantity: item.line.quantity, unitPrice: item.price, subtotal: item.line.quantity * item.price,
-            fulfillment: item.fulfillment, mtoMin: item.mtoMin, mtoMax: item.mtoMax,
+            fulfillment: item.fulfillment, mtoStatus: item.mtoStatus, mtoMin: item.mtoMin, mtoMax: item.mtoMax,
             measurements: asJson(item.line.measurements) })) },
           history: { create: { fromStatus: null, toStatus: "WAITING_PAYMENT", actor: "SYSTEM",
             reason: "Checkout tamu dibuat" } },

@@ -13,6 +13,7 @@
 
 import { loadImage, wrapCanvasText } from "@/lib/notaDocument";
 import { formatQtySatuan, formatUnitPriceSatuan } from "@/lib/satuan";
+import { retailSaleRows } from "@/lib/retailSaleDisplay";
 import { LEBAR_TITIK_58MM, ditherGambar } from "@/lib/escposTermal";
 
 export type ModeStruk = "struk" | "surat-jalan";
@@ -37,6 +38,8 @@ export type StrukItem = {
 export type StrukTransaksi = {
   id: number;
   trxNumber?: number | null;
+  retailCode?: string | null;
+  retailBreakdown?: unknown;
   tanggal: string;
   total_harga: number;
   nama_kasir?: string | null;
@@ -182,7 +185,7 @@ export const tuliskanStruk = (
     `TIME      : ${tanggal.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" })}`,
     `CASHIER   : ${(transaksi.nama_kasir || "-").toUpperCase()}`,
     `PELANGGAN : ${(transaksi.nama_pembeli || "-").toUpperCase()}`,
-    `NO TRX    : TRX-${String(transaksi.trxNumber ?? transaksi.id).padStart(4, "0")}`,
+    `NO TRX    : ${transaksi.retailCode ?? `TRX-${String(transaksi.trxNumber ?? transaksi.id).padStart(4, "0")}`}`,
   ];
   for (const baris of meta) {
     ctx.fillText(baris, TEPI, y);
@@ -226,6 +229,9 @@ export const tuliskanStruk = (
 
   // ===== Total (hanya mode struk) =====
   if (adalahStruk) {
+    ctx.font = FONT_META;
+    for (const row of retailSaleRows(transaksi.retailBreakdown))
+      y = barisKiriKanan(ctx, row.label, `${row.amount < 0 ? "-" : ""}${rupiah(Math.abs(row.amount))}`, y + 10);
     ctx.font = FONT_TOTAL;
     y = barisKiriKanan(ctx, "TOTAL", rupiah(transaksi.total_harga), y + 20);
     y += 4;

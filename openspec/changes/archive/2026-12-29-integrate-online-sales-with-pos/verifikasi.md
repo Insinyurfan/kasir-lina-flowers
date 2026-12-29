@@ -1,0 +1,11 @@
+# Verifikasi Phase 5.1 penjualan retail dan POS
+
+Tanggal: 2026-12-29. Cabang: `codex/phase-0-3-histori`.
+
+- Prisma validate, TypeScript, lint terarah, Next build dan OpenSpec strict lulus. Lint pada halaman Penjualan lama masih mempunyai kegagalan aturan `any` yang sudah ada sebelum perubahan ini; file baru dan route yang diubah lulus tanpa error.
+- Integrasi PostgreSQL sementara menjalankan 849 pemeriksaan status dan 124 operasi. Pelunasan sah menghasilkan satu Transaction berkanal RETAIL, satu Payment sebesar total order, snapshot item/biaya/diskon, dan tautan order unik. Webhook/rekonsiliasi ganda tidak menggandakan sale. Pending, kedaluwarsa, mismatch, dan reversal tidak membuat sale tambahan. Migrasi SQL diuji dua kali; pemutakhiran dan penghapusan sale/payment/item retail ditolak pada API dan database.
+- Browser Chrome lokal lulus pada desktop 1440 px dan ponsel 390 px: histori retail menampilkan kode order dan kanal, pemilihan hapus/edit tidak tersedia, pratinjau cetak dan struk ponsel menampilkan ongkir. Regresi katalog, POS, voucher, pembayaran, refund, email serta nota lama lulus.
+- POS baru ditandai POS, penerimaan permintaan manual MANUAL, dan transaksi sebelum fase ini tetap LEGACY. Penjualan retail tidak membuat Customer, patokan harga grosir, tugas, upah, atau perubahan stok otomatis. Produk di order pending dilindungi FK; arsip tetap tersedia.
+- Cadangan target baru `C:\Users\USER\AppData\Local\Temp\lina-sale-before-live-FHzqch\before-d32accc0-8342-4c8a-b8b6-dab64183845d.dump` dengan SHA-256 `4da75121f0f43192e1d975fa84de23eb1c2c27f0b760538a049ac1a4621a9095`. Salinan dipulihkan, SQL diterapkan dua kali, lalu target dimigrasi. OnlineOrder dan RetailPaymentAttempt tetap 0; data Product/Transaction/TransactionItem/User tetap `78|269|1125|4`. Seluruh transaksi lama tetap `LEGACY`.
+- Angka total retail yang masuk histori lama adalah total order awal termasuk barang, ongkir dan kemasan sebelum refund. Perincian disimpan terpisah; definisi omzet neto, HPP, biaya gateway dan selisih kirim menjadi pekerjaan Phase 6. Provider pembayaran nyata belum dapat diuji tanpa kredensial dan data resmi.
+- Seluruh gate checkout, pembayaran, refund dan email tetap mati pada Preview. Domain produksi tidak dirilis.

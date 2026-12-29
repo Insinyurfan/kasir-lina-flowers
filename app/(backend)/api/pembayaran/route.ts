@@ -106,11 +106,14 @@ export async function POST(request: NextRequest) {
           trxNumber: true,
           total_harga: true,
           nama_pembeli: true,
+          channel: true,
           payments: { select: { nominal: true } },
         },
       });
 
       if (!transaksi) return { gagal: "Transaksi tidak ditemukan." as const, kodeHttp: 404 };
+      if (transaksi.channel === "RETAIL") return { gagal:
+        "Pembayaran retail dikelola oleh provider dan tidak dapat diubah di kasir." as const, kodeHttp: 409 };
 
       const sudahDibayar = jumlahkanPembayaran(transaksi.payments);
       const sisa = hitungSisaTagihan(transaksi.total_harga, sudahDibayar);

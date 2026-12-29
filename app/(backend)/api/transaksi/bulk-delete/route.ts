@@ -22,8 +22,11 @@ export async function POST(request: Request) {
         nama_kasir: true,
         status: true,
         status_pengiriman: true,
+        channel: true,
       },
     });
+    if (transactions.some(transaction => transaction.channel === "RETAIL"))
+      return NextResponse.json({ error: "Penjualan retail tidak dapat dihapus melalui kasir." }, { status: 409 });
     await prisma.transaction.deleteMany({
       where: { id: { in: cleanIds } }
     });

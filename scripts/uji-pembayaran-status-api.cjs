@@ -21,6 +21,10 @@ module.exports = async ({ db, request, call, assert, paymentOrder, voucherOrder,
     process.env.MIDTRANS_SERVER_KEY = key;
     process.env.MIDTRANS_MERCHANT_ID = "G123456789";
     const paidOrder = await db.onlineOrder.findUniqueOrThrow({ where: { code: paymentOrder.code } });
+    const paidItems = await db.onlineOrderItem.findMany({ where: { onlineOrderId: paidOrder.id }, orderBy: { id: "asc" } });
+    const customerCount = await db.customer.count();
+    const stockBefore = await db.product.findMany({ where: { id: { in: paidItems.map(item => item.productId) } },
+      select: { id: true, stok: true }, orderBy: { id: "asc" } });
     const voucherStored = await db.onlineOrder.findUniqueOrThrow({ where: { code: voucherOrder.code } });
     const goodsStored = await db.onlineOrder.findUniqueOrThrow({ where: { code: goodsOrder.code } });
     await request(reconcile, "GET", 0, undefined, 401);
@@ -37,6 +41,37 @@ module.exports = async ({ db, request, call, assert, paymentOrder, voucherOrder,
     providerStatus = paid;
     await request(webhook, "POST", 0, signed(paid));
     await request(webhook, "POST", 0, signed(paid));
+    const firstSale = await db.transaction.findUniqueOrThrow({ where: { sourceOrderId: paidOrder.id },
+      include: { items: true, payments: true } });
+    assert.equal(firstSale.channel,"RETAIL");
+    assert.equal(firstSale.retailCode,paymentOrder.code);
+    assert.equal(firstSale.total_harga,paidOrder.total);
+    assert.equal(firstSale.customerId,null);
+    assert.equal(firstSale.payments.length,1);
+    assert.equal(firstSale.payments[0].nominal,paidOrder.total);
+    assert.equal(firstSale.items.reduce((sum,item)=>sum+item.subtotal,0),paidOrder.itemSubtotal);
+    assert.deepEqual(firstSale.items.map(item=>[item.productName,item.variantName,item.jumlah,item.basePrice]),
+      paidItems.map(item=>[item.productName,item.variantName,item.quantity,item.unitPrice]));
+    assert.deepEqual(firstSale.items.map(item=>[item.mto.fulfillment,item.mto.status,item.mto.min,item.mto.max]),
+      paidItems.map(item=>[item.fulfillment,item.mtoStatus,item.mtoMin,item.mtoMax]));
+    assert.equal(firstSale.retailBreakdown.goodsGross,paidOrder.itemSubtotal);
+    assert.equal(firstSale.retailBreakdown.total,paidOrder.total);
+    const saleRows=require("./uji-akses.cjs").load("@/lib/retailSaleDisplay").retailSaleRows(firstSale.retailBreakdown);
+    assert(saleRows.some(row=>row.label==="Barang"));
+    assert(saleRows.some(row=>row.label==="Ongkir"));
+    assert.deepEqual(require("./uji-akses.cjs").load("@/lib/retailSaleDisplay").retailSaleRows({total:1}),[]);
+    assert.equal(await db.customer.count(),customerCount);
+    assert.deepEqual(await db.product.findMany({ where: { id: { in: paidItems.map(item => item.productId) } },
+      select: { id: true, stok: true }, orderBy: { id: "asc" } }),stockBefore);
+    await assert.rejects(db.transaction.update({where:{id:firstSale.id},data:{total_harga:1}}));
+    await assert.rejects(db.payment.delete({where:{id:firstSale.payments[0].id}}));
+    await assert.rejects(db.transactionItem.update({where:{id:firstSale.items[0].id},data:{subtotal:1}}));
+    await assert.rejects(db.payment.create({data:{transactionId:firstSale.id,nominal:1,metode:"Tunai"}}));
+    await request("transaksi","PATCH",1,{id:firstSale.id,status_pengiriman:"Dikirim"},409);
+    await request("transaksi","DELETE",1,{id:firstSale.id},409);
+    await request("transaksi/bulk-delete","POST",1,{ids:[firstSale.id]},409);
+    await request("pembayaran","POST",1,{transactionId:firstSale.id,nominal:1,metode:"Tunai"},409);
+    await request("pembayaran/[id]","DELETE",1,undefined,409,{id:String(firstSale.payments[0].id)});
     assert.equal((await db.onlineOrder.findUniqueOrThrow({ where: { code: paymentOrder.code } })).status, "PAID");
     assert.equal(await db.onlineOrderStatusHistory.count({ where: { onlineOrderId: paidOrder.id, toStatus: "PAID" } }), 1);
     assert.equal(await db.retailEmailOutbox.count({ where: { onlineOrderId: paidOrder.id,
@@ -84,6 +119,12 @@ module.exports = async ({ db, request, call, assert, paymentOrder, voucherOrder,
     const raceOrder = await db.onlineOrder.create({ data: { ...paidOrder, id: randomUUID(), code: raceCode,
       idempotencyHash: randomBytes(32).toString("hex"), guestAccessHash: randomBytes(32).toString("hex"),
       status: "WAITING_PAYMENT", paymentHold: false } });
+    const sourceItems = await db.onlineOrderItem.findMany({ where: { onlineOrderId: paidOrder.id } });
+    await db.onlineOrderItem.createMany({ data: sourceItems.map(item => ({ onlineOrderId: raceOrder.id,
+      productId: item.productId, variantId: item.variantId, productName: item.productName,
+      variantName: item.variantName, quantity: item.quantity, unitPrice: item.unitPrice,
+      subtotal: item.subtotal, fulfillment: item.fulfillment, mtoStatus: item.mtoStatus, mtoMin: item.mtoMin,
+      mtoMax: item.mtoMax, measurements: item.measurements })) });
     await db.retailPaymentAttempt.create({ data: { id: randomUUID(), onlineOrderId: raceOrder.id,
       providerOrderId: raceCode + "-P1", environment: "sandbox", amount: raceOrder.total, status: "READY" } });
     providerStatus = statusFor(raceCode, raceOrder.total, "settlement");
@@ -93,7 +134,7 @@ module.exports = async ({ db, request, call, assert, paymentOrder, voucherOrder,
     assert(race.some(response => response.status === 200));
     await request(webhook, "POST", 0, signed(providerStatus));
     assert.equal(await db.onlineOrderStatusHistory.count({ where: { onlineOrderId: raceOrder.id, toStatus: "PAID" } }), 1);
-    assert.equal(await db.transaction.count(), transactions);
+    assert.equal(await db.transaction.count(), transactions+3);
     console.log("Status Midtrans: autentikasi, 404, duplikat, voucher, expire, reversal dan nominal salah OK");
   } finally {
     for (const [name, value] of Object.entries(saved)) {

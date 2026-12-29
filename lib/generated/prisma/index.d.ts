@@ -99,6 +99,16 @@ export type RetailPaymentEvent = $Result.DefaultSelection<Prisma.$RetailPaymentE
  */
 export type RetailPaymentAnomaly = $Result.DefaultSelection<Prisma.$RetailPaymentAnomalyPayload>
 /**
+ * Model RetailRefundRequest
+ * 
+ */
+export type RetailRefundRequest = $Result.DefaultSelection<Prisma.$RetailRefundRequestPayload>
+/**
+ * Model RetailRefundEvent
+ * 
+ */
+export type RetailRefundEvent = $Result.DefaultSelection<Prisma.$RetailRefundEventPayload>
+/**
  * Model Transaction
  * 
  */
@@ -501,6 +511,26 @@ export class PrismaClient<
     * ```
     */
   get retailPaymentAnomaly(): Prisma.RetailPaymentAnomalyDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.retailRefundRequest`: Exposes CRUD operations for the **RetailRefundRequest** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RetailRefundRequests
+    * const retailRefundRequests = await prisma.retailRefundRequest.findMany()
+    * ```
+    */
+  get retailRefundRequest(): Prisma.RetailRefundRequestDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.retailRefundEvent`: Exposes CRUD operations for the **RetailRefundEvent** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RetailRefundEvents
+    * const retailRefundEvents = await prisma.retailRefundEvent.findMany()
+    * ```
+    */
+  get retailRefundEvent(): Prisma.RetailRefundEventDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.transaction`: Exposes CRUD operations for the **Transaction** model.
@@ -1189,6 +1219,8 @@ export namespace Prisma {
     RetailPaymentAttempt: 'RetailPaymentAttempt',
     RetailPaymentEvent: 'RetailPaymentEvent',
     RetailPaymentAnomaly: 'RetailPaymentAnomaly',
+    RetailRefundRequest: 'RetailRefundRequest',
+    RetailRefundEvent: 'RetailRefundEvent',
     Transaction: 'Transaction',
     Payment: 'Payment',
     Expense: 'Expense',
@@ -1230,7 +1262,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "product" | "productVariant" | "catalogCategory" | "retailShippingOrigin" | "retailPackingRule" | "retailQuoteBudget" | "retailPackingFeePolicy" | "onlineOrder" | "onlineOrderItem" | "onlineOrderStatusHistory" | "onlineOrderShipment" | "retailVoucher" | "retailVoucherClaim" | "retailPaymentAttempt" | "retailPaymentEvent" | "retailPaymentAnomaly" | "transaction" | "payment" | "expense" | "transactionItem" | "kelompok" | "pengrajin" | "tarifPengrajin" | "penugasan" | "setoran" | "penarikan" | "storeSetting" | "customerPrice" | "customer" | "customerCode" | "notification" | "activityLog" | "userCart" | "userCartItem" | "orderRequest" | "orderStatusHistory" | "orderRequestItem" | "productUnit" | "productPrice"
+      modelProps: "user" | "product" | "productVariant" | "catalogCategory" | "retailShippingOrigin" | "retailPackingRule" | "retailQuoteBudget" | "retailPackingFeePolicy" | "onlineOrder" | "onlineOrderItem" | "onlineOrderStatusHistory" | "onlineOrderShipment" | "retailVoucher" | "retailVoucherClaim" | "retailPaymentAttempt" | "retailPaymentEvent" | "retailPaymentAnomaly" | "retailRefundRequest" | "retailRefundEvent" | "transaction" | "payment" | "expense" | "transactionItem" | "kelompok" | "pengrajin" | "tarifPengrajin" | "penugasan" | "setoran" | "penarikan" | "storeSetting" | "customerPrice" | "customer" | "customerCode" | "notification" | "activityLog" | "userCart" | "userCartItem" | "orderRequest" | "orderStatusHistory" | "orderRequestItem" | "productUnit" | "productPrice"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2489,6 +2521,154 @@ export namespace Prisma {
           count: {
             args: Prisma.RetailPaymentAnomalyCountArgs<ExtArgs>
             result: $Utils.Optional<RetailPaymentAnomalyCountAggregateOutputType> | number
+          }
+        }
+      }
+      RetailRefundRequest: {
+        payload: Prisma.$RetailRefundRequestPayload<ExtArgs>
+        fields: Prisma.RetailRefundRequestFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RetailRefundRequestFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailRefundRequestPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RetailRefundRequestFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailRefundRequestPayload>
+          }
+          findFirst: {
+            args: Prisma.RetailRefundRequestFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailRefundRequestPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RetailRefundRequestFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailRefundRequestPayload>
+          }
+          findMany: {
+            args: Prisma.RetailRefundRequestFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailRefundRequestPayload>[]
+          }
+          create: {
+            args: Prisma.RetailRefundRequestCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailRefundRequestPayload>
+          }
+          createMany: {
+            args: Prisma.RetailRefundRequestCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RetailRefundRequestCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailRefundRequestPayload>[]
+          }
+          delete: {
+            args: Prisma.RetailRefundRequestDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailRefundRequestPayload>
+          }
+          update: {
+            args: Prisma.RetailRefundRequestUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailRefundRequestPayload>
+          }
+          deleteMany: {
+            args: Prisma.RetailRefundRequestDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RetailRefundRequestUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.RetailRefundRequestUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailRefundRequestPayload>[]
+          }
+          upsert: {
+            args: Prisma.RetailRefundRequestUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailRefundRequestPayload>
+          }
+          aggregate: {
+            args: Prisma.RetailRefundRequestAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRetailRefundRequest>
+          }
+          groupBy: {
+            args: Prisma.RetailRefundRequestGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RetailRefundRequestGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RetailRefundRequestCountArgs<ExtArgs>
+            result: $Utils.Optional<RetailRefundRequestCountAggregateOutputType> | number
+          }
+        }
+      }
+      RetailRefundEvent: {
+        payload: Prisma.$RetailRefundEventPayload<ExtArgs>
+        fields: Prisma.RetailRefundEventFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RetailRefundEventFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailRefundEventPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RetailRefundEventFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailRefundEventPayload>
+          }
+          findFirst: {
+            args: Prisma.RetailRefundEventFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailRefundEventPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RetailRefundEventFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailRefundEventPayload>
+          }
+          findMany: {
+            args: Prisma.RetailRefundEventFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailRefundEventPayload>[]
+          }
+          create: {
+            args: Prisma.RetailRefundEventCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailRefundEventPayload>
+          }
+          createMany: {
+            args: Prisma.RetailRefundEventCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RetailRefundEventCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailRefundEventPayload>[]
+          }
+          delete: {
+            args: Prisma.RetailRefundEventDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailRefundEventPayload>
+          }
+          update: {
+            args: Prisma.RetailRefundEventUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailRefundEventPayload>
+          }
+          deleteMany: {
+            args: Prisma.RetailRefundEventDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RetailRefundEventUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.RetailRefundEventUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailRefundEventPayload>[]
+          }
+          upsert: {
+            args: Prisma.RetailRefundEventUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailRefundEventPayload>
+          }
+          aggregate: {
+            args: Prisma.RetailRefundEventAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRetailRefundEvent>
+          }
+          groupBy: {
+            args: Prisma.RetailRefundEventGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RetailRefundEventGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RetailRefundEventCountArgs<ExtArgs>
+            result: $Utils.Optional<RetailRefundEventCountAggregateOutputType> | number
           }
         }
       }
@@ -4307,6 +4487,8 @@ export namespace Prisma {
     retailPaymentAttempt?: RetailPaymentAttemptOmit
     retailPaymentEvent?: RetailPaymentEventOmit
     retailPaymentAnomaly?: RetailPaymentAnomalyOmit
+    retailRefundRequest?: RetailRefundRequestOmit
+    retailRefundEvent?: RetailRefundEventOmit
     transaction?: TransactionOmit
     payment?: PaymentOmit
     expense?: ExpenseOmit
@@ -4679,11 +4861,13 @@ export namespace Prisma {
   export type RetailPaymentAttemptCountOutputType = {
     events: number
     anomalies: number
+    refunds: number
   }
 
   export type RetailPaymentAttemptCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     events?: boolean | RetailPaymentAttemptCountOutputTypeCountEventsArgs
     anomalies?: boolean | RetailPaymentAttemptCountOutputTypeCountAnomaliesArgs
+    refunds?: boolean | RetailPaymentAttemptCountOutputTypeCountRefundsArgs
   }
 
   // Custom InputTypes
@@ -4709,6 +4893,44 @@ export namespace Prisma {
    */
   export type RetailPaymentAttemptCountOutputTypeCountAnomaliesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: RetailPaymentAnomalyWhereInput
+  }
+
+  /**
+   * RetailPaymentAttemptCountOutputType without action
+   */
+  export type RetailPaymentAttemptCountOutputTypeCountRefundsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailRefundRequestWhereInput
+  }
+
+
+  /**
+   * Count Type RetailRefundRequestCountOutputType
+   */
+
+  export type RetailRefundRequestCountOutputType = {
+    events: number
+  }
+
+  export type RetailRefundRequestCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    events?: boolean | RetailRefundRequestCountOutputTypeCountEventsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * RetailRefundRequestCountOutputType without action
+   */
+  export type RetailRefundRequestCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundRequestCountOutputType
+     */
+    select?: RetailRefundRequestCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * RetailRefundRequestCountOutputType without action
+   */
+  export type RetailRefundRequestCountOutputTypeCountEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailRefundEventWhereInput
   }
 
 
@@ -22450,6 +22672,7 @@ export namespace Prisma {
     order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
     events?: boolean | RetailPaymentAttempt$eventsArgs<ExtArgs>
     anomalies?: boolean | RetailPaymentAttempt$anomaliesArgs<ExtArgs>
+    refunds?: boolean | RetailPaymentAttempt$refundsArgs<ExtArgs>
     _count?: boolean | RetailPaymentAttemptCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["retailPaymentAttempt"]>
 
@@ -22514,6 +22737,7 @@ export namespace Prisma {
     order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
     events?: boolean | RetailPaymentAttempt$eventsArgs<ExtArgs>
     anomalies?: boolean | RetailPaymentAttempt$anomaliesArgs<ExtArgs>
+    refunds?: boolean | RetailPaymentAttempt$refundsArgs<ExtArgs>
     _count?: boolean | RetailPaymentAttemptCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type RetailPaymentAttemptIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -22529,6 +22753,7 @@ export namespace Prisma {
       order: Prisma.$OnlineOrderPayload<ExtArgs>
       events: Prisma.$RetailPaymentEventPayload<ExtArgs>[]
       anomalies: Prisma.$RetailPaymentAnomalyPayload<ExtArgs>[]
+      refunds: Prisma.$RetailRefundRequestPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -22943,6 +23168,7 @@ export namespace Prisma {
     order<T extends OnlineOrderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrderDefaultArgs<ExtArgs>>): Prisma__OnlineOrderClient<$Result.GetResult<Prisma.$OnlineOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     events<T extends RetailPaymentAttempt$eventsArgs<ExtArgs> = {}>(args?: Subset<T, RetailPaymentAttempt$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPaymentEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     anomalies<T extends RetailPaymentAttempt$anomaliesArgs<ExtArgs> = {}>(args?: Subset<T, RetailPaymentAttempt$anomaliesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPaymentAnomalyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    refunds<T extends RetailPaymentAttempt$refundsArgs<ExtArgs> = {}>(args?: Subset<T, RetailPaymentAttempt$refundsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailRefundRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -23428,6 +23654,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: RetailPaymentAnomalyScalarFieldEnum | RetailPaymentAnomalyScalarFieldEnum[]
+  }
+
+  /**
+   * RetailPaymentAttempt.refunds
+   */
+  export type RetailPaymentAttempt$refundsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundRequest
+     */
+    select?: RetailRefundRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundRequest
+     */
+    omit?: RetailRefundRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundRequestInclude<ExtArgs> | null
+    where?: RetailRefundRequestWhereInput
+    orderBy?: RetailRefundRequestOrderByWithRelationInput | RetailRefundRequestOrderByWithRelationInput[]
+    cursor?: RetailRefundRequestWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RetailRefundRequestScalarFieldEnum | RetailRefundRequestScalarFieldEnum[]
   }
 
   /**
@@ -25656,6 +25906,2495 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: RetailPaymentAnomalyInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model RetailRefundRequest
+   */
+
+  export type AggregateRetailRefundRequest = {
+    _count: RetailRefundRequestCountAggregateOutputType | null
+    _avg: RetailRefundRequestAvgAggregateOutputType | null
+    _sum: RetailRefundRequestSumAggregateOutputType | null
+    _min: RetailRefundRequestMinAggregateOutputType | null
+    _max: RetailRefundRequestMaxAggregateOutputType | null
+  }
+
+  export type RetailRefundRequestAvgAggregateOutputType = {
+    amountGoods: number | null
+    amountPacking: number | null
+    amountShipping: number | null
+    amount: number | null
+    version: number | null
+    requestedById: number | null
+    decidedById: number | null
+  }
+
+  export type RetailRefundRequestSumAggregateOutputType = {
+    amountGoods: number | null
+    amountPacking: number | null
+    amountShipping: number | null
+    amount: number | null
+    version: number | null
+    requestedById: number | null
+    decidedById: number | null
+  }
+
+  export type RetailRefundRequestMinAggregateOutputType = {
+    id: string | null
+    paymentAttemptId: string | null
+    status: string | null
+    reason: string | null
+    decisionReason: string | null
+    amountGoods: number | null
+    amountPacking: number | null
+    amountShipping: number | null
+    amount: number | null
+    refundKey: string | null
+    shipmentReviewed: boolean | null
+    fulfillmentReleasedAt: Date | null
+    version: number | null
+    requestedById: number | null
+    requestedByName: string | null
+    decidedById: number | null
+    decidedByName: string | null
+    providerAcceptedAt: Date | null
+    bankConfirmedAt: Date | null
+    lastCheckedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RetailRefundRequestMaxAggregateOutputType = {
+    id: string | null
+    paymentAttemptId: string | null
+    status: string | null
+    reason: string | null
+    decisionReason: string | null
+    amountGoods: number | null
+    amountPacking: number | null
+    amountShipping: number | null
+    amount: number | null
+    refundKey: string | null
+    shipmentReviewed: boolean | null
+    fulfillmentReleasedAt: Date | null
+    version: number | null
+    requestedById: number | null
+    requestedByName: string | null
+    decidedById: number | null
+    decidedByName: string | null
+    providerAcceptedAt: Date | null
+    bankConfirmedAt: Date | null
+    lastCheckedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RetailRefundRequestCountAggregateOutputType = {
+    id: number
+    paymentAttemptId: number
+    status: number
+    reason: number
+    decisionReason: number
+    amountGoods: number
+    amountPacking: number
+    amountShipping: number
+    amount: number
+    refundKey: number
+    shipmentReviewed: number
+    fulfillmentReleasedAt: number
+    version: number
+    requestedById: number
+    requestedByName: number
+    decidedById: number
+    decidedByName: number
+    providerAcceptedAt: number
+    bankConfirmedAt: number
+    lastCheckedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type RetailRefundRequestAvgAggregateInputType = {
+    amountGoods?: true
+    amountPacking?: true
+    amountShipping?: true
+    amount?: true
+    version?: true
+    requestedById?: true
+    decidedById?: true
+  }
+
+  export type RetailRefundRequestSumAggregateInputType = {
+    amountGoods?: true
+    amountPacking?: true
+    amountShipping?: true
+    amount?: true
+    version?: true
+    requestedById?: true
+    decidedById?: true
+  }
+
+  export type RetailRefundRequestMinAggregateInputType = {
+    id?: true
+    paymentAttemptId?: true
+    status?: true
+    reason?: true
+    decisionReason?: true
+    amountGoods?: true
+    amountPacking?: true
+    amountShipping?: true
+    amount?: true
+    refundKey?: true
+    shipmentReviewed?: true
+    fulfillmentReleasedAt?: true
+    version?: true
+    requestedById?: true
+    requestedByName?: true
+    decidedById?: true
+    decidedByName?: true
+    providerAcceptedAt?: true
+    bankConfirmedAt?: true
+    lastCheckedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RetailRefundRequestMaxAggregateInputType = {
+    id?: true
+    paymentAttemptId?: true
+    status?: true
+    reason?: true
+    decisionReason?: true
+    amountGoods?: true
+    amountPacking?: true
+    amountShipping?: true
+    amount?: true
+    refundKey?: true
+    shipmentReviewed?: true
+    fulfillmentReleasedAt?: true
+    version?: true
+    requestedById?: true
+    requestedByName?: true
+    decidedById?: true
+    decidedByName?: true
+    providerAcceptedAt?: true
+    bankConfirmedAt?: true
+    lastCheckedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RetailRefundRequestCountAggregateInputType = {
+    id?: true
+    paymentAttemptId?: true
+    status?: true
+    reason?: true
+    decisionReason?: true
+    amountGoods?: true
+    amountPacking?: true
+    amountShipping?: true
+    amount?: true
+    refundKey?: true
+    shipmentReviewed?: true
+    fulfillmentReleasedAt?: true
+    version?: true
+    requestedById?: true
+    requestedByName?: true
+    decidedById?: true
+    decidedByName?: true
+    providerAcceptedAt?: true
+    bankConfirmedAt?: true
+    lastCheckedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type RetailRefundRequestAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailRefundRequest to aggregate.
+     */
+    where?: RetailRefundRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailRefundRequests to fetch.
+     */
+    orderBy?: RetailRefundRequestOrderByWithRelationInput | RetailRefundRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RetailRefundRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailRefundRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailRefundRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RetailRefundRequests
+    **/
+    _count?: true | RetailRefundRequestCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RetailRefundRequestAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RetailRefundRequestSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RetailRefundRequestMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RetailRefundRequestMaxAggregateInputType
+  }
+
+  export type GetRetailRefundRequestAggregateType<T extends RetailRefundRequestAggregateArgs> = {
+        [P in keyof T & keyof AggregateRetailRefundRequest]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRetailRefundRequest[P]>
+      : GetScalarType<T[P], AggregateRetailRefundRequest[P]>
+  }
+
+
+
+
+  export type RetailRefundRequestGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailRefundRequestWhereInput
+    orderBy?: RetailRefundRequestOrderByWithAggregationInput | RetailRefundRequestOrderByWithAggregationInput[]
+    by: RetailRefundRequestScalarFieldEnum[] | RetailRefundRequestScalarFieldEnum
+    having?: RetailRefundRequestScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RetailRefundRequestCountAggregateInputType | true
+    _avg?: RetailRefundRequestAvgAggregateInputType
+    _sum?: RetailRefundRequestSumAggregateInputType
+    _min?: RetailRefundRequestMinAggregateInputType
+    _max?: RetailRefundRequestMaxAggregateInputType
+  }
+
+  export type RetailRefundRequestGroupByOutputType = {
+    id: string
+    paymentAttemptId: string
+    status: string
+    reason: string
+    decisionReason: string | null
+    amountGoods: number
+    amountPacking: number
+    amountShipping: number
+    amount: number
+    refundKey: string | null
+    shipmentReviewed: boolean
+    fulfillmentReleasedAt: Date | null
+    version: number
+    requestedById: number
+    requestedByName: string
+    decidedById: number | null
+    decidedByName: string | null
+    providerAcceptedAt: Date | null
+    bankConfirmedAt: Date | null
+    lastCheckedAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: RetailRefundRequestCountAggregateOutputType | null
+    _avg: RetailRefundRequestAvgAggregateOutputType | null
+    _sum: RetailRefundRequestSumAggregateOutputType | null
+    _min: RetailRefundRequestMinAggregateOutputType | null
+    _max: RetailRefundRequestMaxAggregateOutputType | null
+  }
+
+  type GetRetailRefundRequestGroupByPayload<T extends RetailRefundRequestGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RetailRefundRequestGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RetailRefundRequestGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RetailRefundRequestGroupByOutputType[P]>
+            : GetScalarType<T[P], RetailRefundRequestGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RetailRefundRequestSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    paymentAttemptId?: boolean
+    status?: boolean
+    reason?: boolean
+    decisionReason?: boolean
+    amountGoods?: boolean
+    amountPacking?: boolean
+    amountShipping?: boolean
+    amount?: boolean
+    refundKey?: boolean
+    shipmentReviewed?: boolean
+    fulfillmentReleasedAt?: boolean
+    version?: boolean
+    requestedById?: boolean
+    requestedByName?: boolean
+    decidedById?: boolean
+    decidedByName?: boolean
+    providerAcceptedAt?: boolean
+    bankConfirmedAt?: boolean
+    lastCheckedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    paymentAttempt?: boolean | RetailPaymentAttemptDefaultArgs<ExtArgs>
+    events?: boolean | RetailRefundRequest$eventsArgs<ExtArgs>
+    _count?: boolean | RetailRefundRequestCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailRefundRequest"]>
+
+  export type RetailRefundRequestSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    paymentAttemptId?: boolean
+    status?: boolean
+    reason?: boolean
+    decisionReason?: boolean
+    amountGoods?: boolean
+    amountPacking?: boolean
+    amountShipping?: boolean
+    amount?: boolean
+    refundKey?: boolean
+    shipmentReviewed?: boolean
+    fulfillmentReleasedAt?: boolean
+    version?: boolean
+    requestedById?: boolean
+    requestedByName?: boolean
+    decidedById?: boolean
+    decidedByName?: boolean
+    providerAcceptedAt?: boolean
+    bankConfirmedAt?: boolean
+    lastCheckedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    paymentAttempt?: boolean | RetailPaymentAttemptDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailRefundRequest"]>
+
+  export type RetailRefundRequestSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    paymentAttemptId?: boolean
+    status?: boolean
+    reason?: boolean
+    decisionReason?: boolean
+    amountGoods?: boolean
+    amountPacking?: boolean
+    amountShipping?: boolean
+    amount?: boolean
+    refundKey?: boolean
+    shipmentReviewed?: boolean
+    fulfillmentReleasedAt?: boolean
+    version?: boolean
+    requestedById?: boolean
+    requestedByName?: boolean
+    decidedById?: boolean
+    decidedByName?: boolean
+    providerAcceptedAt?: boolean
+    bankConfirmedAt?: boolean
+    lastCheckedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    paymentAttempt?: boolean | RetailPaymentAttemptDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailRefundRequest"]>
+
+  export type RetailRefundRequestSelectScalar = {
+    id?: boolean
+    paymentAttemptId?: boolean
+    status?: boolean
+    reason?: boolean
+    decisionReason?: boolean
+    amountGoods?: boolean
+    amountPacking?: boolean
+    amountShipping?: boolean
+    amount?: boolean
+    refundKey?: boolean
+    shipmentReviewed?: boolean
+    fulfillmentReleasedAt?: boolean
+    version?: boolean
+    requestedById?: boolean
+    requestedByName?: boolean
+    decidedById?: boolean
+    decidedByName?: boolean
+    providerAcceptedAt?: boolean
+    bankConfirmedAt?: boolean
+    lastCheckedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type RetailRefundRequestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "paymentAttemptId" | "status" | "reason" | "decisionReason" | "amountGoods" | "amountPacking" | "amountShipping" | "amount" | "refundKey" | "shipmentReviewed" | "fulfillmentReleasedAt" | "version" | "requestedById" | "requestedByName" | "decidedById" | "decidedByName" | "providerAcceptedAt" | "bankConfirmedAt" | "lastCheckedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["retailRefundRequest"]>
+  export type RetailRefundRequestInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    paymentAttempt?: boolean | RetailPaymentAttemptDefaultArgs<ExtArgs>
+    events?: boolean | RetailRefundRequest$eventsArgs<ExtArgs>
+    _count?: boolean | RetailRefundRequestCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type RetailRefundRequestIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    paymentAttempt?: boolean | RetailPaymentAttemptDefaultArgs<ExtArgs>
+  }
+  export type RetailRefundRequestIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    paymentAttempt?: boolean | RetailPaymentAttemptDefaultArgs<ExtArgs>
+  }
+
+  export type $RetailRefundRequestPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RetailRefundRequest"
+    objects: {
+      paymentAttempt: Prisma.$RetailPaymentAttemptPayload<ExtArgs>
+      events: Prisma.$RetailRefundEventPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      paymentAttemptId: string
+      status: string
+      reason: string
+      decisionReason: string | null
+      amountGoods: number
+      amountPacking: number
+      amountShipping: number
+      amount: number
+      refundKey: string | null
+      shipmentReviewed: boolean
+      fulfillmentReleasedAt: Date | null
+      version: number
+      requestedById: number
+      requestedByName: string
+      decidedById: number | null
+      decidedByName: string | null
+      providerAcceptedAt: Date | null
+      bankConfirmedAt: Date | null
+      lastCheckedAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["retailRefundRequest"]>
+    composites: {}
+  }
+
+  type RetailRefundRequestGetPayload<S extends boolean | null | undefined | RetailRefundRequestDefaultArgs> = $Result.GetResult<Prisma.$RetailRefundRequestPayload, S>
+
+  type RetailRefundRequestCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RetailRefundRequestFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RetailRefundRequestCountAggregateInputType | true
+    }
+
+  export interface RetailRefundRequestDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RetailRefundRequest'], meta: { name: 'RetailRefundRequest' } }
+    /**
+     * Find zero or one RetailRefundRequest that matches the filter.
+     * @param {RetailRefundRequestFindUniqueArgs} args - Arguments to find a RetailRefundRequest
+     * @example
+     * // Get one RetailRefundRequest
+     * const retailRefundRequest = await prisma.retailRefundRequest.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RetailRefundRequestFindUniqueArgs>(args: SelectSubset<T, RetailRefundRequestFindUniqueArgs<ExtArgs>>): Prisma__RetailRefundRequestClient<$Result.GetResult<Prisma.$RetailRefundRequestPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one RetailRefundRequest that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RetailRefundRequestFindUniqueOrThrowArgs} args - Arguments to find a RetailRefundRequest
+     * @example
+     * // Get one RetailRefundRequest
+     * const retailRefundRequest = await prisma.retailRefundRequest.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RetailRefundRequestFindUniqueOrThrowArgs>(args: SelectSubset<T, RetailRefundRequestFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RetailRefundRequestClient<$Result.GetResult<Prisma.$RetailRefundRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailRefundRequest that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailRefundRequestFindFirstArgs} args - Arguments to find a RetailRefundRequest
+     * @example
+     * // Get one RetailRefundRequest
+     * const retailRefundRequest = await prisma.retailRefundRequest.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RetailRefundRequestFindFirstArgs>(args?: SelectSubset<T, RetailRefundRequestFindFirstArgs<ExtArgs>>): Prisma__RetailRefundRequestClient<$Result.GetResult<Prisma.$RetailRefundRequestPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailRefundRequest that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailRefundRequestFindFirstOrThrowArgs} args - Arguments to find a RetailRefundRequest
+     * @example
+     * // Get one RetailRefundRequest
+     * const retailRefundRequest = await prisma.retailRefundRequest.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RetailRefundRequestFindFirstOrThrowArgs>(args?: SelectSubset<T, RetailRefundRequestFindFirstOrThrowArgs<ExtArgs>>): Prisma__RetailRefundRequestClient<$Result.GetResult<Prisma.$RetailRefundRequestPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more RetailRefundRequests that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailRefundRequestFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RetailRefundRequests
+     * const retailRefundRequests = await prisma.retailRefundRequest.findMany()
+     * 
+     * // Get first 10 RetailRefundRequests
+     * const retailRefundRequests = await prisma.retailRefundRequest.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const retailRefundRequestWithIdOnly = await prisma.retailRefundRequest.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RetailRefundRequestFindManyArgs>(args?: SelectSubset<T, RetailRefundRequestFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailRefundRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a RetailRefundRequest.
+     * @param {RetailRefundRequestCreateArgs} args - Arguments to create a RetailRefundRequest.
+     * @example
+     * // Create one RetailRefundRequest
+     * const RetailRefundRequest = await prisma.retailRefundRequest.create({
+     *   data: {
+     *     // ... data to create a RetailRefundRequest
+     *   }
+     * })
+     * 
+     */
+    create<T extends RetailRefundRequestCreateArgs>(args: SelectSubset<T, RetailRefundRequestCreateArgs<ExtArgs>>): Prisma__RetailRefundRequestClient<$Result.GetResult<Prisma.$RetailRefundRequestPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many RetailRefundRequests.
+     * @param {RetailRefundRequestCreateManyArgs} args - Arguments to create many RetailRefundRequests.
+     * @example
+     * // Create many RetailRefundRequests
+     * const retailRefundRequest = await prisma.retailRefundRequest.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RetailRefundRequestCreateManyArgs>(args?: SelectSubset<T, RetailRefundRequestCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many RetailRefundRequests and returns the data saved in the database.
+     * @param {RetailRefundRequestCreateManyAndReturnArgs} args - Arguments to create many RetailRefundRequests.
+     * @example
+     * // Create many RetailRefundRequests
+     * const retailRefundRequest = await prisma.retailRefundRequest.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many RetailRefundRequests and only return the `id`
+     * const retailRefundRequestWithIdOnly = await prisma.retailRefundRequest.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RetailRefundRequestCreateManyAndReturnArgs>(args?: SelectSubset<T, RetailRefundRequestCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailRefundRequestPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a RetailRefundRequest.
+     * @param {RetailRefundRequestDeleteArgs} args - Arguments to delete one RetailRefundRequest.
+     * @example
+     * // Delete one RetailRefundRequest
+     * const RetailRefundRequest = await prisma.retailRefundRequest.delete({
+     *   where: {
+     *     // ... filter to delete one RetailRefundRequest
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RetailRefundRequestDeleteArgs>(args: SelectSubset<T, RetailRefundRequestDeleteArgs<ExtArgs>>): Prisma__RetailRefundRequestClient<$Result.GetResult<Prisma.$RetailRefundRequestPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one RetailRefundRequest.
+     * @param {RetailRefundRequestUpdateArgs} args - Arguments to update one RetailRefundRequest.
+     * @example
+     * // Update one RetailRefundRequest
+     * const retailRefundRequest = await prisma.retailRefundRequest.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RetailRefundRequestUpdateArgs>(args: SelectSubset<T, RetailRefundRequestUpdateArgs<ExtArgs>>): Prisma__RetailRefundRequestClient<$Result.GetResult<Prisma.$RetailRefundRequestPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more RetailRefundRequests.
+     * @param {RetailRefundRequestDeleteManyArgs} args - Arguments to filter RetailRefundRequests to delete.
+     * @example
+     * // Delete a few RetailRefundRequests
+     * const { count } = await prisma.retailRefundRequest.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RetailRefundRequestDeleteManyArgs>(args?: SelectSubset<T, RetailRefundRequestDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailRefundRequests.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailRefundRequestUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RetailRefundRequests
+     * const retailRefundRequest = await prisma.retailRefundRequest.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RetailRefundRequestUpdateManyArgs>(args: SelectSubset<T, RetailRefundRequestUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailRefundRequests and returns the data updated in the database.
+     * @param {RetailRefundRequestUpdateManyAndReturnArgs} args - Arguments to update many RetailRefundRequests.
+     * @example
+     * // Update many RetailRefundRequests
+     * const retailRefundRequest = await prisma.retailRefundRequest.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more RetailRefundRequests and only return the `id`
+     * const retailRefundRequestWithIdOnly = await prisma.retailRefundRequest.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends RetailRefundRequestUpdateManyAndReturnArgs>(args: SelectSubset<T, RetailRefundRequestUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailRefundRequestPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one RetailRefundRequest.
+     * @param {RetailRefundRequestUpsertArgs} args - Arguments to update or create a RetailRefundRequest.
+     * @example
+     * // Update or create a RetailRefundRequest
+     * const retailRefundRequest = await prisma.retailRefundRequest.upsert({
+     *   create: {
+     *     // ... data to create a RetailRefundRequest
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RetailRefundRequest we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RetailRefundRequestUpsertArgs>(args: SelectSubset<T, RetailRefundRequestUpsertArgs<ExtArgs>>): Prisma__RetailRefundRequestClient<$Result.GetResult<Prisma.$RetailRefundRequestPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of RetailRefundRequests.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailRefundRequestCountArgs} args - Arguments to filter RetailRefundRequests to count.
+     * @example
+     * // Count the number of RetailRefundRequests
+     * const count = await prisma.retailRefundRequest.count({
+     *   where: {
+     *     // ... the filter for the RetailRefundRequests we want to count
+     *   }
+     * })
+    **/
+    count<T extends RetailRefundRequestCountArgs>(
+      args?: Subset<T, RetailRefundRequestCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RetailRefundRequestCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RetailRefundRequest.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailRefundRequestAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RetailRefundRequestAggregateArgs>(args: Subset<T, RetailRefundRequestAggregateArgs>): Prisma.PrismaPromise<GetRetailRefundRequestAggregateType<T>>
+
+    /**
+     * Group by RetailRefundRequest.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailRefundRequestGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RetailRefundRequestGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RetailRefundRequestGroupByArgs['orderBy'] }
+        : { orderBy?: RetailRefundRequestGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RetailRefundRequestGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRetailRefundRequestGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RetailRefundRequest model
+   */
+  readonly fields: RetailRefundRequestFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RetailRefundRequest.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RetailRefundRequestClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    paymentAttempt<T extends RetailPaymentAttemptDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RetailPaymentAttemptDefaultArgs<ExtArgs>>): Prisma__RetailPaymentAttemptClient<$Result.GetResult<Prisma.$RetailPaymentAttemptPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    events<T extends RetailRefundRequest$eventsArgs<ExtArgs> = {}>(args?: Subset<T, RetailRefundRequest$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailRefundEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RetailRefundRequest model
+   */
+  interface RetailRefundRequestFieldRefs {
+    readonly id: FieldRef<"RetailRefundRequest", 'String'>
+    readonly paymentAttemptId: FieldRef<"RetailRefundRequest", 'String'>
+    readonly status: FieldRef<"RetailRefundRequest", 'String'>
+    readonly reason: FieldRef<"RetailRefundRequest", 'String'>
+    readonly decisionReason: FieldRef<"RetailRefundRequest", 'String'>
+    readonly amountGoods: FieldRef<"RetailRefundRequest", 'Int'>
+    readonly amountPacking: FieldRef<"RetailRefundRequest", 'Int'>
+    readonly amountShipping: FieldRef<"RetailRefundRequest", 'Int'>
+    readonly amount: FieldRef<"RetailRefundRequest", 'Int'>
+    readonly refundKey: FieldRef<"RetailRefundRequest", 'String'>
+    readonly shipmentReviewed: FieldRef<"RetailRefundRequest", 'Boolean'>
+    readonly fulfillmentReleasedAt: FieldRef<"RetailRefundRequest", 'DateTime'>
+    readonly version: FieldRef<"RetailRefundRequest", 'Int'>
+    readonly requestedById: FieldRef<"RetailRefundRequest", 'Int'>
+    readonly requestedByName: FieldRef<"RetailRefundRequest", 'String'>
+    readonly decidedById: FieldRef<"RetailRefundRequest", 'Int'>
+    readonly decidedByName: FieldRef<"RetailRefundRequest", 'String'>
+    readonly providerAcceptedAt: FieldRef<"RetailRefundRequest", 'DateTime'>
+    readonly bankConfirmedAt: FieldRef<"RetailRefundRequest", 'DateTime'>
+    readonly lastCheckedAt: FieldRef<"RetailRefundRequest", 'DateTime'>
+    readonly createdAt: FieldRef<"RetailRefundRequest", 'DateTime'>
+    readonly updatedAt: FieldRef<"RetailRefundRequest", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RetailRefundRequest findUnique
+   */
+  export type RetailRefundRequestFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundRequest
+     */
+    select?: RetailRefundRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundRequest
+     */
+    omit?: RetailRefundRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailRefundRequest to fetch.
+     */
+    where: RetailRefundRequestWhereUniqueInput
+  }
+
+  /**
+   * RetailRefundRequest findUniqueOrThrow
+   */
+  export type RetailRefundRequestFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundRequest
+     */
+    select?: RetailRefundRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundRequest
+     */
+    omit?: RetailRefundRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailRefundRequest to fetch.
+     */
+    where: RetailRefundRequestWhereUniqueInput
+  }
+
+  /**
+   * RetailRefundRequest findFirst
+   */
+  export type RetailRefundRequestFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundRequest
+     */
+    select?: RetailRefundRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundRequest
+     */
+    omit?: RetailRefundRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailRefundRequest to fetch.
+     */
+    where?: RetailRefundRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailRefundRequests to fetch.
+     */
+    orderBy?: RetailRefundRequestOrderByWithRelationInput | RetailRefundRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailRefundRequests.
+     */
+    cursor?: RetailRefundRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailRefundRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailRefundRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailRefundRequests.
+     */
+    distinct?: RetailRefundRequestScalarFieldEnum | RetailRefundRequestScalarFieldEnum[]
+  }
+
+  /**
+   * RetailRefundRequest findFirstOrThrow
+   */
+  export type RetailRefundRequestFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundRequest
+     */
+    select?: RetailRefundRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundRequest
+     */
+    omit?: RetailRefundRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailRefundRequest to fetch.
+     */
+    where?: RetailRefundRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailRefundRequests to fetch.
+     */
+    orderBy?: RetailRefundRequestOrderByWithRelationInput | RetailRefundRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailRefundRequests.
+     */
+    cursor?: RetailRefundRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailRefundRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailRefundRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailRefundRequests.
+     */
+    distinct?: RetailRefundRequestScalarFieldEnum | RetailRefundRequestScalarFieldEnum[]
+  }
+
+  /**
+   * RetailRefundRequest findMany
+   */
+  export type RetailRefundRequestFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundRequest
+     */
+    select?: RetailRefundRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundRequest
+     */
+    omit?: RetailRefundRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailRefundRequests to fetch.
+     */
+    where?: RetailRefundRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailRefundRequests to fetch.
+     */
+    orderBy?: RetailRefundRequestOrderByWithRelationInput | RetailRefundRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RetailRefundRequests.
+     */
+    cursor?: RetailRefundRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailRefundRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailRefundRequests.
+     */
+    skip?: number
+    distinct?: RetailRefundRequestScalarFieldEnum | RetailRefundRequestScalarFieldEnum[]
+  }
+
+  /**
+   * RetailRefundRequest create
+   */
+  export type RetailRefundRequestCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundRequest
+     */
+    select?: RetailRefundRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundRequest
+     */
+    omit?: RetailRefundRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundRequestInclude<ExtArgs> | null
+    /**
+     * The data needed to create a RetailRefundRequest.
+     */
+    data: XOR<RetailRefundRequestCreateInput, RetailRefundRequestUncheckedCreateInput>
+  }
+
+  /**
+   * RetailRefundRequest createMany
+   */
+  export type RetailRefundRequestCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RetailRefundRequests.
+     */
+    data: RetailRefundRequestCreateManyInput | RetailRefundRequestCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RetailRefundRequest createManyAndReturn
+   */
+  export type RetailRefundRequestCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundRequest
+     */
+    select?: RetailRefundRequestSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundRequest
+     */
+    omit?: RetailRefundRequestOmit<ExtArgs> | null
+    /**
+     * The data used to create many RetailRefundRequests.
+     */
+    data: RetailRefundRequestCreateManyInput | RetailRefundRequestCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundRequestIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailRefundRequest update
+   */
+  export type RetailRefundRequestUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundRequest
+     */
+    select?: RetailRefundRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundRequest
+     */
+    omit?: RetailRefundRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundRequestInclude<ExtArgs> | null
+    /**
+     * The data needed to update a RetailRefundRequest.
+     */
+    data: XOR<RetailRefundRequestUpdateInput, RetailRefundRequestUncheckedUpdateInput>
+    /**
+     * Choose, which RetailRefundRequest to update.
+     */
+    where: RetailRefundRequestWhereUniqueInput
+  }
+
+  /**
+   * RetailRefundRequest updateMany
+   */
+  export type RetailRefundRequestUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RetailRefundRequests.
+     */
+    data: XOR<RetailRefundRequestUpdateManyMutationInput, RetailRefundRequestUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailRefundRequests to update
+     */
+    where?: RetailRefundRequestWhereInput
+    /**
+     * Limit how many RetailRefundRequests to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailRefundRequest updateManyAndReturn
+   */
+  export type RetailRefundRequestUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundRequest
+     */
+    select?: RetailRefundRequestSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundRequest
+     */
+    omit?: RetailRefundRequestOmit<ExtArgs> | null
+    /**
+     * The data used to update RetailRefundRequests.
+     */
+    data: XOR<RetailRefundRequestUpdateManyMutationInput, RetailRefundRequestUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailRefundRequests to update
+     */
+    where?: RetailRefundRequestWhereInput
+    /**
+     * Limit how many RetailRefundRequests to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundRequestIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailRefundRequest upsert
+   */
+  export type RetailRefundRequestUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundRequest
+     */
+    select?: RetailRefundRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundRequest
+     */
+    omit?: RetailRefundRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundRequestInclude<ExtArgs> | null
+    /**
+     * The filter to search for the RetailRefundRequest to update in case it exists.
+     */
+    where: RetailRefundRequestWhereUniqueInput
+    /**
+     * In case the RetailRefundRequest found by the `where` argument doesn't exist, create a new RetailRefundRequest with this data.
+     */
+    create: XOR<RetailRefundRequestCreateInput, RetailRefundRequestUncheckedCreateInput>
+    /**
+     * In case the RetailRefundRequest was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RetailRefundRequestUpdateInput, RetailRefundRequestUncheckedUpdateInput>
+  }
+
+  /**
+   * RetailRefundRequest delete
+   */
+  export type RetailRefundRequestDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundRequest
+     */
+    select?: RetailRefundRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundRequest
+     */
+    omit?: RetailRefundRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundRequestInclude<ExtArgs> | null
+    /**
+     * Filter which RetailRefundRequest to delete.
+     */
+    where: RetailRefundRequestWhereUniqueInput
+  }
+
+  /**
+   * RetailRefundRequest deleteMany
+   */
+  export type RetailRefundRequestDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailRefundRequests to delete
+     */
+    where?: RetailRefundRequestWhereInput
+    /**
+     * Limit how many RetailRefundRequests to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailRefundRequest.events
+   */
+  export type RetailRefundRequest$eventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundEvent
+     */
+    select?: RetailRefundEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundEvent
+     */
+    omit?: RetailRefundEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundEventInclude<ExtArgs> | null
+    where?: RetailRefundEventWhereInput
+    orderBy?: RetailRefundEventOrderByWithRelationInput | RetailRefundEventOrderByWithRelationInput[]
+    cursor?: RetailRefundEventWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RetailRefundEventScalarFieldEnum | RetailRefundEventScalarFieldEnum[]
+  }
+
+  /**
+   * RetailRefundRequest without action
+   */
+  export type RetailRefundRequestDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundRequest
+     */
+    select?: RetailRefundRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundRequest
+     */
+    omit?: RetailRefundRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundRequestInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model RetailRefundEvent
+   */
+
+  export type AggregateRetailRefundEvent = {
+    _count: RetailRefundEventCountAggregateOutputType | null
+    _avg: RetailRefundEventAvgAggregateOutputType | null
+    _sum: RetailRefundEventSumAggregateOutputType | null
+    _min: RetailRefundEventMinAggregateOutputType | null
+    _max: RetailRefundEventMaxAggregateOutputType | null
+  }
+
+  export type RetailRefundEventAvgAggregateOutputType = {
+    id: number | null
+    actorId: number | null
+  }
+
+  export type RetailRefundEventSumAggregateOutputType = {
+    id: number | null
+    actorId: number | null
+  }
+
+  export type RetailRefundEventMinAggregateOutputType = {
+    id: number | null
+    refundId: string | null
+    action: string | null
+    actorId: number | null
+    actorName: string | null
+    note: string | null
+    createdAt: Date | null
+  }
+
+  export type RetailRefundEventMaxAggregateOutputType = {
+    id: number | null
+    refundId: string | null
+    action: string | null
+    actorId: number | null
+    actorName: string | null
+    note: string | null
+    createdAt: Date | null
+  }
+
+  export type RetailRefundEventCountAggregateOutputType = {
+    id: number
+    refundId: number
+    action: number
+    actorId: number
+    actorName: number
+    note: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type RetailRefundEventAvgAggregateInputType = {
+    id?: true
+    actorId?: true
+  }
+
+  export type RetailRefundEventSumAggregateInputType = {
+    id?: true
+    actorId?: true
+  }
+
+  export type RetailRefundEventMinAggregateInputType = {
+    id?: true
+    refundId?: true
+    action?: true
+    actorId?: true
+    actorName?: true
+    note?: true
+    createdAt?: true
+  }
+
+  export type RetailRefundEventMaxAggregateInputType = {
+    id?: true
+    refundId?: true
+    action?: true
+    actorId?: true
+    actorName?: true
+    note?: true
+    createdAt?: true
+  }
+
+  export type RetailRefundEventCountAggregateInputType = {
+    id?: true
+    refundId?: true
+    action?: true
+    actorId?: true
+    actorName?: true
+    note?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type RetailRefundEventAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailRefundEvent to aggregate.
+     */
+    where?: RetailRefundEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailRefundEvents to fetch.
+     */
+    orderBy?: RetailRefundEventOrderByWithRelationInput | RetailRefundEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RetailRefundEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailRefundEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailRefundEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RetailRefundEvents
+    **/
+    _count?: true | RetailRefundEventCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RetailRefundEventAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RetailRefundEventSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RetailRefundEventMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RetailRefundEventMaxAggregateInputType
+  }
+
+  export type GetRetailRefundEventAggregateType<T extends RetailRefundEventAggregateArgs> = {
+        [P in keyof T & keyof AggregateRetailRefundEvent]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRetailRefundEvent[P]>
+      : GetScalarType<T[P], AggregateRetailRefundEvent[P]>
+  }
+
+
+
+
+  export type RetailRefundEventGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailRefundEventWhereInput
+    orderBy?: RetailRefundEventOrderByWithAggregationInput | RetailRefundEventOrderByWithAggregationInput[]
+    by: RetailRefundEventScalarFieldEnum[] | RetailRefundEventScalarFieldEnum
+    having?: RetailRefundEventScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RetailRefundEventCountAggregateInputType | true
+    _avg?: RetailRefundEventAvgAggregateInputType
+    _sum?: RetailRefundEventSumAggregateInputType
+    _min?: RetailRefundEventMinAggregateInputType
+    _max?: RetailRefundEventMaxAggregateInputType
+  }
+
+  export type RetailRefundEventGroupByOutputType = {
+    id: number
+    refundId: string
+    action: string
+    actorId: number | null
+    actorName: string | null
+    note: string | null
+    createdAt: Date
+    _count: RetailRefundEventCountAggregateOutputType | null
+    _avg: RetailRefundEventAvgAggregateOutputType | null
+    _sum: RetailRefundEventSumAggregateOutputType | null
+    _min: RetailRefundEventMinAggregateOutputType | null
+    _max: RetailRefundEventMaxAggregateOutputType | null
+  }
+
+  type GetRetailRefundEventGroupByPayload<T extends RetailRefundEventGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RetailRefundEventGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RetailRefundEventGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RetailRefundEventGroupByOutputType[P]>
+            : GetScalarType<T[P], RetailRefundEventGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RetailRefundEventSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    refundId?: boolean
+    action?: boolean
+    actorId?: boolean
+    actorName?: boolean
+    note?: boolean
+    createdAt?: boolean
+    refund?: boolean | RetailRefundRequestDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailRefundEvent"]>
+
+  export type RetailRefundEventSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    refundId?: boolean
+    action?: boolean
+    actorId?: boolean
+    actorName?: boolean
+    note?: boolean
+    createdAt?: boolean
+    refund?: boolean | RetailRefundRequestDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailRefundEvent"]>
+
+  export type RetailRefundEventSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    refundId?: boolean
+    action?: boolean
+    actorId?: boolean
+    actorName?: boolean
+    note?: boolean
+    createdAt?: boolean
+    refund?: boolean | RetailRefundRequestDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailRefundEvent"]>
+
+  export type RetailRefundEventSelectScalar = {
+    id?: boolean
+    refundId?: boolean
+    action?: boolean
+    actorId?: boolean
+    actorName?: boolean
+    note?: boolean
+    createdAt?: boolean
+  }
+
+  export type RetailRefundEventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "refundId" | "action" | "actorId" | "actorName" | "note" | "createdAt", ExtArgs["result"]["retailRefundEvent"]>
+  export type RetailRefundEventInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    refund?: boolean | RetailRefundRequestDefaultArgs<ExtArgs>
+  }
+  export type RetailRefundEventIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    refund?: boolean | RetailRefundRequestDefaultArgs<ExtArgs>
+  }
+  export type RetailRefundEventIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    refund?: boolean | RetailRefundRequestDefaultArgs<ExtArgs>
+  }
+
+  export type $RetailRefundEventPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RetailRefundEvent"
+    objects: {
+      refund: Prisma.$RetailRefundRequestPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      refundId: string
+      action: string
+      actorId: number | null
+      actorName: string | null
+      note: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["retailRefundEvent"]>
+    composites: {}
+  }
+
+  type RetailRefundEventGetPayload<S extends boolean | null | undefined | RetailRefundEventDefaultArgs> = $Result.GetResult<Prisma.$RetailRefundEventPayload, S>
+
+  type RetailRefundEventCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RetailRefundEventFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RetailRefundEventCountAggregateInputType | true
+    }
+
+  export interface RetailRefundEventDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RetailRefundEvent'], meta: { name: 'RetailRefundEvent' } }
+    /**
+     * Find zero or one RetailRefundEvent that matches the filter.
+     * @param {RetailRefundEventFindUniqueArgs} args - Arguments to find a RetailRefundEvent
+     * @example
+     * // Get one RetailRefundEvent
+     * const retailRefundEvent = await prisma.retailRefundEvent.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RetailRefundEventFindUniqueArgs>(args: SelectSubset<T, RetailRefundEventFindUniqueArgs<ExtArgs>>): Prisma__RetailRefundEventClient<$Result.GetResult<Prisma.$RetailRefundEventPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one RetailRefundEvent that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RetailRefundEventFindUniqueOrThrowArgs} args - Arguments to find a RetailRefundEvent
+     * @example
+     * // Get one RetailRefundEvent
+     * const retailRefundEvent = await prisma.retailRefundEvent.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RetailRefundEventFindUniqueOrThrowArgs>(args: SelectSubset<T, RetailRefundEventFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RetailRefundEventClient<$Result.GetResult<Prisma.$RetailRefundEventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailRefundEvent that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailRefundEventFindFirstArgs} args - Arguments to find a RetailRefundEvent
+     * @example
+     * // Get one RetailRefundEvent
+     * const retailRefundEvent = await prisma.retailRefundEvent.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RetailRefundEventFindFirstArgs>(args?: SelectSubset<T, RetailRefundEventFindFirstArgs<ExtArgs>>): Prisma__RetailRefundEventClient<$Result.GetResult<Prisma.$RetailRefundEventPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailRefundEvent that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailRefundEventFindFirstOrThrowArgs} args - Arguments to find a RetailRefundEvent
+     * @example
+     * // Get one RetailRefundEvent
+     * const retailRefundEvent = await prisma.retailRefundEvent.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RetailRefundEventFindFirstOrThrowArgs>(args?: SelectSubset<T, RetailRefundEventFindFirstOrThrowArgs<ExtArgs>>): Prisma__RetailRefundEventClient<$Result.GetResult<Prisma.$RetailRefundEventPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more RetailRefundEvents that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailRefundEventFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RetailRefundEvents
+     * const retailRefundEvents = await prisma.retailRefundEvent.findMany()
+     * 
+     * // Get first 10 RetailRefundEvents
+     * const retailRefundEvents = await prisma.retailRefundEvent.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const retailRefundEventWithIdOnly = await prisma.retailRefundEvent.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RetailRefundEventFindManyArgs>(args?: SelectSubset<T, RetailRefundEventFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailRefundEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a RetailRefundEvent.
+     * @param {RetailRefundEventCreateArgs} args - Arguments to create a RetailRefundEvent.
+     * @example
+     * // Create one RetailRefundEvent
+     * const RetailRefundEvent = await prisma.retailRefundEvent.create({
+     *   data: {
+     *     // ... data to create a RetailRefundEvent
+     *   }
+     * })
+     * 
+     */
+    create<T extends RetailRefundEventCreateArgs>(args: SelectSubset<T, RetailRefundEventCreateArgs<ExtArgs>>): Prisma__RetailRefundEventClient<$Result.GetResult<Prisma.$RetailRefundEventPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many RetailRefundEvents.
+     * @param {RetailRefundEventCreateManyArgs} args - Arguments to create many RetailRefundEvents.
+     * @example
+     * // Create many RetailRefundEvents
+     * const retailRefundEvent = await prisma.retailRefundEvent.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RetailRefundEventCreateManyArgs>(args?: SelectSubset<T, RetailRefundEventCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many RetailRefundEvents and returns the data saved in the database.
+     * @param {RetailRefundEventCreateManyAndReturnArgs} args - Arguments to create many RetailRefundEvents.
+     * @example
+     * // Create many RetailRefundEvents
+     * const retailRefundEvent = await prisma.retailRefundEvent.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many RetailRefundEvents and only return the `id`
+     * const retailRefundEventWithIdOnly = await prisma.retailRefundEvent.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RetailRefundEventCreateManyAndReturnArgs>(args?: SelectSubset<T, RetailRefundEventCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailRefundEventPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a RetailRefundEvent.
+     * @param {RetailRefundEventDeleteArgs} args - Arguments to delete one RetailRefundEvent.
+     * @example
+     * // Delete one RetailRefundEvent
+     * const RetailRefundEvent = await prisma.retailRefundEvent.delete({
+     *   where: {
+     *     // ... filter to delete one RetailRefundEvent
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RetailRefundEventDeleteArgs>(args: SelectSubset<T, RetailRefundEventDeleteArgs<ExtArgs>>): Prisma__RetailRefundEventClient<$Result.GetResult<Prisma.$RetailRefundEventPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one RetailRefundEvent.
+     * @param {RetailRefundEventUpdateArgs} args - Arguments to update one RetailRefundEvent.
+     * @example
+     * // Update one RetailRefundEvent
+     * const retailRefundEvent = await prisma.retailRefundEvent.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RetailRefundEventUpdateArgs>(args: SelectSubset<T, RetailRefundEventUpdateArgs<ExtArgs>>): Prisma__RetailRefundEventClient<$Result.GetResult<Prisma.$RetailRefundEventPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more RetailRefundEvents.
+     * @param {RetailRefundEventDeleteManyArgs} args - Arguments to filter RetailRefundEvents to delete.
+     * @example
+     * // Delete a few RetailRefundEvents
+     * const { count } = await prisma.retailRefundEvent.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RetailRefundEventDeleteManyArgs>(args?: SelectSubset<T, RetailRefundEventDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailRefundEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailRefundEventUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RetailRefundEvents
+     * const retailRefundEvent = await prisma.retailRefundEvent.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RetailRefundEventUpdateManyArgs>(args: SelectSubset<T, RetailRefundEventUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailRefundEvents and returns the data updated in the database.
+     * @param {RetailRefundEventUpdateManyAndReturnArgs} args - Arguments to update many RetailRefundEvents.
+     * @example
+     * // Update many RetailRefundEvents
+     * const retailRefundEvent = await prisma.retailRefundEvent.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more RetailRefundEvents and only return the `id`
+     * const retailRefundEventWithIdOnly = await prisma.retailRefundEvent.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends RetailRefundEventUpdateManyAndReturnArgs>(args: SelectSubset<T, RetailRefundEventUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailRefundEventPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one RetailRefundEvent.
+     * @param {RetailRefundEventUpsertArgs} args - Arguments to update or create a RetailRefundEvent.
+     * @example
+     * // Update or create a RetailRefundEvent
+     * const retailRefundEvent = await prisma.retailRefundEvent.upsert({
+     *   create: {
+     *     // ... data to create a RetailRefundEvent
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RetailRefundEvent we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RetailRefundEventUpsertArgs>(args: SelectSubset<T, RetailRefundEventUpsertArgs<ExtArgs>>): Prisma__RetailRefundEventClient<$Result.GetResult<Prisma.$RetailRefundEventPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of RetailRefundEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailRefundEventCountArgs} args - Arguments to filter RetailRefundEvents to count.
+     * @example
+     * // Count the number of RetailRefundEvents
+     * const count = await prisma.retailRefundEvent.count({
+     *   where: {
+     *     // ... the filter for the RetailRefundEvents we want to count
+     *   }
+     * })
+    **/
+    count<T extends RetailRefundEventCountArgs>(
+      args?: Subset<T, RetailRefundEventCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RetailRefundEventCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RetailRefundEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailRefundEventAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RetailRefundEventAggregateArgs>(args: Subset<T, RetailRefundEventAggregateArgs>): Prisma.PrismaPromise<GetRetailRefundEventAggregateType<T>>
+
+    /**
+     * Group by RetailRefundEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailRefundEventGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RetailRefundEventGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RetailRefundEventGroupByArgs['orderBy'] }
+        : { orderBy?: RetailRefundEventGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RetailRefundEventGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRetailRefundEventGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RetailRefundEvent model
+   */
+  readonly fields: RetailRefundEventFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RetailRefundEvent.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RetailRefundEventClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    refund<T extends RetailRefundRequestDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RetailRefundRequestDefaultArgs<ExtArgs>>): Prisma__RetailRefundRequestClient<$Result.GetResult<Prisma.$RetailRefundRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RetailRefundEvent model
+   */
+  interface RetailRefundEventFieldRefs {
+    readonly id: FieldRef<"RetailRefundEvent", 'Int'>
+    readonly refundId: FieldRef<"RetailRefundEvent", 'String'>
+    readonly action: FieldRef<"RetailRefundEvent", 'String'>
+    readonly actorId: FieldRef<"RetailRefundEvent", 'Int'>
+    readonly actorName: FieldRef<"RetailRefundEvent", 'String'>
+    readonly note: FieldRef<"RetailRefundEvent", 'String'>
+    readonly createdAt: FieldRef<"RetailRefundEvent", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RetailRefundEvent findUnique
+   */
+  export type RetailRefundEventFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundEvent
+     */
+    select?: RetailRefundEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundEvent
+     */
+    omit?: RetailRefundEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundEventInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailRefundEvent to fetch.
+     */
+    where: RetailRefundEventWhereUniqueInput
+  }
+
+  /**
+   * RetailRefundEvent findUniqueOrThrow
+   */
+  export type RetailRefundEventFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundEvent
+     */
+    select?: RetailRefundEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundEvent
+     */
+    omit?: RetailRefundEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundEventInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailRefundEvent to fetch.
+     */
+    where: RetailRefundEventWhereUniqueInput
+  }
+
+  /**
+   * RetailRefundEvent findFirst
+   */
+  export type RetailRefundEventFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundEvent
+     */
+    select?: RetailRefundEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundEvent
+     */
+    omit?: RetailRefundEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundEventInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailRefundEvent to fetch.
+     */
+    where?: RetailRefundEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailRefundEvents to fetch.
+     */
+    orderBy?: RetailRefundEventOrderByWithRelationInput | RetailRefundEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailRefundEvents.
+     */
+    cursor?: RetailRefundEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailRefundEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailRefundEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailRefundEvents.
+     */
+    distinct?: RetailRefundEventScalarFieldEnum | RetailRefundEventScalarFieldEnum[]
+  }
+
+  /**
+   * RetailRefundEvent findFirstOrThrow
+   */
+  export type RetailRefundEventFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundEvent
+     */
+    select?: RetailRefundEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundEvent
+     */
+    omit?: RetailRefundEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundEventInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailRefundEvent to fetch.
+     */
+    where?: RetailRefundEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailRefundEvents to fetch.
+     */
+    orderBy?: RetailRefundEventOrderByWithRelationInput | RetailRefundEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailRefundEvents.
+     */
+    cursor?: RetailRefundEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailRefundEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailRefundEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailRefundEvents.
+     */
+    distinct?: RetailRefundEventScalarFieldEnum | RetailRefundEventScalarFieldEnum[]
+  }
+
+  /**
+   * RetailRefundEvent findMany
+   */
+  export type RetailRefundEventFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundEvent
+     */
+    select?: RetailRefundEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundEvent
+     */
+    omit?: RetailRefundEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundEventInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailRefundEvents to fetch.
+     */
+    where?: RetailRefundEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailRefundEvents to fetch.
+     */
+    orderBy?: RetailRefundEventOrderByWithRelationInput | RetailRefundEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RetailRefundEvents.
+     */
+    cursor?: RetailRefundEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailRefundEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailRefundEvents.
+     */
+    skip?: number
+    distinct?: RetailRefundEventScalarFieldEnum | RetailRefundEventScalarFieldEnum[]
+  }
+
+  /**
+   * RetailRefundEvent create
+   */
+  export type RetailRefundEventCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundEvent
+     */
+    select?: RetailRefundEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundEvent
+     */
+    omit?: RetailRefundEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundEventInclude<ExtArgs> | null
+    /**
+     * The data needed to create a RetailRefundEvent.
+     */
+    data: XOR<RetailRefundEventCreateInput, RetailRefundEventUncheckedCreateInput>
+  }
+
+  /**
+   * RetailRefundEvent createMany
+   */
+  export type RetailRefundEventCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RetailRefundEvents.
+     */
+    data: RetailRefundEventCreateManyInput | RetailRefundEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RetailRefundEvent createManyAndReturn
+   */
+  export type RetailRefundEventCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundEvent
+     */
+    select?: RetailRefundEventSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundEvent
+     */
+    omit?: RetailRefundEventOmit<ExtArgs> | null
+    /**
+     * The data used to create many RetailRefundEvents.
+     */
+    data: RetailRefundEventCreateManyInput | RetailRefundEventCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundEventIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailRefundEvent update
+   */
+  export type RetailRefundEventUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundEvent
+     */
+    select?: RetailRefundEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundEvent
+     */
+    omit?: RetailRefundEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundEventInclude<ExtArgs> | null
+    /**
+     * The data needed to update a RetailRefundEvent.
+     */
+    data: XOR<RetailRefundEventUpdateInput, RetailRefundEventUncheckedUpdateInput>
+    /**
+     * Choose, which RetailRefundEvent to update.
+     */
+    where: RetailRefundEventWhereUniqueInput
+  }
+
+  /**
+   * RetailRefundEvent updateMany
+   */
+  export type RetailRefundEventUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RetailRefundEvents.
+     */
+    data: XOR<RetailRefundEventUpdateManyMutationInput, RetailRefundEventUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailRefundEvents to update
+     */
+    where?: RetailRefundEventWhereInput
+    /**
+     * Limit how many RetailRefundEvents to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailRefundEvent updateManyAndReturn
+   */
+  export type RetailRefundEventUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundEvent
+     */
+    select?: RetailRefundEventSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundEvent
+     */
+    omit?: RetailRefundEventOmit<ExtArgs> | null
+    /**
+     * The data used to update RetailRefundEvents.
+     */
+    data: XOR<RetailRefundEventUpdateManyMutationInput, RetailRefundEventUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailRefundEvents to update
+     */
+    where?: RetailRefundEventWhereInput
+    /**
+     * Limit how many RetailRefundEvents to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundEventIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailRefundEvent upsert
+   */
+  export type RetailRefundEventUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundEvent
+     */
+    select?: RetailRefundEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundEvent
+     */
+    omit?: RetailRefundEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundEventInclude<ExtArgs> | null
+    /**
+     * The filter to search for the RetailRefundEvent to update in case it exists.
+     */
+    where: RetailRefundEventWhereUniqueInput
+    /**
+     * In case the RetailRefundEvent found by the `where` argument doesn't exist, create a new RetailRefundEvent with this data.
+     */
+    create: XOR<RetailRefundEventCreateInput, RetailRefundEventUncheckedCreateInput>
+    /**
+     * In case the RetailRefundEvent was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RetailRefundEventUpdateInput, RetailRefundEventUncheckedUpdateInput>
+  }
+
+  /**
+   * RetailRefundEvent delete
+   */
+  export type RetailRefundEventDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundEvent
+     */
+    select?: RetailRefundEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundEvent
+     */
+    omit?: RetailRefundEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundEventInclude<ExtArgs> | null
+    /**
+     * Filter which RetailRefundEvent to delete.
+     */
+    where: RetailRefundEventWhereUniqueInput
+  }
+
+  /**
+   * RetailRefundEvent deleteMany
+   */
+  export type RetailRefundEventDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailRefundEvents to delete
+     */
+    where?: RetailRefundEventWhereInput
+    /**
+     * Limit how many RetailRefundEvents to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailRefundEvent without action
+   */
+  export type RetailRefundEventDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailRefundEvent
+     */
+    select?: RetailRefundEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailRefundEvent
+     */
+    omit?: RetailRefundEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailRefundEventInclude<ExtArgs> | null
   }
 
 
@@ -52985,6 +55724,47 @@ export namespace Prisma {
   export type RetailPaymentAnomalyScalarFieldEnum = (typeof RetailPaymentAnomalyScalarFieldEnum)[keyof typeof RetailPaymentAnomalyScalarFieldEnum]
 
 
+  export const RetailRefundRequestScalarFieldEnum: {
+    id: 'id',
+    paymentAttemptId: 'paymentAttemptId',
+    status: 'status',
+    reason: 'reason',
+    decisionReason: 'decisionReason',
+    amountGoods: 'amountGoods',
+    amountPacking: 'amountPacking',
+    amountShipping: 'amountShipping',
+    amount: 'amount',
+    refundKey: 'refundKey',
+    shipmentReviewed: 'shipmentReviewed',
+    fulfillmentReleasedAt: 'fulfillmentReleasedAt',
+    version: 'version',
+    requestedById: 'requestedById',
+    requestedByName: 'requestedByName',
+    decidedById: 'decidedById',
+    decidedByName: 'decidedByName',
+    providerAcceptedAt: 'providerAcceptedAt',
+    bankConfirmedAt: 'bankConfirmedAt',
+    lastCheckedAt: 'lastCheckedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type RetailRefundRequestScalarFieldEnum = (typeof RetailRefundRequestScalarFieldEnum)[keyof typeof RetailRefundRequestScalarFieldEnum]
+
+
+  export const RetailRefundEventScalarFieldEnum: {
+    id: 'id',
+    refundId: 'refundId',
+    action: 'action',
+    actorId: 'actorId',
+    actorName: 'actorName',
+    note: 'note',
+    createdAt: 'createdAt'
+  };
+
+  export type RetailRefundEventScalarFieldEnum = (typeof RetailRefundEventScalarFieldEnum)[keyof typeof RetailRefundEventScalarFieldEnum]
+
+
   export const TransactionScalarFieldEnum: {
     id: 'id',
     trxNumber: 'trxNumber',
@@ -54837,6 +57617,7 @@ export namespace Prisma {
     order?: XOR<OnlineOrderScalarRelationFilter, OnlineOrderWhereInput>
     events?: RetailPaymentEventListRelationFilter
     anomalies?: RetailPaymentAnomalyListRelationFilter
+    refunds?: RetailRefundRequestListRelationFilter
   }
 
   export type RetailPaymentAttemptOrderByWithRelationInput = {
@@ -54858,6 +57639,7 @@ export namespace Prisma {
     order?: OnlineOrderOrderByWithRelationInput
     events?: RetailPaymentEventOrderByRelationAggregateInput
     anomalies?: RetailPaymentAnomalyOrderByRelationAggregateInput
+    refunds?: RetailRefundRequestOrderByRelationAggregateInput
   }
 
   export type RetailPaymentAttemptWhereUniqueInput = Prisma.AtLeast<{
@@ -54882,6 +57664,7 @@ export namespace Prisma {
     order?: XOR<OnlineOrderScalarRelationFilter, OnlineOrderWhereInput>
     events?: RetailPaymentEventListRelationFilter
     anomalies?: RetailPaymentAnomalyListRelationFilter
+    refunds?: RetailRefundRequestListRelationFilter
   }, "id" | "onlineOrderId" | "providerOrderId">
 
   export type RetailPaymentAttemptOrderByWithAggregationInput = {
@@ -55050,6 +57833,218 @@ export namespace Prisma {
     reason?: StringWithAggregatesFilter<"RetailPaymentAnomaly"> | string
     resolvedAt?: DateTimeNullableWithAggregatesFilter<"RetailPaymentAnomaly"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"RetailPaymentAnomaly"> | Date | string
+  }
+
+  export type RetailRefundRequestWhereInput = {
+    AND?: RetailRefundRequestWhereInput | RetailRefundRequestWhereInput[]
+    OR?: RetailRefundRequestWhereInput[]
+    NOT?: RetailRefundRequestWhereInput | RetailRefundRequestWhereInput[]
+    id?: UuidFilter<"RetailRefundRequest"> | string
+    paymentAttemptId?: UuidFilter<"RetailRefundRequest"> | string
+    status?: StringFilter<"RetailRefundRequest"> | string
+    reason?: StringFilter<"RetailRefundRequest"> | string
+    decisionReason?: StringNullableFilter<"RetailRefundRequest"> | string | null
+    amountGoods?: IntFilter<"RetailRefundRequest"> | number
+    amountPacking?: IntFilter<"RetailRefundRequest"> | number
+    amountShipping?: IntFilter<"RetailRefundRequest"> | number
+    amount?: IntFilter<"RetailRefundRequest"> | number
+    refundKey?: StringNullableFilter<"RetailRefundRequest"> | string | null
+    shipmentReviewed?: BoolFilter<"RetailRefundRequest"> | boolean
+    fulfillmentReleasedAt?: DateTimeNullableFilter<"RetailRefundRequest"> | Date | string | null
+    version?: IntFilter<"RetailRefundRequest"> | number
+    requestedById?: IntFilter<"RetailRefundRequest"> | number
+    requestedByName?: StringFilter<"RetailRefundRequest"> | string
+    decidedById?: IntNullableFilter<"RetailRefundRequest"> | number | null
+    decidedByName?: StringNullableFilter<"RetailRefundRequest"> | string | null
+    providerAcceptedAt?: DateTimeNullableFilter<"RetailRefundRequest"> | Date | string | null
+    bankConfirmedAt?: DateTimeNullableFilter<"RetailRefundRequest"> | Date | string | null
+    lastCheckedAt?: DateTimeNullableFilter<"RetailRefundRequest"> | Date | string | null
+    createdAt?: DateTimeFilter<"RetailRefundRequest"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailRefundRequest"> | Date | string
+    paymentAttempt?: XOR<RetailPaymentAttemptScalarRelationFilter, RetailPaymentAttemptWhereInput>
+    events?: RetailRefundEventListRelationFilter
+  }
+
+  export type RetailRefundRequestOrderByWithRelationInput = {
+    id?: SortOrder
+    paymentAttemptId?: SortOrder
+    status?: SortOrder
+    reason?: SortOrder
+    decisionReason?: SortOrderInput | SortOrder
+    amountGoods?: SortOrder
+    amountPacking?: SortOrder
+    amountShipping?: SortOrder
+    amount?: SortOrder
+    refundKey?: SortOrderInput | SortOrder
+    shipmentReviewed?: SortOrder
+    fulfillmentReleasedAt?: SortOrderInput | SortOrder
+    version?: SortOrder
+    requestedById?: SortOrder
+    requestedByName?: SortOrder
+    decidedById?: SortOrderInput | SortOrder
+    decidedByName?: SortOrderInput | SortOrder
+    providerAcceptedAt?: SortOrderInput | SortOrder
+    bankConfirmedAt?: SortOrderInput | SortOrder
+    lastCheckedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    paymentAttempt?: RetailPaymentAttemptOrderByWithRelationInput
+    events?: RetailRefundEventOrderByRelationAggregateInput
+  }
+
+  export type RetailRefundRequestWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    refundKey?: string
+    AND?: RetailRefundRequestWhereInput | RetailRefundRequestWhereInput[]
+    OR?: RetailRefundRequestWhereInput[]
+    NOT?: RetailRefundRequestWhereInput | RetailRefundRequestWhereInput[]
+    paymentAttemptId?: UuidFilter<"RetailRefundRequest"> | string
+    status?: StringFilter<"RetailRefundRequest"> | string
+    reason?: StringFilter<"RetailRefundRequest"> | string
+    decisionReason?: StringNullableFilter<"RetailRefundRequest"> | string | null
+    amountGoods?: IntFilter<"RetailRefundRequest"> | number
+    amountPacking?: IntFilter<"RetailRefundRequest"> | number
+    amountShipping?: IntFilter<"RetailRefundRequest"> | number
+    amount?: IntFilter<"RetailRefundRequest"> | number
+    shipmentReviewed?: BoolFilter<"RetailRefundRequest"> | boolean
+    fulfillmentReleasedAt?: DateTimeNullableFilter<"RetailRefundRequest"> | Date | string | null
+    version?: IntFilter<"RetailRefundRequest"> | number
+    requestedById?: IntFilter<"RetailRefundRequest"> | number
+    requestedByName?: StringFilter<"RetailRefundRequest"> | string
+    decidedById?: IntNullableFilter<"RetailRefundRequest"> | number | null
+    decidedByName?: StringNullableFilter<"RetailRefundRequest"> | string | null
+    providerAcceptedAt?: DateTimeNullableFilter<"RetailRefundRequest"> | Date | string | null
+    bankConfirmedAt?: DateTimeNullableFilter<"RetailRefundRequest"> | Date | string | null
+    lastCheckedAt?: DateTimeNullableFilter<"RetailRefundRequest"> | Date | string | null
+    createdAt?: DateTimeFilter<"RetailRefundRequest"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailRefundRequest"> | Date | string
+    paymentAttempt?: XOR<RetailPaymentAttemptScalarRelationFilter, RetailPaymentAttemptWhereInput>
+    events?: RetailRefundEventListRelationFilter
+  }, "id" | "refundKey">
+
+  export type RetailRefundRequestOrderByWithAggregationInput = {
+    id?: SortOrder
+    paymentAttemptId?: SortOrder
+    status?: SortOrder
+    reason?: SortOrder
+    decisionReason?: SortOrderInput | SortOrder
+    amountGoods?: SortOrder
+    amountPacking?: SortOrder
+    amountShipping?: SortOrder
+    amount?: SortOrder
+    refundKey?: SortOrderInput | SortOrder
+    shipmentReviewed?: SortOrder
+    fulfillmentReleasedAt?: SortOrderInput | SortOrder
+    version?: SortOrder
+    requestedById?: SortOrder
+    requestedByName?: SortOrder
+    decidedById?: SortOrderInput | SortOrder
+    decidedByName?: SortOrderInput | SortOrder
+    providerAcceptedAt?: SortOrderInput | SortOrder
+    bankConfirmedAt?: SortOrderInput | SortOrder
+    lastCheckedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: RetailRefundRequestCountOrderByAggregateInput
+    _avg?: RetailRefundRequestAvgOrderByAggregateInput
+    _max?: RetailRefundRequestMaxOrderByAggregateInput
+    _min?: RetailRefundRequestMinOrderByAggregateInput
+    _sum?: RetailRefundRequestSumOrderByAggregateInput
+  }
+
+  export type RetailRefundRequestScalarWhereWithAggregatesInput = {
+    AND?: RetailRefundRequestScalarWhereWithAggregatesInput | RetailRefundRequestScalarWhereWithAggregatesInput[]
+    OR?: RetailRefundRequestScalarWhereWithAggregatesInput[]
+    NOT?: RetailRefundRequestScalarWhereWithAggregatesInput | RetailRefundRequestScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"RetailRefundRequest"> | string
+    paymentAttemptId?: UuidWithAggregatesFilter<"RetailRefundRequest"> | string
+    status?: StringWithAggregatesFilter<"RetailRefundRequest"> | string
+    reason?: StringWithAggregatesFilter<"RetailRefundRequest"> | string
+    decisionReason?: StringNullableWithAggregatesFilter<"RetailRefundRequest"> | string | null
+    amountGoods?: IntWithAggregatesFilter<"RetailRefundRequest"> | number
+    amountPacking?: IntWithAggregatesFilter<"RetailRefundRequest"> | number
+    amountShipping?: IntWithAggregatesFilter<"RetailRefundRequest"> | number
+    amount?: IntWithAggregatesFilter<"RetailRefundRequest"> | number
+    refundKey?: StringNullableWithAggregatesFilter<"RetailRefundRequest"> | string | null
+    shipmentReviewed?: BoolWithAggregatesFilter<"RetailRefundRequest"> | boolean
+    fulfillmentReleasedAt?: DateTimeNullableWithAggregatesFilter<"RetailRefundRequest"> | Date | string | null
+    version?: IntWithAggregatesFilter<"RetailRefundRequest"> | number
+    requestedById?: IntWithAggregatesFilter<"RetailRefundRequest"> | number
+    requestedByName?: StringWithAggregatesFilter<"RetailRefundRequest"> | string
+    decidedById?: IntNullableWithAggregatesFilter<"RetailRefundRequest"> | number | null
+    decidedByName?: StringNullableWithAggregatesFilter<"RetailRefundRequest"> | string | null
+    providerAcceptedAt?: DateTimeNullableWithAggregatesFilter<"RetailRefundRequest"> | Date | string | null
+    bankConfirmedAt?: DateTimeNullableWithAggregatesFilter<"RetailRefundRequest"> | Date | string | null
+    lastCheckedAt?: DateTimeNullableWithAggregatesFilter<"RetailRefundRequest"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"RetailRefundRequest"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"RetailRefundRequest"> | Date | string
+  }
+
+  export type RetailRefundEventWhereInput = {
+    AND?: RetailRefundEventWhereInput | RetailRefundEventWhereInput[]
+    OR?: RetailRefundEventWhereInput[]
+    NOT?: RetailRefundEventWhereInput | RetailRefundEventWhereInput[]
+    id?: IntFilter<"RetailRefundEvent"> | number
+    refundId?: UuidFilter<"RetailRefundEvent"> | string
+    action?: StringFilter<"RetailRefundEvent"> | string
+    actorId?: IntNullableFilter<"RetailRefundEvent"> | number | null
+    actorName?: StringNullableFilter<"RetailRefundEvent"> | string | null
+    note?: StringNullableFilter<"RetailRefundEvent"> | string | null
+    createdAt?: DateTimeFilter<"RetailRefundEvent"> | Date | string
+    refund?: XOR<RetailRefundRequestScalarRelationFilter, RetailRefundRequestWhereInput>
+  }
+
+  export type RetailRefundEventOrderByWithRelationInput = {
+    id?: SortOrder
+    refundId?: SortOrder
+    action?: SortOrder
+    actorId?: SortOrderInput | SortOrder
+    actorName?: SortOrderInput | SortOrder
+    note?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    refund?: RetailRefundRequestOrderByWithRelationInput
+  }
+
+  export type RetailRefundEventWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: RetailRefundEventWhereInput | RetailRefundEventWhereInput[]
+    OR?: RetailRefundEventWhereInput[]
+    NOT?: RetailRefundEventWhereInput | RetailRefundEventWhereInput[]
+    refundId?: UuidFilter<"RetailRefundEvent"> | string
+    action?: StringFilter<"RetailRefundEvent"> | string
+    actorId?: IntNullableFilter<"RetailRefundEvent"> | number | null
+    actorName?: StringNullableFilter<"RetailRefundEvent"> | string | null
+    note?: StringNullableFilter<"RetailRefundEvent"> | string | null
+    createdAt?: DateTimeFilter<"RetailRefundEvent"> | Date | string
+    refund?: XOR<RetailRefundRequestScalarRelationFilter, RetailRefundRequestWhereInput>
+  }, "id">
+
+  export type RetailRefundEventOrderByWithAggregationInput = {
+    id?: SortOrder
+    refundId?: SortOrder
+    action?: SortOrder
+    actorId?: SortOrderInput | SortOrder
+    actorName?: SortOrderInput | SortOrder
+    note?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: RetailRefundEventCountOrderByAggregateInput
+    _avg?: RetailRefundEventAvgOrderByAggregateInput
+    _max?: RetailRefundEventMaxOrderByAggregateInput
+    _min?: RetailRefundEventMinOrderByAggregateInput
+    _sum?: RetailRefundEventSumOrderByAggregateInput
+  }
+
+  export type RetailRefundEventScalarWhereWithAggregatesInput = {
+    AND?: RetailRefundEventScalarWhereWithAggregatesInput | RetailRefundEventScalarWhereWithAggregatesInput[]
+    OR?: RetailRefundEventScalarWhereWithAggregatesInput[]
+    NOT?: RetailRefundEventScalarWhereWithAggregatesInput | RetailRefundEventScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"RetailRefundEvent"> | number
+    refundId?: UuidWithAggregatesFilter<"RetailRefundEvent"> | string
+    action?: StringWithAggregatesFilter<"RetailRefundEvent"> | string
+    actorId?: IntNullableWithAggregatesFilter<"RetailRefundEvent"> | number | null
+    actorName?: StringNullableWithAggregatesFilter<"RetailRefundEvent"> | string | null
+    note?: StringNullableWithAggregatesFilter<"RetailRefundEvent"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"RetailRefundEvent"> | Date | string
   }
 
   export type TransactionWhereInput = {
@@ -58438,6 +61433,7 @@ export namespace Prisma {
     order: OnlineOrderCreateNestedOneWithoutPaymentAttemptInput
     events?: RetailPaymentEventCreateNestedManyWithoutAttemptInput
     anomalies?: RetailPaymentAnomalyCreateNestedManyWithoutAttemptInput
+    refunds?: RetailRefundRequestCreateNestedManyWithoutPaymentAttemptInput
   }
 
   export type RetailPaymentAttemptUncheckedCreateInput = {
@@ -58458,6 +61454,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     events?: RetailPaymentEventUncheckedCreateNestedManyWithoutAttemptInput
     anomalies?: RetailPaymentAnomalyUncheckedCreateNestedManyWithoutAttemptInput
+    refunds?: RetailRefundRequestUncheckedCreateNestedManyWithoutPaymentAttemptInput
   }
 
   export type RetailPaymentAttemptUpdateInput = {
@@ -58478,6 +61475,7 @@ export namespace Prisma {
     order?: OnlineOrderUpdateOneRequiredWithoutPaymentAttemptNestedInput
     events?: RetailPaymentEventUpdateManyWithoutAttemptNestedInput
     anomalies?: RetailPaymentAnomalyUpdateManyWithoutAttemptNestedInput
+    refunds?: RetailRefundRequestUpdateManyWithoutPaymentAttemptNestedInput
   }
 
   export type RetailPaymentAttemptUncheckedUpdateInput = {
@@ -58498,6 +61496,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: RetailPaymentEventUncheckedUpdateManyWithoutAttemptNestedInput
     anomalies?: RetailPaymentAnomalyUncheckedUpdateManyWithoutAttemptNestedInput
+    refunds?: RetailRefundRequestUncheckedUpdateManyWithoutPaymentAttemptNestedInput
   }
 
   export type RetailPaymentAttemptCreateManyInput = {
@@ -58668,6 +61667,250 @@ export namespace Prisma {
     attemptId?: StringFieldUpdateOperationsInput | string
     reason?: StringFieldUpdateOperationsInput | string
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailRefundRequestCreateInput = {
+    id: string
+    status: string
+    reason: string
+    decisionReason?: string | null
+    amountGoods?: number
+    amountPacking?: number
+    amountShipping?: number
+    amount?: number
+    refundKey?: string | null
+    shipmentReviewed?: boolean
+    fulfillmentReleasedAt?: Date | string | null
+    version?: number
+    requestedById: number
+    requestedByName: string
+    decidedById?: number | null
+    decidedByName?: string | null
+    providerAcceptedAt?: Date | string | null
+    bankConfirmedAt?: Date | string | null
+    lastCheckedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    paymentAttempt: RetailPaymentAttemptCreateNestedOneWithoutRefundsInput
+    events?: RetailRefundEventCreateNestedManyWithoutRefundInput
+  }
+
+  export type RetailRefundRequestUncheckedCreateInput = {
+    id: string
+    paymentAttemptId: string
+    status: string
+    reason: string
+    decisionReason?: string | null
+    amountGoods?: number
+    amountPacking?: number
+    amountShipping?: number
+    amount?: number
+    refundKey?: string | null
+    shipmentReviewed?: boolean
+    fulfillmentReleasedAt?: Date | string | null
+    version?: number
+    requestedById: number
+    requestedByName: string
+    decidedById?: number | null
+    decidedByName?: string | null
+    providerAcceptedAt?: Date | string | null
+    bankConfirmedAt?: Date | string | null
+    lastCheckedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: RetailRefundEventUncheckedCreateNestedManyWithoutRefundInput
+  }
+
+  export type RetailRefundRequestUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    amountGoods?: IntFieldUpdateOperationsInput | number
+    amountPacking?: IntFieldUpdateOperationsInput | number
+    amountShipping?: IntFieldUpdateOperationsInput | number
+    amount?: IntFieldUpdateOperationsInput | number
+    refundKey?: NullableStringFieldUpdateOperationsInput | string | null
+    shipmentReviewed?: BoolFieldUpdateOperationsInput | boolean
+    fulfillmentReleasedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    requestedById?: IntFieldUpdateOperationsInput | number
+    requestedByName?: StringFieldUpdateOperationsInput | string
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    providerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bankConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    paymentAttempt?: RetailPaymentAttemptUpdateOneRequiredWithoutRefundsNestedInput
+    events?: RetailRefundEventUpdateManyWithoutRefundNestedInput
+  }
+
+  export type RetailRefundRequestUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    paymentAttemptId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    amountGoods?: IntFieldUpdateOperationsInput | number
+    amountPacking?: IntFieldUpdateOperationsInput | number
+    amountShipping?: IntFieldUpdateOperationsInput | number
+    amount?: IntFieldUpdateOperationsInput | number
+    refundKey?: NullableStringFieldUpdateOperationsInput | string | null
+    shipmentReviewed?: BoolFieldUpdateOperationsInput | boolean
+    fulfillmentReleasedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    requestedById?: IntFieldUpdateOperationsInput | number
+    requestedByName?: StringFieldUpdateOperationsInput | string
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    providerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bankConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: RetailRefundEventUncheckedUpdateManyWithoutRefundNestedInput
+  }
+
+  export type RetailRefundRequestCreateManyInput = {
+    id: string
+    paymentAttemptId: string
+    status: string
+    reason: string
+    decisionReason?: string | null
+    amountGoods?: number
+    amountPacking?: number
+    amountShipping?: number
+    amount?: number
+    refundKey?: string | null
+    shipmentReviewed?: boolean
+    fulfillmentReleasedAt?: Date | string | null
+    version?: number
+    requestedById: number
+    requestedByName: string
+    decidedById?: number | null
+    decidedByName?: string | null
+    providerAcceptedAt?: Date | string | null
+    bankConfirmedAt?: Date | string | null
+    lastCheckedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailRefundRequestUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    amountGoods?: IntFieldUpdateOperationsInput | number
+    amountPacking?: IntFieldUpdateOperationsInput | number
+    amountShipping?: IntFieldUpdateOperationsInput | number
+    amount?: IntFieldUpdateOperationsInput | number
+    refundKey?: NullableStringFieldUpdateOperationsInput | string | null
+    shipmentReviewed?: BoolFieldUpdateOperationsInput | boolean
+    fulfillmentReleasedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    requestedById?: IntFieldUpdateOperationsInput | number
+    requestedByName?: StringFieldUpdateOperationsInput | string
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    providerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bankConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailRefundRequestUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    paymentAttemptId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    amountGoods?: IntFieldUpdateOperationsInput | number
+    amountPacking?: IntFieldUpdateOperationsInput | number
+    amountShipping?: IntFieldUpdateOperationsInput | number
+    amount?: IntFieldUpdateOperationsInput | number
+    refundKey?: NullableStringFieldUpdateOperationsInput | string | null
+    shipmentReviewed?: BoolFieldUpdateOperationsInput | boolean
+    fulfillmentReleasedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    requestedById?: IntFieldUpdateOperationsInput | number
+    requestedByName?: StringFieldUpdateOperationsInput | string
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    providerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bankConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailRefundEventCreateInput = {
+    action: string
+    actorId?: number | null
+    actorName?: string | null
+    note?: string | null
+    createdAt?: Date | string
+    refund: RetailRefundRequestCreateNestedOneWithoutEventsInput
+  }
+
+  export type RetailRefundEventUncheckedCreateInput = {
+    id?: number
+    refundId: string
+    action: string
+    actorId?: number | null
+    actorName?: string | null
+    note?: string | null
+    createdAt?: Date | string
+  }
+
+  export type RetailRefundEventUpdateInput = {
+    action?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableIntFieldUpdateOperationsInput | number | null
+    actorName?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    refund?: RetailRefundRequestUpdateOneRequiredWithoutEventsNestedInput
+  }
+
+  export type RetailRefundEventUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    refundId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableIntFieldUpdateOperationsInput | number | null
+    actorName?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailRefundEventCreateManyInput = {
+    id?: number
+    refundId: string
+    action: string
+    actorId?: number | null
+    actorName?: string | null
+    note?: string | null
+    createdAt?: Date | string
+  }
+
+  export type RetailRefundEventUpdateManyMutationInput = {
+    action?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableIntFieldUpdateOperationsInput | number | null
+    actorName?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailRefundEventUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    refundId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableIntFieldUpdateOperationsInput | number | null
+    actorName?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -61945,11 +65188,21 @@ export namespace Prisma {
     none?: RetailPaymentAnomalyWhereInput
   }
 
+  export type RetailRefundRequestListRelationFilter = {
+    every?: RetailRefundRequestWhereInput
+    some?: RetailRefundRequestWhereInput
+    none?: RetailRefundRequestWhereInput
+  }
+
   export type RetailPaymentEventOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
   export type RetailPaymentAnomalyOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type RetailRefundRequestOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -62088,6 +65341,156 @@ export namespace Prisma {
 
   export type RetailPaymentAnomalySumOrderByAggregateInput = {
     id?: SortOrder
+  }
+
+  export type RetailRefundEventListRelationFilter = {
+    every?: RetailRefundEventWhereInput
+    some?: RetailRefundEventWhereInput
+    none?: RetailRefundEventWhereInput
+  }
+
+  export type RetailRefundEventOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type RetailRefundRequestCountOrderByAggregateInput = {
+    id?: SortOrder
+    paymentAttemptId?: SortOrder
+    status?: SortOrder
+    reason?: SortOrder
+    decisionReason?: SortOrder
+    amountGoods?: SortOrder
+    amountPacking?: SortOrder
+    amountShipping?: SortOrder
+    amount?: SortOrder
+    refundKey?: SortOrder
+    shipmentReviewed?: SortOrder
+    fulfillmentReleasedAt?: SortOrder
+    version?: SortOrder
+    requestedById?: SortOrder
+    requestedByName?: SortOrder
+    decidedById?: SortOrder
+    decidedByName?: SortOrder
+    providerAcceptedAt?: SortOrder
+    bankConfirmedAt?: SortOrder
+    lastCheckedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailRefundRequestAvgOrderByAggregateInput = {
+    amountGoods?: SortOrder
+    amountPacking?: SortOrder
+    amountShipping?: SortOrder
+    amount?: SortOrder
+    version?: SortOrder
+    requestedById?: SortOrder
+    decidedById?: SortOrder
+  }
+
+  export type RetailRefundRequestMaxOrderByAggregateInput = {
+    id?: SortOrder
+    paymentAttemptId?: SortOrder
+    status?: SortOrder
+    reason?: SortOrder
+    decisionReason?: SortOrder
+    amountGoods?: SortOrder
+    amountPacking?: SortOrder
+    amountShipping?: SortOrder
+    amount?: SortOrder
+    refundKey?: SortOrder
+    shipmentReviewed?: SortOrder
+    fulfillmentReleasedAt?: SortOrder
+    version?: SortOrder
+    requestedById?: SortOrder
+    requestedByName?: SortOrder
+    decidedById?: SortOrder
+    decidedByName?: SortOrder
+    providerAcceptedAt?: SortOrder
+    bankConfirmedAt?: SortOrder
+    lastCheckedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailRefundRequestMinOrderByAggregateInput = {
+    id?: SortOrder
+    paymentAttemptId?: SortOrder
+    status?: SortOrder
+    reason?: SortOrder
+    decisionReason?: SortOrder
+    amountGoods?: SortOrder
+    amountPacking?: SortOrder
+    amountShipping?: SortOrder
+    amount?: SortOrder
+    refundKey?: SortOrder
+    shipmentReviewed?: SortOrder
+    fulfillmentReleasedAt?: SortOrder
+    version?: SortOrder
+    requestedById?: SortOrder
+    requestedByName?: SortOrder
+    decidedById?: SortOrder
+    decidedByName?: SortOrder
+    providerAcceptedAt?: SortOrder
+    bankConfirmedAt?: SortOrder
+    lastCheckedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailRefundRequestSumOrderByAggregateInput = {
+    amountGoods?: SortOrder
+    amountPacking?: SortOrder
+    amountShipping?: SortOrder
+    amount?: SortOrder
+    version?: SortOrder
+    requestedById?: SortOrder
+    decidedById?: SortOrder
+  }
+
+  export type RetailRefundRequestScalarRelationFilter = {
+    is?: RetailRefundRequestWhereInput
+    isNot?: RetailRefundRequestWhereInput
+  }
+
+  export type RetailRefundEventCountOrderByAggregateInput = {
+    id?: SortOrder
+    refundId?: SortOrder
+    action?: SortOrder
+    actorId?: SortOrder
+    actorName?: SortOrder
+    note?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type RetailRefundEventAvgOrderByAggregateInput = {
+    id?: SortOrder
+    actorId?: SortOrder
+  }
+
+  export type RetailRefundEventMaxOrderByAggregateInput = {
+    id?: SortOrder
+    refundId?: SortOrder
+    action?: SortOrder
+    actorId?: SortOrder
+    actorName?: SortOrder
+    note?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type RetailRefundEventMinOrderByAggregateInput = {
+    id?: SortOrder
+    refundId?: SortOrder
+    action?: SortOrder
+    actorId?: SortOrder
+    actorName?: SortOrder
+    note?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type RetailRefundEventSumOrderByAggregateInput = {
+    id?: SortOrder
+    actorId?: SortOrder
   }
 
   export type CustomerNullableScalarRelationFilter = {
@@ -64350,6 +67753,13 @@ export namespace Prisma {
     connect?: RetailPaymentAnomalyWhereUniqueInput | RetailPaymentAnomalyWhereUniqueInput[]
   }
 
+  export type RetailRefundRequestCreateNestedManyWithoutPaymentAttemptInput = {
+    create?: XOR<RetailRefundRequestCreateWithoutPaymentAttemptInput, RetailRefundRequestUncheckedCreateWithoutPaymentAttemptInput> | RetailRefundRequestCreateWithoutPaymentAttemptInput[] | RetailRefundRequestUncheckedCreateWithoutPaymentAttemptInput[]
+    connectOrCreate?: RetailRefundRequestCreateOrConnectWithoutPaymentAttemptInput | RetailRefundRequestCreateOrConnectWithoutPaymentAttemptInput[]
+    createMany?: RetailRefundRequestCreateManyPaymentAttemptInputEnvelope
+    connect?: RetailRefundRequestWhereUniqueInput | RetailRefundRequestWhereUniqueInput[]
+  }
+
   export type RetailPaymentEventUncheckedCreateNestedManyWithoutAttemptInput = {
     create?: XOR<RetailPaymentEventCreateWithoutAttemptInput, RetailPaymentEventUncheckedCreateWithoutAttemptInput> | RetailPaymentEventCreateWithoutAttemptInput[] | RetailPaymentEventUncheckedCreateWithoutAttemptInput[]
     connectOrCreate?: RetailPaymentEventCreateOrConnectWithoutAttemptInput | RetailPaymentEventCreateOrConnectWithoutAttemptInput[]
@@ -64362,6 +67772,13 @@ export namespace Prisma {
     connectOrCreate?: RetailPaymentAnomalyCreateOrConnectWithoutAttemptInput | RetailPaymentAnomalyCreateOrConnectWithoutAttemptInput[]
     createMany?: RetailPaymentAnomalyCreateManyAttemptInputEnvelope
     connect?: RetailPaymentAnomalyWhereUniqueInput | RetailPaymentAnomalyWhereUniqueInput[]
+  }
+
+  export type RetailRefundRequestUncheckedCreateNestedManyWithoutPaymentAttemptInput = {
+    create?: XOR<RetailRefundRequestCreateWithoutPaymentAttemptInput, RetailRefundRequestUncheckedCreateWithoutPaymentAttemptInput> | RetailRefundRequestCreateWithoutPaymentAttemptInput[] | RetailRefundRequestUncheckedCreateWithoutPaymentAttemptInput[]
+    connectOrCreate?: RetailRefundRequestCreateOrConnectWithoutPaymentAttemptInput | RetailRefundRequestCreateOrConnectWithoutPaymentAttemptInput[]
+    createMany?: RetailRefundRequestCreateManyPaymentAttemptInputEnvelope
+    connect?: RetailRefundRequestWhereUniqueInput | RetailRefundRequestWhereUniqueInput[]
   }
 
   export type OnlineOrderUpdateOneRequiredWithoutPaymentAttemptNestedInput = {
@@ -64400,6 +67817,20 @@ export namespace Prisma {
     deleteMany?: RetailPaymentAnomalyScalarWhereInput | RetailPaymentAnomalyScalarWhereInput[]
   }
 
+  export type RetailRefundRequestUpdateManyWithoutPaymentAttemptNestedInput = {
+    create?: XOR<RetailRefundRequestCreateWithoutPaymentAttemptInput, RetailRefundRequestUncheckedCreateWithoutPaymentAttemptInput> | RetailRefundRequestCreateWithoutPaymentAttemptInput[] | RetailRefundRequestUncheckedCreateWithoutPaymentAttemptInput[]
+    connectOrCreate?: RetailRefundRequestCreateOrConnectWithoutPaymentAttemptInput | RetailRefundRequestCreateOrConnectWithoutPaymentAttemptInput[]
+    upsert?: RetailRefundRequestUpsertWithWhereUniqueWithoutPaymentAttemptInput | RetailRefundRequestUpsertWithWhereUniqueWithoutPaymentAttemptInput[]
+    createMany?: RetailRefundRequestCreateManyPaymentAttemptInputEnvelope
+    set?: RetailRefundRequestWhereUniqueInput | RetailRefundRequestWhereUniqueInput[]
+    disconnect?: RetailRefundRequestWhereUniqueInput | RetailRefundRequestWhereUniqueInput[]
+    delete?: RetailRefundRequestWhereUniqueInput | RetailRefundRequestWhereUniqueInput[]
+    connect?: RetailRefundRequestWhereUniqueInput | RetailRefundRequestWhereUniqueInput[]
+    update?: RetailRefundRequestUpdateWithWhereUniqueWithoutPaymentAttemptInput | RetailRefundRequestUpdateWithWhereUniqueWithoutPaymentAttemptInput[]
+    updateMany?: RetailRefundRequestUpdateManyWithWhereWithoutPaymentAttemptInput | RetailRefundRequestUpdateManyWithWhereWithoutPaymentAttemptInput[]
+    deleteMany?: RetailRefundRequestScalarWhereInput | RetailRefundRequestScalarWhereInput[]
+  }
+
   export type RetailPaymentEventUncheckedUpdateManyWithoutAttemptNestedInput = {
     create?: XOR<RetailPaymentEventCreateWithoutAttemptInput, RetailPaymentEventUncheckedCreateWithoutAttemptInput> | RetailPaymentEventCreateWithoutAttemptInput[] | RetailPaymentEventUncheckedCreateWithoutAttemptInput[]
     connectOrCreate?: RetailPaymentEventCreateOrConnectWithoutAttemptInput | RetailPaymentEventCreateOrConnectWithoutAttemptInput[]
@@ -64428,6 +67859,20 @@ export namespace Prisma {
     deleteMany?: RetailPaymentAnomalyScalarWhereInput | RetailPaymentAnomalyScalarWhereInput[]
   }
 
+  export type RetailRefundRequestUncheckedUpdateManyWithoutPaymentAttemptNestedInput = {
+    create?: XOR<RetailRefundRequestCreateWithoutPaymentAttemptInput, RetailRefundRequestUncheckedCreateWithoutPaymentAttemptInput> | RetailRefundRequestCreateWithoutPaymentAttemptInput[] | RetailRefundRequestUncheckedCreateWithoutPaymentAttemptInput[]
+    connectOrCreate?: RetailRefundRequestCreateOrConnectWithoutPaymentAttemptInput | RetailRefundRequestCreateOrConnectWithoutPaymentAttemptInput[]
+    upsert?: RetailRefundRequestUpsertWithWhereUniqueWithoutPaymentAttemptInput | RetailRefundRequestUpsertWithWhereUniqueWithoutPaymentAttemptInput[]
+    createMany?: RetailRefundRequestCreateManyPaymentAttemptInputEnvelope
+    set?: RetailRefundRequestWhereUniqueInput | RetailRefundRequestWhereUniqueInput[]
+    disconnect?: RetailRefundRequestWhereUniqueInput | RetailRefundRequestWhereUniqueInput[]
+    delete?: RetailRefundRequestWhereUniqueInput | RetailRefundRequestWhereUniqueInput[]
+    connect?: RetailRefundRequestWhereUniqueInput | RetailRefundRequestWhereUniqueInput[]
+    update?: RetailRefundRequestUpdateWithWhereUniqueWithoutPaymentAttemptInput | RetailRefundRequestUpdateWithWhereUniqueWithoutPaymentAttemptInput[]
+    updateMany?: RetailRefundRequestUpdateManyWithWhereWithoutPaymentAttemptInput | RetailRefundRequestUpdateManyWithWhereWithoutPaymentAttemptInput[]
+    deleteMany?: RetailRefundRequestScalarWhereInput | RetailRefundRequestScalarWhereInput[]
+  }
+
   export type RetailPaymentAttemptCreateNestedOneWithoutEventsInput = {
     create?: XOR<RetailPaymentAttemptCreateWithoutEventsInput, RetailPaymentAttemptUncheckedCreateWithoutEventsInput>
     connectOrCreate?: RetailPaymentAttemptCreateOrConnectWithoutEventsInput
@@ -64454,6 +67899,76 @@ export namespace Prisma {
     upsert?: RetailPaymentAttemptUpsertWithoutAnomaliesInput
     connect?: RetailPaymentAttemptWhereUniqueInput
     update?: XOR<XOR<RetailPaymentAttemptUpdateToOneWithWhereWithoutAnomaliesInput, RetailPaymentAttemptUpdateWithoutAnomaliesInput>, RetailPaymentAttemptUncheckedUpdateWithoutAnomaliesInput>
+  }
+
+  export type RetailPaymentAttemptCreateNestedOneWithoutRefundsInput = {
+    create?: XOR<RetailPaymentAttemptCreateWithoutRefundsInput, RetailPaymentAttemptUncheckedCreateWithoutRefundsInput>
+    connectOrCreate?: RetailPaymentAttemptCreateOrConnectWithoutRefundsInput
+    connect?: RetailPaymentAttemptWhereUniqueInput
+  }
+
+  export type RetailRefundEventCreateNestedManyWithoutRefundInput = {
+    create?: XOR<RetailRefundEventCreateWithoutRefundInput, RetailRefundEventUncheckedCreateWithoutRefundInput> | RetailRefundEventCreateWithoutRefundInput[] | RetailRefundEventUncheckedCreateWithoutRefundInput[]
+    connectOrCreate?: RetailRefundEventCreateOrConnectWithoutRefundInput | RetailRefundEventCreateOrConnectWithoutRefundInput[]
+    createMany?: RetailRefundEventCreateManyRefundInputEnvelope
+    connect?: RetailRefundEventWhereUniqueInput | RetailRefundEventWhereUniqueInput[]
+  }
+
+  export type RetailRefundEventUncheckedCreateNestedManyWithoutRefundInput = {
+    create?: XOR<RetailRefundEventCreateWithoutRefundInput, RetailRefundEventUncheckedCreateWithoutRefundInput> | RetailRefundEventCreateWithoutRefundInput[] | RetailRefundEventUncheckedCreateWithoutRefundInput[]
+    connectOrCreate?: RetailRefundEventCreateOrConnectWithoutRefundInput | RetailRefundEventCreateOrConnectWithoutRefundInput[]
+    createMany?: RetailRefundEventCreateManyRefundInputEnvelope
+    connect?: RetailRefundEventWhereUniqueInput | RetailRefundEventWhereUniqueInput[]
+  }
+
+  export type RetailPaymentAttemptUpdateOneRequiredWithoutRefundsNestedInput = {
+    create?: XOR<RetailPaymentAttemptCreateWithoutRefundsInput, RetailPaymentAttemptUncheckedCreateWithoutRefundsInput>
+    connectOrCreate?: RetailPaymentAttemptCreateOrConnectWithoutRefundsInput
+    upsert?: RetailPaymentAttemptUpsertWithoutRefundsInput
+    connect?: RetailPaymentAttemptWhereUniqueInput
+    update?: XOR<XOR<RetailPaymentAttemptUpdateToOneWithWhereWithoutRefundsInput, RetailPaymentAttemptUpdateWithoutRefundsInput>, RetailPaymentAttemptUncheckedUpdateWithoutRefundsInput>
+  }
+
+  export type RetailRefundEventUpdateManyWithoutRefundNestedInput = {
+    create?: XOR<RetailRefundEventCreateWithoutRefundInput, RetailRefundEventUncheckedCreateWithoutRefundInput> | RetailRefundEventCreateWithoutRefundInput[] | RetailRefundEventUncheckedCreateWithoutRefundInput[]
+    connectOrCreate?: RetailRefundEventCreateOrConnectWithoutRefundInput | RetailRefundEventCreateOrConnectWithoutRefundInput[]
+    upsert?: RetailRefundEventUpsertWithWhereUniqueWithoutRefundInput | RetailRefundEventUpsertWithWhereUniqueWithoutRefundInput[]
+    createMany?: RetailRefundEventCreateManyRefundInputEnvelope
+    set?: RetailRefundEventWhereUniqueInput | RetailRefundEventWhereUniqueInput[]
+    disconnect?: RetailRefundEventWhereUniqueInput | RetailRefundEventWhereUniqueInput[]
+    delete?: RetailRefundEventWhereUniqueInput | RetailRefundEventWhereUniqueInput[]
+    connect?: RetailRefundEventWhereUniqueInput | RetailRefundEventWhereUniqueInput[]
+    update?: RetailRefundEventUpdateWithWhereUniqueWithoutRefundInput | RetailRefundEventUpdateWithWhereUniqueWithoutRefundInput[]
+    updateMany?: RetailRefundEventUpdateManyWithWhereWithoutRefundInput | RetailRefundEventUpdateManyWithWhereWithoutRefundInput[]
+    deleteMany?: RetailRefundEventScalarWhereInput | RetailRefundEventScalarWhereInput[]
+  }
+
+  export type RetailRefundEventUncheckedUpdateManyWithoutRefundNestedInput = {
+    create?: XOR<RetailRefundEventCreateWithoutRefundInput, RetailRefundEventUncheckedCreateWithoutRefundInput> | RetailRefundEventCreateWithoutRefundInput[] | RetailRefundEventUncheckedCreateWithoutRefundInput[]
+    connectOrCreate?: RetailRefundEventCreateOrConnectWithoutRefundInput | RetailRefundEventCreateOrConnectWithoutRefundInput[]
+    upsert?: RetailRefundEventUpsertWithWhereUniqueWithoutRefundInput | RetailRefundEventUpsertWithWhereUniqueWithoutRefundInput[]
+    createMany?: RetailRefundEventCreateManyRefundInputEnvelope
+    set?: RetailRefundEventWhereUniqueInput | RetailRefundEventWhereUniqueInput[]
+    disconnect?: RetailRefundEventWhereUniqueInput | RetailRefundEventWhereUniqueInput[]
+    delete?: RetailRefundEventWhereUniqueInput | RetailRefundEventWhereUniqueInput[]
+    connect?: RetailRefundEventWhereUniqueInput | RetailRefundEventWhereUniqueInput[]
+    update?: RetailRefundEventUpdateWithWhereUniqueWithoutRefundInput | RetailRefundEventUpdateWithWhereUniqueWithoutRefundInput[]
+    updateMany?: RetailRefundEventUpdateManyWithWhereWithoutRefundInput | RetailRefundEventUpdateManyWithWhereWithoutRefundInput[]
+    deleteMany?: RetailRefundEventScalarWhereInput | RetailRefundEventScalarWhereInput[]
+  }
+
+  export type RetailRefundRequestCreateNestedOneWithoutEventsInput = {
+    create?: XOR<RetailRefundRequestCreateWithoutEventsInput, RetailRefundRequestUncheckedCreateWithoutEventsInput>
+    connectOrCreate?: RetailRefundRequestCreateOrConnectWithoutEventsInput
+    connect?: RetailRefundRequestWhereUniqueInput
+  }
+
+  export type RetailRefundRequestUpdateOneRequiredWithoutEventsNestedInput = {
+    create?: XOR<RetailRefundRequestCreateWithoutEventsInput, RetailRefundRequestUncheckedCreateWithoutEventsInput>
+    connectOrCreate?: RetailRefundRequestCreateOrConnectWithoutEventsInput
+    upsert?: RetailRefundRequestUpsertWithoutEventsInput
+    connect?: RetailRefundRequestWhereUniqueInput
+    update?: XOR<XOR<RetailRefundRequestUpdateToOneWithWhereWithoutEventsInput, RetailRefundRequestUpdateWithoutEventsInput>, RetailRefundRequestUncheckedUpdateWithoutEventsInput>
   }
 
   export type CustomerCreateNestedOneWithoutTransactionsInput = {
@@ -67291,6 +70806,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     events?: RetailPaymentEventCreateNestedManyWithoutAttemptInput
     anomalies?: RetailPaymentAnomalyCreateNestedManyWithoutAttemptInput
+    refunds?: RetailRefundRequestCreateNestedManyWithoutPaymentAttemptInput
   }
 
   export type RetailPaymentAttemptUncheckedCreateWithoutOrderInput = {
@@ -67310,6 +70826,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     events?: RetailPaymentEventUncheckedCreateNestedManyWithoutAttemptInput
     anomalies?: RetailPaymentAnomalyUncheckedCreateNestedManyWithoutAttemptInput
+    refunds?: RetailRefundRequestUncheckedCreateNestedManyWithoutPaymentAttemptInput
   }
 
   export type RetailPaymentAttemptCreateOrConnectWithoutOrderInput = {
@@ -67474,6 +70991,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: RetailPaymentEventUpdateManyWithoutAttemptNestedInput
     anomalies?: RetailPaymentAnomalyUpdateManyWithoutAttemptNestedInput
+    refunds?: RetailRefundRequestUpdateManyWithoutPaymentAttemptNestedInput
   }
 
   export type RetailPaymentAttemptUncheckedUpdateWithoutOrderInput = {
@@ -67493,6 +71011,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: RetailPaymentEventUncheckedUpdateManyWithoutAttemptNestedInput
     anomalies?: RetailPaymentAnomalyUncheckedUpdateManyWithoutAttemptNestedInput
+    refunds?: RetailRefundRequestUncheckedUpdateManyWithoutPaymentAttemptNestedInput
   }
 
   export type OnlineOrderCreateWithoutItemsInput = {
@@ -68362,6 +71881,66 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type RetailRefundRequestCreateWithoutPaymentAttemptInput = {
+    id: string
+    status: string
+    reason: string
+    decisionReason?: string | null
+    amountGoods?: number
+    amountPacking?: number
+    amountShipping?: number
+    amount?: number
+    refundKey?: string | null
+    shipmentReviewed?: boolean
+    fulfillmentReleasedAt?: Date | string | null
+    version?: number
+    requestedById: number
+    requestedByName: string
+    decidedById?: number | null
+    decidedByName?: string | null
+    providerAcceptedAt?: Date | string | null
+    bankConfirmedAt?: Date | string | null
+    lastCheckedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: RetailRefundEventCreateNestedManyWithoutRefundInput
+  }
+
+  export type RetailRefundRequestUncheckedCreateWithoutPaymentAttemptInput = {
+    id: string
+    status: string
+    reason: string
+    decisionReason?: string | null
+    amountGoods?: number
+    amountPacking?: number
+    amountShipping?: number
+    amount?: number
+    refundKey?: string | null
+    shipmentReviewed?: boolean
+    fulfillmentReleasedAt?: Date | string | null
+    version?: number
+    requestedById: number
+    requestedByName: string
+    decidedById?: number | null
+    decidedByName?: string | null
+    providerAcceptedAt?: Date | string | null
+    bankConfirmedAt?: Date | string | null
+    lastCheckedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: RetailRefundEventUncheckedCreateNestedManyWithoutRefundInput
+  }
+
+  export type RetailRefundRequestCreateOrConnectWithoutPaymentAttemptInput = {
+    where: RetailRefundRequestWhereUniqueInput
+    create: XOR<RetailRefundRequestCreateWithoutPaymentAttemptInput, RetailRefundRequestUncheckedCreateWithoutPaymentAttemptInput>
+  }
+
+  export type RetailRefundRequestCreateManyPaymentAttemptInputEnvelope = {
+    data: RetailRefundRequestCreateManyPaymentAttemptInput | RetailRefundRequestCreateManyPaymentAttemptInput[]
+    skipDuplicates?: boolean
+  }
+
   export type OnlineOrderUpsertWithoutPaymentAttemptInput = {
     update: XOR<OnlineOrderUpdateWithoutPaymentAttemptInput, OnlineOrderUncheckedUpdateWithoutPaymentAttemptInput>
     create: XOR<OnlineOrderCreateWithoutPaymentAttemptInput, OnlineOrderUncheckedCreateWithoutPaymentAttemptInput>
@@ -68497,6 +72076,50 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"RetailPaymentAnomaly"> | Date | string
   }
 
+  export type RetailRefundRequestUpsertWithWhereUniqueWithoutPaymentAttemptInput = {
+    where: RetailRefundRequestWhereUniqueInput
+    update: XOR<RetailRefundRequestUpdateWithoutPaymentAttemptInput, RetailRefundRequestUncheckedUpdateWithoutPaymentAttemptInput>
+    create: XOR<RetailRefundRequestCreateWithoutPaymentAttemptInput, RetailRefundRequestUncheckedCreateWithoutPaymentAttemptInput>
+  }
+
+  export type RetailRefundRequestUpdateWithWhereUniqueWithoutPaymentAttemptInput = {
+    where: RetailRefundRequestWhereUniqueInput
+    data: XOR<RetailRefundRequestUpdateWithoutPaymentAttemptInput, RetailRefundRequestUncheckedUpdateWithoutPaymentAttemptInput>
+  }
+
+  export type RetailRefundRequestUpdateManyWithWhereWithoutPaymentAttemptInput = {
+    where: RetailRefundRequestScalarWhereInput
+    data: XOR<RetailRefundRequestUpdateManyMutationInput, RetailRefundRequestUncheckedUpdateManyWithoutPaymentAttemptInput>
+  }
+
+  export type RetailRefundRequestScalarWhereInput = {
+    AND?: RetailRefundRequestScalarWhereInput | RetailRefundRequestScalarWhereInput[]
+    OR?: RetailRefundRequestScalarWhereInput[]
+    NOT?: RetailRefundRequestScalarWhereInput | RetailRefundRequestScalarWhereInput[]
+    id?: UuidFilter<"RetailRefundRequest"> | string
+    paymentAttemptId?: UuidFilter<"RetailRefundRequest"> | string
+    status?: StringFilter<"RetailRefundRequest"> | string
+    reason?: StringFilter<"RetailRefundRequest"> | string
+    decisionReason?: StringNullableFilter<"RetailRefundRequest"> | string | null
+    amountGoods?: IntFilter<"RetailRefundRequest"> | number
+    amountPacking?: IntFilter<"RetailRefundRequest"> | number
+    amountShipping?: IntFilter<"RetailRefundRequest"> | number
+    amount?: IntFilter<"RetailRefundRequest"> | number
+    refundKey?: StringNullableFilter<"RetailRefundRequest"> | string | null
+    shipmentReviewed?: BoolFilter<"RetailRefundRequest"> | boolean
+    fulfillmentReleasedAt?: DateTimeNullableFilter<"RetailRefundRequest"> | Date | string | null
+    version?: IntFilter<"RetailRefundRequest"> | number
+    requestedById?: IntFilter<"RetailRefundRequest"> | number
+    requestedByName?: StringFilter<"RetailRefundRequest"> | string
+    decidedById?: IntNullableFilter<"RetailRefundRequest"> | number | null
+    decidedByName?: StringNullableFilter<"RetailRefundRequest"> | string | null
+    providerAcceptedAt?: DateTimeNullableFilter<"RetailRefundRequest"> | Date | string | null
+    bankConfirmedAt?: DateTimeNullableFilter<"RetailRefundRequest"> | Date | string | null
+    lastCheckedAt?: DateTimeNullableFilter<"RetailRefundRequest"> | Date | string | null
+    createdAt?: DateTimeFilter<"RetailRefundRequest"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailRefundRequest"> | Date | string
+  }
+
   export type RetailPaymentAttemptCreateWithoutEventsInput = {
     id: string
     providerOrderId: string
@@ -68514,6 +72137,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     order: OnlineOrderCreateNestedOneWithoutPaymentAttemptInput
     anomalies?: RetailPaymentAnomalyCreateNestedManyWithoutAttemptInput
+    refunds?: RetailRefundRequestCreateNestedManyWithoutPaymentAttemptInput
   }
 
   export type RetailPaymentAttemptUncheckedCreateWithoutEventsInput = {
@@ -68533,6 +72157,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     anomalies?: RetailPaymentAnomalyUncheckedCreateNestedManyWithoutAttemptInput
+    refunds?: RetailRefundRequestUncheckedCreateNestedManyWithoutPaymentAttemptInput
   }
 
   export type RetailPaymentAttemptCreateOrConnectWithoutEventsInput = {
@@ -68568,6 +72193,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     order?: OnlineOrderUpdateOneRequiredWithoutPaymentAttemptNestedInput
     anomalies?: RetailPaymentAnomalyUpdateManyWithoutAttemptNestedInput
+    refunds?: RetailRefundRequestUpdateManyWithoutPaymentAttemptNestedInput
   }
 
   export type RetailPaymentAttemptUncheckedUpdateWithoutEventsInput = {
@@ -68587,6 +72213,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     anomalies?: RetailPaymentAnomalyUncheckedUpdateManyWithoutAttemptNestedInput
+    refunds?: RetailRefundRequestUncheckedUpdateManyWithoutPaymentAttemptNestedInput
   }
 
   export type RetailPaymentAttemptCreateWithoutAnomaliesInput = {
@@ -68606,6 +72233,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     order: OnlineOrderCreateNestedOneWithoutPaymentAttemptInput
     events?: RetailPaymentEventCreateNestedManyWithoutAttemptInput
+    refunds?: RetailRefundRequestCreateNestedManyWithoutPaymentAttemptInput
   }
 
   export type RetailPaymentAttemptUncheckedCreateWithoutAnomaliesInput = {
@@ -68625,6 +72253,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: RetailPaymentEventUncheckedCreateNestedManyWithoutAttemptInput
+    refunds?: RetailRefundRequestUncheckedCreateNestedManyWithoutPaymentAttemptInput
   }
 
   export type RetailPaymentAttemptCreateOrConnectWithoutAnomaliesInput = {
@@ -68660,6 +72289,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     order?: OnlineOrderUpdateOneRequiredWithoutPaymentAttemptNestedInput
     events?: RetailPaymentEventUpdateManyWithoutAttemptNestedInput
+    refunds?: RetailRefundRequestUpdateManyWithoutPaymentAttemptNestedInput
   }
 
   export type RetailPaymentAttemptUncheckedUpdateWithoutAnomaliesInput = {
@@ -68679,6 +72309,275 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: RetailPaymentEventUncheckedUpdateManyWithoutAttemptNestedInput
+    refunds?: RetailRefundRequestUncheckedUpdateManyWithoutPaymentAttemptNestedInput
+  }
+
+  export type RetailPaymentAttemptCreateWithoutRefundsInput = {
+    id: string
+    providerOrderId: string
+    environment: string
+    amount: number
+    currency?: string
+    status: string
+    snapUrl?: string | null
+    snapExpiresAt?: Date | string | null
+    providerTransactionId?: string | null
+    paymentType?: string | null
+    lastCheckedAt?: Date | string | null
+    settledAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    order: OnlineOrderCreateNestedOneWithoutPaymentAttemptInput
+    events?: RetailPaymentEventCreateNestedManyWithoutAttemptInput
+    anomalies?: RetailPaymentAnomalyCreateNestedManyWithoutAttemptInput
+  }
+
+  export type RetailPaymentAttemptUncheckedCreateWithoutRefundsInput = {
+    id: string
+    onlineOrderId: string
+    providerOrderId: string
+    environment: string
+    amount: number
+    currency?: string
+    status: string
+    snapUrl?: string | null
+    snapExpiresAt?: Date | string | null
+    providerTransactionId?: string | null
+    paymentType?: string | null
+    lastCheckedAt?: Date | string | null
+    settledAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: RetailPaymentEventUncheckedCreateNestedManyWithoutAttemptInput
+    anomalies?: RetailPaymentAnomalyUncheckedCreateNestedManyWithoutAttemptInput
+  }
+
+  export type RetailPaymentAttemptCreateOrConnectWithoutRefundsInput = {
+    where: RetailPaymentAttemptWhereUniqueInput
+    create: XOR<RetailPaymentAttemptCreateWithoutRefundsInput, RetailPaymentAttemptUncheckedCreateWithoutRefundsInput>
+  }
+
+  export type RetailRefundEventCreateWithoutRefundInput = {
+    action: string
+    actorId?: number | null
+    actorName?: string | null
+    note?: string | null
+    createdAt?: Date | string
+  }
+
+  export type RetailRefundEventUncheckedCreateWithoutRefundInput = {
+    id?: number
+    action: string
+    actorId?: number | null
+    actorName?: string | null
+    note?: string | null
+    createdAt?: Date | string
+  }
+
+  export type RetailRefundEventCreateOrConnectWithoutRefundInput = {
+    where: RetailRefundEventWhereUniqueInput
+    create: XOR<RetailRefundEventCreateWithoutRefundInput, RetailRefundEventUncheckedCreateWithoutRefundInput>
+  }
+
+  export type RetailRefundEventCreateManyRefundInputEnvelope = {
+    data: RetailRefundEventCreateManyRefundInput | RetailRefundEventCreateManyRefundInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type RetailPaymentAttemptUpsertWithoutRefundsInput = {
+    update: XOR<RetailPaymentAttemptUpdateWithoutRefundsInput, RetailPaymentAttemptUncheckedUpdateWithoutRefundsInput>
+    create: XOR<RetailPaymentAttemptCreateWithoutRefundsInput, RetailPaymentAttemptUncheckedCreateWithoutRefundsInput>
+    where?: RetailPaymentAttemptWhereInput
+  }
+
+  export type RetailPaymentAttemptUpdateToOneWithWhereWithoutRefundsInput = {
+    where?: RetailPaymentAttemptWhereInput
+    data: XOR<RetailPaymentAttemptUpdateWithoutRefundsInput, RetailPaymentAttemptUncheckedUpdateWithoutRefundsInput>
+  }
+
+  export type RetailPaymentAttemptUpdateWithoutRefundsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerOrderId?: StringFieldUpdateOperationsInput | string
+    environment?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    snapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    snapExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    providerTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentType?: NullableStringFieldUpdateOperationsInput | string | null
+    lastCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: OnlineOrderUpdateOneRequiredWithoutPaymentAttemptNestedInput
+    events?: RetailPaymentEventUpdateManyWithoutAttemptNestedInput
+    anomalies?: RetailPaymentAnomalyUpdateManyWithoutAttemptNestedInput
+  }
+
+  export type RetailPaymentAttemptUncheckedUpdateWithoutRefundsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    onlineOrderId?: StringFieldUpdateOperationsInput | string
+    providerOrderId?: StringFieldUpdateOperationsInput | string
+    environment?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    snapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    snapExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    providerTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentType?: NullableStringFieldUpdateOperationsInput | string | null
+    lastCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: RetailPaymentEventUncheckedUpdateManyWithoutAttemptNestedInput
+    anomalies?: RetailPaymentAnomalyUncheckedUpdateManyWithoutAttemptNestedInput
+  }
+
+  export type RetailRefundEventUpsertWithWhereUniqueWithoutRefundInput = {
+    where: RetailRefundEventWhereUniqueInput
+    update: XOR<RetailRefundEventUpdateWithoutRefundInput, RetailRefundEventUncheckedUpdateWithoutRefundInput>
+    create: XOR<RetailRefundEventCreateWithoutRefundInput, RetailRefundEventUncheckedCreateWithoutRefundInput>
+  }
+
+  export type RetailRefundEventUpdateWithWhereUniqueWithoutRefundInput = {
+    where: RetailRefundEventWhereUniqueInput
+    data: XOR<RetailRefundEventUpdateWithoutRefundInput, RetailRefundEventUncheckedUpdateWithoutRefundInput>
+  }
+
+  export type RetailRefundEventUpdateManyWithWhereWithoutRefundInput = {
+    where: RetailRefundEventScalarWhereInput
+    data: XOR<RetailRefundEventUpdateManyMutationInput, RetailRefundEventUncheckedUpdateManyWithoutRefundInput>
+  }
+
+  export type RetailRefundEventScalarWhereInput = {
+    AND?: RetailRefundEventScalarWhereInput | RetailRefundEventScalarWhereInput[]
+    OR?: RetailRefundEventScalarWhereInput[]
+    NOT?: RetailRefundEventScalarWhereInput | RetailRefundEventScalarWhereInput[]
+    id?: IntFilter<"RetailRefundEvent"> | number
+    refundId?: UuidFilter<"RetailRefundEvent"> | string
+    action?: StringFilter<"RetailRefundEvent"> | string
+    actorId?: IntNullableFilter<"RetailRefundEvent"> | number | null
+    actorName?: StringNullableFilter<"RetailRefundEvent"> | string | null
+    note?: StringNullableFilter<"RetailRefundEvent"> | string | null
+    createdAt?: DateTimeFilter<"RetailRefundEvent"> | Date | string
+  }
+
+  export type RetailRefundRequestCreateWithoutEventsInput = {
+    id: string
+    status: string
+    reason: string
+    decisionReason?: string | null
+    amountGoods?: number
+    amountPacking?: number
+    amountShipping?: number
+    amount?: number
+    refundKey?: string | null
+    shipmentReviewed?: boolean
+    fulfillmentReleasedAt?: Date | string | null
+    version?: number
+    requestedById: number
+    requestedByName: string
+    decidedById?: number | null
+    decidedByName?: string | null
+    providerAcceptedAt?: Date | string | null
+    bankConfirmedAt?: Date | string | null
+    lastCheckedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    paymentAttempt: RetailPaymentAttemptCreateNestedOneWithoutRefundsInput
+  }
+
+  export type RetailRefundRequestUncheckedCreateWithoutEventsInput = {
+    id: string
+    paymentAttemptId: string
+    status: string
+    reason: string
+    decisionReason?: string | null
+    amountGoods?: number
+    amountPacking?: number
+    amountShipping?: number
+    amount?: number
+    refundKey?: string | null
+    shipmentReviewed?: boolean
+    fulfillmentReleasedAt?: Date | string | null
+    version?: number
+    requestedById: number
+    requestedByName: string
+    decidedById?: number | null
+    decidedByName?: string | null
+    providerAcceptedAt?: Date | string | null
+    bankConfirmedAt?: Date | string | null
+    lastCheckedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailRefundRequestCreateOrConnectWithoutEventsInput = {
+    where: RetailRefundRequestWhereUniqueInput
+    create: XOR<RetailRefundRequestCreateWithoutEventsInput, RetailRefundRequestUncheckedCreateWithoutEventsInput>
+  }
+
+  export type RetailRefundRequestUpsertWithoutEventsInput = {
+    update: XOR<RetailRefundRequestUpdateWithoutEventsInput, RetailRefundRequestUncheckedUpdateWithoutEventsInput>
+    create: XOR<RetailRefundRequestCreateWithoutEventsInput, RetailRefundRequestUncheckedCreateWithoutEventsInput>
+    where?: RetailRefundRequestWhereInput
+  }
+
+  export type RetailRefundRequestUpdateToOneWithWhereWithoutEventsInput = {
+    where?: RetailRefundRequestWhereInput
+    data: XOR<RetailRefundRequestUpdateWithoutEventsInput, RetailRefundRequestUncheckedUpdateWithoutEventsInput>
+  }
+
+  export type RetailRefundRequestUpdateWithoutEventsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    amountGoods?: IntFieldUpdateOperationsInput | number
+    amountPacking?: IntFieldUpdateOperationsInput | number
+    amountShipping?: IntFieldUpdateOperationsInput | number
+    amount?: IntFieldUpdateOperationsInput | number
+    refundKey?: NullableStringFieldUpdateOperationsInput | string | null
+    shipmentReviewed?: BoolFieldUpdateOperationsInput | boolean
+    fulfillmentReleasedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    requestedById?: IntFieldUpdateOperationsInput | number
+    requestedByName?: StringFieldUpdateOperationsInput | string
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    providerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bankConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    paymentAttempt?: RetailPaymentAttemptUpdateOneRequiredWithoutRefundsNestedInput
+  }
+
+  export type RetailRefundRequestUncheckedUpdateWithoutEventsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    paymentAttemptId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    amountGoods?: IntFieldUpdateOperationsInput | number
+    amountPacking?: IntFieldUpdateOperationsInput | number
+    amountShipping?: IntFieldUpdateOperationsInput | number
+    amount?: IntFieldUpdateOperationsInput | number
+    refundKey?: NullableStringFieldUpdateOperationsInput | string | null
+    shipmentReviewed?: BoolFieldUpdateOperationsInput | boolean
+    fulfillmentReleasedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    requestedById?: IntFieldUpdateOperationsInput | number
+    requestedByName?: StringFieldUpdateOperationsInput | string
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    providerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bankConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type CustomerCreateWithoutTransactionsInput = {
@@ -72953,6 +76852,30 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type RetailRefundRequestCreateManyPaymentAttemptInput = {
+    id: string
+    status: string
+    reason: string
+    decisionReason?: string | null
+    amountGoods?: number
+    amountPacking?: number
+    amountShipping?: number
+    amount?: number
+    refundKey?: string | null
+    shipmentReviewed?: boolean
+    fulfillmentReleasedAt?: Date | string | null
+    version?: number
+    requestedById: number
+    requestedByName: string
+    decidedById?: number | null
+    decidedByName?: string | null
+    providerAcceptedAt?: Date | string | null
+    bankConfirmedAt?: Date | string | null
+    lastCheckedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type RetailPaymentEventUpdateWithoutAttemptInput = {
     eventHash?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
@@ -72996,6 +76919,115 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     reason?: StringFieldUpdateOperationsInput | string
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailRefundRequestUpdateWithoutPaymentAttemptInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    amountGoods?: IntFieldUpdateOperationsInput | number
+    amountPacking?: IntFieldUpdateOperationsInput | number
+    amountShipping?: IntFieldUpdateOperationsInput | number
+    amount?: IntFieldUpdateOperationsInput | number
+    refundKey?: NullableStringFieldUpdateOperationsInput | string | null
+    shipmentReviewed?: BoolFieldUpdateOperationsInput | boolean
+    fulfillmentReleasedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    requestedById?: IntFieldUpdateOperationsInput | number
+    requestedByName?: StringFieldUpdateOperationsInput | string
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    providerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bankConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: RetailRefundEventUpdateManyWithoutRefundNestedInput
+  }
+
+  export type RetailRefundRequestUncheckedUpdateWithoutPaymentAttemptInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    amountGoods?: IntFieldUpdateOperationsInput | number
+    amountPacking?: IntFieldUpdateOperationsInput | number
+    amountShipping?: IntFieldUpdateOperationsInput | number
+    amount?: IntFieldUpdateOperationsInput | number
+    refundKey?: NullableStringFieldUpdateOperationsInput | string | null
+    shipmentReviewed?: BoolFieldUpdateOperationsInput | boolean
+    fulfillmentReleasedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    requestedById?: IntFieldUpdateOperationsInput | number
+    requestedByName?: StringFieldUpdateOperationsInput | string
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    providerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bankConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: RetailRefundEventUncheckedUpdateManyWithoutRefundNestedInput
+  }
+
+  export type RetailRefundRequestUncheckedUpdateManyWithoutPaymentAttemptInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    amountGoods?: IntFieldUpdateOperationsInput | number
+    amountPacking?: IntFieldUpdateOperationsInput | number
+    amountShipping?: IntFieldUpdateOperationsInput | number
+    amount?: IntFieldUpdateOperationsInput | number
+    refundKey?: NullableStringFieldUpdateOperationsInput | string | null
+    shipmentReviewed?: BoolFieldUpdateOperationsInput | boolean
+    fulfillmentReleasedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    requestedById?: IntFieldUpdateOperationsInput | number
+    requestedByName?: StringFieldUpdateOperationsInput | string
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    providerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bankConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailRefundEventCreateManyRefundInput = {
+    id?: number
+    action: string
+    actorId?: number | null
+    actorName?: string | null
+    note?: string | null
+    createdAt?: Date | string
+  }
+
+  export type RetailRefundEventUpdateWithoutRefundInput = {
+    action?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableIntFieldUpdateOperationsInput | number | null
+    actorName?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailRefundEventUncheckedUpdateWithoutRefundInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    action?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableIntFieldUpdateOperationsInput | number | null
+    actorName?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailRefundEventUncheckedUpdateManyWithoutRefundInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    action?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableIntFieldUpdateOperationsInput | number | null
+    actorName?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

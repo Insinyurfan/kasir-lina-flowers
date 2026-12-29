@@ -7,6 +7,7 @@ import { rupiah } from "@/lib/retailStorefront";
 
 type OrderView = { code: string; status: string; paymentHold?: boolean; createdAt: string; total: number;
   paymentAvailable?: boolean; payment?: { status: string; redirectUrl: string | null } | null;
+  refunds?: { status: string; amount: number; confirmedAt: string | null }[];
   items: { productName: string; variantName: string | null; quantity: number; subtotal: number }[];
   shipments: { parcelIndex: number; courierName: string; trackingNumber: string; trackingUrl: string }[] };
 const statusLabel: Record<string, string> = { WAITING_PAYMENT: "Menunggu pembayaran",
@@ -85,6 +86,14 @@ export default function RetailOrderTrackingPage() {
             <p className="mt-2">Pembayaran online belum dibuka.</p>}
           {paymentMessage && <p role="status" className="mt-2 text-amber-900">{paymentMessage}</p>}
           <p className="mt-2 text-xs text-slate-600">Kembalilah ke halaman ini untuk melihat status terverifikasi dari server. Kembali dari halaman bayar belum berarti pesanan lunas.</p>
+        </div>}
+        {!!order.refunds?.length && <div className="rounded-xl bg-amber-50 p-4 text-sm">
+          <h3 className="font-bold">Pengembalian dana</h3>
+          <ul className="mt-2 space-y-2">{order.refunds.map((refund, index) =>
+            <li key={index}>{refund.status === "CONFIRMED" && refund.confirmedAt ?
+              `Dikonfirmasi provider: ${rupiah(refund.amount)}` :
+              refund.status === "REJECTED" ? "Permintaan ditolak toko" :
+              "Permintaan sedang ditinjau atau menunggu konfirmasi provider"}</li>)}</ul>
         </div>}
         <div><h3 className="font-bold">Barang</h3><ul className="mt-2 space-y-2">{order.items.map((item, index) =>
           <li key={index} className="flex justify-between gap-4 border-b border-slate-100 pb-2 text-sm"><span>{item.productName}{item.variantName ? ` · ${item.variantName}` : ""} × {item.quantity}</span><strong>{rupiah(item.subtotal)}</strong></li>)}</ul>

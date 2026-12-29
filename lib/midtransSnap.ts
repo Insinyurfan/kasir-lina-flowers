@@ -34,6 +34,7 @@ const snapHost = (environment: MidtransEnvironment) => environment === "sandbox"
   "app.sandbox.midtrans.com" : "app.midtrans.com";
 const apiHost = (environment: MidtransEnvironment) => environment === "sandbox" ?
   "api.sandbox.midtrans.com" : "api.midtrans.com";
+export const midtransApiHost = apiHost;
 const auth = (config: MidtransConfig) => `Basic ${Buffer.from(`${config.serverKey}:`).toString("base64")}`;
 
 export function readSnapUrl(value: unknown, environment: MidtransEnvironment): string {

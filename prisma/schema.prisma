@@ -293,6 +293,7 @@ model RetailPaymentAttempt {
   updatedAt       DateTime @updatedAt
   events          RetailPaymentEvent[]
   anomalies       RetailPaymentAnomaly[]
+  refunds         RetailRefundRequest[]
 
   @@index([status, updatedAt])
 }
@@ -319,6 +320,49 @@ model RetailPaymentAnomaly {
   createdAt   DateTime @default(now())
 
   @@index([attemptId, resolvedAt])
+}
+
+model RetailRefundRequest {
+  id                 String   @id @db.Uuid
+  paymentAttemptId   String   @db.Uuid
+  paymentAttempt     RetailPaymentAttempt @relation(fields: [paymentAttemptId], references: [id], onDelete: Restrict)
+  status             String
+  reason             String
+  decisionReason     String?
+  amountGoods        Int      @default(0)
+  amountPacking      Int      @default(0)
+  amountShipping     Int      @default(0)
+  amount             Int      @default(0)
+  refundKey          String?  @unique
+  shipmentReviewed   Boolean  @default(false)
+  fulfillmentReleasedAt DateTime?
+  version            Int      @default(0)
+  requestedById      Int
+  requestedByName    String
+  decidedById        Int?
+  decidedByName      String?
+  providerAcceptedAt DateTime?
+  bankConfirmedAt    DateTime?
+  lastCheckedAt      DateTime?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  events             RetailRefundEvent[]
+
+  @@index([paymentAttemptId, status])
+  @@index([createdAt])
+}
+
+model RetailRefundEvent {
+  id          Int      @id @default(autoincrement())
+  refundId    String   @db.Uuid
+  refund      RetailRefundRequest @relation(fields: [refundId], references: [id], onDelete: Restrict)
+  action      String
+  actorId     Int?
+  actorName   String?
+  note        String?
+  createdAt   DateTime @default(now())
+
+  @@index([refundId, createdAt])
 }
 
 model Transaction {

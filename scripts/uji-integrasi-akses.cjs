@@ -53,7 +53,10 @@ async function main() {
       .replace(/model RetailPaymentAttempt \{[^]*?\n\}/,"")
       .replace(/model RetailPaymentEvent \{[^]*?\n\}/,"")
       .replace(/model RetailPaymentAnomaly \{[^]*?\n\}/,"")
+      .replace(/model RetailRefundRequest \{[^]*?\n\}/,"")
+      .replace(/model RetailRefundEvent \{[^]*?\n\}/,"")
       .replace(/^ +paymentAttempt +.*$/gm,"")
+      .replace(/^ +refunds +.*$/gm,"")
       .replace(/^ +(?:categoryId|category |catalogSlug|catalogDescription|weightGrams|lengthMm|widthMm|heightMm|posEnabled|retailEnabled|catalogSlugLocked|catalogVersion|retailPublished|packingRules) +.*$/gm,"");
     assert.notEqual(catalogFree,schema);
     const mto = catalogFree.replace(/model ProductUnit \{[^]*?\n\}/,"").replace(/model ProductPrice \{[^]*?\n\}/,"")
@@ -181,6 +184,10 @@ async function main() {
     assert.equal(await db.retailPaymentAttempt.count(),0);
     assert.equal(await db.retailPaymentEvent.count(),0);
     assert.equal(await db.retailPaymentAnomaly.count(),0);
+    migrate("refund-retail.sql");
+    migrate("refund-retail.sql");
+    assert.equal(await db.retailRefundRequest.count(),0);
+    assert.equal(await db.retailRefundEvent.count(),0);
     setDatabase(db);
     const hash = await bcrypt.hash(pwd, 4);
     for (const [i, role] of ["Owner","Admin","Tamu","Asing","Admin"].entries()) {
@@ -604,6 +611,7 @@ async function suite() {
     voucherOrder:voucherOrder.shippingOrder});
   await require("./uji-pembayaran-status-api.cjs")({db,request,call,assert,paymentOrder:retailOrder.paymentOrder,
     voucherOrder:voucherOrder.shippingOrder,goodsOrder:voucherOrder.goodsOrder});
+  await require("./uji-refund-retail-api.cjs")({db,request,call,assert,paymentOrder:retailOrder.paymentOrder});
   const missing = [...rules.keys()].filter(k=>!seen.has(k) && !k.startsWith("upload/"));
   assert.deepEqual(missing,[]);
   console.log(checked,"pemeriksaan status,",rules.size-2,"operasi berhasil dengan PostgreSQL");
@@ -1029,6 +1037,7 @@ async function browserChecks({phone,code,trx,saleId}) {
     await ownerRetailTrackingBrowserChecks(page,answers);
     await ownerRetailVoucherBrowserChecks(page);
     await ownerRetailPaymentBrowserChecks(page);
+    await ownerRetailRefundBrowserChecks(page);
     await retailBrowserChecks(browser,baseURL);
     assert.deepEqual(errors,[]);
     console.log("Browser: keluar, pergantian pengguna, cart Tamu, WhatsApp simulasi, gagal muat dan login ulang OK");
@@ -1061,6 +1070,51 @@ async function ownerRetailPaymentBrowserChecks(page) {
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.setViewportSize({width:1440,height:900});
     console.log("Browser Owner rekonsiliasi pembayaran dan responsif OK");
+  } finally { await page.unroute(pattern); }
+}
+
+async function ownerRetailRefundBrowserChecks(page) {
+  const pattern="**/api/refund-retail";
+  const items=[];
+  await page.route(pattern,async route=>{
+    const method=route.request().method();
+    if(method==="POST") {
+      const input=route.request().postDataJSON();
+      assert.equal(input.code,"LF-ABCDEF123456");
+      items.push({id:input.id,orderCode:input.code,orderStatus:"PAID",paymentHold:false,
+        shipped:false,status:"REQUESTED",version:0,reason:input.reason,decisionReason:null,
+        amount:0,amountGoods:0,amountPacking:0,amountShipping:0,
+        maximum:{amountGoods:12000,amountPacking:1000,amountShipping:4000},
+        requestedByName:"Owner Uji",decidedByName:null,createdAt:"2026-12-29T00:00:00.000Z",
+        bankConfirmedAt:null});
+      await route.fulfill({status:201,contentType:"application/json",
+        body:JSON.stringify({id:input.id,status:"REQUESTED",version:0})});
+    } else if(method==="PATCH") {
+      const input=route.request().postDataJSON();
+      assert.equal(input.decision,"APPROVE");
+      assert.equal(input.amountGoods,5000);
+      items[0].status="APPROVED"; items[0].version=1; items[0].amount=5000;
+      items[0].amountGoods=5000; items[0].decisionReason=input.decisionReason;
+      await route.fulfill({status:200,contentType:"application/json",
+        body:JSON.stringify({id:items[0].id,status:"APPROVED",version:1,amount:5000})});
+    } else await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify(items)});
+  });
+  try {
+    await page.goto("/refund-retail");
+    await page.getByRole("heading",{name:"Refund retail"}).waitFor();
+    await page.getByLabel("Kode pesanan").fill("LF-ABCDEF123456");
+    await page.getByLabel("Alasan dari WhatsApp").fill("Ukuran tidak sesuai");
+    await page.getByRole("button",{name:"Catat permintaan"}).click();
+    await page.getByText("Menunggu keputusan Owner").waitFor();
+    await page.getByRole("button",{name:"Beri keputusan"}).click();
+    await page.getByLabel("Barang (Rp)").fill("5000");
+    await page.getByLabel("Alasan keputusan").fill("Persetujuan Owner uji");
+    await page.getByRole("button",{name:"Setujui nominal"}).click();
+    await page.getByText("Disetujui, belum dikirim").waitFor();
+    await page.setViewportSize({width:390,height:844});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.setViewportSize({width:1440,height:900});
+    console.log("Browser Owner permintaan dan persetujuan refund responsif OK");
   } finally { await page.unroute(pattern); }
 }
 

@@ -2,8 +2,9 @@ import { NextResponse } from "next/server";
 import { Prisma } from "@/lib/generated/prisma";
 import prisma from "@/lib/prisma";
 import { requireRole } from "@/lib/apiAuth";
-import { getMidtransStatus, midtransConfig } from "@/lib/midtransSnap";
-import { settleRetailPayment } from "@/lib/retailPaymentSettlement";
+import { midtransConfig } from "@/lib/midtransSnap";
+import { getMidtransRefundDetails } from "@/lib/midtransRefundStatus";
+import { reconcilePaymentOrRefund } from "@/lib/retailRefundWorkflow";
 
 const headers = { "Cache-Control": "private, no-store" };
 async function authorize(request: Request) {
@@ -46,12 +47,12 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Referensi tidak sah." }, { status: 400, headers });
     const attempt = await prisma.retailPaymentAttempt.findUnique({ where: { providerOrderId } });
     if (!attempt) return NextResponse.json({ error: "Tagihan tidak ditemukan." }, { status: 404, headers });
-    const status = await getMidtransStatus(config, providerOrderId);
-    if (!status) {
+    const details = await getMidtransRefundDetails(config, attempt.providerTransactionId || providerOrderId);
+    if (!details) {
       await prisma.retailPaymentAttempt.update({ where: { id: attempt.id }, data: { lastCheckedAt: new Date() } });
       return NextResponse.json({ status: "UNCONFIRMED" }, { headers });
     }
-    const outcome = await settleRetailPayment(attempt.id, status, config, "RECONCILE");
+    const outcome = await reconcilePaymentOrRefund(attempt, details, config, "RECONCILE");
     return NextResponse.json({ status: outcome.outcome, orderStatus: outcome.orderStatus }, { headers });
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2034")

@@ -78,9 +78,17 @@ export async function PUT(request: Request) {
     const expectedVersion = data.expectedVersion as number | null;
     const actor = actorFromUser(auth.user);
     const shipment = await prisma.$transaction(async tx => {
+      const reference = await tx.onlineOrder.findUnique({ where: { code }, select: { id: true } });
+      if (!reference) throw new ShipmentError(404, "Pesanan tidak ditemukan.");
+      await tx.$queryRaw`SELECT id FROM "OnlineOrder" WHERE id = ${reference.id}::uuid FOR UPDATE`;
       const order = await tx.onlineOrder.findUnique({ where: { code }, select: { id: true, status: true, paymentHold: true, parcels: true } });
       if (!order) throw new ShipmentError(404, "Pesanan tidak ditemukan.");
       if (order.status !== "PAID" || order.paymentHold) throw new ShipmentError(409, "Resi memerlukan pembayaran terverifikasi tanpa penahanan.");
+      const blocked = await tx.retailRefundRequest.findFirst({ where: {
+        paymentAttempt: { onlineOrderId: order.id },
+        status: { not: "REJECTED" }, fulfillmentReleasedAt: null,
+      }, select: { id: true } });
+      if (blocked) throw new ShipmentError(409, "Resi ditahan karena refund memerlukan keputusan operasional Owner.");
       if (!Array.isArray(order.parcels) || parcelIndex >= order.parcels.length) throw new ShipmentError(400, "Nomor paket di luar pesanan.");
       const before = await tx.onlineOrderShipment.findUnique({ where: {
         onlineOrderId_parcelIndex: { onlineOrderId: order.id, parcelIndex } } });

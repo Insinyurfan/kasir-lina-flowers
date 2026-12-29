@@ -33,6 +33,7 @@ export async function POST(request: Request) {
     const stored = Buffer.from(order.guestAccessHash, "hex");
     if (stored.length !== supplied.length || !timingSafeEqual(stored, supplied) ||
       order.guestAccessExpiresAt <= new Date()) return denied();
+    const refunds = attemptRefunds(order.paymentAttempt?.id);
     let paymentUrl: string | null = null;
     const attempt = order.paymentAttempt;
     if (attempt && attempt.snapUrl && attempt.snapExpiresAt && attempt.snapExpiresAt > new Date() &&
@@ -41,6 +42,7 @@ export async function POST(request: Request) {
       catch { paymentUrl = null; }
     }
     return NextResponse.json({ code: order.code, status: order.status, paymentHold: order.paymentHold,
+      refunds: await refunds,
       createdAt: order.createdAt,
       paymentAvailable: order.status === "WAITING_PAYMENT" && canCreateMidtransPayments(midtransConfig()),
       payment: attempt ? { status: attempt.status, redirectUrl: paymentUrl } : null,
@@ -55,4 +57,13 @@ export async function POST(request: Request) {
         trackingUrl: shipment.trackingUrl, updatedAt: shipment.updatedAt })),
       history: order.history.map(entry => ({ status: entry.toStatus, createdAt: entry.createdAt })) }, { headers });
   } catch { return NextResponse.json({ error: "Pelacakan belum dapat dimuat." }, { status: 500, headers }); }
+}
+
+async function attemptRefunds(attemptId: string | undefined) {
+  if (!attemptId) return [];
+  const items = await prisma.retailRefundRequest.findMany({ where: { paymentAttemptId: attemptId },
+    orderBy: { createdAt: "asc" }, select: { status: true, amount: true, bankConfirmedAt: true,
+      createdAt: true } });
+  return items.map(item => ({ status: item.status, amount: item.amount,
+    confirmedAt: item.bankConfirmedAt, createdAt: item.createdAt }));
 }

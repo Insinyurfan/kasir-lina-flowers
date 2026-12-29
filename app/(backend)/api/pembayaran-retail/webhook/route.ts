@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import { Prisma } from "@/lib/generated/prisma";
 import prisma from "@/lib/prisma";
-import { getMidtransStatus, midtransConfig, validMidtransSignature } from "@/lib/midtransSnap";
-import { settleRetailPayment } from "@/lib/retailPaymentSettlement";
+import { midtransConfig, validMidtransSignature } from "@/lib/midtransSnap";
+import { getMidtransRefundDetails } from "@/lib/midtransRefundStatus";
+import { reconcilePaymentOrRefund } from "@/lib/retailRefundWorkflow";
 
 const headers = { "Cache-Control": "no-store" };
 export async function POST(request: Request) {
@@ -19,9 +20,12 @@ export async function POST(request: Request) {
     const providerOrderId = (parsed as { order_id: string }).order_id;
     const attempt = await prisma.retailPaymentAttempt.findUnique({ where: { providerOrderId } });
     if (!attempt) return NextResponse.json({ error: "Referensi tidak ditemukan." }, { status: 404, headers });
-    const status = await getMidtransStatus(config, providerOrderId);
-    if (!status) return NextResponse.json({ error: "Status provider belum tersedia." }, { status: 503, headers });
-    await settleRetailPayment(attempt.id, status, config, "WEBHOOK");
+    const suppliedTransactionId = (parsed as Record<string, unknown>).transaction_id;
+    const lookup = typeof suppliedTransactionId === "string" && /^[A-Za-z0-9-]{1,100}$/.test(suppliedTransactionId) ?
+      suppliedTransactionId : attempt.providerTransactionId || providerOrderId;
+    const details = await getMidtransRefundDetails(config, lookup);
+    if (!details) return NextResponse.json({ error: "Status provider belum tersedia." }, { status: 503, headers });
+    await reconcilePaymentOrRefund(attempt, details, config, "WEBHOOK");
     return NextResponse.json({ received: true }, { headers });
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2034")

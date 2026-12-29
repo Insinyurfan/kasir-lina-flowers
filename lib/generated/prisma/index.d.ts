@@ -49,6 +49,11 @@ export type RetailPackingRule = $Result.DefaultSelection<Prisma.$RetailPackingRu
  */
 export type RetailQuoteBudget = $Result.DefaultSelection<Prisma.$RetailQuoteBudgetPayload>
 /**
+ * Model RetailPackingFeePolicy
+ * 
+ */
+export type RetailPackingFeePolicy = $Result.DefaultSelection<Prisma.$RetailPackingFeePolicyPayload>
+/**
  * Model Transaction
  * 
  */
@@ -351,6 +356,16 @@ export class PrismaClient<
     * ```
     */
   get retailQuoteBudget(): Prisma.RetailQuoteBudgetDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.retailPackingFeePolicy`: Exposes CRUD operations for the **RetailPackingFeePolicy** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RetailPackingFeePolicies
+    * const retailPackingFeePolicies = await prisma.retailPackingFeePolicy.findMany()
+    * ```
+    */
+  get retailPackingFeePolicy(): Prisma.RetailPackingFeePolicyDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.transaction`: Exposes CRUD operations for the **Transaction** model.
@@ -1029,6 +1044,7 @@ export namespace Prisma {
     RetailShippingOrigin: 'RetailShippingOrigin',
     RetailPackingRule: 'RetailPackingRule',
     RetailQuoteBudget: 'RetailQuoteBudget',
+    RetailPackingFeePolicy: 'RetailPackingFeePolicy',
     Transaction: 'Transaction',
     Payment: 'Payment',
     Expense: 'Expense',
@@ -1070,7 +1086,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "product" | "productVariant" | "catalogCategory" | "retailShippingOrigin" | "retailPackingRule" | "retailQuoteBudget" | "transaction" | "payment" | "expense" | "transactionItem" | "kelompok" | "pengrajin" | "tarifPengrajin" | "penugasan" | "setoran" | "penarikan" | "storeSetting" | "customerPrice" | "customer" | "customerCode" | "notification" | "activityLog" | "userCart" | "userCartItem" | "orderRequest" | "orderStatusHistory" | "orderRequestItem" | "productUnit" | "productPrice"
+      modelProps: "user" | "product" | "productVariant" | "catalogCategory" | "retailShippingOrigin" | "retailPackingRule" | "retailQuoteBudget" | "retailPackingFeePolicy" | "transaction" | "payment" | "expense" | "transactionItem" | "kelompok" | "pengrajin" | "tarifPengrajin" | "penugasan" | "setoran" | "penarikan" | "storeSetting" | "customerPrice" | "customer" | "customerCode" | "notification" | "activityLog" | "userCart" | "userCartItem" | "orderRequest" | "orderStatusHistory" | "orderRequestItem" | "productUnit" | "productPrice"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1589,6 +1605,80 @@ export namespace Prisma {
           count: {
             args: Prisma.RetailQuoteBudgetCountArgs<ExtArgs>
             result: $Utils.Optional<RetailQuoteBudgetCountAggregateOutputType> | number
+          }
+        }
+      }
+      RetailPackingFeePolicy: {
+        payload: Prisma.$RetailPackingFeePolicyPayload<ExtArgs>
+        fields: Prisma.RetailPackingFeePolicyFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RetailPackingFeePolicyFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackingFeePolicyPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RetailPackingFeePolicyFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackingFeePolicyPayload>
+          }
+          findFirst: {
+            args: Prisma.RetailPackingFeePolicyFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackingFeePolicyPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RetailPackingFeePolicyFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackingFeePolicyPayload>
+          }
+          findMany: {
+            args: Prisma.RetailPackingFeePolicyFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackingFeePolicyPayload>[]
+          }
+          create: {
+            args: Prisma.RetailPackingFeePolicyCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackingFeePolicyPayload>
+          }
+          createMany: {
+            args: Prisma.RetailPackingFeePolicyCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RetailPackingFeePolicyCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackingFeePolicyPayload>[]
+          }
+          delete: {
+            args: Prisma.RetailPackingFeePolicyDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackingFeePolicyPayload>
+          }
+          update: {
+            args: Prisma.RetailPackingFeePolicyUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackingFeePolicyPayload>
+          }
+          deleteMany: {
+            args: Prisma.RetailPackingFeePolicyDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RetailPackingFeePolicyUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.RetailPackingFeePolicyUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackingFeePolicyPayload>[]
+          }
+          upsert: {
+            args: Prisma.RetailPackingFeePolicyUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackingFeePolicyPayload>
+          }
+          aggregate: {
+            args: Prisma.RetailPackingFeePolicyAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRetailPackingFeePolicy>
+          }
+          groupBy: {
+            args: Prisma.RetailPackingFeePolicyGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RetailPackingFeePolicyGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RetailPackingFeePolicyCountArgs<ExtArgs>
+            result: $Utils.Optional<RetailPackingFeePolicyCountAggregateOutputType> | number
           }
         }
       }
@@ -3397,6 +3487,7 @@ export namespace Prisma {
     retailShippingOrigin?: RetailShippingOriginOmit
     retailPackingRule?: RetailPackingRuleOmit
     retailQuoteBudget?: RetailQuoteBudgetOmit
+    retailPackingFeePolicy?: RetailPackingFeePolicyOmit
     transaction?: TransactionOmit
     payment?: PaymentOmit
     expense?: ExpenseOmit
@@ -12669,6 +12760,1078 @@ export namespace Prisma {
      * Omit specific fields from the RetailQuoteBudget
      */
     omit?: RetailQuoteBudgetOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model RetailPackingFeePolicy
+   */
+
+  export type AggregateRetailPackingFeePolicy = {
+    _count: RetailPackingFeePolicyCountAggregateOutputType | null
+    _avg: RetailPackingFeePolicyAvgAggregateOutputType | null
+    _sum: RetailPackingFeePolicySumAggregateOutputType | null
+    _min: RetailPackingFeePolicyMinAggregateOutputType | null
+    _max: RetailPackingFeePolicyMaxAggregateOutputType | null
+  }
+
+  export type RetailPackingFeePolicyAvgAggregateOutputType = {
+    id: number | null
+    version: number | null
+    maxOrderFee: number | null
+  }
+
+  export type RetailPackingFeePolicySumAggregateOutputType = {
+    id: number | null
+    version: number | null
+    maxOrderFee: number | null
+  }
+
+  export type RetailPackingFeePolicyMinAggregateOutputType = {
+    id: number | null
+    version: number | null
+    active: boolean | null
+    basis: string | null
+    maxOrderFee: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RetailPackingFeePolicyMaxAggregateOutputType = {
+    id: number | null
+    version: number | null
+    active: boolean | null
+    basis: string | null
+    maxOrderFee: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RetailPackingFeePolicyCountAggregateOutputType = {
+    id: number
+    version: number
+    active: number
+    basis: number
+    maxOrderFee: number
+    tiers: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type RetailPackingFeePolicyAvgAggregateInputType = {
+    id?: true
+    version?: true
+    maxOrderFee?: true
+  }
+
+  export type RetailPackingFeePolicySumAggregateInputType = {
+    id?: true
+    version?: true
+    maxOrderFee?: true
+  }
+
+  export type RetailPackingFeePolicyMinAggregateInputType = {
+    id?: true
+    version?: true
+    active?: true
+    basis?: true
+    maxOrderFee?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RetailPackingFeePolicyMaxAggregateInputType = {
+    id?: true
+    version?: true
+    active?: true
+    basis?: true
+    maxOrderFee?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RetailPackingFeePolicyCountAggregateInputType = {
+    id?: true
+    version?: true
+    active?: true
+    basis?: true
+    maxOrderFee?: true
+    tiers?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type RetailPackingFeePolicyAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailPackingFeePolicy to aggregate.
+     */
+    where?: RetailPackingFeePolicyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPackingFeePolicies to fetch.
+     */
+    orderBy?: RetailPackingFeePolicyOrderByWithRelationInput | RetailPackingFeePolicyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RetailPackingFeePolicyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPackingFeePolicies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPackingFeePolicies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RetailPackingFeePolicies
+    **/
+    _count?: true | RetailPackingFeePolicyCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RetailPackingFeePolicyAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RetailPackingFeePolicySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RetailPackingFeePolicyMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RetailPackingFeePolicyMaxAggregateInputType
+  }
+
+  export type GetRetailPackingFeePolicyAggregateType<T extends RetailPackingFeePolicyAggregateArgs> = {
+        [P in keyof T & keyof AggregateRetailPackingFeePolicy]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRetailPackingFeePolicy[P]>
+      : GetScalarType<T[P], AggregateRetailPackingFeePolicy[P]>
+  }
+
+
+
+
+  export type RetailPackingFeePolicyGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailPackingFeePolicyWhereInput
+    orderBy?: RetailPackingFeePolicyOrderByWithAggregationInput | RetailPackingFeePolicyOrderByWithAggregationInput[]
+    by: RetailPackingFeePolicyScalarFieldEnum[] | RetailPackingFeePolicyScalarFieldEnum
+    having?: RetailPackingFeePolicyScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RetailPackingFeePolicyCountAggregateInputType | true
+    _avg?: RetailPackingFeePolicyAvgAggregateInputType
+    _sum?: RetailPackingFeePolicySumAggregateInputType
+    _min?: RetailPackingFeePolicyMinAggregateInputType
+    _max?: RetailPackingFeePolicyMaxAggregateInputType
+  }
+
+  export type RetailPackingFeePolicyGroupByOutputType = {
+    id: number
+    version: number
+    active: boolean
+    basis: string
+    maxOrderFee: number
+    tiers: JsonValue
+    createdAt: Date
+    updatedAt: Date
+    _count: RetailPackingFeePolicyCountAggregateOutputType | null
+    _avg: RetailPackingFeePolicyAvgAggregateOutputType | null
+    _sum: RetailPackingFeePolicySumAggregateOutputType | null
+    _min: RetailPackingFeePolicyMinAggregateOutputType | null
+    _max: RetailPackingFeePolicyMaxAggregateOutputType | null
+  }
+
+  type GetRetailPackingFeePolicyGroupByPayload<T extends RetailPackingFeePolicyGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RetailPackingFeePolicyGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RetailPackingFeePolicyGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RetailPackingFeePolicyGroupByOutputType[P]>
+            : GetScalarType<T[P], RetailPackingFeePolicyGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RetailPackingFeePolicySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    version?: boolean
+    active?: boolean
+    basis?: boolean
+    maxOrderFee?: boolean
+    tiers?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["retailPackingFeePolicy"]>
+
+  export type RetailPackingFeePolicySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    version?: boolean
+    active?: boolean
+    basis?: boolean
+    maxOrderFee?: boolean
+    tiers?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["retailPackingFeePolicy"]>
+
+  export type RetailPackingFeePolicySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    version?: boolean
+    active?: boolean
+    basis?: boolean
+    maxOrderFee?: boolean
+    tiers?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["retailPackingFeePolicy"]>
+
+  export type RetailPackingFeePolicySelectScalar = {
+    id?: boolean
+    version?: boolean
+    active?: boolean
+    basis?: boolean
+    maxOrderFee?: boolean
+    tiers?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type RetailPackingFeePolicyOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "version" | "active" | "basis" | "maxOrderFee" | "tiers" | "createdAt" | "updatedAt", ExtArgs["result"]["retailPackingFeePolicy"]>
+
+  export type $RetailPackingFeePolicyPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RetailPackingFeePolicy"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      version: number
+      active: boolean
+      basis: string
+      maxOrderFee: number
+      tiers: Prisma.JsonValue
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["retailPackingFeePolicy"]>
+    composites: {}
+  }
+
+  type RetailPackingFeePolicyGetPayload<S extends boolean | null | undefined | RetailPackingFeePolicyDefaultArgs> = $Result.GetResult<Prisma.$RetailPackingFeePolicyPayload, S>
+
+  type RetailPackingFeePolicyCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RetailPackingFeePolicyFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RetailPackingFeePolicyCountAggregateInputType | true
+    }
+
+  export interface RetailPackingFeePolicyDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RetailPackingFeePolicy'], meta: { name: 'RetailPackingFeePolicy' } }
+    /**
+     * Find zero or one RetailPackingFeePolicy that matches the filter.
+     * @param {RetailPackingFeePolicyFindUniqueArgs} args - Arguments to find a RetailPackingFeePolicy
+     * @example
+     * // Get one RetailPackingFeePolicy
+     * const retailPackingFeePolicy = await prisma.retailPackingFeePolicy.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RetailPackingFeePolicyFindUniqueArgs>(args: SelectSubset<T, RetailPackingFeePolicyFindUniqueArgs<ExtArgs>>): Prisma__RetailPackingFeePolicyClient<$Result.GetResult<Prisma.$RetailPackingFeePolicyPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one RetailPackingFeePolicy that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RetailPackingFeePolicyFindUniqueOrThrowArgs} args - Arguments to find a RetailPackingFeePolicy
+     * @example
+     * // Get one RetailPackingFeePolicy
+     * const retailPackingFeePolicy = await prisma.retailPackingFeePolicy.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RetailPackingFeePolicyFindUniqueOrThrowArgs>(args: SelectSubset<T, RetailPackingFeePolicyFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RetailPackingFeePolicyClient<$Result.GetResult<Prisma.$RetailPackingFeePolicyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailPackingFeePolicy that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPackingFeePolicyFindFirstArgs} args - Arguments to find a RetailPackingFeePolicy
+     * @example
+     * // Get one RetailPackingFeePolicy
+     * const retailPackingFeePolicy = await prisma.retailPackingFeePolicy.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RetailPackingFeePolicyFindFirstArgs>(args?: SelectSubset<T, RetailPackingFeePolicyFindFirstArgs<ExtArgs>>): Prisma__RetailPackingFeePolicyClient<$Result.GetResult<Prisma.$RetailPackingFeePolicyPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailPackingFeePolicy that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPackingFeePolicyFindFirstOrThrowArgs} args - Arguments to find a RetailPackingFeePolicy
+     * @example
+     * // Get one RetailPackingFeePolicy
+     * const retailPackingFeePolicy = await prisma.retailPackingFeePolicy.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RetailPackingFeePolicyFindFirstOrThrowArgs>(args?: SelectSubset<T, RetailPackingFeePolicyFindFirstOrThrowArgs<ExtArgs>>): Prisma__RetailPackingFeePolicyClient<$Result.GetResult<Prisma.$RetailPackingFeePolicyPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more RetailPackingFeePolicies that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPackingFeePolicyFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RetailPackingFeePolicies
+     * const retailPackingFeePolicies = await prisma.retailPackingFeePolicy.findMany()
+     * 
+     * // Get first 10 RetailPackingFeePolicies
+     * const retailPackingFeePolicies = await prisma.retailPackingFeePolicy.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const retailPackingFeePolicyWithIdOnly = await prisma.retailPackingFeePolicy.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RetailPackingFeePolicyFindManyArgs>(args?: SelectSubset<T, RetailPackingFeePolicyFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPackingFeePolicyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a RetailPackingFeePolicy.
+     * @param {RetailPackingFeePolicyCreateArgs} args - Arguments to create a RetailPackingFeePolicy.
+     * @example
+     * // Create one RetailPackingFeePolicy
+     * const RetailPackingFeePolicy = await prisma.retailPackingFeePolicy.create({
+     *   data: {
+     *     // ... data to create a RetailPackingFeePolicy
+     *   }
+     * })
+     * 
+     */
+    create<T extends RetailPackingFeePolicyCreateArgs>(args: SelectSubset<T, RetailPackingFeePolicyCreateArgs<ExtArgs>>): Prisma__RetailPackingFeePolicyClient<$Result.GetResult<Prisma.$RetailPackingFeePolicyPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many RetailPackingFeePolicies.
+     * @param {RetailPackingFeePolicyCreateManyArgs} args - Arguments to create many RetailPackingFeePolicies.
+     * @example
+     * // Create many RetailPackingFeePolicies
+     * const retailPackingFeePolicy = await prisma.retailPackingFeePolicy.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RetailPackingFeePolicyCreateManyArgs>(args?: SelectSubset<T, RetailPackingFeePolicyCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many RetailPackingFeePolicies and returns the data saved in the database.
+     * @param {RetailPackingFeePolicyCreateManyAndReturnArgs} args - Arguments to create many RetailPackingFeePolicies.
+     * @example
+     * // Create many RetailPackingFeePolicies
+     * const retailPackingFeePolicy = await prisma.retailPackingFeePolicy.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many RetailPackingFeePolicies and only return the `id`
+     * const retailPackingFeePolicyWithIdOnly = await prisma.retailPackingFeePolicy.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RetailPackingFeePolicyCreateManyAndReturnArgs>(args?: SelectSubset<T, RetailPackingFeePolicyCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPackingFeePolicyPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a RetailPackingFeePolicy.
+     * @param {RetailPackingFeePolicyDeleteArgs} args - Arguments to delete one RetailPackingFeePolicy.
+     * @example
+     * // Delete one RetailPackingFeePolicy
+     * const RetailPackingFeePolicy = await prisma.retailPackingFeePolicy.delete({
+     *   where: {
+     *     // ... filter to delete one RetailPackingFeePolicy
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RetailPackingFeePolicyDeleteArgs>(args: SelectSubset<T, RetailPackingFeePolicyDeleteArgs<ExtArgs>>): Prisma__RetailPackingFeePolicyClient<$Result.GetResult<Prisma.$RetailPackingFeePolicyPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one RetailPackingFeePolicy.
+     * @param {RetailPackingFeePolicyUpdateArgs} args - Arguments to update one RetailPackingFeePolicy.
+     * @example
+     * // Update one RetailPackingFeePolicy
+     * const retailPackingFeePolicy = await prisma.retailPackingFeePolicy.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RetailPackingFeePolicyUpdateArgs>(args: SelectSubset<T, RetailPackingFeePolicyUpdateArgs<ExtArgs>>): Prisma__RetailPackingFeePolicyClient<$Result.GetResult<Prisma.$RetailPackingFeePolicyPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more RetailPackingFeePolicies.
+     * @param {RetailPackingFeePolicyDeleteManyArgs} args - Arguments to filter RetailPackingFeePolicies to delete.
+     * @example
+     * // Delete a few RetailPackingFeePolicies
+     * const { count } = await prisma.retailPackingFeePolicy.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RetailPackingFeePolicyDeleteManyArgs>(args?: SelectSubset<T, RetailPackingFeePolicyDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailPackingFeePolicies.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPackingFeePolicyUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RetailPackingFeePolicies
+     * const retailPackingFeePolicy = await prisma.retailPackingFeePolicy.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RetailPackingFeePolicyUpdateManyArgs>(args: SelectSubset<T, RetailPackingFeePolicyUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailPackingFeePolicies and returns the data updated in the database.
+     * @param {RetailPackingFeePolicyUpdateManyAndReturnArgs} args - Arguments to update many RetailPackingFeePolicies.
+     * @example
+     * // Update many RetailPackingFeePolicies
+     * const retailPackingFeePolicy = await prisma.retailPackingFeePolicy.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more RetailPackingFeePolicies and only return the `id`
+     * const retailPackingFeePolicyWithIdOnly = await prisma.retailPackingFeePolicy.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends RetailPackingFeePolicyUpdateManyAndReturnArgs>(args: SelectSubset<T, RetailPackingFeePolicyUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPackingFeePolicyPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one RetailPackingFeePolicy.
+     * @param {RetailPackingFeePolicyUpsertArgs} args - Arguments to update or create a RetailPackingFeePolicy.
+     * @example
+     * // Update or create a RetailPackingFeePolicy
+     * const retailPackingFeePolicy = await prisma.retailPackingFeePolicy.upsert({
+     *   create: {
+     *     // ... data to create a RetailPackingFeePolicy
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RetailPackingFeePolicy we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RetailPackingFeePolicyUpsertArgs>(args: SelectSubset<T, RetailPackingFeePolicyUpsertArgs<ExtArgs>>): Prisma__RetailPackingFeePolicyClient<$Result.GetResult<Prisma.$RetailPackingFeePolicyPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of RetailPackingFeePolicies.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPackingFeePolicyCountArgs} args - Arguments to filter RetailPackingFeePolicies to count.
+     * @example
+     * // Count the number of RetailPackingFeePolicies
+     * const count = await prisma.retailPackingFeePolicy.count({
+     *   where: {
+     *     // ... the filter for the RetailPackingFeePolicies we want to count
+     *   }
+     * })
+    **/
+    count<T extends RetailPackingFeePolicyCountArgs>(
+      args?: Subset<T, RetailPackingFeePolicyCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RetailPackingFeePolicyCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RetailPackingFeePolicy.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPackingFeePolicyAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RetailPackingFeePolicyAggregateArgs>(args: Subset<T, RetailPackingFeePolicyAggregateArgs>): Prisma.PrismaPromise<GetRetailPackingFeePolicyAggregateType<T>>
+
+    /**
+     * Group by RetailPackingFeePolicy.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPackingFeePolicyGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RetailPackingFeePolicyGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RetailPackingFeePolicyGroupByArgs['orderBy'] }
+        : { orderBy?: RetailPackingFeePolicyGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RetailPackingFeePolicyGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRetailPackingFeePolicyGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RetailPackingFeePolicy model
+   */
+  readonly fields: RetailPackingFeePolicyFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RetailPackingFeePolicy.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RetailPackingFeePolicyClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RetailPackingFeePolicy model
+   */
+  interface RetailPackingFeePolicyFieldRefs {
+    readonly id: FieldRef<"RetailPackingFeePolicy", 'Int'>
+    readonly version: FieldRef<"RetailPackingFeePolicy", 'Int'>
+    readonly active: FieldRef<"RetailPackingFeePolicy", 'Boolean'>
+    readonly basis: FieldRef<"RetailPackingFeePolicy", 'String'>
+    readonly maxOrderFee: FieldRef<"RetailPackingFeePolicy", 'Int'>
+    readonly tiers: FieldRef<"RetailPackingFeePolicy", 'Json'>
+    readonly createdAt: FieldRef<"RetailPackingFeePolicy", 'DateTime'>
+    readonly updatedAt: FieldRef<"RetailPackingFeePolicy", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RetailPackingFeePolicy findUnique
+   */
+  export type RetailPackingFeePolicyFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackingFeePolicy
+     */
+    select?: RetailPackingFeePolicySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackingFeePolicy
+     */
+    omit?: RetailPackingFeePolicyOmit<ExtArgs> | null
+    /**
+     * Filter, which RetailPackingFeePolicy to fetch.
+     */
+    where: RetailPackingFeePolicyWhereUniqueInput
+  }
+
+  /**
+   * RetailPackingFeePolicy findUniqueOrThrow
+   */
+  export type RetailPackingFeePolicyFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackingFeePolicy
+     */
+    select?: RetailPackingFeePolicySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackingFeePolicy
+     */
+    omit?: RetailPackingFeePolicyOmit<ExtArgs> | null
+    /**
+     * Filter, which RetailPackingFeePolicy to fetch.
+     */
+    where: RetailPackingFeePolicyWhereUniqueInput
+  }
+
+  /**
+   * RetailPackingFeePolicy findFirst
+   */
+  export type RetailPackingFeePolicyFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackingFeePolicy
+     */
+    select?: RetailPackingFeePolicySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackingFeePolicy
+     */
+    omit?: RetailPackingFeePolicyOmit<ExtArgs> | null
+    /**
+     * Filter, which RetailPackingFeePolicy to fetch.
+     */
+    where?: RetailPackingFeePolicyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPackingFeePolicies to fetch.
+     */
+    orderBy?: RetailPackingFeePolicyOrderByWithRelationInput | RetailPackingFeePolicyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailPackingFeePolicies.
+     */
+    cursor?: RetailPackingFeePolicyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPackingFeePolicies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPackingFeePolicies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailPackingFeePolicies.
+     */
+    distinct?: RetailPackingFeePolicyScalarFieldEnum | RetailPackingFeePolicyScalarFieldEnum[]
+  }
+
+  /**
+   * RetailPackingFeePolicy findFirstOrThrow
+   */
+  export type RetailPackingFeePolicyFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackingFeePolicy
+     */
+    select?: RetailPackingFeePolicySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackingFeePolicy
+     */
+    omit?: RetailPackingFeePolicyOmit<ExtArgs> | null
+    /**
+     * Filter, which RetailPackingFeePolicy to fetch.
+     */
+    where?: RetailPackingFeePolicyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPackingFeePolicies to fetch.
+     */
+    orderBy?: RetailPackingFeePolicyOrderByWithRelationInput | RetailPackingFeePolicyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailPackingFeePolicies.
+     */
+    cursor?: RetailPackingFeePolicyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPackingFeePolicies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPackingFeePolicies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailPackingFeePolicies.
+     */
+    distinct?: RetailPackingFeePolicyScalarFieldEnum | RetailPackingFeePolicyScalarFieldEnum[]
+  }
+
+  /**
+   * RetailPackingFeePolicy findMany
+   */
+  export type RetailPackingFeePolicyFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackingFeePolicy
+     */
+    select?: RetailPackingFeePolicySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackingFeePolicy
+     */
+    omit?: RetailPackingFeePolicyOmit<ExtArgs> | null
+    /**
+     * Filter, which RetailPackingFeePolicies to fetch.
+     */
+    where?: RetailPackingFeePolicyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPackingFeePolicies to fetch.
+     */
+    orderBy?: RetailPackingFeePolicyOrderByWithRelationInput | RetailPackingFeePolicyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RetailPackingFeePolicies.
+     */
+    cursor?: RetailPackingFeePolicyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPackingFeePolicies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPackingFeePolicies.
+     */
+    skip?: number
+    distinct?: RetailPackingFeePolicyScalarFieldEnum | RetailPackingFeePolicyScalarFieldEnum[]
+  }
+
+  /**
+   * RetailPackingFeePolicy create
+   */
+  export type RetailPackingFeePolicyCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackingFeePolicy
+     */
+    select?: RetailPackingFeePolicySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackingFeePolicy
+     */
+    omit?: RetailPackingFeePolicyOmit<ExtArgs> | null
+    /**
+     * The data needed to create a RetailPackingFeePolicy.
+     */
+    data: XOR<RetailPackingFeePolicyCreateInput, RetailPackingFeePolicyUncheckedCreateInput>
+  }
+
+  /**
+   * RetailPackingFeePolicy createMany
+   */
+  export type RetailPackingFeePolicyCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RetailPackingFeePolicies.
+     */
+    data: RetailPackingFeePolicyCreateManyInput | RetailPackingFeePolicyCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RetailPackingFeePolicy createManyAndReturn
+   */
+  export type RetailPackingFeePolicyCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackingFeePolicy
+     */
+    select?: RetailPackingFeePolicySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackingFeePolicy
+     */
+    omit?: RetailPackingFeePolicyOmit<ExtArgs> | null
+    /**
+     * The data used to create many RetailPackingFeePolicies.
+     */
+    data: RetailPackingFeePolicyCreateManyInput | RetailPackingFeePolicyCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RetailPackingFeePolicy update
+   */
+  export type RetailPackingFeePolicyUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackingFeePolicy
+     */
+    select?: RetailPackingFeePolicySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackingFeePolicy
+     */
+    omit?: RetailPackingFeePolicyOmit<ExtArgs> | null
+    /**
+     * The data needed to update a RetailPackingFeePolicy.
+     */
+    data: XOR<RetailPackingFeePolicyUpdateInput, RetailPackingFeePolicyUncheckedUpdateInput>
+    /**
+     * Choose, which RetailPackingFeePolicy to update.
+     */
+    where: RetailPackingFeePolicyWhereUniqueInput
+  }
+
+  /**
+   * RetailPackingFeePolicy updateMany
+   */
+  export type RetailPackingFeePolicyUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RetailPackingFeePolicies.
+     */
+    data: XOR<RetailPackingFeePolicyUpdateManyMutationInput, RetailPackingFeePolicyUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailPackingFeePolicies to update
+     */
+    where?: RetailPackingFeePolicyWhereInput
+    /**
+     * Limit how many RetailPackingFeePolicies to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailPackingFeePolicy updateManyAndReturn
+   */
+  export type RetailPackingFeePolicyUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackingFeePolicy
+     */
+    select?: RetailPackingFeePolicySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackingFeePolicy
+     */
+    omit?: RetailPackingFeePolicyOmit<ExtArgs> | null
+    /**
+     * The data used to update RetailPackingFeePolicies.
+     */
+    data: XOR<RetailPackingFeePolicyUpdateManyMutationInput, RetailPackingFeePolicyUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailPackingFeePolicies to update
+     */
+    where?: RetailPackingFeePolicyWhereInput
+    /**
+     * Limit how many RetailPackingFeePolicies to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailPackingFeePolicy upsert
+   */
+  export type RetailPackingFeePolicyUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackingFeePolicy
+     */
+    select?: RetailPackingFeePolicySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackingFeePolicy
+     */
+    omit?: RetailPackingFeePolicyOmit<ExtArgs> | null
+    /**
+     * The filter to search for the RetailPackingFeePolicy to update in case it exists.
+     */
+    where: RetailPackingFeePolicyWhereUniqueInput
+    /**
+     * In case the RetailPackingFeePolicy found by the `where` argument doesn't exist, create a new RetailPackingFeePolicy with this data.
+     */
+    create: XOR<RetailPackingFeePolicyCreateInput, RetailPackingFeePolicyUncheckedCreateInput>
+    /**
+     * In case the RetailPackingFeePolicy was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RetailPackingFeePolicyUpdateInput, RetailPackingFeePolicyUncheckedUpdateInput>
+  }
+
+  /**
+   * RetailPackingFeePolicy delete
+   */
+  export type RetailPackingFeePolicyDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackingFeePolicy
+     */
+    select?: RetailPackingFeePolicySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackingFeePolicy
+     */
+    omit?: RetailPackingFeePolicyOmit<ExtArgs> | null
+    /**
+     * Filter which RetailPackingFeePolicy to delete.
+     */
+    where: RetailPackingFeePolicyWhereUniqueInput
+  }
+
+  /**
+   * RetailPackingFeePolicy deleteMany
+   */
+  export type RetailPackingFeePolicyDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailPackingFeePolicies to delete
+     */
+    where?: RetailPackingFeePolicyWhereInput
+    /**
+     * Limit how many RetailPackingFeePolicies to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailPackingFeePolicy without action
+   */
+  export type RetailPackingFeePolicyDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackingFeePolicy
+     */
+    select?: RetailPackingFeePolicySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackingFeePolicy
+     */
+    omit?: RetailPackingFeePolicyOmit<ExtArgs> | null
   }
 
 
@@ -39824,6 +40987,20 @@ export namespace Prisma {
   export type RetailQuoteBudgetScalarFieldEnum = (typeof RetailQuoteBudgetScalarFieldEnum)[keyof typeof RetailQuoteBudgetScalarFieldEnum]
 
 
+  export const RetailPackingFeePolicyScalarFieldEnum: {
+    id: 'id',
+    version: 'version',
+    active: 'active',
+    basis: 'basis',
+    maxOrderFee: 'maxOrderFee',
+    tiers: 'tiers',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type RetailPackingFeePolicyScalarFieldEnum = (typeof RetailPackingFeePolicyScalarFieldEnum)[keyof typeof RetailPackingFeePolicyScalarFieldEnum]
+
+
   export const TransactionScalarFieldEnum: {
     id: 'id',
     trxNumber: 'trxNumber',
@@ -40174,6 +41351,13 @@ export namespace Prisma {
   };
 
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+  export const JsonNullValueInput: {
+    JsonNull: typeof JsonNull
+  };
+
+  export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
   export const NullableJsonNullValueInput: {
@@ -40973,6 +42157,75 @@ export namespace Prisma {
     bucketKey?: StringWithAggregatesFilter<"RetailQuoteBudget"> | string
     hits?: IntWithAggregatesFilter<"RetailQuoteBudget"> | number
     createdAt?: DateTimeWithAggregatesFilter<"RetailQuoteBudget"> | Date | string
+  }
+
+  export type RetailPackingFeePolicyWhereInput = {
+    AND?: RetailPackingFeePolicyWhereInput | RetailPackingFeePolicyWhereInput[]
+    OR?: RetailPackingFeePolicyWhereInput[]
+    NOT?: RetailPackingFeePolicyWhereInput | RetailPackingFeePolicyWhereInput[]
+    id?: IntFilter<"RetailPackingFeePolicy"> | number
+    version?: IntFilter<"RetailPackingFeePolicy"> | number
+    active?: BoolFilter<"RetailPackingFeePolicy"> | boolean
+    basis?: StringFilter<"RetailPackingFeePolicy"> | string
+    maxOrderFee?: IntFilter<"RetailPackingFeePolicy"> | number
+    tiers?: JsonFilter<"RetailPackingFeePolicy">
+    createdAt?: DateTimeFilter<"RetailPackingFeePolicy"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailPackingFeePolicy"> | Date | string
+  }
+
+  export type RetailPackingFeePolicyOrderByWithRelationInput = {
+    id?: SortOrder
+    version?: SortOrder
+    active?: SortOrder
+    basis?: SortOrder
+    maxOrderFee?: SortOrder
+    tiers?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailPackingFeePolicyWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: RetailPackingFeePolicyWhereInput | RetailPackingFeePolicyWhereInput[]
+    OR?: RetailPackingFeePolicyWhereInput[]
+    NOT?: RetailPackingFeePolicyWhereInput | RetailPackingFeePolicyWhereInput[]
+    version?: IntFilter<"RetailPackingFeePolicy"> | number
+    active?: BoolFilter<"RetailPackingFeePolicy"> | boolean
+    basis?: StringFilter<"RetailPackingFeePolicy"> | string
+    maxOrderFee?: IntFilter<"RetailPackingFeePolicy"> | number
+    tiers?: JsonFilter<"RetailPackingFeePolicy">
+    createdAt?: DateTimeFilter<"RetailPackingFeePolicy"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailPackingFeePolicy"> | Date | string
+  }, "id">
+
+  export type RetailPackingFeePolicyOrderByWithAggregationInput = {
+    id?: SortOrder
+    version?: SortOrder
+    active?: SortOrder
+    basis?: SortOrder
+    maxOrderFee?: SortOrder
+    tiers?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: RetailPackingFeePolicyCountOrderByAggregateInput
+    _avg?: RetailPackingFeePolicyAvgOrderByAggregateInput
+    _max?: RetailPackingFeePolicyMaxOrderByAggregateInput
+    _min?: RetailPackingFeePolicyMinOrderByAggregateInput
+    _sum?: RetailPackingFeePolicySumOrderByAggregateInput
+  }
+
+  export type RetailPackingFeePolicyScalarWhereWithAggregatesInput = {
+    AND?: RetailPackingFeePolicyScalarWhereWithAggregatesInput | RetailPackingFeePolicyScalarWhereWithAggregatesInput[]
+    OR?: RetailPackingFeePolicyScalarWhereWithAggregatesInput[]
+    NOT?: RetailPackingFeePolicyScalarWhereWithAggregatesInput | RetailPackingFeePolicyScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"RetailPackingFeePolicy"> | number
+    version?: IntWithAggregatesFilter<"RetailPackingFeePolicy"> | number
+    active?: BoolWithAggregatesFilter<"RetailPackingFeePolicy"> | boolean
+    basis?: StringWithAggregatesFilter<"RetailPackingFeePolicy"> | string
+    maxOrderFee?: IntWithAggregatesFilter<"RetailPackingFeePolicy"> | number
+    tiers?: JsonWithAggregatesFilter<"RetailPackingFeePolicy">
+    createdAt?: DateTimeWithAggregatesFilter<"RetailPackingFeePolicy"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"RetailPackingFeePolicy"> | Date | string
   }
 
   export type TransactionWhereInput = {
@@ -43581,6 +44834,83 @@ export namespace Prisma {
     bucketKey?: StringFieldUpdateOperationsInput | string
     hits?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPackingFeePolicyCreateInput = {
+    id: number
+    version?: number
+    active: boolean
+    basis: string
+    maxOrderFee: number
+    tiers: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailPackingFeePolicyUncheckedCreateInput = {
+    id: number
+    version?: number
+    active: boolean
+    basis: string
+    maxOrderFee: number
+    tiers: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailPackingFeePolicyUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    basis?: StringFieldUpdateOperationsInput | string
+    maxOrderFee?: IntFieldUpdateOperationsInput | number
+    tiers?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPackingFeePolicyUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    basis?: StringFieldUpdateOperationsInput | string
+    maxOrderFee?: IntFieldUpdateOperationsInput | number
+    tiers?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPackingFeePolicyCreateManyInput = {
+    id: number
+    version?: number
+    active: boolean
+    basis: string
+    maxOrderFee: number
+    tiers: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailPackingFeePolicyUpdateManyMutationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    basis?: StringFieldUpdateOperationsInput | string
+    maxOrderFee?: IntFieldUpdateOperationsInput | number
+    tiers?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPackingFeePolicyUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    basis?: StringFieldUpdateOperationsInput | string
+    maxOrderFee?: IntFieldUpdateOperationsInput | number
+    tiers?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TransactionCreateInput = {
@@ -46259,6 +47589,98 @@ export namespace Prisma {
 
   export type RetailQuoteBudgetSumOrderByAggregateInput = {
     hits?: SortOrder
+  }
+  export type JsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type RetailPackingFeePolicyCountOrderByAggregateInput = {
+    id?: SortOrder
+    version?: SortOrder
+    active?: SortOrder
+    basis?: SortOrder
+    maxOrderFee?: SortOrder
+    tiers?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailPackingFeePolicyAvgOrderByAggregateInput = {
+    id?: SortOrder
+    version?: SortOrder
+    maxOrderFee?: SortOrder
+  }
+
+  export type RetailPackingFeePolicyMaxOrderByAggregateInput = {
+    id?: SortOrder
+    version?: SortOrder
+    active?: SortOrder
+    basis?: SortOrder
+    maxOrderFee?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailPackingFeePolicyMinOrderByAggregateInput = {
+    id?: SortOrder
+    version?: SortOrder
+    active?: SortOrder
+    basis?: SortOrder
+    maxOrderFee?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailPackingFeePolicySumOrderByAggregateInput = {
+    id?: SortOrder
+    version?: SortOrder
+    maxOrderFee?: SortOrder
+  }
+  export type JsonWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedJsonFilter<$PrismaModel>
+    _max?: NestedJsonFilter<$PrismaModel>
   }
 
   export type CustomerNullableScalarRelationFilter = {
@@ -49570,6 +50992,29 @@ export namespace Prisma {
     _sum?: NestedFloatNullableFilter<$PrismaModel>
     _min?: NestedFloatNullableFilter<$PrismaModel>
     _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+  export type NestedJsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
   export type NestedDateTimeNullableFilter<$PrismaModel = never> = {

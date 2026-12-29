@@ -43,6 +43,7 @@ async function main() {
     const catalogFree = schema.replace(/model CatalogCategory \{[^]*?\n\}/,"")
       .replace(/model RetailPackingRule \{[^]*?\n\}/,"")
       .replace(/model RetailQuoteBudget \{[^]*?\n\}/,"")
+      .replace(/model RetailPackingFeePolicy \{[^]*?\n\}/,"")
       .replace(/^ +(?:categoryId|category |catalogSlug|catalogDescription|weightGrams|lengthMm|widthMm|heightMm|posEnabled|retailEnabled|catalogSlugLocked|catalogVersion|retailPublished|packingRules) +.*$/gm,"");
     assert.notEqual(catalogFree,schema);
     const mto = catalogFree.replace(/model ProductUnit \{[^]*?\n\}/,"").replace(/model ProductPrice \{[^]*?\n\}/,"")
@@ -150,6 +151,9 @@ async function main() {
     migrate("aturan-kemasan-retail.sql");
     assert.equal(await db.retailPackingRule.count(),0);
     assert.equal(await db.retailQuoteBudget.count(),0);
+    migrate("biaya-kemasan-retail.sql");
+    migrate("biaya-kemasan-retail.sql");
+    assert.equal(await db.retailPackingFeePolicy.count(),0);
     setDatabase(db);
     const hash = await bcrypt.hash(pwd, 4);
     for (const [i, role] of ["Owner","Admin","Tamu","Asing","Admin"].entries()) {
@@ -564,6 +568,7 @@ async function suite() {
   await require("./uji-katalog-retail.cjs")({db,call,request,assert,concurrent});
   await require("./uji-asal-pengiriman-api.cjs")({db,call,get,post,patch,assert});
   await require("./uji-aturan-kemasan-api.cjs")({db,call,get,post,patch,request,assert});
+  await require("./uji-biaya-kemasan-api.cjs")({db,request,assert});
   const missing = [...rules.keys()].filter(k=>!seen.has(k) && !k.startsWith("upload/"));
   assert.deepEqual(missing,[]);
   console.log(checked,"pemeriksaan status,",rules.size-2,"operasi berhasil dengan PostgreSQL");
@@ -794,6 +799,33 @@ async function browserChecks({phone,code,trx,saleId}) {
     await page.reload();
     await page.waitForURL("**/login");
     await login(1);
+    const feeApi = "**/api/biaya-kemasan-retail";
+    await page.route(feeApi, route => route.request().method()==="GET" ?
+      route.fulfill({status:500,contentType:"application/json",body:'{"error":"uji"}'}) : route.continue());
+    await page.goto("/biaya-kemasan-retail");
+    await page.getByRole("heading",{name:"Biaya packing retail"}).waitFor();
+    await page.getByRole("button",{name:"Gagal memuat. Coba lagi"}).waitFor();
+    await page.unroute(feeApi);
+    await page.route(feeApi, route => route.request().method()==="GET" ?
+      route.fulfill({status:200,contentType:"application/json",body:'{"policy":null}'}) : route.continue());
+    await page.reload();
+    await page.getByText(/Belum ada kebijakan/).waitFor();
+    await page.unroute(feeApi);
+    await page.reload();
+    await page.getByText("Versi 2 · Nonaktif").waitFor();
+    await page.getByLabel("Dasar perhitungan").selectOption("PARCEL");
+    await page.getByLabel("Batas total per order (Rp2.000–Rp10.000)").fill("4000");
+    await page.getByLabel("Biaya tingkat (Rp)").first().fill("3500");
+    await page.getByLabel("Aktifkan kebijakan").check();
+    await page.getByRole("button",{name:"Simpan kebijakan"}).click();
+    await page.getByText("Kebijakan biaya packing tersimpan.").waitFor();
+    await page.getByLabel("Pratinjau jumlah pcs per paket (pisahkan dengan koma)").fill("1,13");
+    await page.getByText(/Biaya packing: Rp4\.000/).waitFor();
+    await page.reload();
+    await page.getByText("Versi 3 · Aktif").waitFor();
+    await page.setViewportSize({width:390,height:844});
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
+    await page.setViewportSize({width:1440,height:900});
     await page.goto("/aturan-kemasan-retail");
     await page.getByRole("heading",{name:"Aturan kemasan retail"}).waitFor();
     await page.getByRole("heading",{name:"Aturan tersimpan"}).waitFor();

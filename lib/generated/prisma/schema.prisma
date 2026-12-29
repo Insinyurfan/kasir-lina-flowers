@@ -141,6 +141,17 @@ model RetailQuoteBudget {
   @@index([createdAt])
 }
 
+model RetailPackingFeePolicy {
+  id          Int      @id
+  version     Int      @default(0)
+  active      Boolean
+  basis       String
+  maxOrderFee Int
+  tiers       Json
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
 model Transaction {
   id                Int               @id @default(autoincrement())
   trxNumber         Int?              @unique

@@ -89,7 +89,7 @@ export default function RetailPackingRulesPage() {
   return <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 text-slate-800 sm:px-6">
     <div><h1 className="text-3xl font-black text-rose-950">Aturan kemasan retail</h1>
       <p className="mt-2 text-sm text-slate-600">Isi kemasan hasil ukur untuk jumlah 1 sampai kapasitas maksimum. Setiap pilihan dikemas terpisah. Ukur dimensi luar dan berat pembungkus yang benar; tidak ada ukuran awal otomatis.</p>
-      <p className="mt-2 text-sm"><Link href="/produk" className="font-bold text-pink-700 underline">Produk</Link> · <Link href="/asal-pengiriman-retail" className="font-bold text-pink-700 underline">Asal pengiriman</Link></p>
+      <p className="mt-2 text-sm"><Link href="/produk" className="font-bold text-pink-700 underline">Produk</Link> · <Link href="/asal-pengiriman-retail" className="font-bold text-pink-700 underline">Asal pengiriman</Link> · <Link href="/biaya-kemasan-retail" className="font-bold text-pink-700 underline">Biaya packing</Link></p>
     </div>
     <form onSubmit={save} className="rounded-2xl border border-pink-100 bg-white p-5 shadow-sm">
       <div className="flex justify-between gap-3"><h2 className="text-xl font-bold">{editing ? "Ubah aturan" : "Tambah aturan"}</h2>

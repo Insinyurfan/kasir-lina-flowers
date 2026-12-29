@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowLeft, Flower2, Trash2 } from "lucide-react";
 import { RetailHeader } from "@/components/RetailHeader";
+import RetailShippingDestinationForm from "@/components/RetailShippingDestinationForm";
 import { useRetailCart } from "@/lib/RetailCartProvider";
 import { findCartOption, optionChanged, retailCartTotal, type RetailCartRow } from "@/lib/retailCart";
 import { optionStatus, productionText, rupiah, type RetailProduct } from "@/lib/retailStorefront";
@@ -80,6 +81,7 @@ export default function RetailCartPage() {
           <div className="mt-3 flex justify-between gap-4 text-lg"><span>Subtotal sementara</span><strong>{total === null ? "Periksa jumlah" : rupiah(total)}</strong></div>
           <p className="mt-3 text-sm text-slate-600">Subtotal berasal dari harga retail per pcs saat ini. Ongkir belum termasuk. Checkout dan pembayaran retail belum tersedia.</p>
         </section>
+        <RetailShippingDestinationForm />
       </>}
     </main>
   </div>;

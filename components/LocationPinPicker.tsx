@@ -8,12 +8,13 @@ type Props = {
   latitude: number | null;
   longitude: number | null;
   onChange: (latitude: number, longitude: number) => void;
+  purpose?: "pickup" | "destination";
 };
 const valid = (latitude: number | null, longitude: number | null): latitude is number =>
   latitude !== null && longitude !== null && Number.isFinite(latitude) && Number.isFinite(longitude) &&
   latitude >= -90 && latitude <= 90 && longitude >= -180 && longitude <= 180;
 
-export default function LocationPinPicker({ latitude, longitude, onChange }: Props) {
+export default function LocationPinPicker({ latitude, longitude, onChange, purpose = "pickup" }: Props) {
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState("");
@@ -98,10 +99,10 @@ export default function LocationPinPicker({ latitude, longitude, onChange }: Pro
       }}>{open ? "Tutup peta" : "Pilih pin di peta"}</button>
       {open && <button type="button" className="text-sm font-semibold text-pink-700 underline" onClick={useDeviceLocation}>Gunakan lokasi perangkat</button>}
     </div>
-    {open && <><p className="mt-2 text-xs text-slate-600">Geser dan perbesar peta, lalu ketuk titik pickup atau seret pinnya. Periksa kembali alamat dan kode pos sebelum menyimpan.</p>
+    {open && <><p className="mt-2 text-xs text-slate-600">Geser dan perbesar peta, lalu ketuk titik {purpose === "pickup" ? "penjemputan" : "tujuan pengiriman"} atau seret pinnya. Periksa kembali alamat dan kode pos.</p>
       <div className="relative mt-2 overflow-hidden rounded-xl border border-slate-200">
         {!ready && !error && <p role="status" className="absolute left-3 top-3 z-10 rounded bg-white px-2 py-1 text-xs">Memuat peta…</p>}
-        <div ref={container} className="h-72 w-full" aria-label="Peta pemilih titik pickup" />
+        <div ref={container} className="h-72 w-full" aria-label={`Peta pemilih titik ${purpose === "pickup" ? "penjemputan" : "tujuan pengiriman"}`} />
       </div></>}
     {error && <p role="alert" className="mt-2 text-sm text-rose-700">{error}</p>}
     <p className="mt-2 text-xs text-slate-500">Peta: OpenFreeMap, © OpenMapTiles, data © OpenStreetMap. Formulir koordinat manual tetap tersedia.</p>

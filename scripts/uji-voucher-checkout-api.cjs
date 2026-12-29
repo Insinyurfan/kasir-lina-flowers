@@ -84,6 +84,7 @@ module.exports = async ({ db, request, call, assert, checkoutBody, vouchers }) =
     await request(previewPath, "POST", 0, { rows, destination, voucherCode: "MASA_DEPAN" }, 409);
     assert.equal(await db.transaction.count(), transactions);
     console.log("Voucher checkout: preview, diskon terbatas, kuota paralel, snapshot, retry, POS terpisah OK");
+    return { shippingOrder, goodsOrder: winner };
   } finally {
     await db.retailPackingFeePolicy.update({ where: { id: 1 }, data: { active: false } });
     if (originalFlag === undefined) delete process.env.RETAIL_CHECKOUT_ENABLED;

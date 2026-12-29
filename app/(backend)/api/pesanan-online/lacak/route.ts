@@ -2,6 +2,7 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { checkRateLimit, getClientIp, recordHit } from "@/lib/rateLimit";
+import { canCreateMidtransPayments, midtransConfig, readSnapUrl } from "@/lib/midtransSnap";
 
 const headers = { "Cache-Control": "private, no-store" };
 const denied = () => NextResponse.json({ error: "Pesanan atau akses tidak ditemukan." }, { status: 404, headers });
@@ -25,14 +26,24 @@ export async function POST(request: Request) {
   try {
     const order = await prisma.onlineOrder.findUnique({ where: { code }, include: {
       items: { orderBy: { id: "asc" } }, shipments: { orderBy: { parcelIndex: "asc" } },
-      history: { orderBy: { createdAt: "asc" } },
+      history: { orderBy: { createdAt: "asc" } }, paymentAttempt: true,
     } });
     if (!order) return denied();
     const supplied = createHash("sha256").update(guestToken).digest();
     const stored = Buffer.from(order.guestAccessHash, "hex");
     if (stored.length !== supplied.length || !timingSafeEqual(stored, supplied) ||
       order.guestAccessExpiresAt <= new Date()) return denied();
-    return NextResponse.json({ code: order.code, status: order.status, createdAt: order.createdAt,
+    let paymentUrl: string | null = null;
+    const attempt = order.paymentAttempt;
+    if (attempt && attempt.snapUrl && attempt.snapExpiresAt && attempt.snapExpiresAt > new Date() &&
+      ["READY", "PENDING"].includes(attempt.status)) {
+      try { paymentUrl = readSnapUrl(attempt.snapUrl, attempt.environment as "sandbox" | "production"); }
+      catch { paymentUrl = null; }
+    }
+    return NextResponse.json({ code: order.code, status: order.status, paymentHold: order.paymentHold,
+      createdAt: order.createdAt,
+      paymentAvailable: order.status === "WAITING_PAYMENT" && canCreateMidtransPayments(midtransConfig()),
+      payment: attempt ? { status: attempt.status, redirectUrl: paymentUrl } : null,
       destination: order.destination, service: order.service, parcels: order.parcels,
       itemSubtotal: order.itemSubtotal, discountGoods: order.discountGoods, packingFee: order.packingFee,
       shippingFee: order.shippingFee, discountShipping: order.discountShipping, total: order.total,

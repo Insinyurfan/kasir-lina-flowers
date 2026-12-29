@@ -103,7 +103,8 @@ module.exports = async ({ db, request, call, assert }) => {
     await request(path, "POST", 0, { rows, destination }, 429);
     assert(providerCalls >= 4);
     console.log("Checkout retail: gate, pratinjau, tarif server, idempotensi, snapshot dan POS terpisah OK");
-    return { code: created.code, guestToken: created.guestToken, checkoutBody: body };
+    return { code: created.code, guestToken: created.guestToken, checkoutBody: body,
+      paymentOrder: parallelOrders[0] };
   } finally {
     await db.retailPackingFeePolicy.update({ where: { id: 1 }, data: { active: false } });
     if (originalFlag === undefined) delete process.env.RETAIL_CHECKOUT_ENABLED;

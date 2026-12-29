@@ -52,10 +52,10 @@ const call = async (route, method, id, body, params = { id: "1" }) => {
 
 // Setiap ekspor harus masuk tepat satu kelompok. Cabang non-default diperiksa terpisah.
 const groups = {
-  publik: "checkout-retail/pesanan:POST checkout-retail/pratinjau:POST checkout-retail/status:GET katalog-retail:GET login:POST,DELETE ongkir-retail:POST pesanan-online/lacak:POST request-pesanan:POST,PUT",
+  publik: "checkout-retail/pesanan:POST checkout-retail/pratinjau:POST checkout-retail/status:GET katalog-retail:GET login:POST,DELETE ongkir-retail:POST pembayaran-retail/mulai:POST pembayaran-retail/webhook:POST pesanan-online/lacak:POST request-pesanan:POST,PUT",
   sendiri: "akun:GET,PATCH cart:GET,PUT,DELETE",
   owner: "akun:POST,DELETE asal-pengiriman-retail:GET,POST,PATCH aturan-kemasan-retail:GET,POST,PATCH biaya-kemasan-retail:GET,PUT kategori-katalog:GET,POST,PATCH,DELETE laba-rugi:GET laporan:GET log-aktivitas:DELETE pesanan-online/akses:POST pesanan-online/pengiriman:GET,PUT pengaturan:POST produk:DELETE produk/[id]:DELETE produk/[id]/katalog:GET,PUT produk/[id]/variants:PATCH,DELETE produk/[id]/harga-retail:GET,PUT produk/[id]/harga-retail/pratinjau:POST transaksi:DELETE transaksi/bulk-delete:POST upah:GET",
-  ownerAdmin: "voucher-retail:GET,POST,PATCH",
+  ownerAdmin: "pembayaran-retail/rekonsiliasi:GET,POST voucher-retail:GET,POST,PATCH",
   staf: [
     "dashboard:GET harga-pelanggan:GET,POST,DELETE kelompok:GET,POST,PATCH,DELETE kode-pelanggan:GET",
     "log-aktivitas:GET notifikasi:GET,POST,PATCH,DELETE packing:GET,PATCH papan-tugas:GET",
@@ -84,7 +84,7 @@ const methods = fs.readdirSync(api, {recursive:true}).filter(s => /route\.ts$/.t
     .filter(k => /^[A-Z]+$/.test(k)).map(k => route + " " + k);
 });
 assert.deepEqual(methods.sort(), [...rules.keys()].sort(), "Selisih inventaris operasi");
-assert.equal(methods.length, 113);
+assert.equal(methods.length, 117);
 
 // Mode tambahan pada rute bercabang harus ikut matriks, sekalipun ekspor tidak berubah.
 function checkModes() {

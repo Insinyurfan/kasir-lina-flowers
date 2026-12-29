@@ -5,7 +5,8 @@ import { useState, type FormEvent } from "react";
 import { RetailHeader } from "@/components/RetailHeader";
 import { rupiah } from "@/lib/retailStorefront";
 
-type OrderView = { code: string; status: string; createdAt: string; total: number;
+type OrderView = { code: string; status: string; paymentHold?: boolean; createdAt: string; total: number;
+  paymentAvailable?: boolean; payment?: { status: string; redirectUrl: string | null } | null;
   items: { productName: string; variantName: string | null; quantity: number; subtotal: number }[];
   shipments: { parcelIndex: number; courierName: string; trackingNumber: string; trackingUrl: string }[] };
 const statusLabel: Record<string, string> = { WAITING_PAYMENT: "Menunggu pembayaran",
@@ -17,10 +18,33 @@ export default function RetailOrderTrackingPage() {
   const [order, setOrder] = useState<OrderView | null>(null);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [paymentBusy, setPaymentBusy] = useState(false);
+  const [paymentMessage, setPaymentMessage] = useState("");
+  const startPayment = async () => {
+    if (!order || paymentBusy) return;
+    setPaymentBusy(true); setPaymentMessage("");
+    try {
+      const response = await fetch("/api/pembayaran-retail/mulai", { method: "POST", cache: "no-store",
+        headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: order.code,
+          guestToken: guestToken.trim().toLowerCase() }) });
+      const data = await response.json();
+      if (!response.ok) throw Error(data.error ?? "Pembayaran belum dapat dimulai.");
+      let redirectUrl: string | null = null;
+      if (typeof data.redirectUrl === "string") {
+        const url = new URL(data.redirectUrl);
+        if (url.protocol !== "https:" || !["app.sandbox.midtrans.com", "app.midtrans.com"].includes(url.hostname))
+          throw Error("Tautan pembayaran tidak sah.");
+        redirectUrl = url.toString();
+      }
+      setOrder(current => current && { ...current, payment: { status: data.status, redirectUrl } });
+      if (!redirectUrl) setPaymentMessage("Status pembayaran perlu diperiksa toko. Jangan membuat pesanan baru dahulu.");
+    } catch (error) { setPaymentMessage(error instanceof Error ? error.message : "Pembayaran belum dapat dimulai."); }
+    finally { setPaymentBusy(false); }
+  };
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (busy) return;
-    setBusy(true); setOrder(null); setMessage("");
+    setBusy(true); setOrder(null); setMessage(""); setPaymentMessage("");
     try {
       const response = await fetch("/api/pesanan-online/lacak", { method: "POST", cache: "no-store",
         headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: code.trim().toUpperCase(),
@@ -49,8 +73,19 @@ export default function RetailOrderTrackingPage() {
       </form>
       {order && <section className="mt-6 space-y-5 rounded-2xl border border-pink-100 bg-white p-5" aria-label="Rincian pesanan retail">
         <div><h2 className="text-xl font-bold text-rose-950">{order.code}</h2>
-          <p className="mt-1 text-sm">{statusLabel[order.status] ?? order.status}</p>
+          <p className="mt-1 text-sm">{order.paymentHold ? "Pembayaran sedang ditinjau toko" : statusLabel[order.status] ?? order.status}</p>
           {order.status === "WAITING_PAYMENT" && <p className="mt-1 text-sm text-slate-600">Pesanan belum masuk produksi dan belum dikirim.</p>}</div>
+        {order.status === "WAITING_PAYMENT" && <div className="rounded-xl bg-pink-50 p-4 text-sm">
+          <h3 className="font-bold">Pembayaran</h3>
+          {order.payment?.redirectUrl ? <a href={order.payment.redirectUrl} target="_blank" rel="noopener noreferrer"
+            className="mt-2 inline-block font-bold text-pink-700 underline">Buka pembayaran Midtrans</a> :
+            order.payment ? <p className="mt-2">Tagihan sedang diverifikasi. Hubungi toko bila status tidak berubah.</p> :
+            order.paymentAvailable ? <button type="button" onClick={() => void startPayment()} disabled={paymentBusy}
+              className="mt-2 rounded-xl bg-pink-600 px-4 py-2 font-bold text-white disabled:opacity-50">{paymentBusy ? "Menyiapkan…" : "Mulai pembayaran"}</button> :
+            <p className="mt-2">Pembayaran online belum dibuka.</p>}
+          {paymentMessage && <p role="status" className="mt-2 text-amber-900">{paymentMessage}</p>}
+          <p className="mt-2 text-xs text-slate-600">Kembalilah ke halaman ini untuk melihat status terverifikasi dari server. Kembali dari halaman bayar belum berarti pesanan lunas.</p>
+        </div>}
         <div><h3 className="font-bold">Barang</h3><ul className="mt-2 space-y-2">{order.items.map((item, index) =>
           <li key={index} className="flex justify-between gap-4 border-b border-slate-100 pb-2 text-sm"><span>{item.productName}{item.variantName ? ` · ${item.variantName}` : ""} × {item.quantity}</span><strong>{rupiah(item.subtotal)}</strong></li>)}</ul>
           <p className="mt-3 flex justify-between text-lg font-bold"><span>Total disetujui</span><span>{rupiah(order.total)}</span></p></div>

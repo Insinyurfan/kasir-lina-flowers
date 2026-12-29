@@ -109,7 +109,7 @@ function CheckoutForm({ rows }: { rows: RetailCartRow[] }) {
     </label><p className="mt-2 text-sm text-slate-600">Simpan kode dan kunci ini secara pribadi. Kunci tidak dikirim lewat email saat ini dan berlaku 180 hari.</p>
       <Link href="/toko/lacak" className="mt-3 inline-block font-bold text-pink-700 underline">Lacak pesanan retail</Link></> :
       <p className="mt-2 text-sm text-slate-600">Kunci akses sudah diganti atau kedaluwarsa. Hubungi toko untuk memperoleh akses baru.</p>}
-    <p className="mt-2 text-sm text-slate-600">Petunjuk pembayaran akan tersedia ketika layanan resmi diaktifkan.</p>
+    <p className="mt-2 text-sm text-slate-600">Buka pelacakan pesanan dengan kode dan kunci di atas untuk melanjutkan pembayaran saat layanan resmi dibuka. Kembali dari halaman pembayaran belum berarti pesanan lunas.</p>
   </section>;
   return <form onSubmit={quote} className="mt-6 space-y-5 rounded-2xl border border-pink-100 bg-white p-5">
     <div><h2 className="text-xl font-bold">Kontak dan alamat pengiriman</h2>

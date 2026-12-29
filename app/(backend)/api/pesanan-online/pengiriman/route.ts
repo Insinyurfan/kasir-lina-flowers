@@ -28,7 +28,7 @@ function readLink(value: unknown) {
     throw new ShipmentError(400, "Gunakan tautan HTTPS kurir dengan domain publik.");
   return link.toString();
 }
-const orderSelect = { id: true, code: true, status: true, parcels: true,
+const orderSelect = { id: true, code: true, status: true, paymentHold: true, parcels: true,
   shipments: { orderBy: { parcelIndex: "asc" as const } } };
 
 export async function GET(request: Request) {
@@ -78,9 +78,9 @@ export async function PUT(request: Request) {
     const expectedVersion = data.expectedVersion as number | null;
     const actor = actorFromUser(auth.user);
     const shipment = await prisma.$transaction(async tx => {
-      const order = await tx.onlineOrder.findUnique({ where: { code }, select: { id: true, status: true, parcels: true } });
+      const order = await tx.onlineOrder.findUnique({ where: { code }, select: { id: true, status: true, paymentHold: true, parcels: true } });
       if (!order) throw new ShipmentError(404, "Pesanan tidak ditemukan.");
-      if (order.status !== "PAID") throw new ShipmentError(409, "Resi hanya dapat dicatat setelah pembayaran terverifikasi.");
+      if (order.status !== "PAID" || order.paymentHold) throw new ShipmentError(409, "Resi memerlukan pembayaran terverifikasi tanpa penahanan.");
       if (!Array.isArray(order.parcels) || parcelIndex >= order.parcels.length) throw new ShipmentError(400, "Nomor paket di luar pesanan.");
       const before = await tx.onlineOrderShipment.findUnique({ where: {
         onlineOrderId_parcelIndex: { onlineOrderId: order.id, parcelIndex } } });

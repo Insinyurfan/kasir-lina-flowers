@@ -50,6 +50,10 @@ async function main() {
       .replace(/model OnlineOrderShipment \{[^]*?\n\}/,"")
       .replace(/model RetailVoucher \{[^]*?\n\}/,"")
       .replace(/model RetailVoucherClaim \{[^]*?\n\}/,"")
+      .replace(/model RetailPaymentAttempt \{[^]*?\n\}/,"")
+      .replace(/model RetailPaymentEvent \{[^]*?\n\}/,"")
+      .replace(/model RetailPaymentAnomaly \{[^]*?\n\}/,"")
+      .replace(/^ +paymentAttempt +.*$/gm,"")
       .replace(/^ +(?:categoryId|category |catalogSlug|catalogDescription|weightGrams|lengthMm|widthMm|heightMm|posEnabled|retailEnabled|catalogSlugLocked|catalogVersion|retailPublished|packingRules) +.*$/gm,"");
     assert.notEqual(catalogFree,schema);
     const mto = catalogFree.replace(/model ProductUnit \{[^]*?\n\}/,"").replace(/model ProductPrice \{[^]*?\n\}/,"")
@@ -172,6 +176,11 @@ async function main() {
     migrate("voucher-retail.sql");
     assert.equal(await db.retailVoucher.count(),0);
     assert.equal(await db.retailVoucherClaim.count(),0);
+    migrate("pembayaran-snap-retail.sql");
+    migrate("pembayaran-snap-retail.sql");
+    assert.equal(await db.retailPaymentAttempt.count(),0);
+    assert.equal(await db.retailPaymentEvent.count(),0);
+    assert.equal(await db.retailPaymentAnomaly.count(),0);
     setDatabase(db);
     const hash = await bcrypt.hash(pwd, 4);
     for (const [i, role] of ["Owner","Admin","Tamu","Asing","Admin"].entries()) {
@@ -590,7 +599,11 @@ async function suite() {
   const retailOrder = await require("./uji-checkout-retail-api.cjs")({db,request,call,assert});
   await require("./uji-pelacakan-retail-api.cjs")({db,request,assert,retailOrder});
   const vouchers = await require("./uji-voucher-retail-api.cjs")({db,request,assert});
-  await require("./uji-voucher-checkout-api.cjs")({db,request,call,assert,checkoutBody:retailOrder.checkoutBody,vouchers});
+  const voucherOrder = await require("./uji-voucher-checkout-api.cjs")({db,request,call,assert,checkoutBody:retailOrder.checkoutBody,vouchers});
+  await require("./uji-pembayaran-retail-api.cjs")({db,request,call,assert,paymentOrder:retailOrder.paymentOrder,
+    voucherOrder:voucherOrder.shippingOrder});
+  await require("./uji-pembayaran-status-api.cjs")({db,request,call,assert,paymentOrder:retailOrder.paymentOrder,
+    voucherOrder:voucherOrder.shippingOrder,goodsOrder:voucherOrder.goodsOrder});
   const missing = [...rules.keys()].filter(k=>!seen.has(k) && !k.startsWith("upload/"));
   assert.deepEqual(missing,[]);
   console.log(checked,"pemeriksaan status,",rules.size-2,"operasi berhasil dengan PostgreSQL");
@@ -1015,6 +1028,7 @@ async function browserChecks({phone,code,trx,saleId}) {
     }
     await ownerRetailTrackingBrowserChecks(page,answers);
     await ownerRetailVoucherBrowserChecks(page);
+    await ownerRetailPaymentBrowserChecks(page);
     await retailBrowserChecks(browser,baseURL);
     assert.deepEqual(errors,[]);
     console.log("Browser: keluar, pergantian pengguna, cart Tamu, WhatsApp simulasi, gagal muat dan login ulang OK");
@@ -1022,6 +1036,32 @@ async function browserChecks({phone,code,trx,saleId}) {
     await browser?.close();
     server.kill();
   }
+}
+
+async function ownerRetailPaymentBrowserChecks(page) {
+  const pattern="**/api/pembayaran-retail/rekonsiliasi";
+  const item={providerOrderId:"LF-ABCDEF123456-P1",orderCode:"LF-ABCDEF123456",orderStatus:"WAITING_PAYMENT",
+    paymentHold:false,status:"UNKNOWN",amount:17000,environment:"sandbox",createdAt:"2026-12-29T00:00:00.000Z",
+    lastCheckedAt:null,anomalies:[]};
+  await page.route(pattern,async route=>{
+    if(route.request().method()==="POST") {
+      assert.equal(route.request().postDataJSON().providerOrderId,item.providerOrderId);
+      item.status="PAID"; item.orderStatus="PAID";
+      await route.fulfill({status:200,contentType:"application/json",
+        body:JSON.stringify({status:"PAID",orderStatus:"PAID"})});
+    } else await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify([item])});
+  });
+  try {
+    await page.goto("/pembayaran-retail");
+    await page.getByRole("heading",{name:"Pembayaran retail"}).waitFor();
+    await page.getByText("LF-ABCDEF123456-P1").waitFor();
+    await page.getByRole("button",{name:"Periksa status resmi"}).click();
+    await page.getByText(/Hasil pemeriksaan.*PAID/).waitFor();
+    await page.setViewportSize({width:390,height:844});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.setViewportSize({width:1440,height:900});
+    console.log("Browser Owner rekonsiliasi pembayaran dan responsif OK");
+  } finally { await page.unroute(pattern); }
 }
 
 async function ownerRetailVoucherBrowserChecks(page) {
@@ -1258,7 +1298,7 @@ async function retailBrowserChecks(browser,baseURL) {
         let trackingFailed=true;
         await page.route("**/api/pesanan-online/lacak",route=>route.fulfill({status:trackingFailed?404:200,
           contentType:"application/json",body:JSON.stringify(trackingFailed?{error:"Pesanan atau akses tidak ditemukan."}:{
-            code:"LF-ABCDEF123456",status:"WAITING_PAYMENT",total:41000,
+            code:"LF-ABCDEF123456",status:"WAITING_PAYMENT",total:17000,paymentAvailable:true,payment:null,
             items:[{productName:"Uji Varian",variantName:"Merah",quantity:2,subtotal:24000}],
             shipments:[{parcelIndex:0,courierName:"SiCepat",trackingNumber:"SCP123456",
               trackingUrl:"https://sicepat.com/track/SCP123456"}]})}));
@@ -1269,6 +1309,14 @@ async function retailBrowserChecks(browser,baseURL) {
         trackingFailed=false;
         await page.getByRole("button",{name:"Buka pesanan"}).click();
         await page.getByText("SCP123456").waitFor();
+        await page.route("**/api/pembayaran-retail/mulai",route=>route.fulfill({status:201,
+          contentType:"application/json",body:JSON.stringify({status:"READY",
+            redirectUrl:"https://app.sandbox.midtrans.com/snap/v2/vtweb/uji"})}));
+        await page.getByRole("button",{name:"Mulai pembayaran"}).click();
+        const paymentLink=page.getByRole("link",{name:"Buka pembayaran Midtrans"});
+        await paymentLink.waitFor();
+        assert.equal(await paymentLink.getAttribute("rel"),"noopener noreferrer");
+        assert.equal(await paymentLink.getAttribute("href"),"https://app.sandbox.midtrans.com/snap/v2/vtweb/uji");
         assert.equal(await page.getByRole("link",{name:"Buka pelacakan kurir"}).getAttribute("rel"),"noopener noreferrer");
         assert(!page.url().includes("a".repeat(64)));
         assert(!JSON.stringify(await page.evaluate(()=>Object.entries(localStorage))).includes("a".repeat(64)));

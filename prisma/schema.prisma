@@ -160,6 +160,7 @@ model OnlineOrder {
   guestAccessHash         String   @unique
   guestAccessExpiresAt    DateTime
   status                  String
+  paymentHold             Boolean  @default(false)
   buyerEmail              String
   destination             Json
   origin                  Json
@@ -183,6 +184,7 @@ model OnlineOrder {
   history                 OnlineOrderStatusHistory[]
   shipments               OnlineOrderShipment[]
   voucherClaim            RetailVoucherClaim?
+  paymentAttempt          RetailPaymentAttempt?
 
   @@index([createdAt])
   @@index([status, createdAt])
@@ -270,6 +272,53 @@ model RetailVoucherClaim {
   updatedAt     DateTime      @updatedAt
 
   @@index([voucherId, status])
+}
+
+model RetailPaymentAttempt {
+  id              String   @id @db.Uuid
+  onlineOrderId   String   @unique @db.Uuid
+  order           OnlineOrder @relation(fields: [onlineOrderId], references: [id], onDelete: Restrict)
+  providerOrderId String   @unique
+  environment     String
+  amount          Int
+  currency        String   @default("IDR")
+  status          String
+  snapUrl         String?
+  snapExpiresAt   DateTime?
+  providerTransactionId String?
+  paymentType     String?
+  lastCheckedAt   DateTime?
+  settledAt       DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  events          RetailPaymentEvent[]
+  anomalies       RetailPaymentAnomaly[]
+
+  @@index([status, updatedAt])
+}
+
+model RetailPaymentEvent {
+  id          Int      @id @default(autoincrement())
+  attemptId   String   @db.Uuid
+  attempt     RetailPaymentAttempt @relation(fields: [attemptId], references: [id], onDelete: Restrict)
+  eventHash   String   @unique
+  source      String
+  providerStatus String
+  outcome     String
+  createdAt   DateTime @default(now())
+
+  @@index([attemptId, createdAt])
+}
+
+model RetailPaymentAnomaly {
+  id          Int      @id @default(autoincrement())
+  attemptId   String   @db.Uuid
+  attempt     RetailPaymentAttempt @relation(fields: [attemptId], references: [id], onDelete: Restrict)
+  reason      String
+  resolvedAt  DateTime?
+  createdAt   DateTime @default(now())
+
+  @@index([attemptId, resolvedAt])
 }
 
 model Transaction {

@@ -34,7 +34,7 @@ Server MUST memverifikasi autentisitas notifikasi dan mengonfirmasi status resmi
 
 ### Requirement: Kegagalan dan pemulihan dapat ditelusuri
 
-Status gagal atau kedaluwarsa yang sudah definitif MUST menutup percobaan dan melepaskan hak voucher `RESERVED` yang belum lunas. Pembayaran ulang setelah itu MUST melalui checkout baru dengan persetujuan total terbaru. Status belum ditemukan atau respons jaringan tidak pasti MUST tetap dapat direkonsiliasi tanpa membuka tagihan kedua. Bila dana terlambat atau dua percobaan lunas, semua dana yang terverifikasi MUST terlihat sebagai anomali untuk penyelesaian staf tanpa penjualan kedua. Tamu hanya boleh melihat status dan tautan bayar milik order yang dibuktikan.
+Status gagal atau kedaluwarsa yang sudah definitif MUST menutup percobaan dan melepaskan hak voucher `RESERVED` yang belum lunas. Pembayaran ulang setelah itu MUST melalui checkout baru dengan persetujuan total terbaru. Status belum ditemukan atau respons jaringan tidak pasti MUST tetap dapat direkonsiliasi tanpa membuka tagihan kedua. Satu order hanya memiliki satu percobaan pada fase ini. Bila dana pada percobaan yang sudah ditutup ternyata terverifikasi, dana itu MUST terlihat sebagai anomali untuk penyelesaian staf tanpa penjualan kedua. Tamu hanya boleh melihat status dan tautan bayar milik order yang dibuktikan.
 
 #### Scenario: Snap belum memilih metode
 - **WHEN** pemeriksaan resmi belum menemukan transaksi Snap yang baru dibuat

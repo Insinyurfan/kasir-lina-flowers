@@ -84,6 +84,21 @@ export type RetailVoucher = $Result.DefaultSelection<Prisma.$RetailVoucherPayloa
  */
 export type RetailVoucherClaim = $Result.DefaultSelection<Prisma.$RetailVoucherClaimPayload>
 /**
+ * Model RetailPaymentAttempt
+ * 
+ */
+export type RetailPaymentAttempt = $Result.DefaultSelection<Prisma.$RetailPaymentAttemptPayload>
+/**
+ * Model RetailPaymentEvent
+ * 
+ */
+export type RetailPaymentEvent = $Result.DefaultSelection<Prisma.$RetailPaymentEventPayload>
+/**
+ * Model RetailPaymentAnomaly
+ * 
+ */
+export type RetailPaymentAnomaly = $Result.DefaultSelection<Prisma.$RetailPaymentAnomalyPayload>
+/**
  * Model Transaction
  * 
  */
@@ -456,6 +471,36 @@ export class PrismaClient<
     * ```
     */
   get retailVoucherClaim(): Prisma.RetailVoucherClaimDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.retailPaymentAttempt`: Exposes CRUD operations for the **RetailPaymentAttempt** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RetailPaymentAttempts
+    * const retailPaymentAttempts = await prisma.retailPaymentAttempt.findMany()
+    * ```
+    */
+  get retailPaymentAttempt(): Prisma.RetailPaymentAttemptDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.retailPaymentEvent`: Exposes CRUD operations for the **RetailPaymentEvent** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RetailPaymentEvents
+    * const retailPaymentEvents = await prisma.retailPaymentEvent.findMany()
+    * ```
+    */
+  get retailPaymentEvent(): Prisma.RetailPaymentEventDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.retailPaymentAnomaly`: Exposes CRUD operations for the **RetailPaymentAnomaly** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RetailPaymentAnomalies
+    * const retailPaymentAnomalies = await prisma.retailPaymentAnomaly.findMany()
+    * ```
+    */
+  get retailPaymentAnomaly(): Prisma.RetailPaymentAnomalyDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.transaction`: Exposes CRUD operations for the **Transaction** model.
@@ -1141,6 +1186,9 @@ export namespace Prisma {
     OnlineOrderShipment: 'OnlineOrderShipment',
     RetailVoucher: 'RetailVoucher',
     RetailVoucherClaim: 'RetailVoucherClaim',
+    RetailPaymentAttempt: 'RetailPaymentAttempt',
+    RetailPaymentEvent: 'RetailPaymentEvent',
+    RetailPaymentAnomaly: 'RetailPaymentAnomaly',
     Transaction: 'Transaction',
     Payment: 'Payment',
     Expense: 'Expense',
@@ -1182,7 +1230,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "product" | "productVariant" | "catalogCategory" | "retailShippingOrigin" | "retailPackingRule" | "retailQuoteBudget" | "retailPackingFeePolicy" | "onlineOrder" | "onlineOrderItem" | "onlineOrderStatusHistory" | "onlineOrderShipment" | "retailVoucher" | "retailVoucherClaim" | "transaction" | "payment" | "expense" | "transactionItem" | "kelompok" | "pengrajin" | "tarifPengrajin" | "penugasan" | "setoran" | "penarikan" | "storeSetting" | "customerPrice" | "customer" | "customerCode" | "notification" | "activityLog" | "userCart" | "userCartItem" | "orderRequest" | "orderStatusHistory" | "orderRequestItem" | "productUnit" | "productPrice"
+      modelProps: "user" | "product" | "productVariant" | "catalogCategory" | "retailShippingOrigin" | "retailPackingRule" | "retailQuoteBudget" | "retailPackingFeePolicy" | "onlineOrder" | "onlineOrderItem" | "onlineOrderStatusHistory" | "onlineOrderShipment" | "retailVoucher" | "retailVoucherClaim" | "retailPaymentAttempt" | "retailPaymentEvent" | "retailPaymentAnomaly" | "transaction" | "payment" | "expense" | "transactionItem" | "kelompok" | "pengrajin" | "tarifPengrajin" | "penugasan" | "setoran" | "penarikan" | "storeSetting" | "customerPrice" | "customer" | "customerCode" | "notification" | "activityLog" | "userCart" | "userCartItem" | "orderRequest" | "orderStatusHistory" | "orderRequestItem" | "productUnit" | "productPrice"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2219,6 +2267,228 @@ export namespace Prisma {
           count: {
             args: Prisma.RetailVoucherClaimCountArgs<ExtArgs>
             result: $Utils.Optional<RetailVoucherClaimCountAggregateOutputType> | number
+          }
+        }
+      }
+      RetailPaymentAttempt: {
+        payload: Prisma.$RetailPaymentAttemptPayload<ExtArgs>
+        fields: Prisma.RetailPaymentAttemptFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RetailPaymentAttemptFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentAttemptPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RetailPaymentAttemptFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentAttemptPayload>
+          }
+          findFirst: {
+            args: Prisma.RetailPaymentAttemptFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentAttemptPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RetailPaymentAttemptFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentAttemptPayload>
+          }
+          findMany: {
+            args: Prisma.RetailPaymentAttemptFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentAttemptPayload>[]
+          }
+          create: {
+            args: Prisma.RetailPaymentAttemptCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentAttemptPayload>
+          }
+          createMany: {
+            args: Prisma.RetailPaymentAttemptCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RetailPaymentAttemptCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentAttemptPayload>[]
+          }
+          delete: {
+            args: Prisma.RetailPaymentAttemptDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentAttemptPayload>
+          }
+          update: {
+            args: Prisma.RetailPaymentAttemptUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentAttemptPayload>
+          }
+          deleteMany: {
+            args: Prisma.RetailPaymentAttemptDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RetailPaymentAttemptUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.RetailPaymentAttemptUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentAttemptPayload>[]
+          }
+          upsert: {
+            args: Prisma.RetailPaymentAttemptUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentAttemptPayload>
+          }
+          aggregate: {
+            args: Prisma.RetailPaymentAttemptAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRetailPaymentAttempt>
+          }
+          groupBy: {
+            args: Prisma.RetailPaymentAttemptGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RetailPaymentAttemptGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RetailPaymentAttemptCountArgs<ExtArgs>
+            result: $Utils.Optional<RetailPaymentAttemptCountAggregateOutputType> | number
+          }
+        }
+      }
+      RetailPaymentEvent: {
+        payload: Prisma.$RetailPaymentEventPayload<ExtArgs>
+        fields: Prisma.RetailPaymentEventFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RetailPaymentEventFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentEventPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RetailPaymentEventFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentEventPayload>
+          }
+          findFirst: {
+            args: Prisma.RetailPaymentEventFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentEventPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RetailPaymentEventFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentEventPayload>
+          }
+          findMany: {
+            args: Prisma.RetailPaymentEventFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentEventPayload>[]
+          }
+          create: {
+            args: Prisma.RetailPaymentEventCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentEventPayload>
+          }
+          createMany: {
+            args: Prisma.RetailPaymentEventCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RetailPaymentEventCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentEventPayload>[]
+          }
+          delete: {
+            args: Prisma.RetailPaymentEventDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentEventPayload>
+          }
+          update: {
+            args: Prisma.RetailPaymentEventUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentEventPayload>
+          }
+          deleteMany: {
+            args: Prisma.RetailPaymentEventDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RetailPaymentEventUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.RetailPaymentEventUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentEventPayload>[]
+          }
+          upsert: {
+            args: Prisma.RetailPaymentEventUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentEventPayload>
+          }
+          aggregate: {
+            args: Prisma.RetailPaymentEventAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRetailPaymentEvent>
+          }
+          groupBy: {
+            args: Prisma.RetailPaymentEventGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RetailPaymentEventGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RetailPaymentEventCountArgs<ExtArgs>
+            result: $Utils.Optional<RetailPaymentEventCountAggregateOutputType> | number
+          }
+        }
+      }
+      RetailPaymentAnomaly: {
+        payload: Prisma.$RetailPaymentAnomalyPayload<ExtArgs>
+        fields: Prisma.RetailPaymentAnomalyFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RetailPaymentAnomalyFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentAnomalyPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RetailPaymentAnomalyFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentAnomalyPayload>
+          }
+          findFirst: {
+            args: Prisma.RetailPaymentAnomalyFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentAnomalyPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RetailPaymentAnomalyFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentAnomalyPayload>
+          }
+          findMany: {
+            args: Prisma.RetailPaymentAnomalyFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentAnomalyPayload>[]
+          }
+          create: {
+            args: Prisma.RetailPaymentAnomalyCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentAnomalyPayload>
+          }
+          createMany: {
+            args: Prisma.RetailPaymentAnomalyCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RetailPaymentAnomalyCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentAnomalyPayload>[]
+          }
+          delete: {
+            args: Prisma.RetailPaymentAnomalyDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentAnomalyPayload>
+          }
+          update: {
+            args: Prisma.RetailPaymentAnomalyUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentAnomalyPayload>
+          }
+          deleteMany: {
+            args: Prisma.RetailPaymentAnomalyDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RetailPaymentAnomalyUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.RetailPaymentAnomalyUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentAnomalyPayload>[]
+          }
+          upsert: {
+            args: Prisma.RetailPaymentAnomalyUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPaymentAnomalyPayload>
+          }
+          aggregate: {
+            args: Prisma.RetailPaymentAnomalyAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRetailPaymentAnomaly>
+          }
+          groupBy: {
+            args: Prisma.RetailPaymentAnomalyGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RetailPaymentAnomalyGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RetailPaymentAnomalyCountArgs<ExtArgs>
+            result: $Utils.Optional<RetailPaymentAnomalyCountAggregateOutputType> | number
           }
         }
       }
@@ -4034,6 +4304,9 @@ export namespace Prisma {
     onlineOrderShipment?: OnlineOrderShipmentOmit
     retailVoucher?: RetailVoucherOmit
     retailVoucherClaim?: RetailVoucherClaimOmit
+    retailPaymentAttempt?: RetailPaymentAttemptOmit
+    retailPaymentEvent?: RetailPaymentEventOmit
+    retailPaymentAnomaly?: RetailPaymentAnomalyOmit
     transaction?: TransactionOmit
     payment?: PaymentOmit
     expense?: ExpenseOmit
@@ -4396,6 +4669,46 @@ export namespace Prisma {
    */
   export type RetailVoucherCountOutputTypeCountClaimsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: RetailVoucherClaimWhereInput
+  }
+
+
+  /**
+   * Count Type RetailPaymentAttemptCountOutputType
+   */
+
+  export type RetailPaymentAttemptCountOutputType = {
+    events: number
+    anomalies: number
+  }
+
+  export type RetailPaymentAttemptCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    events?: boolean | RetailPaymentAttemptCountOutputTypeCountEventsArgs
+    anomalies?: boolean | RetailPaymentAttemptCountOutputTypeCountAnomaliesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * RetailPaymentAttemptCountOutputType without action
+   */
+  export type RetailPaymentAttemptCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAttemptCountOutputType
+     */
+    select?: RetailPaymentAttemptCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * RetailPaymentAttemptCountOutputType without action
+   */
+  export type RetailPaymentAttemptCountOutputTypeCountEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailPaymentEventWhereInput
+  }
+
+  /**
+   * RetailPaymentAttemptCountOutputType without action
+   */
+  export type RetailPaymentAttemptCountOutputTypeCountAnomaliesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailPaymentAnomalyWhereInput
   }
 
 
@@ -14505,6 +14818,7 @@ export namespace Prisma {
     guestAccessHash: string | null
     guestAccessExpiresAt: Date | null
     status: string | null
+    paymentHold: boolean | null
     buyerEmail: string | null
     packageVersion: string | null
     packingFeePolicyVersion: number | null
@@ -14530,6 +14844,7 @@ export namespace Prisma {
     guestAccessHash: string | null
     guestAccessExpiresAt: Date | null
     status: string | null
+    paymentHold: boolean | null
     buyerEmail: string | null
     packageVersion: string | null
     packingFeePolicyVersion: number | null
@@ -14555,6 +14870,7 @@ export namespace Prisma {
     guestAccessHash: number
     guestAccessExpiresAt: number
     status: number
+    paymentHold: number
     buyerEmail: number
     destination: number
     origin: number
@@ -14610,6 +14926,7 @@ export namespace Prisma {
     guestAccessHash?: true
     guestAccessExpiresAt?: true
     status?: true
+    paymentHold?: true
     buyerEmail?: true
     packageVersion?: true
     packingFeePolicyVersion?: true
@@ -14635,6 +14952,7 @@ export namespace Prisma {
     guestAccessHash?: true
     guestAccessExpiresAt?: true
     status?: true
+    paymentHold?: true
     buyerEmail?: true
     packageVersion?: true
     packingFeePolicyVersion?: true
@@ -14660,6 +14978,7 @@ export namespace Prisma {
     guestAccessHash?: true
     guestAccessExpiresAt?: true
     status?: true
+    paymentHold?: true
     buyerEmail?: true
     destination?: true
     origin?: true
@@ -14776,6 +15095,7 @@ export namespace Prisma {
     guestAccessHash: string
     guestAccessExpiresAt: Date
     status: string
+    paymentHold: boolean
     buyerEmail: string
     destination: JsonValue
     origin: JsonValue
@@ -14824,6 +15144,7 @@ export namespace Prisma {
     guestAccessHash?: boolean
     guestAccessExpiresAt?: boolean
     status?: boolean
+    paymentHold?: boolean
     buyerEmail?: boolean
     destination?: boolean
     origin?: boolean
@@ -14847,6 +15168,7 @@ export namespace Prisma {
     history?: boolean | OnlineOrder$historyArgs<ExtArgs>
     shipments?: boolean | OnlineOrder$shipmentsArgs<ExtArgs>
     voucherClaim?: boolean | OnlineOrder$voucherClaimArgs<ExtArgs>
+    paymentAttempt?: boolean | OnlineOrder$paymentAttemptArgs<ExtArgs>
     _count?: boolean | OnlineOrderCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["onlineOrder"]>
 
@@ -14858,6 +15180,7 @@ export namespace Prisma {
     guestAccessHash?: boolean
     guestAccessExpiresAt?: boolean
     status?: boolean
+    paymentHold?: boolean
     buyerEmail?: boolean
     destination?: boolean
     origin?: boolean
@@ -14887,6 +15210,7 @@ export namespace Prisma {
     guestAccessHash?: boolean
     guestAccessExpiresAt?: boolean
     status?: boolean
+    paymentHold?: boolean
     buyerEmail?: boolean
     destination?: boolean
     origin?: boolean
@@ -14916,6 +15240,7 @@ export namespace Prisma {
     guestAccessHash?: boolean
     guestAccessExpiresAt?: boolean
     status?: boolean
+    paymentHold?: boolean
     buyerEmail?: boolean
     destination?: boolean
     origin?: boolean
@@ -14937,12 +15262,13 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type OnlineOrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "idempotencyHash" | "requestHash" | "guestAccessHash" | "guestAccessExpiresAt" | "status" | "buyerEmail" | "destination" | "origin" | "service" | "parcels" | "packageVersion" | "packingFeePolicyVersion" | "itemSubtotal" | "discountGoods" | "packingFee" | "shippingFee" | "discountShipping" | "total" | "voucherCode" | "voucherKind" | "voucherAmount" | "voucherVersion" | "createdAt" | "updatedAt", ExtArgs["result"]["onlineOrder"]>
+  export type OnlineOrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "idempotencyHash" | "requestHash" | "guestAccessHash" | "guestAccessExpiresAt" | "status" | "paymentHold" | "buyerEmail" | "destination" | "origin" | "service" | "parcels" | "packageVersion" | "packingFeePolicyVersion" | "itemSubtotal" | "discountGoods" | "packingFee" | "shippingFee" | "discountShipping" | "total" | "voucherCode" | "voucherKind" | "voucherAmount" | "voucherVersion" | "createdAt" | "updatedAt", ExtArgs["result"]["onlineOrder"]>
   export type OnlineOrderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     items?: boolean | OnlineOrder$itemsArgs<ExtArgs>
     history?: boolean | OnlineOrder$historyArgs<ExtArgs>
     shipments?: boolean | OnlineOrder$shipmentsArgs<ExtArgs>
     voucherClaim?: boolean | OnlineOrder$voucherClaimArgs<ExtArgs>
+    paymentAttempt?: boolean | OnlineOrder$paymentAttemptArgs<ExtArgs>
     _count?: boolean | OnlineOrderCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type OnlineOrderIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -14955,6 +15281,7 @@ export namespace Prisma {
       history: Prisma.$OnlineOrderStatusHistoryPayload<ExtArgs>[]
       shipments: Prisma.$OnlineOrderShipmentPayload<ExtArgs>[]
       voucherClaim: Prisma.$RetailVoucherClaimPayload<ExtArgs> | null
+      paymentAttempt: Prisma.$RetailPaymentAttemptPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -14964,6 +15291,7 @@ export namespace Prisma {
       guestAccessHash: string
       guestAccessExpiresAt: Date
       status: string
+      paymentHold: boolean
       buyerEmail: string
       destination: Prisma.JsonValue
       origin: Prisma.JsonValue
@@ -15381,6 +15709,7 @@ export namespace Prisma {
     history<T extends OnlineOrder$historyArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrder$historyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OnlineOrderStatusHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     shipments<T extends OnlineOrder$shipmentsArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrder$shipmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OnlineOrderShipmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     voucherClaim<T extends OnlineOrder$voucherClaimArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrder$voucherClaimArgs<ExtArgs>>): Prisma__RetailVoucherClaimClient<$Result.GetResult<Prisma.$RetailVoucherClaimPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    paymentAttempt<T extends OnlineOrder$paymentAttemptArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrder$paymentAttemptArgs<ExtArgs>>): Prisma__RetailPaymentAttemptClient<$Result.GetResult<Prisma.$RetailPaymentAttemptPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -15417,6 +15746,7 @@ export namespace Prisma {
     readonly guestAccessHash: FieldRef<"OnlineOrder", 'String'>
     readonly guestAccessExpiresAt: FieldRef<"OnlineOrder", 'DateTime'>
     readonly status: FieldRef<"OnlineOrder", 'String'>
+    readonly paymentHold: FieldRef<"OnlineOrder", 'Boolean'>
     readonly buyerEmail: FieldRef<"OnlineOrder", 'String'>
     readonly destination: FieldRef<"OnlineOrder", 'Json'>
     readonly origin: FieldRef<"OnlineOrder", 'Json'>
@@ -15912,6 +16242,25 @@ export namespace Prisma {
      */
     include?: RetailVoucherClaimInclude<ExtArgs> | null
     where?: RetailVoucherClaimWhereInput
+  }
+
+  /**
+   * OnlineOrder.paymentAttempt
+   */
+  export type OnlineOrder$paymentAttemptArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAttempt
+     */
+    select?: RetailPaymentAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAttempt
+     */
+    omit?: RetailPaymentAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAttemptInclude<ExtArgs> | null
+    where?: RetailPaymentAttemptWhereInput
   }
 
   /**
@@ -21817,6 +22166,3496 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: RetailVoucherClaimInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model RetailPaymentAttempt
+   */
+
+  export type AggregateRetailPaymentAttempt = {
+    _count: RetailPaymentAttemptCountAggregateOutputType | null
+    _avg: RetailPaymentAttemptAvgAggregateOutputType | null
+    _sum: RetailPaymentAttemptSumAggregateOutputType | null
+    _min: RetailPaymentAttemptMinAggregateOutputType | null
+    _max: RetailPaymentAttemptMaxAggregateOutputType | null
+  }
+
+  export type RetailPaymentAttemptAvgAggregateOutputType = {
+    amount: number | null
+  }
+
+  export type RetailPaymentAttemptSumAggregateOutputType = {
+    amount: number | null
+  }
+
+  export type RetailPaymentAttemptMinAggregateOutputType = {
+    id: string | null
+    onlineOrderId: string | null
+    providerOrderId: string | null
+    environment: string | null
+    amount: number | null
+    currency: string | null
+    status: string | null
+    snapUrl: string | null
+    snapExpiresAt: Date | null
+    providerTransactionId: string | null
+    paymentType: string | null
+    lastCheckedAt: Date | null
+    settledAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RetailPaymentAttemptMaxAggregateOutputType = {
+    id: string | null
+    onlineOrderId: string | null
+    providerOrderId: string | null
+    environment: string | null
+    amount: number | null
+    currency: string | null
+    status: string | null
+    snapUrl: string | null
+    snapExpiresAt: Date | null
+    providerTransactionId: string | null
+    paymentType: string | null
+    lastCheckedAt: Date | null
+    settledAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RetailPaymentAttemptCountAggregateOutputType = {
+    id: number
+    onlineOrderId: number
+    providerOrderId: number
+    environment: number
+    amount: number
+    currency: number
+    status: number
+    snapUrl: number
+    snapExpiresAt: number
+    providerTransactionId: number
+    paymentType: number
+    lastCheckedAt: number
+    settledAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type RetailPaymentAttemptAvgAggregateInputType = {
+    amount?: true
+  }
+
+  export type RetailPaymentAttemptSumAggregateInputType = {
+    amount?: true
+  }
+
+  export type RetailPaymentAttemptMinAggregateInputType = {
+    id?: true
+    onlineOrderId?: true
+    providerOrderId?: true
+    environment?: true
+    amount?: true
+    currency?: true
+    status?: true
+    snapUrl?: true
+    snapExpiresAt?: true
+    providerTransactionId?: true
+    paymentType?: true
+    lastCheckedAt?: true
+    settledAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RetailPaymentAttemptMaxAggregateInputType = {
+    id?: true
+    onlineOrderId?: true
+    providerOrderId?: true
+    environment?: true
+    amount?: true
+    currency?: true
+    status?: true
+    snapUrl?: true
+    snapExpiresAt?: true
+    providerTransactionId?: true
+    paymentType?: true
+    lastCheckedAt?: true
+    settledAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RetailPaymentAttemptCountAggregateInputType = {
+    id?: true
+    onlineOrderId?: true
+    providerOrderId?: true
+    environment?: true
+    amount?: true
+    currency?: true
+    status?: true
+    snapUrl?: true
+    snapExpiresAt?: true
+    providerTransactionId?: true
+    paymentType?: true
+    lastCheckedAt?: true
+    settledAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type RetailPaymentAttemptAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailPaymentAttempt to aggregate.
+     */
+    where?: RetailPaymentAttemptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPaymentAttempts to fetch.
+     */
+    orderBy?: RetailPaymentAttemptOrderByWithRelationInput | RetailPaymentAttemptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RetailPaymentAttemptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPaymentAttempts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPaymentAttempts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RetailPaymentAttempts
+    **/
+    _count?: true | RetailPaymentAttemptCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RetailPaymentAttemptAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RetailPaymentAttemptSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RetailPaymentAttemptMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RetailPaymentAttemptMaxAggregateInputType
+  }
+
+  export type GetRetailPaymentAttemptAggregateType<T extends RetailPaymentAttemptAggregateArgs> = {
+        [P in keyof T & keyof AggregateRetailPaymentAttempt]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRetailPaymentAttempt[P]>
+      : GetScalarType<T[P], AggregateRetailPaymentAttempt[P]>
+  }
+
+
+
+
+  export type RetailPaymentAttemptGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailPaymentAttemptWhereInput
+    orderBy?: RetailPaymentAttemptOrderByWithAggregationInput | RetailPaymentAttemptOrderByWithAggregationInput[]
+    by: RetailPaymentAttemptScalarFieldEnum[] | RetailPaymentAttemptScalarFieldEnum
+    having?: RetailPaymentAttemptScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RetailPaymentAttemptCountAggregateInputType | true
+    _avg?: RetailPaymentAttemptAvgAggregateInputType
+    _sum?: RetailPaymentAttemptSumAggregateInputType
+    _min?: RetailPaymentAttemptMinAggregateInputType
+    _max?: RetailPaymentAttemptMaxAggregateInputType
+  }
+
+  export type RetailPaymentAttemptGroupByOutputType = {
+    id: string
+    onlineOrderId: string
+    providerOrderId: string
+    environment: string
+    amount: number
+    currency: string
+    status: string
+    snapUrl: string | null
+    snapExpiresAt: Date | null
+    providerTransactionId: string | null
+    paymentType: string | null
+    lastCheckedAt: Date | null
+    settledAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: RetailPaymentAttemptCountAggregateOutputType | null
+    _avg: RetailPaymentAttemptAvgAggregateOutputType | null
+    _sum: RetailPaymentAttemptSumAggregateOutputType | null
+    _min: RetailPaymentAttemptMinAggregateOutputType | null
+    _max: RetailPaymentAttemptMaxAggregateOutputType | null
+  }
+
+  type GetRetailPaymentAttemptGroupByPayload<T extends RetailPaymentAttemptGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RetailPaymentAttemptGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RetailPaymentAttemptGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RetailPaymentAttemptGroupByOutputType[P]>
+            : GetScalarType<T[P], RetailPaymentAttemptGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RetailPaymentAttemptSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    onlineOrderId?: boolean
+    providerOrderId?: boolean
+    environment?: boolean
+    amount?: boolean
+    currency?: boolean
+    status?: boolean
+    snapUrl?: boolean
+    snapExpiresAt?: boolean
+    providerTransactionId?: boolean
+    paymentType?: boolean
+    lastCheckedAt?: boolean
+    settledAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+    events?: boolean | RetailPaymentAttempt$eventsArgs<ExtArgs>
+    anomalies?: boolean | RetailPaymentAttempt$anomaliesArgs<ExtArgs>
+    _count?: boolean | RetailPaymentAttemptCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailPaymentAttempt"]>
+
+  export type RetailPaymentAttemptSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    onlineOrderId?: boolean
+    providerOrderId?: boolean
+    environment?: boolean
+    amount?: boolean
+    currency?: boolean
+    status?: boolean
+    snapUrl?: boolean
+    snapExpiresAt?: boolean
+    providerTransactionId?: boolean
+    paymentType?: boolean
+    lastCheckedAt?: boolean
+    settledAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailPaymentAttempt"]>
+
+  export type RetailPaymentAttemptSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    onlineOrderId?: boolean
+    providerOrderId?: boolean
+    environment?: boolean
+    amount?: boolean
+    currency?: boolean
+    status?: boolean
+    snapUrl?: boolean
+    snapExpiresAt?: boolean
+    providerTransactionId?: boolean
+    paymentType?: boolean
+    lastCheckedAt?: boolean
+    settledAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailPaymentAttempt"]>
+
+  export type RetailPaymentAttemptSelectScalar = {
+    id?: boolean
+    onlineOrderId?: boolean
+    providerOrderId?: boolean
+    environment?: boolean
+    amount?: boolean
+    currency?: boolean
+    status?: boolean
+    snapUrl?: boolean
+    snapExpiresAt?: boolean
+    providerTransactionId?: boolean
+    paymentType?: boolean
+    lastCheckedAt?: boolean
+    settledAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type RetailPaymentAttemptOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "onlineOrderId" | "providerOrderId" | "environment" | "amount" | "currency" | "status" | "snapUrl" | "snapExpiresAt" | "providerTransactionId" | "paymentType" | "lastCheckedAt" | "settledAt" | "createdAt" | "updatedAt", ExtArgs["result"]["retailPaymentAttempt"]>
+  export type RetailPaymentAttemptInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+    events?: boolean | RetailPaymentAttempt$eventsArgs<ExtArgs>
+    anomalies?: boolean | RetailPaymentAttempt$anomaliesArgs<ExtArgs>
+    _count?: boolean | RetailPaymentAttemptCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type RetailPaymentAttemptIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }
+  export type RetailPaymentAttemptIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }
+
+  export type $RetailPaymentAttemptPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RetailPaymentAttempt"
+    objects: {
+      order: Prisma.$OnlineOrderPayload<ExtArgs>
+      events: Prisma.$RetailPaymentEventPayload<ExtArgs>[]
+      anomalies: Prisma.$RetailPaymentAnomalyPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      onlineOrderId: string
+      providerOrderId: string
+      environment: string
+      amount: number
+      currency: string
+      status: string
+      snapUrl: string | null
+      snapExpiresAt: Date | null
+      providerTransactionId: string | null
+      paymentType: string | null
+      lastCheckedAt: Date | null
+      settledAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["retailPaymentAttempt"]>
+    composites: {}
+  }
+
+  type RetailPaymentAttemptGetPayload<S extends boolean | null | undefined | RetailPaymentAttemptDefaultArgs> = $Result.GetResult<Prisma.$RetailPaymentAttemptPayload, S>
+
+  type RetailPaymentAttemptCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RetailPaymentAttemptFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RetailPaymentAttemptCountAggregateInputType | true
+    }
+
+  export interface RetailPaymentAttemptDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RetailPaymentAttempt'], meta: { name: 'RetailPaymentAttempt' } }
+    /**
+     * Find zero or one RetailPaymentAttempt that matches the filter.
+     * @param {RetailPaymentAttemptFindUniqueArgs} args - Arguments to find a RetailPaymentAttempt
+     * @example
+     * // Get one RetailPaymentAttempt
+     * const retailPaymentAttempt = await prisma.retailPaymentAttempt.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RetailPaymentAttemptFindUniqueArgs>(args: SelectSubset<T, RetailPaymentAttemptFindUniqueArgs<ExtArgs>>): Prisma__RetailPaymentAttemptClient<$Result.GetResult<Prisma.$RetailPaymentAttemptPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one RetailPaymentAttempt that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RetailPaymentAttemptFindUniqueOrThrowArgs} args - Arguments to find a RetailPaymentAttempt
+     * @example
+     * // Get one RetailPaymentAttempt
+     * const retailPaymentAttempt = await prisma.retailPaymentAttempt.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RetailPaymentAttemptFindUniqueOrThrowArgs>(args: SelectSubset<T, RetailPaymentAttemptFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RetailPaymentAttemptClient<$Result.GetResult<Prisma.$RetailPaymentAttemptPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailPaymentAttempt that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPaymentAttemptFindFirstArgs} args - Arguments to find a RetailPaymentAttempt
+     * @example
+     * // Get one RetailPaymentAttempt
+     * const retailPaymentAttempt = await prisma.retailPaymentAttempt.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RetailPaymentAttemptFindFirstArgs>(args?: SelectSubset<T, RetailPaymentAttemptFindFirstArgs<ExtArgs>>): Prisma__RetailPaymentAttemptClient<$Result.GetResult<Prisma.$RetailPaymentAttemptPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailPaymentAttempt that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPaymentAttemptFindFirstOrThrowArgs} args - Arguments to find a RetailPaymentAttempt
+     * @example
+     * // Get one RetailPaymentAttempt
+     * const retailPaymentAttempt = await prisma.retailPaymentAttempt.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RetailPaymentAttemptFindFirstOrThrowArgs>(args?: SelectSubset<T, RetailPaymentAttemptFindFirstOrThrowArgs<ExtArgs>>): Prisma__RetailPaymentAttemptClient<$Result.GetResult<Prisma.$RetailPaymentAttemptPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more RetailPaymentAttempts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPaymentAttemptFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RetailPaymentAttempts
+     * const retailPaymentAttempts = await prisma.retailPaymentAttempt.findMany()
+     * 
+     * // Get first 10 RetailPaymentAttempts
+     * const retailPaymentAttempts = await prisma.retailPaymentAttempt.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const retailPaymentAttemptWithIdOnly = await prisma.retailPaymentAttempt.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RetailPaymentAttemptFindManyArgs>(args?: SelectSubset<T, RetailPaymentAttemptFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPaymentAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a RetailPaymentAttempt.
+     * @param {RetailPaymentAttemptCreateArgs} args - Arguments to create a RetailPaymentAttempt.
+     * @example
+     * // Create one RetailPaymentAttempt
+     * const RetailPaymentAttempt = await prisma.retailPaymentAttempt.create({
+     *   data: {
+     *     // ... data to create a RetailPaymentAttempt
+     *   }
+     * })
+     * 
+     */
+    create<T extends RetailPaymentAttemptCreateArgs>(args: SelectSubset<T, RetailPaymentAttemptCreateArgs<ExtArgs>>): Prisma__RetailPaymentAttemptClient<$Result.GetResult<Prisma.$RetailPaymentAttemptPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many RetailPaymentAttempts.
+     * @param {RetailPaymentAttemptCreateManyArgs} args - Arguments to create many RetailPaymentAttempts.
+     * @example
+     * // Create many RetailPaymentAttempts
+     * const retailPaymentAttempt = await prisma.retailPaymentAttempt.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RetailPaymentAttemptCreateManyArgs>(args?: SelectSubset<T, RetailPaymentAttemptCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many RetailPaymentAttempts and returns the data saved in the database.
+     * @param {RetailPaymentAttemptCreateManyAndReturnArgs} args - Arguments to create many RetailPaymentAttempts.
+     * @example
+     * // Create many RetailPaymentAttempts
+     * const retailPaymentAttempt = await prisma.retailPaymentAttempt.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many RetailPaymentAttempts and only return the `id`
+     * const retailPaymentAttemptWithIdOnly = await prisma.retailPaymentAttempt.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RetailPaymentAttemptCreateManyAndReturnArgs>(args?: SelectSubset<T, RetailPaymentAttemptCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPaymentAttemptPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a RetailPaymentAttempt.
+     * @param {RetailPaymentAttemptDeleteArgs} args - Arguments to delete one RetailPaymentAttempt.
+     * @example
+     * // Delete one RetailPaymentAttempt
+     * const RetailPaymentAttempt = await prisma.retailPaymentAttempt.delete({
+     *   where: {
+     *     // ... filter to delete one RetailPaymentAttempt
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RetailPaymentAttemptDeleteArgs>(args: SelectSubset<T, RetailPaymentAttemptDeleteArgs<ExtArgs>>): Prisma__RetailPaymentAttemptClient<$Result.GetResult<Prisma.$RetailPaymentAttemptPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one RetailPaymentAttempt.
+     * @param {RetailPaymentAttemptUpdateArgs} args - Arguments to update one RetailPaymentAttempt.
+     * @example
+     * // Update one RetailPaymentAttempt
+     * const retailPaymentAttempt = await prisma.retailPaymentAttempt.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RetailPaymentAttemptUpdateArgs>(args: SelectSubset<T, RetailPaymentAttemptUpdateArgs<ExtArgs>>): Prisma__RetailPaymentAttemptClient<$Result.GetResult<Prisma.$RetailPaymentAttemptPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more RetailPaymentAttempts.
+     * @param {RetailPaymentAttemptDeleteManyArgs} args - Arguments to filter RetailPaymentAttempts to delete.
+     * @example
+     * // Delete a few RetailPaymentAttempts
+     * const { count } = await prisma.retailPaymentAttempt.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RetailPaymentAttemptDeleteManyArgs>(args?: SelectSubset<T, RetailPaymentAttemptDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailPaymentAttempts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPaymentAttemptUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RetailPaymentAttempts
+     * const retailPaymentAttempt = await prisma.retailPaymentAttempt.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RetailPaymentAttemptUpdateManyArgs>(args: SelectSubset<T, RetailPaymentAttemptUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailPaymentAttempts and returns the data updated in the database.
+     * @param {RetailPaymentAttemptUpdateManyAndReturnArgs} args - Arguments to update many RetailPaymentAttempts.
+     * @example
+     * // Update many RetailPaymentAttempts
+     * const retailPaymentAttempt = await prisma.retailPaymentAttempt.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more RetailPaymentAttempts and only return the `id`
+     * const retailPaymentAttemptWithIdOnly = await prisma.retailPaymentAttempt.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends RetailPaymentAttemptUpdateManyAndReturnArgs>(args: SelectSubset<T, RetailPaymentAttemptUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPaymentAttemptPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one RetailPaymentAttempt.
+     * @param {RetailPaymentAttemptUpsertArgs} args - Arguments to update or create a RetailPaymentAttempt.
+     * @example
+     * // Update or create a RetailPaymentAttempt
+     * const retailPaymentAttempt = await prisma.retailPaymentAttempt.upsert({
+     *   create: {
+     *     // ... data to create a RetailPaymentAttempt
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RetailPaymentAttempt we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RetailPaymentAttemptUpsertArgs>(args: SelectSubset<T, RetailPaymentAttemptUpsertArgs<ExtArgs>>): Prisma__RetailPaymentAttemptClient<$Result.GetResult<Prisma.$RetailPaymentAttemptPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of RetailPaymentAttempts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPaymentAttemptCountArgs} args - Arguments to filter RetailPaymentAttempts to count.
+     * @example
+     * // Count the number of RetailPaymentAttempts
+     * const count = await prisma.retailPaymentAttempt.count({
+     *   where: {
+     *     // ... the filter for the RetailPaymentAttempts we want to count
+     *   }
+     * })
+    **/
+    count<T extends RetailPaymentAttemptCountArgs>(
+      args?: Subset<T, RetailPaymentAttemptCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RetailPaymentAttemptCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RetailPaymentAttempt.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPaymentAttemptAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RetailPaymentAttemptAggregateArgs>(args: Subset<T, RetailPaymentAttemptAggregateArgs>): Prisma.PrismaPromise<GetRetailPaymentAttemptAggregateType<T>>
+
+    /**
+     * Group by RetailPaymentAttempt.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPaymentAttemptGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RetailPaymentAttemptGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RetailPaymentAttemptGroupByArgs['orderBy'] }
+        : { orderBy?: RetailPaymentAttemptGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RetailPaymentAttemptGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRetailPaymentAttemptGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RetailPaymentAttempt model
+   */
+  readonly fields: RetailPaymentAttemptFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RetailPaymentAttempt.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RetailPaymentAttemptClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    order<T extends OnlineOrderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrderDefaultArgs<ExtArgs>>): Prisma__OnlineOrderClient<$Result.GetResult<Prisma.$OnlineOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    events<T extends RetailPaymentAttempt$eventsArgs<ExtArgs> = {}>(args?: Subset<T, RetailPaymentAttempt$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPaymentEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    anomalies<T extends RetailPaymentAttempt$anomaliesArgs<ExtArgs> = {}>(args?: Subset<T, RetailPaymentAttempt$anomaliesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPaymentAnomalyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RetailPaymentAttempt model
+   */
+  interface RetailPaymentAttemptFieldRefs {
+    readonly id: FieldRef<"RetailPaymentAttempt", 'String'>
+    readonly onlineOrderId: FieldRef<"RetailPaymentAttempt", 'String'>
+    readonly providerOrderId: FieldRef<"RetailPaymentAttempt", 'String'>
+    readonly environment: FieldRef<"RetailPaymentAttempt", 'String'>
+    readonly amount: FieldRef<"RetailPaymentAttempt", 'Int'>
+    readonly currency: FieldRef<"RetailPaymentAttempt", 'String'>
+    readonly status: FieldRef<"RetailPaymentAttempt", 'String'>
+    readonly snapUrl: FieldRef<"RetailPaymentAttempt", 'String'>
+    readonly snapExpiresAt: FieldRef<"RetailPaymentAttempt", 'DateTime'>
+    readonly providerTransactionId: FieldRef<"RetailPaymentAttempt", 'String'>
+    readonly paymentType: FieldRef<"RetailPaymentAttempt", 'String'>
+    readonly lastCheckedAt: FieldRef<"RetailPaymentAttempt", 'DateTime'>
+    readonly settledAt: FieldRef<"RetailPaymentAttempt", 'DateTime'>
+    readonly createdAt: FieldRef<"RetailPaymentAttempt", 'DateTime'>
+    readonly updatedAt: FieldRef<"RetailPaymentAttempt", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RetailPaymentAttempt findUnique
+   */
+  export type RetailPaymentAttemptFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAttempt
+     */
+    select?: RetailPaymentAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAttempt
+     */
+    omit?: RetailPaymentAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAttemptInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailPaymentAttempt to fetch.
+     */
+    where: RetailPaymentAttemptWhereUniqueInput
+  }
+
+  /**
+   * RetailPaymentAttempt findUniqueOrThrow
+   */
+  export type RetailPaymentAttemptFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAttempt
+     */
+    select?: RetailPaymentAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAttempt
+     */
+    omit?: RetailPaymentAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAttemptInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailPaymentAttempt to fetch.
+     */
+    where: RetailPaymentAttemptWhereUniqueInput
+  }
+
+  /**
+   * RetailPaymentAttempt findFirst
+   */
+  export type RetailPaymentAttemptFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAttempt
+     */
+    select?: RetailPaymentAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAttempt
+     */
+    omit?: RetailPaymentAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAttemptInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailPaymentAttempt to fetch.
+     */
+    where?: RetailPaymentAttemptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPaymentAttempts to fetch.
+     */
+    orderBy?: RetailPaymentAttemptOrderByWithRelationInput | RetailPaymentAttemptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailPaymentAttempts.
+     */
+    cursor?: RetailPaymentAttemptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPaymentAttempts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPaymentAttempts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailPaymentAttempts.
+     */
+    distinct?: RetailPaymentAttemptScalarFieldEnum | RetailPaymentAttemptScalarFieldEnum[]
+  }
+
+  /**
+   * RetailPaymentAttempt findFirstOrThrow
+   */
+  export type RetailPaymentAttemptFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAttempt
+     */
+    select?: RetailPaymentAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAttempt
+     */
+    omit?: RetailPaymentAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAttemptInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailPaymentAttempt to fetch.
+     */
+    where?: RetailPaymentAttemptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPaymentAttempts to fetch.
+     */
+    orderBy?: RetailPaymentAttemptOrderByWithRelationInput | RetailPaymentAttemptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailPaymentAttempts.
+     */
+    cursor?: RetailPaymentAttemptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPaymentAttempts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPaymentAttempts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailPaymentAttempts.
+     */
+    distinct?: RetailPaymentAttemptScalarFieldEnum | RetailPaymentAttemptScalarFieldEnum[]
+  }
+
+  /**
+   * RetailPaymentAttempt findMany
+   */
+  export type RetailPaymentAttemptFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAttempt
+     */
+    select?: RetailPaymentAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAttempt
+     */
+    omit?: RetailPaymentAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAttemptInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailPaymentAttempts to fetch.
+     */
+    where?: RetailPaymentAttemptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPaymentAttempts to fetch.
+     */
+    orderBy?: RetailPaymentAttemptOrderByWithRelationInput | RetailPaymentAttemptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RetailPaymentAttempts.
+     */
+    cursor?: RetailPaymentAttemptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPaymentAttempts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPaymentAttempts.
+     */
+    skip?: number
+    distinct?: RetailPaymentAttemptScalarFieldEnum | RetailPaymentAttemptScalarFieldEnum[]
+  }
+
+  /**
+   * RetailPaymentAttempt create
+   */
+  export type RetailPaymentAttemptCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAttempt
+     */
+    select?: RetailPaymentAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAttempt
+     */
+    omit?: RetailPaymentAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAttemptInclude<ExtArgs> | null
+    /**
+     * The data needed to create a RetailPaymentAttempt.
+     */
+    data: XOR<RetailPaymentAttemptCreateInput, RetailPaymentAttemptUncheckedCreateInput>
+  }
+
+  /**
+   * RetailPaymentAttempt createMany
+   */
+  export type RetailPaymentAttemptCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RetailPaymentAttempts.
+     */
+    data: RetailPaymentAttemptCreateManyInput | RetailPaymentAttemptCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RetailPaymentAttempt createManyAndReturn
+   */
+  export type RetailPaymentAttemptCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAttempt
+     */
+    select?: RetailPaymentAttemptSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAttempt
+     */
+    omit?: RetailPaymentAttemptOmit<ExtArgs> | null
+    /**
+     * The data used to create many RetailPaymentAttempts.
+     */
+    data: RetailPaymentAttemptCreateManyInput | RetailPaymentAttemptCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAttemptIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailPaymentAttempt update
+   */
+  export type RetailPaymentAttemptUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAttempt
+     */
+    select?: RetailPaymentAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAttempt
+     */
+    omit?: RetailPaymentAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAttemptInclude<ExtArgs> | null
+    /**
+     * The data needed to update a RetailPaymentAttempt.
+     */
+    data: XOR<RetailPaymentAttemptUpdateInput, RetailPaymentAttemptUncheckedUpdateInput>
+    /**
+     * Choose, which RetailPaymentAttempt to update.
+     */
+    where: RetailPaymentAttemptWhereUniqueInput
+  }
+
+  /**
+   * RetailPaymentAttempt updateMany
+   */
+  export type RetailPaymentAttemptUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RetailPaymentAttempts.
+     */
+    data: XOR<RetailPaymentAttemptUpdateManyMutationInput, RetailPaymentAttemptUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailPaymentAttempts to update
+     */
+    where?: RetailPaymentAttemptWhereInput
+    /**
+     * Limit how many RetailPaymentAttempts to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailPaymentAttempt updateManyAndReturn
+   */
+  export type RetailPaymentAttemptUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAttempt
+     */
+    select?: RetailPaymentAttemptSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAttempt
+     */
+    omit?: RetailPaymentAttemptOmit<ExtArgs> | null
+    /**
+     * The data used to update RetailPaymentAttempts.
+     */
+    data: XOR<RetailPaymentAttemptUpdateManyMutationInput, RetailPaymentAttemptUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailPaymentAttempts to update
+     */
+    where?: RetailPaymentAttemptWhereInput
+    /**
+     * Limit how many RetailPaymentAttempts to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAttemptIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailPaymentAttempt upsert
+   */
+  export type RetailPaymentAttemptUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAttempt
+     */
+    select?: RetailPaymentAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAttempt
+     */
+    omit?: RetailPaymentAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAttemptInclude<ExtArgs> | null
+    /**
+     * The filter to search for the RetailPaymentAttempt to update in case it exists.
+     */
+    where: RetailPaymentAttemptWhereUniqueInput
+    /**
+     * In case the RetailPaymentAttempt found by the `where` argument doesn't exist, create a new RetailPaymentAttempt with this data.
+     */
+    create: XOR<RetailPaymentAttemptCreateInput, RetailPaymentAttemptUncheckedCreateInput>
+    /**
+     * In case the RetailPaymentAttempt was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RetailPaymentAttemptUpdateInput, RetailPaymentAttemptUncheckedUpdateInput>
+  }
+
+  /**
+   * RetailPaymentAttempt delete
+   */
+  export type RetailPaymentAttemptDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAttempt
+     */
+    select?: RetailPaymentAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAttempt
+     */
+    omit?: RetailPaymentAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAttemptInclude<ExtArgs> | null
+    /**
+     * Filter which RetailPaymentAttempt to delete.
+     */
+    where: RetailPaymentAttemptWhereUniqueInput
+  }
+
+  /**
+   * RetailPaymentAttempt deleteMany
+   */
+  export type RetailPaymentAttemptDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailPaymentAttempts to delete
+     */
+    where?: RetailPaymentAttemptWhereInput
+    /**
+     * Limit how many RetailPaymentAttempts to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailPaymentAttempt.events
+   */
+  export type RetailPaymentAttempt$eventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentEvent
+     */
+    select?: RetailPaymentEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentEvent
+     */
+    omit?: RetailPaymentEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentEventInclude<ExtArgs> | null
+    where?: RetailPaymentEventWhereInput
+    orderBy?: RetailPaymentEventOrderByWithRelationInput | RetailPaymentEventOrderByWithRelationInput[]
+    cursor?: RetailPaymentEventWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RetailPaymentEventScalarFieldEnum | RetailPaymentEventScalarFieldEnum[]
+  }
+
+  /**
+   * RetailPaymentAttempt.anomalies
+   */
+  export type RetailPaymentAttempt$anomaliesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAnomaly
+     */
+    select?: RetailPaymentAnomalySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAnomaly
+     */
+    omit?: RetailPaymentAnomalyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAnomalyInclude<ExtArgs> | null
+    where?: RetailPaymentAnomalyWhereInput
+    orderBy?: RetailPaymentAnomalyOrderByWithRelationInput | RetailPaymentAnomalyOrderByWithRelationInput[]
+    cursor?: RetailPaymentAnomalyWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RetailPaymentAnomalyScalarFieldEnum | RetailPaymentAnomalyScalarFieldEnum[]
+  }
+
+  /**
+   * RetailPaymentAttempt without action
+   */
+  export type RetailPaymentAttemptDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAttempt
+     */
+    select?: RetailPaymentAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAttempt
+     */
+    omit?: RetailPaymentAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAttemptInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model RetailPaymentEvent
+   */
+
+  export type AggregateRetailPaymentEvent = {
+    _count: RetailPaymentEventCountAggregateOutputType | null
+    _avg: RetailPaymentEventAvgAggregateOutputType | null
+    _sum: RetailPaymentEventSumAggregateOutputType | null
+    _min: RetailPaymentEventMinAggregateOutputType | null
+    _max: RetailPaymentEventMaxAggregateOutputType | null
+  }
+
+  export type RetailPaymentEventAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type RetailPaymentEventSumAggregateOutputType = {
+    id: number | null
+  }
+
+  export type RetailPaymentEventMinAggregateOutputType = {
+    id: number | null
+    attemptId: string | null
+    eventHash: string | null
+    source: string | null
+    providerStatus: string | null
+    outcome: string | null
+    createdAt: Date | null
+  }
+
+  export type RetailPaymentEventMaxAggregateOutputType = {
+    id: number | null
+    attemptId: string | null
+    eventHash: string | null
+    source: string | null
+    providerStatus: string | null
+    outcome: string | null
+    createdAt: Date | null
+  }
+
+  export type RetailPaymentEventCountAggregateOutputType = {
+    id: number
+    attemptId: number
+    eventHash: number
+    source: number
+    providerStatus: number
+    outcome: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type RetailPaymentEventAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type RetailPaymentEventSumAggregateInputType = {
+    id?: true
+  }
+
+  export type RetailPaymentEventMinAggregateInputType = {
+    id?: true
+    attemptId?: true
+    eventHash?: true
+    source?: true
+    providerStatus?: true
+    outcome?: true
+    createdAt?: true
+  }
+
+  export type RetailPaymentEventMaxAggregateInputType = {
+    id?: true
+    attemptId?: true
+    eventHash?: true
+    source?: true
+    providerStatus?: true
+    outcome?: true
+    createdAt?: true
+  }
+
+  export type RetailPaymentEventCountAggregateInputType = {
+    id?: true
+    attemptId?: true
+    eventHash?: true
+    source?: true
+    providerStatus?: true
+    outcome?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type RetailPaymentEventAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailPaymentEvent to aggregate.
+     */
+    where?: RetailPaymentEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPaymentEvents to fetch.
+     */
+    orderBy?: RetailPaymentEventOrderByWithRelationInput | RetailPaymentEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RetailPaymentEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPaymentEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPaymentEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RetailPaymentEvents
+    **/
+    _count?: true | RetailPaymentEventCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RetailPaymentEventAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RetailPaymentEventSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RetailPaymentEventMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RetailPaymentEventMaxAggregateInputType
+  }
+
+  export type GetRetailPaymentEventAggregateType<T extends RetailPaymentEventAggregateArgs> = {
+        [P in keyof T & keyof AggregateRetailPaymentEvent]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRetailPaymentEvent[P]>
+      : GetScalarType<T[P], AggregateRetailPaymentEvent[P]>
+  }
+
+
+
+
+  export type RetailPaymentEventGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailPaymentEventWhereInput
+    orderBy?: RetailPaymentEventOrderByWithAggregationInput | RetailPaymentEventOrderByWithAggregationInput[]
+    by: RetailPaymentEventScalarFieldEnum[] | RetailPaymentEventScalarFieldEnum
+    having?: RetailPaymentEventScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RetailPaymentEventCountAggregateInputType | true
+    _avg?: RetailPaymentEventAvgAggregateInputType
+    _sum?: RetailPaymentEventSumAggregateInputType
+    _min?: RetailPaymentEventMinAggregateInputType
+    _max?: RetailPaymentEventMaxAggregateInputType
+  }
+
+  export type RetailPaymentEventGroupByOutputType = {
+    id: number
+    attemptId: string
+    eventHash: string
+    source: string
+    providerStatus: string
+    outcome: string
+    createdAt: Date
+    _count: RetailPaymentEventCountAggregateOutputType | null
+    _avg: RetailPaymentEventAvgAggregateOutputType | null
+    _sum: RetailPaymentEventSumAggregateOutputType | null
+    _min: RetailPaymentEventMinAggregateOutputType | null
+    _max: RetailPaymentEventMaxAggregateOutputType | null
+  }
+
+  type GetRetailPaymentEventGroupByPayload<T extends RetailPaymentEventGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RetailPaymentEventGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RetailPaymentEventGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RetailPaymentEventGroupByOutputType[P]>
+            : GetScalarType<T[P], RetailPaymentEventGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RetailPaymentEventSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    attemptId?: boolean
+    eventHash?: boolean
+    source?: boolean
+    providerStatus?: boolean
+    outcome?: boolean
+    createdAt?: boolean
+    attempt?: boolean | RetailPaymentAttemptDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailPaymentEvent"]>
+
+  export type RetailPaymentEventSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    attemptId?: boolean
+    eventHash?: boolean
+    source?: boolean
+    providerStatus?: boolean
+    outcome?: boolean
+    createdAt?: boolean
+    attempt?: boolean | RetailPaymentAttemptDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailPaymentEvent"]>
+
+  export type RetailPaymentEventSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    attemptId?: boolean
+    eventHash?: boolean
+    source?: boolean
+    providerStatus?: boolean
+    outcome?: boolean
+    createdAt?: boolean
+    attempt?: boolean | RetailPaymentAttemptDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailPaymentEvent"]>
+
+  export type RetailPaymentEventSelectScalar = {
+    id?: boolean
+    attemptId?: boolean
+    eventHash?: boolean
+    source?: boolean
+    providerStatus?: boolean
+    outcome?: boolean
+    createdAt?: boolean
+  }
+
+  export type RetailPaymentEventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "attemptId" | "eventHash" | "source" | "providerStatus" | "outcome" | "createdAt", ExtArgs["result"]["retailPaymentEvent"]>
+  export type RetailPaymentEventInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    attempt?: boolean | RetailPaymentAttemptDefaultArgs<ExtArgs>
+  }
+  export type RetailPaymentEventIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    attempt?: boolean | RetailPaymentAttemptDefaultArgs<ExtArgs>
+  }
+  export type RetailPaymentEventIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    attempt?: boolean | RetailPaymentAttemptDefaultArgs<ExtArgs>
+  }
+
+  export type $RetailPaymentEventPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RetailPaymentEvent"
+    objects: {
+      attempt: Prisma.$RetailPaymentAttemptPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      attemptId: string
+      eventHash: string
+      source: string
+      providerStatus: string
+      outcome: string
+      createdAt: Date
+    }, ExtArgs["result"]["retailPaymentEvent"]>
+    composites: {}
+  }
+
+  type RetailPaymentEventGetPayload<S extends boolean | null | undefined | RetailPaymentEventDefaultArgs> = $Result.GetResult<Prisma.$RetailPaymentEventPayload, S>
+
+  type RetailPaymentEventCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RetailPaymentEventFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RetailPaymentEventCountAggregateInputType | true
+    }
+
+  export interface RetailPaymentEventDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RetailPaymentEvent'], meta: { name: 'RetailPaymentEvent' } }
+    /**
+     * Find zero or one RetailPaymentEvent that matches the filter.
+     * @param {RetailPaymentEventFindUniqueArgs} args - Arguments to find a RetailPaymentEvent
+     * @example
+     * // Get one RetailPaymentEvent
+     * const retailPaymentEvent = await prisma.retailPaymentEvent.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RetailPaymentEventFindUniqueArgs>(args: SelectSubset<T, RetailPaymentEventFindUniqueArgs<ExtArgs>>): Prisma__RetailPaymentEventClient<$Result.GetResult<Prisma.$RetailPaymentEventPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one RetailPaymentEvent that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RetailPaymentEventFindUniqueOrThrowArgs} args - Arguments to find a RetailPaymentEvent
+     * @example
+     * // Get one RetailPaymentEvent
+     * const retailPaymentEvent = await prisma.retailPaymentEvent.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RetailPaymentEventFindUniqueOrThrowArgs>(args: SelectSubset<T, RetailPaymentEventFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RetailPaymentEventClient<$Result.GetResult<Prisma.$RetailPaymentEventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailPaymentEvent that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPaymentEventFindFirstArgs} args - Arguments to find a RetailPaymentEvent
+     * @example
+     * // Get one RetailPaymentEvent
+     * const retailPaymentEvent = await prisma.retailPaymentEvent.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RetailPaymentEventFindFirstArgs>(args?: SelectSubset<T, RetailPaymentEventFindFirstArgs<ExtArgs>>): Prisma__RetailPaymentEventClient<$Result.GetResult<Prisma.$RetailPaymentEventPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailPaymentEvent that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPaymentEventFindFirstOrThrowArgs} args - Arguments to find a RetailPaymentEvent
+     * @example
+     * // Get one RetailPaymentEvent
+     * const retailPaymentEvent = await prisma.retailPaymentEvent.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RetailPaymentEventFindFirstOrThrowArgs>(args?: SelectSubset<T, RetailPaymentEventFindFirstOrThrowArgs<ExtArgs>>): Prisma__RetailPaymentEventClient<$Result.GetResult<Prisma.$RetailPaymentEventPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more RetailPaymentEvents that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPaymentEventFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RetailPaymentEvents
+     * const retailPaymentEvents = await prisma.retailPaymentEvent.findMany()
+     * 
+     * // Get first 10 RetailPaymentEvents
+     * const retailPaymentEvents = await prisma.retailPaymentEvent.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const retailPaymentEventWithIdOnly = await prisma.retailPaymentEvent.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RetailPaymentEventFindManyArgs>(args?: SelectSubset<T, RetailPaymentEventFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPaymentEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a RetailPaymentEvent.
+     * @param {RetailPaymentEventCreateArgs} args - Arguments to create a RetailPaymentEvent.
+     * @example
+     * // Create one RetailPaymentEvent
+     * const RetailPaymentEvent = await prisma.retailPaymentEvent.create({
+     *   data: {
+     *     // ... data to create a RetailPaymentEvent
+     *   }
+     * })
+     * 
+     */
+    create<T extends RetailPaymentEventCreateArgs>(args: SelectSubset<T, RetailPaymentEventCreateArgs<ExtArgs>>): Prisma__RetailPaymentEventClient<$Result.GetResult<Prisma.$RetailPaymentEventPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many RetailPaymentEvents.
+     * @param {RetailPaymentEventCreateManyArgs} args - Arguments to create many RetailPaymentEvents.
+     * @example
+     * // Create many RetailPaymentEvents
+     * const retailPaymentEvent = await prisma.retailPaymentEvent.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RetailPaymentEventCreateManyArgs>(args?: SelectSubset<T, RetailPaymentEventCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many RetailPaymentEvents and returns the data saved in the database.
+     * @param {RetailPaymentEventCreateManyAndReturnArgs} args - Arguments to create many RetailPaymentEvents.
+     * @example
+     * // Create many RetailPaymentEvents
+     * const retailPaymentEvent = await prisma.retailPaymentEvent.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many RetailPaymentEvents and only return the `id`
+     * const retailPaymentEventWithIdOnly = await prisma.retailPaymentEvent.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RetailPaymentEventCreateManyAndReturnArgs>(args?: SelectSubset<T, RetailPaymentEventCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPaymentEventPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a RetailPaymentEvent.
+     * @param {RetailPaymentEventDeleteArgs} args - Arguments to delete one RetailPaymentEvent.
+     * @example
+     * // Delete one RetailPaymentEvent
+     * const RetailPaymentEvent = await prisma.retailPaymentEvent.delete({
+     *   where: {
+     *     // ... filter to delete one RetailPaymentEvent
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RetailPaymentEventDeleteArgs>(args: SelectSubset<T, RetailPaymentEventDeleteArgs<ExtArgs>>): Prisma__RetailPaymentEventClient<$Result.GetResult<Prisma.$RetailPaymentEventPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one RetailPaymentEvent.
+     * @param {RetailPaymentEventUpdateArgs} args - Arguments to update one RetailPaymentEvent.
+     * @example
+     * // Update one RetailPaymentEvent
+     * const retailPaymentEvent = await prisma.retailPaymentEvent.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RetailPaymentEventUpdateArgs>(args: SelectSubset<T, RetailPaymentEventUpdateArgs<ExtArgs>>): Prisma__RetailPaymentEventClient<$Result.GetResult<Prisma.$RetailPaymentEventPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more RetailPaymentEvents.
+     * @param {RetailPaymentEventDeleteManyArgs} args - Arguments to filter RetailPaymentEvents to delete.
+     * @example
+     * // Delete a few RetailPaymentEvents
+     * const { count } = await prisma.retailPaymentEvent.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RetailPaymentEventDeleteManyArgs>(args?: SelectSubset<T, RetailPaymentEventDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailPaymentEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPaymentEventUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RetailPaymentEvents
+     * const retailPaymentEvent = await prisma.retailPaymentEvent.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RetailPaymentEventUpdateManyArgs>(args: SelectSubset<T, RetailPaymentEventUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailPaymentEvents and returns the data updated in the database.
+     * @param {RetailPaymentEventUpdateManyAndReturnArgs} args - Arguments to update many RetailPaymentEvents.
+     * @example
+     * // Update many RetailPaymentEvents
+     * const retailPaymentEvent = await prisma.retailPaymentEvent.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more RetailPaymentEvents and only return the `id`
+     * const retailPaymentEventWithIdOnly = await prisma.retailPaymentEvent.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends RetailPaymentEventUpdateManyAndReturnArgs>(args: SelectSubset<T, RetailPaymentEventUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPaymentEventPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one RetailPaymentEvent.
+     * @param {RetailPaymentEventUpsertArgs} args - Arguments to update or create a RetailPaymentEvent.
+     * @example
+     * // Update or create a RetailPaymentEvent
+     * const retailPaymentEvent = await prisma.retailPaymentEvent.upsert({
+     *   create: {
+     *     // ... data to create a RetailPaymentEvent
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RetailPaymentEvent we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RetailPaymentEventUpsertArgs>(args: SelectSubset<T, RetailPaymentEventUpsertArgs<ExtArgs>>): Prisma__RetailPaymentEventClient<$Result.GetResult<Prisma.$RetailPaymentEventPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of RetailPaymentEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPaymentEventCountArgs} args - Arguments to filter RetailPaymentEvents to count.
+     * @example
+     * // Count the number of RetailPaymentEvents
+     * const count = await prisma.retailPaymentEvent.count({
+     *   where: {
+     *     // ... the filter for the RetailPaymentEvents we want to count
+     *   }
+     * })
+    **/
+    count<T extends RetailPaymentEventCountArgs>(
+      args?: Subset<T, RetailPaymentEventCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RetailPaymentEventCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RetailPaymentEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPaymentEventAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RetailPaymentEventAggregateArgs>(args: Subset<T, RetailPaymentEventAggregateArgs>): Prisma.PrismaPromise<GetRetailPaymentEventAggregateType<T>>
+
+    /**
+     * Group by RetailPaymentEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPaymentEventGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RetailPaymentEventGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RetailPaymentEventGroupByArgs['orderBy'] }
+        : { orderBy?: RetailPaymentEventGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RetailPaymentEventGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRetailPaymentEventGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RetailPaymentEvent model
+   */
+  readonly fields: RetailPaymentEventFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RetailPaymentEvent.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RetailPaymentEventClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    attempt<T extends RetailPaymentAttemptDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RetailPaymentAttemptDefaultArgs<ExtArgs>>): Prisma__RetailPaymentAttemptClient<$Result.GetResult<Prisma.$RetailPaymentAttemptPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RetailPaymentEvent model
+   */
+  interface RetailPaymentEventFieldRefs {
+    readonly id: FieldRef<"RetailPaymentEvent", 'Int'>
+    readonly attemptId: FieldRef<"RetailPaymentEvent", 'String'>
+    readonly eventHash: FieldRef<"RetailPaymentEvent", 'String'>
+    readonly source: FieldRef<"RetailPaymentEvent", 'String'>
+    readonly providerStatus: FieldRef<"RetailPaymentEvent", 'String'>
+    readonly outcome: FieldRef<"RetailPaymentEvent", 'String'>
+    readonly createdAt: FieldRef<"RetailPaymentEvent", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RetailPaymentEvent findUnique
+   */
+  export type RetailPaymentEventFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentEvent
+     */
+    select?: RetailPaymentEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentEvent
+     */
+    omit?: RetailPaymentEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentEventInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailPaymentEvent to fetch.
+     */
+    where: RetailPaymentEventWhereUniqueInput
+  }
+
+  /**
+   * RetailPaymentEvent findUniqueOrThrow
+   */
+  export type RetailPaymentEventFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentEvent
+     */
+    select?: RetailPaymentEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentEvent
+     */
+    omit?: RetailPaymentEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentEventInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailPaymentEvent to fetch.
+     */
+    where: RetailPaymentEventWhereUniqueInput
+  }
+
+  /**
+   * RetailPaymentEvent findFirst
+   */
+  export type RetailPaymentEventFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentEvent
+     */
+    select?: RetailPaymentEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentEvent
+     */
+    omit?: RetailPaymentEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentEventInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailPaymentEvent to fetch.
+     */
+    where?: RetailPaymentEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPaymentEvents to fetch.
+     */
+    orderBy?: RetailPaymentEventOrderByWithRelationInput | RetailPaymentEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailPaymentEvents.
+     */
+    cursor?: RetailPaymentEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPaymentEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPaymentEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailPaymentEvents.
+     */
+    distinct?: RetailPaymentEventScalarFieldEnum | RetailPaymentEventScalarFieldEnum[]
+  }
+
+  /**
+   * RetailPaymentEvent findFirstOrThrow
+   */
+  export type RetailPaymentEventFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentEvent
+     */
+    select?: RetailPaymentEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentEvent
+     */
+    omit?: RetailPaymentEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentEventInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailPaymentEvent to fetch.
+     */
+    where?: RetailPaymentEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPaymentEvents to fetch.
+     */
+    orderBy?: RetailPaymentEventOrderByWithRelationInput | RetailPaymentEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailPaymentEvents.
+     */
+    cursor?: RetailPaymentEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPaymentEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPaymentEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailPaymentEvents.
+     */
+    distinct?: RetailPaymentEventScalarFieldEnum | RetailPaymentEventScalarFieldEnum[]
+  }
+
+  /**
+   * RetailPaymentEvent findMany
+   */
+  export type RetailPaymentEventFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentEvent
+     */
+    select?: RetailPaymentEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentEvent
+     */
+    omit?: RetailPaymentEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentEventInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailPaymentEvents to fetch.
+     */
+    where?: RetailPaymentEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPaymentEvents to fetch.
+     */
+    orderBy?: RetailPaymentEventOrderByWithRelationInput | RetailPaymentEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RetailPaymentEvents.
+     */
+    cursor?: RetailPaymentEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPaymentEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPaymentEvents.
+     */
+    skip?: number
+    distinct?: RetailPaymentEventScalarFieldEnum | RetailPaymentEventScalarFieldEnum[]
+  }
+
+  /**
+   * RetailPaymentEvent create
+   */
+  export type RetailPaymentEventCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentEvent
+     */
+    select?: RetailPaymentEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentEvent
+     */
+    omit?: RetailPaymentEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentEventInclude<ExtArgs> | null
+    /**
+     * The data needed to create a RetailPaymentEvent.
+     */
+    data: XOR<RetailPaymentEventCreateInput, RetailPaymentEventUncheckedCreateInput>
+  }
+
+  /**
+   * RetailPaymentEvent createMany
+   */
+  export type RetailPaymentEventCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RetailPaymentEvents.
+     */
+    data: RetailPaymentEventCreateManyInput | RetailPaymentEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RetailPaymentEvent createManyAndReturn
+   */
+  export type RetailPaymentEventCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentEvent
+     */
+    select?: RetailPaymentEventSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentEvent
+     */
+    omit?: RetailPaymentEventOmit<ExtArgs> | null
+    /**
+     * The data used to create many RetailPaymentEvents.
+     */
+    data: RetailPaymentEventCreateManyInput | RetailPaymentEventCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentEventIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailPaymentEvent update
+   */
+  export type RetailPaymentEventUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentEvent
+     */
+    select?: RetailPaymentEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentEvent
+     */
+    omit?: RetailPaymentEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentEventInclude<ExtArgs> | null
+    /**
+     * The data needed to update a RetailPaymentEvent.
+     */
+    data: XOR<RetailPaymentEventUpdateInput, RetailPaymentEventUncheckedUpdateInput>
+    /**
+     * Choose, which RetailPaymentEvent to update.
+     */
+    where: RetailPaymentEventWhereUniqueInput
+  }
+
+  /**
+   * RetailPaymentEvent updateMany
+   */
+  export type RetailPaymentEventUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RetailPaymentEvents.
+     */
+    data: XOR<RetailPaymentEventUpdateManyMutationInput, RetailPaymentEventUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailPaymentEvents to update
+     */
+    where?: RetailPaymentEventWhereInput
+    /**
+     * Limit how many RetailPaymentEvents to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailPaymentEvent updateManyAndReturn
+   */
+  export type RetailPaymentEventUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentEvent
+     */
+    select?: RetailPaymentEventSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentEvent
+     */
+    omit?: RetailPaymentEventOmit<ExtArgs> | null
+    /**
+     * The data used to update RetailPaymentEvents.
+     */
+    data: XOR<RetailPaymentEventUpdateManyMutationInput, RetailPaymentEventUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailPaymentEvents to update
+     */
+    where?: RetailPaymentEventWhereInput
+    /**
+     * Limit how many RetailPaymentEvents to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentEventIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailPaymentEvent upsert
+   */
+  export type RetailPaymentEventUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentEvent
+     */
+    select?: RetailPaymentEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentEvent
+     */
+    omit?: RetailPaymentEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentEventInclude<ExtArgs> | null
+    /**
+     * The filter to search for the RetailPaymentEvent to update in case it exists.
+     */
+    where: RetailPaymentEventWhereUniqueInput
+    /**
+     * In case the RetailPaymentEvent found by the `where` argument doesn't exist, create a new RetailPaymentEvent with this data.
+     */
+    create: XOR<RetailPaymentEventCreateInput, RetailPaymentEventUncheckedCreateInput>
+    /**
+     * In case the RetailPaymentEvent was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RetailPaymentEventUpdateInput, RetailPaymentEventUncheckedUpdateInput>
+  }
+
+  /**
+   * RetailPaymentEvent delete
+   */
+  export type RetailPaymentEventDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentEvent
+     */
+    select?: RetailPaymentEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentEvent
+     */
+    omit?: RetailPaymentEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentEventInclude<ExtArgs> | null
+    /**
+     * Filter which RetailPaymentEvent to delete.
+     */
+    where: RetailPaymentEventWhereUniqueInput
+  }
+
+  /**
+   * RetailPaymentEvent deleteMany
+   */
+  export type RetailPaymentEventDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailPaymentEvents to delete
+     */
+    where?: RetailPaymentEventWhereInput
+    /**
+     * Limit how many RetailPaymentEvents to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailPaymentEvent without action
+   */
+  export type RetailPaymentEventDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentEvent
+     */
+    select?: RetailPaymentEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentEvent
+     */
+    omit?: RetailPaymentEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentEventInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model RetailPaymentAnomaly
+   */
+
+  export type AggregateRetailPaymentAnomaly = {
+    _count: RetailPaymentAnomalyCountAggregateOutputType | null
+    _avg: RetailPaymentAnomalyAvgAggregateOutputType | null
+    _sum: RetailPaymentAnomalySumAggregateOutputType | null
+    _min: RetailPaymentAnomalyMinAggregateOutputType | null
+    _max: RetailPaymentAnomalyMaxAggregateOutputType | null
+  }
+
+  export type RetailPaymentAnomalyAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type RetailPaymentAnomalySumAggregateOutputType = {
+    id: number | null
+  }
+
+  export type RetailPaymentAnomalyMinAggregateOutputType = {
+    id: number | null
+    attemptId: string | null
+    reason: string | null
+    resolvedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type RetailPaymentAnomalyMaxAggregateOutputType = {
+    id: number | null
+    attemptId: string | null
+    reason: string | null
+    resolvedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type RetailPaymentAnomalyCountAggregateOutputType = {
+    id: number
+    attemptId: number
+    reason: number
+    resolvedAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type RetailPaymentAnomalyAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type RetailPaymentAnomalySumAggregateInputType = {
+    id?: true
+  }
+
+  export type RetailPaymentAnomalyMinAggregateInputType = {
+    id?: true
+    attemptId?: true
+    reason?: true
+    resolvedAt?: true
+    createdAt?: true
+  }
+
+  export type RetailPaymentAnomalyMaxAggregateInputType = {
+    id?: true
+    attemptId?: true
+    reason?: true
+    resolvedAt?: true
+    createdAt?: true
+  }
+
+  export type RetailPaymentAnomalyCountAggregateInputType = {
+    id?: true
+    attemptId?: true
+    reason?: true
+    resolvedAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type RetailPaymentAnomalyAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailPaymentAnomaly to aggregate.
+     */
+    where?: RetailPaymentAnomalyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPaymentAnomalies to fetch.
+     */
+    orderBy?: RetailPaymentAnomalyOrderByWithRelationInput | RetailPaymentAnomalyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RetailPaymentAnomalyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPaymentAnomalies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPaymentAnomalies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RetailPaymentAnomalies
+    **/
+    _count?: true | RetailPaymentAnomalyCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RetailPaymentAnomalyAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RetailPaymentAnomalySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RetailPaymentAnomalyMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RetailPaymentAnomalyMaxAggregateInputType
+  }
+
+  export type GetRetailPaymentAnomalyAggregateType<T extends RetailPaymentAnomalyAggregateArgs> = {
+        [P in keyof T & keyof AggregateRetailPaymentAnomaly]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRetailPaymentAnomaly[P]>
+      : GetScalarType<T[P], AggregateRetailPaymentAnomaly[P]>
+  }
+
+
+
+
+  export type RetailPaymentAnomalyGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailPaymentAnomalyWhereInput
+    orderBy?: RetailPaymentAnomalyOrderByWithAggregationInput | RetailPaymentAnomalyOrderByWithAggregationInput[]
+    by: RetailPaymentAnomalyScalarFieldEnum[] | RetailPaymentAnomalyScalarFieldEnum
+    having?: RetailPaymentAnomalyScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RetailPaymentAnomalyCountAggregateInputType | true
+    _avg?: RetailPaymentAnomalyAvgAggregateInputType
+    _sum?: RetailPaymentAnomalySumAggregateInputType
+    _min?: RetailPaymentAnomalyMinAggregateInputType
+    _max?: RetailPaymentAnomalyMaxAggregateInputType
+  }
+
+  export type RetailPaymentAnomalyGroupByOutputType = {
+    id: number
+    attemptId: string
+    reason: string
+    resolvedAt: Date | null
+    createdAt: Date
+    _count: RetailPaymentAnomalyCountAggregateOutputType | null
+    _avg: RetailPaymentAnomalyAvgAggregateOutputType | null
+    _sum: RetailPaymentAnomalySumAggregateOutputType | null
+    _min: RetailPaymentAnomalyMinAggregateOutputType | null
+    _max: RetailPaymentAnomalyMaxAggregateOutputType | null
+  }
+
+  type GetRetailPaymentAnomalyGroupByPayload<T extends RetailPaymentAnomalyGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RetailPaymentAnomalyGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RetailPaymentAnomalyGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RetailPaymentAnomalyGroupByOutputType[P]>
+            : GetScalarType<T[P], RetailPaymentAnomalyGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RetailPaymentAnomalySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    attemptId?: boolean
+    reason?: boolean
+    resolvedAt?: boolean
+    createdAt?: boolean
+    attempt?: boolean | RetailPaymentAttemptDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailPaymentAnomaly"]>
+
+  export type RetailPaymentAnomalySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    attemptId?: boolean
+    reason?: boolean
+    resolvedAt?: boolean
+    createdAt?: boolean
+    attempt?: boolean | RetailPaymentAttemptDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailPaymentAnomaly"]>
+
+  export type RetailPaymentAnomalySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    attemptId?: boolean
+    reason?: boolean
+    resolvedAt?: boolean
+    createdAt?: boolean
+    attempt?: boolean | RetailPaymentAttemptDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailPaymentAnomaly"]>
+
+  export type RetailPaymentAnomalySelectScalar = {
+    id?: boolean
+    attemptId?: boolean
+    reason?: boolean
+    resolvedAt?: boolean
+    createdAt?: boolean
+  }
+
+  export type RetailPaymentAnomalyOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "attemptId" | "reason" | "resolvedAt" | "createdAt", ExtArgs["result"]["retailPaymentAnomaly"]>
+  export type RetailPaymentAnomalyInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    attempt?: boolean | RetailPaymentAttemptDefaultArgs<ExtArgs>
+  }
+  export type RetailPaymentAnomalyIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    attempt?: boolean | RetailPaymentAttemptDefaultArgs<ExtArgs>
+  }
+  export type RetailPaymentAnomalyIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    attempt?: boolean | RetailPaymentAttemptDefaultArgs<ExtArgs>
+  }
+
+  export type $RetailPaymentAnomalyPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RetailPaymentAnomaly"
+    objects: {
+      attempt: Prisma.$RetailPaymentAttemptPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      attemptId: string
+      reason: string
+      resolvedAt: Date | null
+      createdAt: Date
+    }, ExtArgs["result"]["retailPaymentAnomaly"]>
+    composites: {}
+  }
+
+  type RetailPaymentAnomalyGetPayload<S extends boolean | null | undefined | RetailPaymentAnomalyDefaultArgs> = $Result.GetResult<Prisma.$RetailPaymentAnomalyPayload, S>
+
+  type RetailPaymentAnomalyCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RetailPaymentAnomalyFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RetailPaymentAnomalyCountAggregateInputType | true
+    }
+
+  export interface RetailPaymentAnomalyDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RetailPaymentAnomaly'], meta: { name: 'RetailPaymentAnomaly' } }
+    /**
+     * Find zero or one RetailPaymentAnomaly that matches the filter.
+     * @param {RetailPaymentAnomalyFindUniqueArgs} args - Arguments to find a RetailPaymentAnomaly
+     * @example
+     * // Get one RetailPaymentAnomaly
+     * const retailPaymentAnomaly = await prisma.retailPaymentAnomaly.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RetailPaymentAnomalyFindUniqueArgs>(args: SelectSubset<T, RetailPaymentAnomalyFindUniqueArgs<ExtArgs>>): Prisma__RetailPaymentAnomalyClient<$Result.GetResult<Prisma.$RetailPaymentAnomalyPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one RetailPaymentAnomaly that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RetailPaymentAnomalyFindUniqueOrThrowArgs} args - Arguments to find a RetailPaymentAnomaly
+     * @example
+     * // Get one RetailPaymentAnomaly
+     * const retailPaymentAnomaly = await prisma.retailPaymentAnomaly.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RetailPaymentAnomalyFindUniqueOrThrowArgs>(args: SelectSubset<T, RetailPaymentAnomalyFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RetailPaymentAnomalyClient<$Result.GetResult<Prisma.$RetailPaymentAnomalyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailPaymentAnomaly that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPaymentAnomalyFindFirstArgs} args - Arguments to find a RetailPaymentAnomaly
+     * @example
+     * // Get one RetailPaymentAnomaly
+     * const retailPaymentAnomaly = await prisma.retailPaymentAnomaly.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RetailPaymentAnomalyFindFirstArgs>(args?: SelectSubset<T, RetailPaymentAnomalyFindFirstArgs<ExtArgs>>): Prisma__RetailPaymentAnomalyClient<$Result.GetResult<Prisma.$RetailPaymentAnomalyPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailPaymentAnomaly that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPaymentAnomalyFindFirstOrThrowArgs} args - Arguments to find a RetailPaymentAnomaly
+     * @example
+     * // Get one RetailPaymentAnomaly
+     * const retailPaymentAnomaly = await prisma.retailPaymentAnomaly.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RetailPaymentAnomalyFindFirstOrThrowArgs>(args?: SelectSubset<T, RetailPaymentAnomalyFindFirstOrThrowArgs<ExtArgs>>): Prisma__RetailPaymentAnomalyClient<$Result.GetResult<Prisma.$RetailPaymentAnomalyPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more RetailPaymentAnomalies that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPaymentAnomalyFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RetailPaymentAnomalies
+     * const retailPaymentAnomalies = await prisma.retailPaymentAnomaly.findMany()
+     * 
+     * // Get first 10 RetailPaymentAnomalies
+     * const retailPaymentAnomalies = await prisma.retailPaymentAnomaly.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const retailPaymentAnomalyWithIdOnly = await prisma.retailPaymentAnomaly.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RetailPaymentAnomalyFindManyArgs>(args?: SelectSubset<T, RetailPaymentAnomalyFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPaymentAnomalyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a RetailPaymentAnomaly.
+     * @param {RetailPaymentAnomalyCreateArgs} args - Arguments to create a RetailPaymentAnomaly.
+     * @example
+     * // Create one RetailPaymentAnomaly
+     * const RetailPaymentAnomaly = await prisma.retailPaymentAnomaly.create({
+     *   data: {
+     *     // ... data to create a RetailPaymentAnomaly
+     *   }
+     * })
+     * 
+     */
+    create<T extends RetailPaymentAnomalyCreateArgs>(args: SelectSubset<T, RetailPaymentAnomalyCreateArgs<ExtArgs>>): Prisma__RetailPaymentAnomalyClient<$Result.GetResult<Prisma.$RetailPaymentAnomalyPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many RetailPaymentAnomalies.
+     * @param {RetailPaymentAnomalyCreateManyArgs} args - Arguments to create many RetailPaymentAnomalies.
+     * @example
+     * // Create many RetailPaymentAnomalies
+     * const retailPaymentAnomaly = await prisma.retailPaymentAnomaly.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RetailPaymentAnomalyCreateManyArgs>(args?: SelectSubset<T, RetailPaymentAnomalyCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many RetailPaymentAnomalies and returns the data saved in the database.
+     * @param {RetailPaymentAnomalyCreateManyAndReturnArgs} args - Arguments to create many RetailPaymentAnomalies.
+     * @example
+     * // Create many RetailPaymentAnomalies
+     * const retailPaymentAnomaly = await prisma.retailPaymentAnomaly.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many RetailPaymentAnomalies and only return the `id`
+     * const retailPaymentAnomalyWithIdOnly = await prisma.retailPaymentAnomaly.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RetailPaymentAnomalyCreateManyAndReturnArgs>(args?: SelectSubset<T, RetailPaymentAnomalyCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPaymentAnomalyPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a RetailPaymentAnomaly.
+     * @param {RetailPaymentAnomalyDeleteArgs} args - Arguments to delete one RetailPaymentAnomaly.
+     * @example
+     * // Delete one RetailPaymentAnomaly
+     * const RetailPaymentAnomaly = await prisma.retailPaymentAnomaly.delete({
+     *   where: {
+     *     // ... filter to delete one RetailPaymentAnomaly
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RetailPaymentAnomalyDeleteArgs>(args: SelectSubset<T, RetailPaymentAnomalyDeleteArgs<ExtArgs>>): Prisma__RetailPaymentAnomalyClient<$Result.GetResult<Prisma.$RetailPaymentAnomalyPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one RetailPaymentAnomaly.
+     * @param {RetailPaymentAnomalyUpdateArgs} args - Arguments to update one RetailPaymentAnomaly.
+     * @example
+     * // Update one RetailPaymentAnomaly
+     * const retailPaymentAnomaly = await prisma.retailPaymentAnomaly.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RetailPaymentAnomalyUpdateArgs>(args: SelectSubset<T, RetailPaymentAnomalyUpdateArgs<ExtArgs>>): Prisma__RetailPaymentAnomalyClient<$Result.GetResult<Prisma.$RetailPaymentAnomalyPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more RetailPaymentAnomalies.
+     * @param {RetailPaymentAnomalyDeleteManyArgs} args - Arguments to filter RetailPaymentAnomalies to delete.
+     * @example
+     * // Delete a few RetailPaymentAnomalies
+     * const { count } = await prisma.retailPaymentAnomaly.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RetailPaymentAnomalyDeleteManyArgs>(args?: SelectSubset<T, RetailPaymentAnomalyDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailPaymentAnomalies.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPaymentAnomalyUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RetailPaymentAnomalies
+     * const retailPaymentAnomaly = await prisma.retailPaymentAnomaly.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RetailPaymentAnomalyUpdateManyArgs>(args: SelectSubset<T, RetailPaymentAnomalyUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailPaymentAnomalies and returns the data updated in the database.
+     * @param {RetailPaymentAnomalyUpdateManyAndReturnArgs} args - Arguments to update many RetailPaymentAnomalies.
+     * @example
+     * // Update many RetailPaymentAnomalies
+     * const retailPaymentAnomaly = await prisma.retailPaymentAnomaly.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more RetailPaymentAnomalies and only return the `id`
+     * const retailPaymentAnomalyWithIdOnly = await prisma.retailPaymentAnomaly.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends RetailPaymentAnomalyUpdateManyAndReturnArgs>(args: SelectSubset<T, RetailPaymentAnomalyUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPaymentAnomalyPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one RetailPaymentAnomaly.
+     * @param {RetailPaymentAnomalyUpsertArgs} args - Arguments to update or create a RetailPaymentAnomaly.
+     * @example
+     * // Update or create a RetailPaymentAnomaly
+     * const retailPaymentAnomaly = await prisma.retailPaymentAnomaly.upsert({
+     *   create: {
+     *     // ... data to create a RetailPaymentAnomaly
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RetailPaymentAnomaly we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RetailPaymentAnomalyUpsertArgs>(args: SelectSubset<T, RetailPaymentAnomalyUpsertArgs<ExtArgs>>): Prisma__RetailPaymentAnomalyClient<$Result.GetResult<Prisma.$RetailPaymentAnomalyPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of RetailPaymentAnomalies.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPaymentAnomalyCountArgs} args - Arguments to filter RetailPaymentAnomalies to count.
+     * @example
+     * // Count the number of RetailPaymentAnomalies
+     * const count = await prisma.retailPaymentAnomaly.count({
+     *   where: {
+     *     // ... the filter for the RetailPaymentAnomalies we want to count
+     *   }
+     * })
+    **/
+    count<T extends RetailPaymentAnomalyCountArgs>(
+      args?: Subset<T, RetailPaymentAnomalyCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RetailPaymentAnomalyCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RetailPaymentAnomaly.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPaymentAnomalyAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RetailPaymentAnomalyAggregateArgs>(args: Subset<T, RetailPaymentAnomalyAggregateArgs>): Prisma.PrismaPromise<GetRetailPaymentAnomalyAggregateType<T>>
+
+    /**
+     * Group by RetailPaymentAnomaly.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPaymentAnomalyGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RetailPaymentAnomalyGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RetailPaymentAnomalyGroupByArgs['orderBy'] }
+        : { orderBy?: RetailPaymentAnomalyGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RetailPaymentAnomalyGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRetailPaymentAnomalyGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RetailPaymentAnomaly model
+   */
+  readonly fields: RetailPaymentAnomalyFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RetailPaymentAnomaly.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RetailPaymentAnomalyClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    attempt<T extends RetailPaymentAttemptDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RetailPaymentAttemptDefaultArgs<ExtArgs>>): Prisma__RetailPaymentAttemptClient<$Result.GetResult<Prisma.$RetailPaymentAttemptPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RetailPaymentAnomaly model
+   */
+  interface RetailPaymentAnomalyFieldRefs {
+    readonly id: FieldRef<"RetailPaymentAnomaly", 'Int'>
+    readonly attemptId: FieldRef<"RetailPaymentAnomaly", 'String'>
+    readonly reason: FieldRef<"RetailPaymentAnomaly", 'String'>
+    readonly resolvedAt: FieldRef<"RetailPaymentAnomaly", 'DateTime'>
+    readonly createdAt: FieldRef<"RetailPaymentAnomaly", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RetailPaymentAnomaly findUnique
+   */
+  export type RetailPaymentAnomalyFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAnomaly
+     */
+    select?: RetailPaymentAnomalySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAnomaly
+     */
+    omit?: RetailPaymentAnomalyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAnomalyInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailPaymentAnomaly to fetch.
+     */
+    where: RetailPaymentAnomalyWhereUniqueInput
+  }
+
+  /**
+   * RetailPaymentAnomaly findUniqueOrThrow
+   */
+  export type RetailPaymentAnomalyFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAnomaly
+     */
+    select?: RetailPaymentAnomalySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAnomaly
+     */
+    omit?: RetailPaymentAnomalyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAnomalyInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailPaymentAnomaly to fetch.
+     */
+    where: RetailPaymentAnomalyWhereUniqueInput
+  }
+
+  /**
+   * RetailPaymentAnomaly findFirst
+   */
+  export type RetailPaymentAnomalyFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAnomaly
+     */
+    select?: RetailPaymentAnomalySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAnomaly
+     */
+    omit?: RetailPaymentAnomalyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAnomalyInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailPaymentAnomaly to fetch.
+     */
+    where?: RetailPaymentAnomalyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPaymentAnomalies to fetch.
+     */
+    orderBy?: RetailPaymentAnomalyOrderByWithRelationInput | RetailPaymentAnomalyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailPaymentAnomalies.
+     */
+    cursor?: RetailPaymentAnomalyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPaymentAnomalies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPaymentAnomalies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailPaymentAnomalies.
+     */
+    distinct?: RetailPaymentAnomalyScalarFieldEnum | RetailPaymentAnomalyScalarFieldEnum[]
+  }
+
+  /**
+   * RetailPaymentAnomaly findFirstOrThrow
+   */
+  export type RetailPaymentAnomalyFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAnomaly
+     */
+    select?: RetailPaymentAnomalySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAnomaly
+     */
+    omit?: RetailPaymentAnomalyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAnomalyInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailPaymentAnomaly to fetch.
+     */
+    where?: RetailPaymentAnomalyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPaymentAnomalies to fetch.
+     */
+    orderBy?: RetailPaymentAnomalyOrderByWithRelationInput | RetailPaymentAnomalyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailPaymentAnomalies.
+     */
+    cursor?: RetailPaymentAnomalyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPaymentAnomalies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPaymentAnomalies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailPaymentAnomalies.
+     */
+    distinct?: RetailPaymentAnomalyScalarFieldEnum | RetailPaymentAnomalyScalarFieldEnum[]
+  }
+
+  /**
+   * RetailPaymentAnomaly findMany
+   */
+  export type RetailPaymentAnomalyFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAnomaly
+     */
+    select?: RetailPaymentAnomalySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAnomaly
+     */
+    omit?: RetailPaymentAnomalyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAnomalyInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailPaymentAnomalies to fetch.
+     */
+    where?: RetailPaymentAnomalyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPaymentAnomalies to fetch.
+     */
+    orderBy?: RetailPaymentAnomalyOrderByWithRelationInput | RetailPaymentAnomalyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RetailPaymentAnomalies.
+     */
+    cursor?: RetailPaymentAnomalyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPaymentAnomalies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPaymentAnomalies.
+     */
+    skip?: number
+    distinct?: RetailPaymentAnomalyScalarFieldEnum | RetailPaymentAnomalyScalarFieldEnum[]
+  }
+
+  /**
+   * RetailPaymentAnomaly create
+   */
+  export type RetailPaymentAnomalyCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAnomaly
+     */
+    select?: RetailPaymentAnomalySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAnomaly
+     */
+    omit?: RetailPaymentAnomalyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAnomalyInclude<ExtArgs> | null
+    /**
+     * The data needed to create a RetailPaymentAnomaly.
+     */
+    data: XOR<RetailPaymentAnomalyCreateInput, RetailPaymentAnomalyUncheckedCreateInput>
+  }
+
+  /**
+   * RetailPaymentAnomaly createMany
+   */
+  export type RetailPaymentAnomalyCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RetailPaymentAnomalies.
+     */
+    data: RetailPaymentAnomalyCreateManyInput | RetailPaymentAnomalyCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RetailPaymentAnomaly createManyAndReturn
+   */
+  export type RetailPaymentAnomalyCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAnomaly
+     */
+    select?: RetailPaymentAnomalySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAnomaly
+     */
+    omit?: RetailPaymentAnomalyOmit<ExtArgs> | null
+    /**
+     * The data used to create many RetailPaymentAnomalies.
+     */
+    data: RetailPaymentAnomalyCreateManyInput | RetailPaymentAnomalyCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAnomalyIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailPaymentAnomaly update
+   */
+  export type RetailPaymentAnomalyUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAnomaly
+     */
+    select?: RetailPaymentAnomalySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAnomaly
+     */
+    omit?: RetailPaymentAnomalyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAnomalyInclude<ExtArgs> | null
+    /**
+     * The data needed to update a RetailPaymentAnomaly.
+     */
+    data: XOR<RetailPaymentAnomalyUpdateInput, RetailPaymentAnomalyUncheckedUpdateInput>
+    /**
+     * Choose, which RetailPaymentAnomaly to update.
+     */
+    where: RetailPaymentAnomalyWhereUniqueInput
+  }
+
+  /**
+   * RetailPaymentAnomaly updateMany
+   */
+  export type RetailPaymentAnomalyUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RetailPaymentAnomalies.
+     */
+    data: XOR<RetailPaymentAnomalyUpdateManyMutationInput, RetailPaymentAnomalyUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailPaymentAnomalies to update
+     */
+    where?: RetailPaymentAnomalyWhereInput
+    /**
+     * Limit how many RetailPaymentAnomalies to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailPaymentAnomaly updateManyAndReturn
+   */
+  export type RetailPaymentAnomalyUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAnomaly
+     */
+    select?: RetailPaymentAnomalySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAnomaly
+     */
+    omit?: RetailPaymentAnomalyOmit<ExtArgs> | null
+    /**
+     * The data used to update RetailPaymentAnomalies.
+     */
+    data: XOR<RetailPaymentAnomalyUpdateManyMutationInput, RetailPaymentAnomalyUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailPaymentAnomalies to update
+     */
+    where?: RetailPaymentAnomalyWhereInput
+    /**
+     * Limit how many RetailPaymentAnomalies to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAnomalyIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailPaymentAnomaly upsert
+   */
+  export type RetailPaymentAnomalyUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAnomaly
+     */
+    select?: RetailPaymentAnomalySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAnomaly
+     */
+    omit?: RetailPaymentAnomalyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAnomalyInclude<ExtArgs> | null
+    /**
+     * The filter to search for the RetailPaymentAnomaly to update in case it exists.
+     */
+    where: RetailPaymentAnomalyWhereUniqueInput
+    /**
+     * In case the RetailPaymentAnomaly found by the `where` argument doesn't exist, create a new RetailPaymentAnomaly with this data.
+     */
+    create: XOR<RetailPaymentAnomalyCreateInput, RetailPaymentAnomalyUncheckedCreateInput>
+    /**
+     * In case the RetailPaymentAnomaly was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RetailPaymentAnomalyUpdateInput, RetailPaymentAnomalyUncheckedUpdateInput>
+  }
+
+  /**
+   * RetailPaymentAnomaly delete
+   */
+  export type RetailPaymentAnomalyDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAnomaly
+     */
+    select?: RetailPaymentAnomalySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAnomaly
+     */
+    omit?: RetailPaymentAnomalyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAnomalyInclude<ExtArgs> | null
+    /**
+     * Filter which RetailPaymentAnomaly to delete.
+     */
+    where: RetailPaymentAnomalyWhereUniqueInput
+  }
+
+  /**
+   * RetailPaymentAnomaly deleteMany
+   */
+  export type RetailPaymentAnomalyDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailPaymentAnomalies to delete
+     */
+    where?: RetailPaymentAnomalyWhereInput
+    /**
+     * Limit how many RetailPaymentAnomalies to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailPaymentAnomaly without action
+   */
+  export type RetailPaymentAnomalyDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPaymentAnomaly
+     */
+    select?: RetailPaymentAnomalySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPaymentAnomaly
+     */
+    omit?: RetailPaymentAnomalyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPaymentAnomalyInclude<ExtArgs> | null
   }
 
 
@@ -48994,6 +52833,7 @@ export namespace Prisma {
     guestAccessHash: 'guestAccessHash',
     guestAccessExpiresAt: 'guestAccessExpiresAt',
     status: 'status',
+    paymentHold: 'paymentHold',
     buyerEmail: 'buyerEmail',
     destination: 'destination',
     origin: 'origin',
@@ -49098,6 +52938,51 @@ export namespace Prisma {
   };
 
   export type RetailVoucherClaimScalarFieldEnum = (typeof RetailVoucherClaimScalarFieldEnum)[keyof typeof RetailVoucherClaimScalarFieldEnum]
+
+
+  export const RetailPaymentAttemptScalarFieldEnum: {
+    id: 'id',
+    onlineOrderId: 'onlineOrderId',
+    providerOrderId: 'providerOrderId',
+    environment: 'environment',
+    amount: 'amount',
+    currency: 'currency',
+    status: 'status',
+    snapUrl: 'snapUrl',
+    snapExpiresAt: 'snapExpiresAt',
+    providerTransactionId: 'providerTransactionId',
+    paymentType: 'paymentType',
+    lastCheckedAt: 'lastCheckedAt',
+    settledAt: 'settledAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type RetailPaymentAttemptScalarFieldEnum = (typeof RetailPaymentAttemptScalarFieldEnum)[keyof typeof RetailPaymentAttemptScalarFieldEnum]
+
+
+  export const RetailPaymentEventScalarFieldEnum: {
+    id: 'id',
+    attemptId: 'attemptId',
+    eventHash: 'eventHash',
+    source: 'source',
+    providerStatus: 'providerStatus',
+    outcome: 'outcome',
+    createdAt: 'createdAt'
+  };
+
+  export type RetailPaymentEventScalarFieldEnum = (typeof RetailPaymentEventScalarFieldEnum)[keyof typeof RetailPaymentEventScalarFieldEnum]
+
+
+  export const RetailPaymentAnomalyScalarFieldEnum: {
+    id: 'id',
+    attemptId: 'attemptId',
+    reason: 'reason',
+    resolvedAt: 'resolvedAt',
+    createdAt: 'createdAt'
+  };
+
+  export type RetailPaymentAnomalyScalarFieldEnum = (typeof RetailPaymentAnomalyScalarFieldEnum)[keyof typeof RetailPaymentAnomalyScalarFieldEnum]
 
 
   export const TransactionScalarFieldEnum: {
@@ -50338,6 +54223,7 @@ export namespace Prisma {
     guestAccessHash?: StringFilter<"OnlineOrder"> | string
     guestAccessExpiresAt?: DateTimeFilter<"OnlineOrder"> | Date | string
     status?: StringFilter<"OnlineOrder"> | string
+    paymentHold?: BoolFilter<"OnlineOrder"> | boolean
     buyerEmail?: StringFilter<"OnlineOrder"> | string
     destination?: JsonFilter<"OnlineOrder">
     origin?: JsonFilter<"OnlineOrder">
@@ -50361,6 +54247,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryListRelationFilter
     shipments?: OnlineOrderShipmentListRelationFilter
     voucherClaim?: XOR<RetailVoucherClaimNullableScalarRelationFilter, RetailVoucherClaimWhereInput> | null
+    paymentAttempt?: XOR<RetailPaymentAttemptNullableScalarRelationFilter, RetailPaymentAttemptWhereInput> | null
   }
 
   export type OnlineOrderOrderByWithRelationInput = {
@@ -50371,6 +54258,7 @@ export namespace Prisma {
     guestAccessHash?: SortOrder
     guestAccessExpiresAt?: SortOrder
     status?: SortOrder
+    paymentHold?: SortOrder
     buyerEmail?: SortOrder
     destination?: SortOrder
     origin?: SortOrder
@@ -50394,6 +54282,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryOrderByRelationAggregateInput
     shipments?: OnlineOrderShipmentOrderByRelationAggregateInput
     voucherClaim?: RetailVoucherClaimOrderByWithRelationInput
+    paymentAttempt?: RetailPaymentAttemptOrderByWithRelationInput
   }
 
   export type OnlineOrderWhereUniqueInput = Prisma.AtLeast<{
@@ -50407,6 +54296,7 @@ export namespace Prisma {
     requestHash?: StringFilter<"OnlineOrder"> | string
     guestAccessExpiresAt?: DateTimeFilter<"OnlineOrder"> | Date | string
     status?: StringFilter<"OnlineOrder"> | string
+    paymentHold?: BoolFilter<"OnlineOrder"> | boolean
     buyerEmail?: StringFilter<"OnlineOrder"> | string
     destination?: JsonFilter<"OnlineOrder">
     origin?: JsonFilter<"OnlineOrder">
@@ -50430,6 +54320,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryListRelationFilter
     shipments?: OnlineOrderShipmentListRelationFilter
     voucherClaim?: XOR<RetailVoucherClaimNullableScalarRelationFilter, RetailVoucherClaimWhereInput> | null
+    paymentAttempt?: XOR<RetailPaymentAttemptNullableScalarRelationFilter, RetailPaymentAttemptWhereInput> | null
   }, "id" | "code" | "idempotencyHash" | "guestAccessHash">
 
   export type OnlineOrderOrderByWithAggregationInput = {
@@ -50440,6 +54331,7 @@ export namespace Prisma {
     guestAccessHash?: SortOrder
     guestAccessExpiresAt?: SortOrder
     status?: SortOrder
+    paymentHold?: SortOrder
     buyerEmail?: SortOrder
     destination?: SortOrder
     origin?: SortOrder
@@ -50477,6 +54369,7 @@ export namespace Prisma {
     guestAccessHash?: StringWithAggregatesFilter<"OnlineOrder"> | string
     guestAccessExpiresAt?: DateTimeWithAggregatesFilter<"OnlineOrder"> | Date | string
     status?: StringWithAggregatesFilter<"OnlineOrder"> | string
+    paymentHold?: BoolWithAggregatesFilter<"OnlineOrder"> | boolean
     buyerEmail?: StringWithAggregatesFilter<"OnlineOrder"> | string
     destination?: JsonWithAggregatesFilter<"OnlineOrder">
     origin?: JsonWithAggregatesFilter<"OnlineOrder">
@@ -50920,6 +54813,243 @@ export namespace Prisma {
     settledAt?: DateTimeNullableWithAggregatesFilter<"RetailVoucherClaim"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"RetailVoucherClaim"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"RetailVoucherClaim"> | Date | string
+  }
+
+  export type RetailPaymentAttemptWhereInput = {
+    AND?: RetailPaymentAttemptWhereInput | RetailPaymentAttemptWhereInput[]
+    OR?: RetailPaymentAttemptWhereInput[]
+    NOT?: RetailPaymentAttemptWhereInput | RetailPaymentAttemptWhereInput[]
+    id?: UuidFilter<"RetailPaymentAttempt"> | string
+    onlineOrderId?: UuidFilter<"RetailPaymentAttempt"> | string
+    providerOrderId?: StringFilter<"RetailPaymentAttempt"> | string
+    environment?: StringFilter<"RetailPaymentAttempt"> | string
+    amount?: IntFilter<"RetailPaymentAttempt"> | number
+    currency?: StringFilter<"RetailPaymentAttempt"> | string
+    status?: StringFilter<"RetailPaymentAttempt"> | string
+    snapUrl?: StringNullableFilter<"RetailPaymentAttempt"> | string | null
+    snapExpiresAt?: DateTimeNullableFilter<"RetailPaymentAttempt"> | Date | string | null
+    providerTransactionId?: StringNullableFilter<"RetailPaymentAttempt"> | string | null
+    paymentType?: StringNullableFilter<"RetailPaymentAttempt"> | string | null
+    lastCheckedAt?: DateTimeNullableFilter<"RetailPaymentAttempt"> | Date | string | null
+    settledAt?: DateTimeNullableFilter<"RetailPaymentAttempt"> | Date | string | null
+    createdAt?: DateTimeFilter<"RetailPaymentAttempt"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailPaymentAttempt"> | Date | string
+    order?: XOR<OnlineOrderScalarRelationFilter, OnlineOrderWhereInput>
+    events?: RetailPaymentEventListRelationFilter
+    anomalies?: RetailPaymentAnomalyListRelationFilter
+  }
+
+  export type RetailPaymentAttemptOrderByWithRelationInput = {
+    id?: SortOrder
+    onlineOrderId?: SortOrder
+    providerOrderId?: SortOrder
+    environment?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    status?: SortOrder
+    snapUrl?: SortOrderInput | SortOrder
+    snapExpiresAt?: SortOrderInput | SortOrder
+    providerTransactionId?: SortOrderInput | SortOrder
+    paymentType?: SortOrderInput | SortOrder
+    lastCheckedAt?: SortOrderInput | SortOrder
+    settledAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    order?: OnlineOrderOrderByWithRelationInput
+    events?: RetailPaymentEventOrderByRelationAggregateInput
+    anomalies?: RetailPaymentAnomalyOrderByRelationAggregateInput
+  }
+
+  export type RetailPaymentAttemptWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    onlineOrderId?: string
+    providerOrderId?: string
+    AND?: RetailPaymentAttemptWhereInput | RetailPaymentAttemptWhereInput[]
+    OR?: RetailPaymentAttemptWhereInput[]
+    NOT?: RetailPaymentAttemptWhereInput | RetailPaymentAttemptWhereInput[]
+    environment?: StringFilter<"RetailPaymentAttempt"> | string
+    amount?: IntFilter<"RetailPaymentAttempt"> | number
+    currency?: StringFilter<"RetailPaymentAttempt"> | string
+    status?: StringFilter<"RetailPaymentAttempt"> | string
+    snapUrl?: StringNullableFilter<"RetailPaymentAttempt"> | string | null
+    snapExpiresAt?: DateTimeNullableFilter<"RetailPaymentAttempt"> | Date | string | null
+    providerTransactionId?: StringNullableFilter<"RetailPaymentAttempt"> | string | null
+    paymentType?: StringNullableFilter<"RetailPaymentAttempt"> | string | null
+    lastCheckedAt?: DateTimeNullableFilter<"RetailPaymentAttempt"> | Date | string | null
+    settledAt?: DateTimeNullableFilter<"RetailPaymentAttempt"> | Date | string | null
+    createdAt?: DateTimeFilter<"RetailPaymentAttempt"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailPaymentAttempt"> | Date | string
+    order?: XOR<OnlineOrderScalarRelationFilter, OnlineOrderWhereInput>
+    events?: RetailPaymentEventListRelationFilter
+    anomalies?: RetailPaymentAnomalyListRelationFilter
+  }, "id" | "onlineOrderId" | "providerOrderId">
+
+  export type RetailPaymentAttemptOrderByWithAggregationInput = {
+    id?: SortOrder
+    onlineOrderId?: SortOrder
+    providerOrderId?: SortOrder
+    environment?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    status?: SortOrder
+    snapUrl?: SortOrderInput | SortOrder
+    snapExpiresAt?: SortOrderInput | SortOrder
+    providerTransactionId?: SortOrderInput | SortOrder
+    paymentType?: SortOrderInput | SortOrder
+    lastCheckedAt?: SortOrderInput | SortOrder
+    settledAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: RetailPaymentAttemptCountOrderByAggregateInput
+    _avg?: RetailPaymentAttemptAvgOrderByAggregateInput
+    _max?: RetailPaymentAttemptMaxOrderByAggregateInput
+    _min?: RetailPaymentAttemptMinOrderByAggregateInput
+    _sum?: RetailPaymentAttemptSumOrderByAggregateInput
+  }
+
+  export type RetailPaymentAttemptScalarWhereWithAggregatesInput = {
+    AND?: RetailPaymentAttemptScalarWhereWithAggregatesInput | RetailPaymentAttemptScalarWhereWithAggregatesInput[]
+    OR?: RetailPaymentAttemptScalarWhereWithAggregatesInput[]
+    NOT?: RetailPaymentAttemptScalarWhereWithAggregatesInput | RetailPaymentAttemptScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"RetailPaymentAttempt"> | string
+    onlineOrderId?: UuidWithAggregatesFilter<"RetailPaymentAttempt"> | string
+    providerOrderId?: StringWithAggregatesFilter<"RetailPaymentAttempt"> | string
+    environment?: StringWithAggregatesFilter<"RetailPaymentAttempt"> | string
+    amount?: IntWithAggregatesFilter<"RetailPaymentAttempt"> | number
+    currency?: StringWithAggregatesFilter<"RetailPaymentAttempt"> | string
+    status?: StringWithAggregatesFilter<"RetailPaymentAttempt"> | string
+    snapUrl?: StringNullableWithAggregatesFilter<"RetailPaymentAttempt"> | string | null
+    snapExpiresAt?: DateTimeNullableWithAggregatesFilter<"RetailPaymentAttempt"> | Date | string | null
+    providerTransactionId?: StringNullableWithAggregatesFilter<"RetailPaymentAttempt"> | string | null
+    paymentType?: StringNullableWithAggregatesFilter<"RetailPaymentAttempt"> | string | null
+    lastCheckedAt?: DateTimeNullableWithAggregatesFilter<"RetailPaymentAttempt"> | Date | string | null
+    settledAt?: DateTimeNullableWithAggregatesFilter<"RetailPaymentAttempt"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"RetailPaymentAttempt"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"RetailPaymentAttempt"> | Date | string
+  }
+
+  export type RetailPaymentEventWhereInput = {
+    AND?: RetailPaymentEventWhereInput | RetailPaymentEventWhereInput[]
+    OR?: RetailPaymentEventWhereInput[]
+    NOT?: RetailPaymentEventWhereInput | RetailPaymentEventWhereInput[]
+    id?: IntFilter<"RetailPaymentEvent"> | number
+    attemptId?: UuidFilter<"RetailPaymentEvent"> | string
+    eventHash?: StringFilter<"RetailPaymentEvent"> | string
+    source?: StringFilter<"RetailPaymentEvent"> | string
+    providerStatus?: StringFilter<"RetailPaymentEvent"> | string
+    outcome?: StringFilter<"RetailPaymentEvent"> | string
+    createdAt?: DateTimeFilter<"RetailPaymentEvent"> | Date | string
+    attempt?: XOR<RetailPaymentAttemptScalarRelationFilter, RetailPaymentAttemptWhereInput>
+  }
+
+  export type RetailPaymentEventOrderByWithRelationInput = {
+    id?: SortOrder
+    attemptId?: SortOrder
+    eventHash?: SortOrder
+    source?: SortOrder
+    providerStatus?: SortOrder
+    outcome?: SortOrder
+    createdAt?: SortOrder
+    attempt?: RetailPaymentAttemptOrderByWithRelationInput
+  }
+
+  export type RetailPaymentEventWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    eventHash?: string
+    AND?: RetailPaymentEventWhereInput | RetailPaymentEventWhereInput[]
+    OR?: RetailPaymentEventWhereInput[]
+    NOT?: RetailPaymentEventWhereInput | RetailPaymentEventWhereInput[]
+    attemptId?: UuidFilter<"RetailPaymentEvent"> | string
+    source?: StringFilter<"RetailPaymentEvent"> | string
+    providerStatus?: StringFilter<"RetailPaymentEvent"> | string
+    outcome?: StringFilter<"RetailPaymentEvent"> | string
+    createdAt?: DateTimeFilter<"RetailPaymentEvent"> | Date | string
+    attempt?: XOR<RetailPaymentAttemptScalarRelationFilter, RetailPaymentAttemptWhereInput>
+  }, "id" | "eventHash">
+
+  export type RetailPaymentEventOrderByWithAggregationInput = {
+    id?: SortOrder
+    attemptId?: SortOrder
+    eventHash?: SortOrder
+    source?: SortOrder
+    providerStatus?: SortOrder
+    outcome?: SortOrder
+    createdAt?: SortOrder
+    _count?: RetailPaymentEventCountOrderByAggregateInput
+    _avg?: RetailPaymentEventAvgOrderByAggregateInput
+    _max?: RetailPaymentEventMaxOrderByAggregateInput
+    _min?: RetailPaymentEventMinOrderByAggregateInput
+    _sum?: RetailPaymentEventSumOrderByAggregateInput
+  }
+
+  export type RetailPaymentEventScalarWhereWithAggregatesInput = {
+    AND?: RetailPaymentEventScalarWhereWithAggregatesInput | RetailPaymentEventScalarWhereWithAggregatesInput[]
+    OR?: RetailPaymentEventScalarWhereWithAggregatesInput[]
+    NOT?: RetailPaymentEventScalarWhereWithAggregatesInput | RetailPaymentEventScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"RetailPaymentEvent"> | number
+    attemptId?: UuidWithAggregatesFilter<"RetailPaymentEvent"> | string
+    eventHash?: StringWithAggregatesFilter<"RetailPaymentEvent"> | string
+    source?: StringWithAggregatesFilter<"RetailPaymentEvent"> | string
+    providerStatus?: StringWithAggregatesFilter<"RetailPaymentEvent"> | string
+    outcome?: StringWithAggregatesFilter<"RetailPaymentEvent"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"RetailPaymentEvent"> | Date | string
+  }
+
+  export type RetailPaymentAnomalyWhereInput = {
+    AND?: RetailPaymentAnomalyWhereInput | RetailPaymentAnomalyWhereInput[]
+    OR?: RetailPaymentAnomalyWhereInput[]
+    NOT?: RetailPaymentAnomalyWhereInput | RetailPaymentAnomalyWhereInput[]
+    id?: IntFilter<"RetailPaymentAnomaly"> | number
+    attemptId?: UuidFilter<"RetailPaymentAnomaly"> | string
+    reason?: StringFilter<"RetailPaymentAnomaly"> | string
+    resolvedAt?: DateTimeNullableFilter<"RetailPaymentAnomaly"> | Date | string | null
+    createdAt?: DateTimeFilter<"RetailPaymentAnomaly"> | Date | string
+    attempt?: XOR<RetailPaymentAttemptScalarRelationFilter, RetailPaymentAttemptWhereInput>
+  }
+
+  export type RetailPaymentAnomalyOrderByWithRelationInput = {
+    id?: SortOrder
+    attemptId?: SortOrder
+    reason?: SortOrder
+    resolvedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    attempt?: RetailPaymentAttemptOrderByWithRelationInput
+  }
+
+  export type RetailPaymentAnomalyWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: RetailPaymentAnomalyWhereInput | RetailPaymentAnomalyWhereInput[]
+    OR?: RetailPaymentAnomalyWhereInput[]
+    NOT?: RetailPaymentAnomalyWhereInput | RetailPaymentAnomalyWhereInput[]
+    attemptId?: UuidFilter<"RetailPaymentAnomaly"> | string
+    reason?: StringFilter<"RetailPaymentAnomaly"> | string
+    resolvedAt?: DateTimeNullableFilter<"RetailPaymentAnomaly"> | Date | string | null
+    createdAt?: DateTimeFilter<"RetailPaymentAnomaly"> | Date | string
+    attempt?: XOR<RetailPaymentAttemptScalarRelationFilter, RetailPaymentAttemptWhereInput>
+  }, "id">
+
+  export type RetailPaymentAnomalyOrderByWithAggregationInput = {
+    id?: SortOrder
+    attemptId?: SortOrder
+    reason?: SortOrder
+    resolvedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: RetailPaymentAnomalyCountOrderByAggregateInput
+    _avg?: RetailPaymentAnomalyAvgOrderByAggregateInput
+    _max?: RetailPaymentAnomalyMaxOrderByAggregateInput
+    _min?: RetailPaymentAnomalyMinOrderByAggregateInput
+    _sum?: RetailPaymentAnomalySumOrderByAggregateInput
+  }
+
+  export type RetailPaymentAnomalyScalarWhereWithAggregatesInput = {
+    AND?: RetailPaymentAnomalyScalarWhereWithAggregatesInput | RetailPaymentAnomalyScalarWhereWithAggregatesInput[]
+    OR?: RetailPaymentAnomalyScalarWhereWithAggregatesInput[]
+    NOT?: RetailPaymentAnomalyScalarWhereWithAggregatesInput | RetailPaymentAnomalyScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"RetailPaymentAnomaly"> | number
+    attemptId?: UuidWithAggregatesFilter<"RetailPaymentAnomaly"> | string
+    reason?: StringWithAggregatesFilter<"RetailPaymentAnomaly"> | string
+    resolvedAt?: DateTimeNullableWithAggregatesFilter<"RetailPaymentAnomaly"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"RetailPaymentAnomaly"> | Date | string
   }
 
   export type TransactionWhereInput = {
@@ -53615,6 +57745,7 @@ export namespace Prisma {
     guestAccessHash: string
     guestAccessExpiresAt: Date | string
     status: string
+    paymentHold?: boolean
     buyerEmail: string
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
@@ -53638,6 +57769,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryCreateNestedManyWithoutOrderInput
     shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
+    paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
   }
 
   export type OnlineOrderUncheckedCreateInput = {
@@ -53648,6 +57780,7 @@ export namespace Prisma {
     guestAccessHash: string
     guestAccessExpiresAt: Date | string
     status: string
+    paymentHold?: boolean
     buyerEmail: string
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
@@ -53671,6 +57804,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
     shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
+    paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OnlineOrderUpdateInput = {
@@ -53681,6 +57815,7 @@ export namespace Prisma {
     guestAccessHash?: StringFieldUpdateOperationsInput | string
     guestAccessExpiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
     status?: StringFieldUpdateOperationsInput | string
+    paymentHold?: BoolFieldUpdateOperationsInput | boolean
     buyerEmail?: StringFieldUpdateOperationsInput | string
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
@@ -53704,6 +57839,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryUpdateManyWithoutOrderNestedInput
     shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
+    paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
   }
 
   export type OnlineOrderUncheckedUpdateInput = {
@@ -53714,6 +57850,7 @@ export namespace Prisma {
     guestAccessHash?: StringFieldUpdateOperationsInput | string
     guestAccessExpiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
     status?: StringFieldUpdateOperationsInput | string
+    paymentHold?: BoolFieldUpdateOperationsInput | boolean
     buyerEmail?: StringFieldUpdateOperationsInput | string
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
@@ -53737,6 +57874,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
     shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
+    paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
   }
 
   export type OnlineOrderCreateManyInput = {
@@ -53747,6 +57885,7 @@ export namespace Prisma {
     guestAccessHash: string
     guestAccessExpiresAt: Date | string
     status: string
+    paymentHold?: boolean
     buyerEmail: string
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
@@ -53776,6 +57915,7 @@ export namespace Prisma {
     guestAccessHash?: StringFieldUpdateOperationsInput | string
     guestAccessExpiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
     status?: StringFieldUpdateOperationsInput | string
+    paymentHold?: BoolFieldUpdateOperationsInput | boolean
     buyerEmail?: StringFieldUpdateOperationsInput | string
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
@@ -53805,6 +57945,7 @@ export namespace Prisma {
     guestAccessHash?: StringFieldUpdateOperationsInput | string
     guestAccessExpiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
     status?: StringFieldUpdateOperationsInput | string
+    paymentHold?: BoolFieldUpdateOperationsInput | boolean
     buyerEmail?: StringFieldUpdateOperationsInput | string
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
@@ -54277,6 +58418,257 @@ export namespace Prisma {
     settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPaymentAttemptCreateInput = {
+    id: string
+    providerOrderId: string
+    environment: string
+    amount: number
+    currency?: string
+    status: string
+    snapUrl?: string | null
+    snapExpiresAt?: Date | string | null
+    providerTransactionId?: string | null
+    paymentType?: string | null
+    lastCheckedAt?: Date | string | null
+    settledAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    order: OnlineOrderCreateNestedOneWithoutPaymentAttemptInput
+    events?: RetailPaymentEventCreateNestedManyWithoutAttemptInput
+    anomalies?: RetailPaymentAnomalyCreateNestedManyWithoutAttemptInput
+  }
+
+  export type RetailPaymentAttemptUncheckedCreateInput = {
+    id: string
+    onlineOrderId: string
+    providerOrderId: string
+    environment: string
+    amount: number
+    currency?: string
+    status: string
+    snapUrl?: string | null
+    snapExpiresAt?: Date | string | null
+    providerTransactionId?: string | null
+    paymentType?: string | null
+    lastCheckedAt?: Date | string | null
+    settledAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: RetailPaymentEventUncheckedCreateNestedManyWithoutAttemptInput
+    anomalies?: RetailPaymentAnomalyUncheckedCreateNestedManyWithoutAttemptInput
+  }
+
+  export type RetailPaymentAttemptUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerOrderId?: StringFieldUpdateOperationsInput | string
+    environment?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    snapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    snapExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    providerTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentType?: NullableStringFieldUpdateOperationsInput | string | null
+    lastCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: OnlineOrderUpdateOneRequiredWithoutPaymentAttemptNestedInput
+    events?: RetailPaymentEventUpdateManyWithoutAttemptNestedInput
+    anomalies?: RetailPaymentAnomalyUpdateManyWithoutAttemptNestedInput
+  }
+
+  export type RetailPaymentAttemptUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    onlineOrderId?: StringFieldUpdateOperationsInput | string
+    providerOrderId?: StringFieldUpdateOperationsInput | string
+    environment?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    snapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    snapExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    providerTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentType?: NullableStringFieldUpdateOperationsInput | string | null
+    lastCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: RetailPaymentEventUncheckedUpdateManyWithoutAttemptNestedInput
+    anomalies?: RetailPaymentAnomalyUncheckedUpdateManyWithoutAttemptNestedInput
+  }
+
+  export type RetailPaymentAttemptCreateManyInput = {
+    id: string
+    onlineOrderId: string
+    providerOrderId: string
+    environment: string
+    amount: number
+    currency?: string
+    status: string
+    snapUrl?: string | null
+    snapExpiresAt?: Date | string | null
+    providerTransactionId?: string | null
+    paymentType?: string | null
+    lastCheckedAt?: Date | string | null
+    settledAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailPaymentAttemptUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerOrderId?: StringFieldUpdateOperationsInput | string
+    environment?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    snapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    snapExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    providerTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentType?: NullableStringFieldUpdateOperationsInput | string | null
+    lastCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPaymentAttemptUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    onlineOrderId?: StringFieldUpdateOperationsInput | string
+    providerOrderId?: StringFieldUpdateOperationsInput | string
+    environment?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    snapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    snapExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    providerTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentType?: NullableStringFieldUpdateOperationsInput | string | null
+    lastCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPaymentEventCreateInput = {
+    eventHash: string
+    source: string
+    providerStatus: string
+    outcome: string
+    createdAt?: Date | string
+    attempt: RetailPaymentAttemptCreateNestedOneWithoutEventsInput
+  }
+
+  export type RetailPaymentEventUncheckedCreateInput = {
+    id?: number
+    attemptId: string
+    eventHash: string
+    source: string
+    providerStatus: string
+    outcome: string
+    createdAt?: Date | string
+  }
+
+  export type RetailPaymentEventUpdateInput = {
+    eventHash?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    providerStatus?: StringFieldUpdateOperationsInput | string
+    outcome?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    attempt?: RetailPaymentAttemptUpdateOneRequiredWithoutEventsNestedInput
+  }
+
+  export type RetailPaymentEventUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    attemptId?: StringFieldUpdateOperationsInput | string
+    eventHash?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    providerStatus?: StringFieldUpdateOperationsInput | string
+    outcome?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPaymentEventCreateManyInput = {
+    id?: number
+    attemptId: string
+    eventHash: string
+    source: string
+    providerStatus: string
+    outcome: string
+    createdAt?: Date | string
+  }
+
+  export type RetailPaymentEventUpdateManyMutationInput = {
+    eventHash?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    providerStatus?: StringFieldUpdateOperationsInput | string
+    outcome?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPaymentEventUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    attemptId?: StringFieldUpdateOperationsInput | string
+    eventHash?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    providerStatus?: StringFieldUpdateOperationsInput | string
+    outcome?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPaymentAnomalyCreateInput = {
+    reason: string
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    attempt: RetailPaymentAttemptCreateNestedOneWithoutAnomaliesInput
+  }
+
+  export type RetailPaymentAnomalyUncheckedCreateInput = {
+    id?: number
+    attemptId: string
+    reason: string
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type RetailPaymentAnomalyUpdateInput = {
+    reason?: StringFieldUpdateOperationsInput | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    attempt?: RetailPaymentAttemptUpdateOneRequiredWithoutAnomaliesNestedInput
+  }
+
+  export type RetailPaymentAnomalyUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    attemptId?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPaymentAnomalyCreateManyInput = {
+    id?: number
+    attemptId: string
+    reason: string
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type RetailPaymentAnomalyUpdateManyMutationInput = {
+    reason?: StringFieldUpdateOperationsInput | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPaymentAnomalyUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    attemptId?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TransactionCreateInput = {
@@ -57084,6 +61476,11 @@ export namespace Prisma {
     isNot?: RetailVoucherClaimWhereInput | null
   }
 
+  export type RetailPaymentAttemptNullableScalarRelationFilter = {
+    is?: RetailPaymentAttemptWhereInput | null
+    isNot?: RetailPaymentAttemptWhereInput | null
+  }
+
   export type OnlineOrderItemOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -57104,6 +61501,7 @@ export namespace Prisma {
     guestAccessHash?: SortOrder
     guestAccessExpiresAt?: SortOrder
     status?: SortOrder
+    paymentHold?: SortOrder
     buyerEmail?: SortOrder
     destination?: SortOrder
     origin?: SortOrder
@@ -57145,6 +61543,7 @@ export namespace Prisma {
     guestAccessHash?: SortOrder
     guestAccessExpiresAt?: SortOrder
     status?: SortOrder
+    paymentHold?: SortOrder
     buyerEmail?: SortOrder
     packageVersion?: SortOrder
     packingFeePolicyVersion?: SortOrder
@@ -57170,6 +61569,7 @@ export namespace Prisma {
     guestAccessHash?: SortOrder
     guestAccessExpiresAt?: SortOrder
     status?: SortOrder
+    paymentHold?: SortOrder
     buyerEmail?: SortOrder
     packageVersion?: SortOrder
     packingFeePolicyVersion?: SortOrder
@@ -57531,6 +61931,163 @@ export namespace Prisma {
     id?: SortOrder
     voucherId?: SortOrder
     discount?: SortOrder
+  }
+
+  export type RetailPaymentEventListRelationFilter = {
+    every?: RetailPaymentEventWhereInput
+    some?: RetailPaymentEventWhereInput
+    none?: RetailPaymentEventWhereInput
+  }
+
+  export type RetailPaymentAnomalyListRelationFilter = {
+    every?: RetailPaymentAnomalyWhereInput
+    some?: RetailPaymentAnomalyWhereInput
+    none?: RetailPaymentAnomalyWhereInput
+  }
+
+  export type RetailPaymentEventOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type RetailPaymentAnomalyOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type RetailPaymentAttemptCountOrderByAggregateInput = {
+    id?: SortOrder
+    onlineOrderId?: SortOrder
+    providerOrderId?: SortOrder
+    environment?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    status?: SortOrder
+    snapUrl?: SortOrder
+    snapExpiresAt?: SortOrder
+    providerTransactionId?: SortOrder
+    paymentType?: SortOrder
+    lastCheckedAt?: SortOrder
+    settledAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailPaymentAttemptAvgOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
+  export type RetailPaymentAttemptMaxOrderByAggregateInput = {
+    id?: SortOrder
+    onlineOrderId?: SortOrder
+    providerOrderId?: SortOrder
+    environment?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    status?: SortOrder
+    snapUrl?: SortOrder
+    snapExpiresAt?: SortOrder
+    providerTransactionId?: SortOrder
+    paymentType?: SortOrder
+    lastCheckedAt?: SortOrder
+    settledAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailPaymentAttemptMinOrderByAggregateInput = {
+    id?: SortOrder
+    onlineOrderId?: SortOrder
+    providerOrderId?: SortOrder
+    environment?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    status?: SortOrder
+    snapUrl?: SortOrder
+    snapExpiresAt?: SortOrder
+    providerTransactionId?: SortOrder
+    paymentType?: SortOrder
+    lastCheckedAt?: SortOrder
+    settledAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailPaymentAttemptSumOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
+  export type RetailPaymentAttemptScalarRelationFilter = {
+    is?: RetailPaymentAttemptWhereInput
+    isNot?: RetailPaymentAttemptWhereInput
+  }
+
+  export type RetailPaymentEventCountOrderByAggregateInput = {
+    id?: SortOrder
+    attemptId?: SortOrder
+    eventHash?: SortOrder
+    source?: SortOrder
+    providerStatus?: SortOrder
+    outcome?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type RetailPaymentEventAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type RetailPaymentEventMaxOrderByAggregateInput = {
+    id?: SortOrder
+    attemptId?: SortOrder
+    eventHash?: SortOrder
+    source?: SortOrder
+    providerStatus?: SortOrder
+    outcome?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type RetailPaymentEventMinOrderByAggregateInput = {
+    id?: SortOrder
+    attemptId?: SortOrder
+    eventHash?: SortOrder
+    source?: SortOrder
+    providerStatus?: SortOrder
+    outcome?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type RetailPaymentEventSumOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type RetailPaymentAnomalyCountOrderByAggregateInput = {
+    id?: SortOrder
+    attemptId?: SortOrder
+    reason?: SortOrder
+    resolvedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type RetailPaymentAnomalyAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type RetailPaymentAnomalyMaxOrderByAggregateInput = {
+    id?: SortOrder
+    attemptId?: SortOrder
+    reason?: SortOrder
+    resolvedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type RetailPaymentAnomalyMinOrderByAggregateInput = {
+    id?: SortOrder
+    attemptId?: SortOrder
+    reason?: SortOrder
+    resolvedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type RetailPaymentAnomalySumOrderByAggregateInput = {
+    id?: SortOrder
   }
 
   export type CustomerNullableScalarRelationFilter = {
@@ -59494,6 +64051,12 @@ export namespace Prisma {
     connect?: RetailVoucherClaimWhereUniqueInput
   }
 
+  export type RetailPaymentAttemptCreateNestedOneWithoutOrderInput = {
+    create?: XOR<RetailPaymentAttemptCreateWithoutOrderInput, RetailPaymentAttemptUncheckedCreateWithoutOrderInput>
+    connectOrCreate?: RetailPaymentAttemptCreateOrConnectWithoutOrderInput
+    connect?: RetailPaymentAttemptWhereUniqueInput
+  }
+
   export type OnlineOrderItemUncheckedCreateNestedManyWithoutOrderInput = {
     create?: XOR<OnlineOrderItemCreateWithoutOrderInput, OnlineOrderItemUncheckedCreateWithoutOrderInput> | OnlineOrderItemCreateWithoutOrderInput[] | OnlineOrderItemUncheckedCreateWithoutOrderInput[]
     connectOrCreate?: OnlineOrderItemCreateOrConnectWithoutOrderInput | OnlineOrderItemCreateOrConnectWithoutOrderInput[]
@@ -59519,6 +64082,12 @@ export namespace Prisma {
     create?: XOR<RetailVoucherClaimCreateWithoutOrderInput, RetailVoucherClaimUncheckedCreateWithoutOrderInput>
     connectOrCreate?: RetailVoucherClaimCreateOrConnectWithoutOrderInput
     connect?: RetailVoucherClaimWhereUniqueInput
+  }
+
+  export type RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput = {
+    create?: XOR<RetailPaymentAttemptCreateWithoutOrderInput, RetailPaymentAttemptUncheckedCreateWithoutOrderInput>
+    connectOrCreate?: RetailPaymentAttemptCreateOrConnectWithoutOrderInput
+    connect?: RetailPaymentAttemptWhereUniqueInput
   }
 
   export type OnlineOrderItemUpdateManyWithoutOrderNestedInput = {
@@ -59573,6 +64142,16 @@ export namespace Prisma {
     update?: XOR<XOR<RetailVoucherClaimUpdateToOneWithWhereWithoutOrderInput, RetailVoucherClaimUpdateWithoutOrderInput>, RetailVoucherClaimUncheckedUpdateWithoutOrderInput>
   }
 
+  export type RetailPaymentAttemptUpdateOneWithoutOrderNestedInput = {
+    create?: XOR<RetailPaymentAttemptCreateWithoutOrderInput, RetailPaymentAttemptUncheckedCreateWithoutOrderInput>
+    connectOrCreate?: RetailPaymentAttemptCreateOrConnectWithoutOrderInput
+    upsert?: RetailPaymentAttemptUpsertWithoutOrderInput
+    disconnect?: RetailPaymentAttemptWhereInput | boolean
+    delete?: RetailPaymentAttemptWhereInput | boolean
+    connect?: RetailPaymentAttemptWhereUniqueInput
+    update?: XOR<XOR<RetailPaymentAttemptUpdateToOneWithWhereWithoutOrderInput, RetailPaymentAttemptUpdateWithoutOrderInput>, RetailPaymentAttemptUncheckedUpdateWithoutOrderInput>
+  }
+
   export type OnlineOrderItemUncheckedUpdateManyWithoutOrderNestedInput = {
     create?: XOR<OnlineOrderItemCreateWithoutOrderInput, OnlineOrderItemUncheckedCreateWithoutOrderInput> | OnlineOrderItemCreateWithoutOrderInput[] | OnlineOrderItemUncheckedCreateWithoutOrderInput[]
     connectOrCreate?: OnlineOrderItemCreateOrConnectWithoutOrderInput | OnlineOrderItemCreateOrConnectWithoutOrderInput[]
@@ -59623,6 +64202,16 @@ export namespace Prisma {
     delete?: RetailVoucherClaimWhereInput | boolean
     connect?: RetailVoucherClaimWhereUniqueInput
     update?: XOR<XOR<RetailVoucherClaimUpdateToOneWithWhereWithoutOrderInput, RetailVoucherClaimUpdateWithoutOrderInput>, RetailVoucherClaimUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput = {
+    create?: XOR<RetailPaymentAttemptCreateWithoutOrderInput, RetailPaymentAttemptUncheckedCreateWithoutOrderInput>
+    connectOrCreate?: RetailPaymentAttemptCreateOrConnectWithoutOrderInput
+    upsert?: RetailPaymentAttemptUpsertWithoutOrderInput
+    disconnect?: RetailPaymentAttemptWhereInput | boolean
+    delete?: RetailPaymentAttemptWhereInput | boolean
+    connect?: RetailPaymentAttemptWhereUniqueInput
+    update?: XOR<XOR<RetailPaymentAttemptUpdateToOneWithWhereWithoutOrderInput, RetailPaymentAttemptUpdateWithoutOrderInput>, RetailPaymentAttemptUncheckedUpdateWithoutOrderInput>
   }
 
   export type OnlineOrderCreateNestedOneWithoutItemsInput = {
@@ -59739,6 +64328,132 @@ export namespace Prisma {
     upsert?: OnlineOrderUpsertWithoutVoucherClaimInput
     connect?: OnlineOrderWhereUniqueInput
     update?: XOR<XOR<OnlineOrderUpdateToOneWithWhereWithoutVoucherClaimInput, OnlineOrderUpdateWithoutVoucherClaimInput>, OnlineOrderUncheckedUpdateWithoutVoucherClaimInput>
+  }
+
+  export type OnlineOrderCreateNestedOneWithoutPaymentAttemptInput = {
+    create?: XOR<OnlineOrderCreateWithoutPaymentAttemptInput, OnlineOrderUncheckedCreateWithoutPaymentAttemptInput>
+    connectOrCreate?: OnlineOrderCreateOrConnectWithoutPaymentAttemptInput
+    connect?: OnlineOrderWhereUniqueInput
+  }
+
+  export type RetailPaymentEventCreateNestedManyWithoutAttemptInput = {
+    create?: XOR<RetailPaymentEventCreateWithoutAttemptInput, RetailPaymentEventUncheckedCreateWithoutAttemptInput> | RetailPaymentEventCreateWithoutAttemptInput[] | RetailPaymentEventUncheckedCreateWithoutAttemptInput[]
+    connectOrCreate?: RetailPaymentEventCreateOrConnectWithoutAttemptInput | RetailPaymentEventCreateOrConnectWithoutAttemptInput[]
+    createMany?: RetailPaymentEventCreateManyAttemptInputEnvelope
+    connect?: RetailPaymentEventWhereUniqueInput | RetailPaymentEventWhereUniqueInput[]
+  }
+
+  export type RetailPaymentAnomalyCreateNestedManyWithoutAttemptInput = {
+    create?: XOR<RetailPaymentAnomalyCreateWithoutAttemptInput, RetailPaymentAnomalyUncheckedCreateWithoutAttemptInput> | RetailPaymentAnomalyCreateWithoutAttemptInput[] | RetailPaymentAnomalyUncheckedCreateWithoutAttemptInput[]
+    connectOrCreate?: RetailPaymentAnomalyCreateOrConnectWithoutAttemptInput | RetailPaymentAnomalyCreateOrConnectWithoutAttemptInput[]
+    createMany?: RetailPaymentAnomalyCreateManyAttemptInputEnvelope
+    connect?: RetailPaymentAnomalyWhereUniqueInput | RetailPaymentAnomalyWhereUniqueInput[]
+  }
+
+  export type RetailPaymentEventUncheckedCreateNestedManyWithoutAttemptInput = {
+    create?: XOR<RetailPaymentEventCreateWithoutAttemptInput, RetailPaymentEventUncheckedCreateWithoutAttemptInput> | RetailPaymentEventCreateWithoutAttemptInput[] | RetailPaymentEventUncheckedCreateWithoutAttemptInput[]
+    connectOrCreate?: RetailPaymentEventCreateOrConnectWithoutAttemptInput | RetailPaymentEventCreateOrConnectWithoutAttemptInput[]
+    createMany?: RetailPaymentEventCreateManyAttemptInputEnvelope
+    connect?: RetailPaymentEventWhereUniqueInput | RetailPaymentEventWhereUniqueInput[]
+  }
+
+  export type RetailPaymentAnomalyUncheckedCreateNestedManyWithoutAttemptInput = {
+    create?: XOR<RetailPaymentAnomalyCreateWithoutAttemptInput, RetailPaymentAnomalyUncheckedCreateWithoutAttemptInput> | RetailPaymentAnomalyCreateWithoutAttemptInput[] | RetailPaymentAnomalyUncheckedCreateWithoutAttemptInput[]
+    connectOrCreate?: RetailPaymentAnomalyCreateOrConnectWithoutAttemptInput | RetailPaymentAnomalyCreateOrConnectWithoutAttemptInput[]
+    createMany?: RetailPaymentAnomalyCreateManyAttemptInputEnvelope
+    connect?: RetailPaymentAnomalyWhereUniqueInput | RetailPaymentAnomalyWhereUniqueInput[]
+  }
+
+  export type OnlineOrderUpdateOneRequiredWithoutPaymentAttemptNestedInput = {
+    create?: XOR<OnlineOrderCreateWithoutPaymentAttemptInput, OnlineOrderUncheckedCreateWithoutPaymentAttemptInput>
+    connectOrCreate?: OnlineOrderCreateOrConnectWithoutPaymentAttemptInput
+    upsert?: OnlineOrderUpsertWithoutPaymentAttemptInput
+    connect?: OnlineOrderWhereUniqueInput
+    update?: XOR<XOR<OnlineOrderUpdateToOneWithWhereWithoutPaymentAttemptInput, OnlineOrderUpdateWithoutPaymentAttemptInput>, OnlineOrderUncheckedUpdateWithoutPaymentAttemptInput>
+  }
+
+  export type RetailPaymentEventUpdateManyWithoutAttemptNestedInput = {
+    create?: XOR<RetailPaymentEventCreateWithoutAttemptInput, RetailPaymentEventUncheckedCreateWithoutAttemptInput> | RetailPaymentEventCreateWithoutAttemptInput[] | RetailPaymentEventUncheckedCreateWithoutAttemptInput[]
+    connectOrCreate?: RetailPaymentEventCreateOrConnectWithoutAttemptInput | RetailPaymentEventCreateOrConnectWithoutAttemptInput[]
+    upsert?: RetailPaymentEventUpsertWithWhereUniqueWithoutAttemptInput | RetailPaymentEventUpsertWithWhereUniqueWithoutAttemptInput[]
+    createMany?: RetailPaymentEventCreateManyAttemptInputEnvelope
+    set?: RetailPaymentEventWhereUniqueInput | RetailPaymentEventWhereUniqueInput[]
+    disconnect?: RetailPaymentEventWhereUniqueInput | RetailPaymentEventWhereUniqueInput[]
+    delete?: RetailPaymentEventWhereUniqueInput | RetailPaymentEventWhereUniqueInput[]
+    connect?: RetailPaymentEventWhereUniqueInput | RetailPaymentEventWhereUniqueInput[]
+    update?: RetailPaymentEventUpdateWithWhereUniqueWithoutAttemptInput | RetailPaymentEventUpdateWithWhereUniqueWithoutAttemptInput[]
+    updateMany?: RetailPaymentEventUpdateManyWithWhereWithoutAttemptInput | RetailPaymentEventUpdateManyWithWhereWithoutAttemptInput[]
+    deleteMany?: RetailPaymentEventScalarWhereInput | RetailPaymentEventScalarWhereInput[]
+  }
+
+  export type RetailPaymentAnomalyUpdateManyWithoutAttemptNestedInput = {
+    create?: XOR<RetailPaymentAnomalyCreateWithoutAttemptInput, RetailPaymentAnomalyUncheckedCreateWithoutAttemptInput> | RetailPaymentAnomalyCreateWithoutAttemptInput[] | RetailPaymentAnomalyUncheckedCreateWithoutAttemptInput[]
+    connectOrCreate?: RetailPaymentAnomalyCreateOrConnectWithoutAttemptInput | RetailPaymentAnomalyCreateOrConnectWithoutAttemptInput[]
+    upsert?: RetailPaymentAnomalyUpsertWithWhereUniqueWithoutAttemptInput | RetailPaymentAnomalyUpsertWithWhereUniqueWithoutAttemptInput[]
+    createMany?: RetailPaymentAnomalyCreateManyAttemptInputEnvelope
+    set?: RetailPaymentAnomalyWhereUniqueInput | RetailPaymentAnomalyWhereUniqueInput[]
+    disconnect?: RetailPaymentAnomalyWhereUniqueInput | RetailPaymentAnomalyWhereUniqueInput[]
+    delete?: RetailPaymentAnomalyWhereUniqueInput | RetailPaymentAnomalyWhereUniqueInput[]
+    connect?: RetailPaymentAnomalyWhereUniqueInput | RetailPaymentAnomalyWhereUniqueInput[]
+    update?: RetailPaymentAnomalyUpdateWithWhereUniqueWithoutAttemptInput | RetailPaymentAnomalyUpdateWithWhereUniqueWithoutAttemptInput[]
+    updateMany?: RetailPaymentAnomalyUpdateManyWithWhereWithoutAttemptInput | RetailPaymentAnomalyUpdateManyWithWhereWithoutAttemptInput[]
+    deleteMany?: RetailPaymentAnomalyScalarWhereInput | RetailPaymentAnomalyScalarWhereInput[]
+  }
+
+  export type RetailPaymentEventUncheckedUpdateManyWithoutAttemptNestedInput = {
+    create?: XOR<RetailPaymentEventCreateWithoutAttemptInput, RetailPaymentEventUncheckedCreateWithoutAttemptInput> | RetailPaymentEventCreateWithoutAttemptInput[] | RetailPaymentEventUncheckedCreateWithoutAttemptInput[]
+    connectOrCreate?: RetailPaymentEventCreateOrConnectWithoutAttemptInput | RetailPaymentEventCreateOrConnectWithoutAttemptInput[]
+    upsert?: RetailPaymentEventUpsertWithWhereUniqueWithoutAttemptInput | RetailPaymentEventUpsertWithWhereUniqueWithoutAttemptInput[]
+    createMany?: RetailPaymentEventCreateManyAttemptInputEnvelope
+    set?: RetailPaymentEventWhereUniqueInput | RetailPaymentEventWhereUniqueInput[]
+    disconnect?: RetailPaymentEventWhereUniqueInput | RetailPaymentEventWhereUniqueInput[]
+    delete?: RetailPaymentEventWhereUniqueInput | RetailPaymentEventWhereUniqueInput[]
+    connect?: RetailPaymentEventWhereUniqueInput | RetailPaymentEventWhereUniqueInput[]
+    update?: RetailPaymentEventUpdateWithWhereUniqueWithoutAttemptInput | RetailPaymentEventUpdateWithWhereUniqueWithoutAttemptInput[]
+    updateMany?: RetailPaymentEventUpdateManyWithWhereWithoutAttemptInput | RetailPaymentEventUpdateManyWithWhereWithoutAttemptInput[]
+    deleteMany?: RetailPaymentEventScalarWhereInput | RetailPaymentEventScalarWhereInput[]
+  }
+
+  export type RetailPaymentAnomalyUncheckedUpdateManyWithoutAttemptNestedInput = {
+    create?: XOR<RetailPaymentAnomalyCreateWithoutAttemptInput, RetailPaymentAnomalyUncheckedCreateWithoutAttemptInput> | RetailPaymentAnomalyCreateWithoutAttemptInput[] | RetailPaymentAnomalyUncheckedCreateWithoutAttemptInput[]
+    connectOrCreate?: RetailPaymentAnomalyCreateOrConnectWithoutAttemptInput | RetailPaymentAnomalyCreateOrConnectWithoutAttemptInput[]
+    upsert?: RetailPaymentAnomalyUpsertWithWhereUniqueWithoutAttemptInput | RetailPaymentAnomalyUpsertWithWhereUniqueWithoutAttemptInput[]
+    createMany?: RetailPaymentAnomalyCreateManyAttemptInputEnvelope
+    set?: RetailPaymentAnomalyWhereUniqueInput | RetailPaymentAnomalyWhereUniqueInput[]
+    disconnect?: RetailPaymentAnomalyWhereUniqueInput | RetailPaymentAnomalyWhereUniqueInput[]
+    delete?: RetailPaymentAnomalyWhereUniqueInput | RetailPaymentAnomalyWhereUniqueInput[]
+    connect?: RetailPaymentAnomalyWhereUniqueInput | RetailPaymentAnomalyWhereUniqueInput[]
+    update?: RetailPaymentAnomalyUpdateWithWhereUniqueWithoutAttemptInput | RetailPaymentAnomalyUpdateWithWhereUniqueWithoutAttemptInput[]
+    updateMany?: RetailPaymentAnomalyUpdateManyWithWhereWithoutAttemptInput | RetailPaymentAnomalyUpdateManyWithWhereWithoutAttemptInput[]
+    deleteMany?: RetailPaymentAnomalyScalarWhereInput | RetailPaymentAnomalyScalarWhereInput[]
+  }
+
+  export type RetailPaymentAttemptCreateNestedOneWithoutEventsInput = {
+    create?: XOR<RetailPaymentAttemptCreateWithoutEventsInput, RetailPaymentAttemptUncheckedCreateWithoutEventsInput>
+    connectOrCreate?: RetailPaymentAttemptCreateOrConnectWithoutEventsInput
+    connect?: RetailPaymentAttemptWhereUniqueInput
+  }
+
+  export type RetailPaymentAttemptUpdateOneRequiredWithoutEventsNestedInput = {
+    create?: XOR<RetailPaymentAttemptCreateWithoutEventsInput, RetailPaymentAttemptUncheckedCreateWithoutEventsInput>
+    connectOrCreate?: RetailPaymentAttemptCreateOrConnectWithoutEventsInput
+    upsert?: RetailPaymentAttemptUpsertWithoutEventsInput
+    connect?: RetailPaymentAttemptWhereUniqueInput
+    update?: XOR<XOR<RetailPaymentAttemptUpdateToOneWithWhereWithoutEventsInput, RetailPaymentAttemptUpdateWithoutEventsInput>, RetailPaymentAttemptUncheckedUpdateWithoutEventsInput>
+  }
+
+  export type RetailPaymentAttemptCreateNestedOneWithoutAnomaliesInput = {
+    create?: XOR<RetailPaymentAttemptCreateWithoutAnomaliesInput, RetailPaymentAttemptUncheckedCreateWithoutAnomaliesInput>
+    connectOrCreate?: RetailPaymentAttemptCreateOrConnectWithoutAnomaliesInput
+    connect?: RetailPaymentAttemptWhereUniqueInput
+  }
+
+  export type RetailPaymentAttemptUpdateOneRequiredWithoutAnomaliesNestedInput = {
+    create?: XOR<RetailPaymentAttemptCreateWithoutAnomaliesInput, RetailPaymentAttemptUncheckedCreateWithoutAnomaliesInput>
+    connectOrCreate?: RetailPaymentAttemptCreateOrConnectWithoutAnomaliesInput
+    upsert?: RetailPaymentAttemptUpsertWithoutAnomaliesInput
+    connect?: RetailPaymentAttemptWhereUniqueInput
+    update?: XOR<XOR<RetailPaymentAttemptUpdateToOneWithWhereWithoutAnomaliesInput, RetailPaymentAttemptUpdateWithoutAnomaliesInput>, RetailPaymentAttemptUncheckedUpdateWithoutAnomaliesInput>
   }
 
   export type CustomerCreateNestedOneWithoutTransactionsInput = {
@@ -62559,6 +67274,49 @@ export namespace Prisma {
     create: XOR<RetailVoucherClaimCreateWithoutOrderInput, RetailVoucherClaimUncheckedCreateWithoutOrderInput>
   }
 
+  export type RetailPaymentAttemptCreateWithoutOrderInput = {
+    id: string
+    providerOrderId: string
+    environment: string
+    amount: number
+    currency?: string
+    status: string
+    snapUrl?: string | null
+    snapExpiresAt?: Date | string | null
+    providerTransactionId?: string | null
+    paymentType?: string | null
+    lastCheckedAt?: Date | string | null
+    settledAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: RetailPaymentEventCreateNestedManyWithoutAttemptInput
+    anomalies?: RetailPaymentAnomalyCreateNestedManyWithoutAttemptInput
+  }
+
+  export type RetailPaymentAttemptUncheckedCreateWithoutOrderInput = {
+    id: string
+    providerOrderId: string
+    environment: string
+    amount: number
+    currency?: string
+    status: string
+    snapUrl?: string | null
+    snapExpiresAt?: Date | string | null
+    providerTransactionId?: string | null
+    paymentType?: string | null
+    lastCheckedAt?: Date | string | null
+    settledAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: RetailPaymentEventUncheckedCreateNestedManyWithoutAttemptInput
+    anomalies?: RetailPaymentAnomalyUncheckedCreateNestedManyWithoutAttemptInput
+  }
+
+  export type RetailPaymentAttemptCreateOrConnectWithoutOrderInput = {
+    where: RetailPaymentAttemptWhereUniqueInput
+    create: XOR<RetailPaymentAttemptCreateWithoutOrderInput, RetailPaymentAttemptUncheckedCreateWithoutOrderInput>
+  }
+
   export type OnlineOrderItemUpsertWithWhereUniqueWithoutOrderInput = {
     where: OnlineOrderItemWhereUniqueInput
     update: XOR<OnlineOrderItemUpdateWithoutOrderInput, OnlineOrderItemUncheckedUpdateWithoutOrderInput>
@@ -62688,6 +67446,55 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type RetailPaymentAttemptUpsertWithoutOrderInput = {
+    update: XOR<RetailPaymentAttemptUpdateWithoutOrderInput, RetailPaymentAttemptUncheckedUpdateWithoutOrderInput>
+    create: XOR<RetailPaymentAttemptCreateWithoutOrderInput, RetailPaymentAttemptUncheckedCreateWithoutOrderInput>
+    where?: RetailPaymentAttemptWhereInput
+  }
+
+  export type RetailPaymentAttemptUpdateToOneWithWhereWithoutOrderInput = {
+    where?: RetailPaymentAttemptWhereInput
+    data: XOR<RetailPaymentAttemptUpdateWithoutOrderInput, RetailPaymentAttemptUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type RetailPaymentAttemptUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerOrderId?: StringFieldUpdateOperationsInput | string
+    environment?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    snapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    snapExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    providerTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentType?: NullableStringFieldUpdateOperationsInput | string | null
+    lastCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: RetailPaymentEventUpdateManyWithoutAttemptNestedInput
+    anomalies?: RetailPaymentAnomalyUpdateManyWithoutAttemptNestedInput
+  }
+
+  export type RetailPaymentAttemptUncheckedUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerOrderId?: StringFieldUpdateOperationsInput | string
+    environment?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    snapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    snapExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    providerTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentType?: NullableStringFieldUpdateOperationsInput | string | null
+    lastCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: RetailPaymentEventUncheckedUpdateManyWithoutAttemptNestedInput
+    anomalies?: RetailPaymentAnomalyUncheckedUpdateManyWithoutAttemptNestedInput
+  }
+
   export type OnlineOrderCreateWithoutItemsInput = {
     id: string
     code: string
@@ -62696,6 +67503,7 @@ export namespace Prisma {
     guestAccessHash: string
     guestAccessExpiresAt: Date | string
     status: string
+    paymentHold?: boolean
     buyerEmail: string
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
@@ -62718,6 +67526,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryCreateNestedManyWithoutOrderInput
     shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
+    paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
   }
 
   export type OnlineOrderUncheckedCreateWithoutItemsInput = {
@@ -62728,6 +67537,7 @@ export namespace Prisma {
     guestAccessHash: string
     guestAccessExpiresAt: Date | string
     status: string
+    paymentHold?: boolean
     buyerEmail: string
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
@@ -62750,6 +67560,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
     shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
+    paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OnlineOrderCreateOrConnectWithoutItemsInput = {
@@ -62776,6 +67587,7 @@ export namespace Prisma {
     guestAccessHash?: StringFieldUpdateOperationsInput | string
     guestAccessExpiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
     status?: StringFieldUpdateOperationsInput | string
+    paymentHold?: BoolFieldUpdateOperationsInput | boolean
     buyerEmail?: StringFieldUpdateOperationsInput | string
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
@@ -62798,6 +67610,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryUpdateManyWithoutOrderNestedInput
     shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
+    paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
   }
 
   export type OnlineOrderUncheckedUpdateWithoutItemsInput = {
@@ -62808,6 +67621,7 @@ export namespace Prisma {
     guestAccessHash?: StringFieldUpdateOperationsInput | string
     guestAccessExpiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
     status?: StringFieldUpdateOperationsInput | string
+    paymentHold?: BoolFieldUpdateOperationsInput | boolean
     buyerEmail?: StringFieldUpdateOperationsInput | string
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
@@ -62830,6 +67644,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
     shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
+    paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
   }
 
   export type OnlineOrderCreateWithoutHistoryInput = {
@@ -62840,6 +67655,7 @@ export namespace Prisma {
     guestAccessHash: string
     guestAccessExpiresAt: Date | string
     status: string
+    paymentHold?: boolean
     buyerEmail: string
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
@@ -62862,6 +67678,7 @@ export namespace Prisma {
     items?: OnlineOrderItemCreateNestedManyWithoutOrderInput
     shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
+    paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
   }
 
   export type OnlineOrderUncheckedCreateWithoutHistoryInput = {
@@ -62872,6 +67689,7 @@ export namespace Prisma {
     guestAccessHash: string
     guestAccessExpiresAt: Date | string
     status: string
+    paymentHold?: boolean
     buyerEmail: string
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
@@ -62894,6 +67712,7 @@ export namespace Prisma {
     items?: OnlineOrderItemUncheckedCreateNestedManyWithoutOrderInput
     shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
+    paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OnlineOrderCreateOrConnectWithoutHistoryInput = {
@@ -62920,6 +67739,7 @@ export namespace Prisma {
     guestAccessHash?: StringFieldUpdateOperationsInput | string
     guestAccessExpiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
     status?: StringFieldUpdateOperationsInput | string
+    paymentHold?: BoolFieldUpdateOperationsInput | boolean
     buyerEmail?: StringFieldUpdateOperationsInput | string
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
@@ -62942,6 +67762,7 @@ export namespace Prisma {
     items?: OnlineOrderItemUpdateManyWithoutOrderNestedInput
     shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
+    paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
   }
 
   export type OnlineOrderUncheckedUpdateWithoutHistoryInput = {
@@ -62952,6 +67773,7 @@ export namespace Prisma {
     guestAccessHash?: StringFieldUpdateOperationsInput | string
     guestAccessExpiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
     status?: StringFieldUpdateOperationsInput | string
+    paymentHold?: BoolFieldUpdateOperationsInput | boolean
     buyerEmail?: StringFieldUpdateOperationsInput | string
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
@@ -62974,6 +67796,7 @@ export namespace Prisma {
     items?: OnlineOrderItemUncheckedUpdateManyWithoutOrderNestedInput
     shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
+    paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
   }
 
   export type OnlineOrderCreateWithoutShipmentsInput = {
@@ -62984,6 +67807,7 @@ export namespace Prisma {
     guestAccessHash: string
     guestAccessExpiresAt: Date | string
     status: string
+    paymentHold?: boolean
     buyerEmail: string
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
@@ -63006,6 +67830,7 @@ export namespace Prisma {
     items?: OnlineOrderItemCreateNestedManyWithoutOrderInput
     history?: OnlineOrderStatusHistoryCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
+    paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
   }
 
   export type OnlineOrderUncheckedCreateWithoutShipmentsInput = {
@@ -63016,6 +67841,7 @@ export namespace Prisma {
     guestAccessHash: string
     guestAccessExpiresAt: Date | string
     status: string
+    paymentHold?: boolean
     buyerEmail: string
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
@@ -63038,6 +67864,7 @@ export namespace Prisma {
     items?: OnlineOrderItemUncheckedCreateNestedManyWithoutOrderInput
     history?: OnlineOrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
+    paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OnlineOrderCreateOrConnectWithoutShipmentsInput = {
@@ -63064,6 +67891,7 @@ export namespace Prisma {
     guestAccessHash?: StringFieldUpdateOperationsInput | string
     guestAccessExpiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
     status?: StringFieldUpdateOperationsInput | string
+    paymentHold?: BoolFieldUpdateOperationsInput | boolean
     buyerEmail?: StringFieldUpdateOperationsInput | string
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
@@ -63086,6 +67914,7 @@ export namespace Prisma {
     items?: OnlineOrderItemUpdateManyWithoutOrderNestedInput
     history?: OnlineOrderStatusHistoryUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
+    paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
   }
 
   export type OnlineOrderUncheckedUpdateWithoutShipmentsInput = {
@@ -63096,6 +67925,7 @@ export namespace Prisma {
     guestAccessHash?: StringFieldUpdateOperationsInput | string
     guestAccessExpiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
     status?: StringFieldUpdateOperationsInput | string
+    paymentHold?: BoolFieldUpdateOperationsInput | boolean
     buyerEmail?: StringFieldUpdateOperationsInput | string
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
@@ -63118,6 +67948,7 @@ export namespace Prisma {
     items?: OnlineOrderItemUncheckedUpdateManyWithoutOrderNestedInput
     history?: OnlineOrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
+    paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
   }
 
   export type RetailVoucherClaimCreateWithoutVoucherInput = {
@@ -63224,6 +68055,7 @@ export namespace Prisma {
     guestAccessHash: string
     guestAccessExpiresAt: Date | string
     status: string
+    paymentHold?: boolean
     buyerEmail: string
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
@@ -63246,6 +68078,7 @@ export namespace Prisma {
     items?: OnlineOrderItemCreateNestedManyWithoutOrderInput
     history?: OnlineOrderStatusHistoryCreateNestedManyWithoutOrderInput
     shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
+    paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
   }
 
   export type OnlineOrderUncheckedCreateWithoutVoucherClaimInput = {
@@ -63256,6 +68089,7 @@ export namespace Prisma {
     guestAccessHash: string
     guestAccessExpiresAt: Date | string
     status: string
+    paymentHold?: boolean
     buyerEmail: string
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
@@ -63278,6 +68112,7 @@ export namespace Prisma {
     items?: OnlineOrderItemUncheckedCreateNestedManyWithoutOrderInput
     history?: OnlineOrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
     shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
+    paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OnlineOrderCreateOrConnectWithoutVoucherClaimInput = {
@@ -63344,6 +68179,7 @@ export namespace Prisma {
     guestAccessHash?: StringFieldUpdateOperationsInput | string
     guestAccessExpiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
     status?: StringFieldUpdateOperationsInput | string
+    paymentHold?: BoolFieldUpdateOperationsInput | boolean
     buyerEmail?: StringFieldUpdateOperationsInput | string
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
@@ -63366,6 +68202,7 @@ export namespace Prisma {
     items?: OnlineOrderItemUpdateManyWithoutOrderNestedInput
     history?: OnlineOrderStatusHistoryUpdateManyWithoutOrderNestedInput
     shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
+    paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
   }
 
   export type OnlineOrderUncheckedUpdateWithoutVoucherClaimInput = {
@@ -63376,6 +68213,7 @@ export namespace Prisma {
     guestAccessHash?: StringFieldUpdateOperationsInput | string
     guestAccessExpiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
     status?: StringFieldUpdateOperationsInput | string
+    paymentHold?: BoolFieldUpdateOperationsInput | boolean
     buyerEmail?: StringFieldUpdateOperationsInput | string
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
@@ -63398,6 +68236,449 @@ export namespace Prisma {
     items?: OnlineOrderItemUncheckedUpdateManyWithoutOrderNestedInput
     history?: OnlineOrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
     shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
+    paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
+  }
+
+  export type OnlineOrderCreateWithoutPaymentAttemptInput = {
+    id: string
+    code: string
+    idempotencyHash: string
+    requestHash: string
+    guestAccessHash: string
+    guestAccessExpiresAt: Date | string
+    status: string
+    paymentHold?: boolean
+    buyerEmail: string
+    destination: JsonNullValueInput | InputJsonValue
+    origin: JsonNullValueInput | InputJsonValue
+    service: JsonNullValueInput | InputJsonValue
+    parcels: JsonNullValueInput | InputJsonValue
+    packageVersion: string
+    packingFeePolicyVersion: number
+    itemSubtotal: number
+    discountGoods?: number
+    packingFee: number
+    shippingFee: number
+    discountShipping?: number
+    total: number
+    voucherCode?: string | null
+    voucherKind?: string | null
+    voucherAmount?: number | null
+    voucherVersion?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: OnlineOrderItemCreateNestedManyWithoutOrderInput
+    history?: OnlineOrderStatusHistoryCreateNestedManyWithoutOrderInput
+    shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
+    voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
+  }
+
+  export type OnlineOrderUncheckedCreateWithoutPaymentAttemptInput = {
+    id: string
+    code: string
+    idempotencyHash: string
+    requestHash: string
+    guestAccessHash: string
+    guestAccessExpiresAt: Date | string
+    status: string
+    paymentHold?: boolean
+    buyerEmail: string
+    destination: JsonNullValueInput | InputJsonValue
+    origin: JsonNullValueInput | InputJsonValue
+    service: JsonNullValueInput | InputJsonValue
+    parcels: JsonNullValueInput | InputJsonValue
+    packageVersion: string
+    packingFeePolicyVersion: number
+    itemSubtotal: number
+    discountGoods?: number
+    packingFee: number
+    shippingFee: number
+    discountShipping?: number
+    total: number
+    voucherCode?: string | null
+    voucherKind?: string | null
+    voucherAmount?: number | null
+    voucherVersion?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: OnlineOrderItemUncheckedCreateNestedManyWithoutOrderInput
+    history?: OnlineOrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
+    shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
+    voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
+  }
+
+  export type OnlineOrderCreateOrConnectWithoutPaymentAttemptInput = {
+    where: OnlineOrderWhereUniqueInput
+    create: XOR<OnlineOrderCreateWithoutPaymentAttemptInput, OnlineOrderUncheckedCreateWithoutPaymentAttemptInput>
+  }
+
+  export type RetailPaymentEventCreateWithoutAttemptInput = {
+    eventHash: string
+    source: string
+    providerStatus: string
+    outcome: string
+    createdAt?: Date | string
+  }
+
+  export type RetailPaymentEventUncheckedCreateWithoutAttemptInput = {
+    id?: number
+    eventHash: string
+    source: string
+    providerStatus: string
+    outcome: string
+    createdAt?: Date | string
+  }
+
+  export type RetailPaymentEventCreateOrConnectWithoutAttemptInput = {
+    where: RetailPaymentEventWhereUniqueInput
+    create: XOR<RetailPaymentEventCreateWithoutAttemptInput, RetailPaymentEventUncheckedCreateWithoutAttemptInput>
+  }
+
+  export type RetailPaymentEventCreateManyAttemptInputEnvelope = {
+    data: RetailPaymentEventCreateManyAttemptInput | RetailPaymentEventCreateManyAttemptInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type RetailPaymentAnomalyCreateWithoutAttemptInput = {
+    reason: string
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type RetailPaymentAnomalyUncheckedCreateWithoutAttemptInput = {
+    id?: number
+    reason: string
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type RetailPaymentAnomalyCreateOrConnectWithoutAttemptInput = {
+    where: RetailPaymentAnomalyWhereUniqueInput
+    create: XOR<RetailPaymentAnomalyCreateWithoutAttemptInput, RetailPaymentAnomalyUncheckedCreateWithoutAttemptInput>
+  }
+
+  export type RetailPaymentAnomalyCreateManyAttemptInputEnvelope = {
+    data: RetailPaymentAnomalyCreateManyAttemptInput | RetailPaymentAnomalyCreateManyAttemptInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OnlineOrderUpsertWithoutPaymentAttemptInput = {
+    update: XOR<OnlineOrderUpdateWithoutPaymentAttemptInput, OnlineOrderUncheckedUpdateWithoutPaymentAttemptInput>
+    create: XOR<OnlineOrderCreateWithoutPaymentAttemptInput, OnlineOrderUncheckedCreateWithoutPaymentAttemptInput>
+    where?: OnlineOrderWhereInput
+  }
+
+  export type OnlineOrderUpdateToOneWithWhereWithoutPaymentAttemptInput = {
+    where?: OnlineOrderWhereInput
+    data: XOR<OnlineOrderUpdateWithoutPaymentAttemptInput, OnlineOrderUncheckedUpdateWithoutPaymentAttemptInput>
+  }
+
+  export type OnlineOrderUpdateWithoutPaymentAttemptInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    idempotencyHash?: StringFieldUpdateOperationsInput | string
+    requestHash?: StringFieldUpdateOperationsInput | string
+    guestAccessHash?: StringFieldUpdateOperationsInput | string
+    guestAccessExpiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    paymentHold?: BoolFieldUpdateOperationsInput | boolean
+    buyerEmail?: StringFieldUpdateOperationsInput | string
+    destination?: JsonNullValueInput | InputJsonValue
+    origin?: JsonNullValueInput | InputJsonValue
+    service?: JsonNullValueInput | InputJsonValue
+    parcels?: JsonNullValueInput | InputJsonValue
+    packageVersion?: StringFieldUpdateOperationsInput | string
+    packingFeePolicyVersion?: IntFieldUpdateOperationsInput | number
+    itemSubtotal?: IntFieldUpdateOperationsInput | number
+    discountGoods?: IntFieldUpdateOperationsInput | number
+    packingFee?: IntFieldUpdateOperationsInput | number
+    shippingFee?: IntFieldUpdateOperationsInput | number
+    discountShipping?: IntFieldUpdateOperationsInput | number
+    total?: IntFieldUpdateOperationsInput | number
+    voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherKind?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    voucherVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: OnlineOrderItemUpdateManyWithoutOrderNestedInput
+    history?: OnlineOrderStatusHistoryUpdateManyWithoutOrderNestedInput
+    shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
+    voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
+  }
+
+  export type OnlineOrderUncheckedUpdateWithoutPaymentAttemptInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    idempotencyHash?: StringFieldUpdateOperationsInput | string
+    requestHash?: StringFieldUpdateOperationsInput | string
+    guestAccessHash?: StringFieldUpdateOperationsInput | string
+    guestAccessExpiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    paymentHold?: BoolFieldUpdateOperationsInput | boolean
+    buyerEmail?: StringFieldUpdateOperationsInput | string
+    destination?: JsonNullValueInput | InputJsonValue
+    origin?: JsonNullValueInput | InputJsonValue
+    service?: JsonNullValueInput | InputJsonValue
+    parcels?: JsonNullValueInput | InputJsonValue
+    packageVersion?: StringFieldUpdateOperationsInput | string
+    packingFeePolicyVersion?: IntFieldUpdateOperationsInput | number
+    itemSubtotal?: IntFieldUpdateOperationsInput | number
+    discountGoods?: IntFieldUpdateOperationsInput | number
+    packingFee?: IntFieldUpdateOperationsInput | number
+    shippingFee?: IntFieldUpdateOperationsInput | number
+    discountShipping?: IntFieldUpdateOperationsInput | number
+    total?: IntFieldUpdateOperationsInput | number
+    voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherKind?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    voucherVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: OnlineOrderItemUncheckedUpdateManyWithoutOrderNestedInput
+    history?: OnlineOrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
+    shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
+    voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
+  }
+
+  export type RetailPaymentEventUpsertWithWhereUniqueWithoutAttemptInput = {
+    where: RetailPaymentEventWhereUniqueInput
+    update: XOR<RetailPaymentEventUpdateWithoutAttemptInput, RetailPaymentEventUncheckedUpdateWithoutAttemptInput>
+    create: XOR<RetailPaymentEventCreateWithoutAttemptInput, RetailPaymentEventUncheckedCreateWithoutAttemptInput>
+  }
+
+  export type RetailPaymentEventUpdateWithWhereUniqueWithoutAttemptInput = {
+    where: RetailPaymentEventWhereUniqueInput
+    data: XOR<RetailPaymentEventUpdateWithoutAttemptInput, RetailPaymentEventUncheckedUpdateWithoutAttemptInput>
+  }
+
+  export type RetailPaymentEventUpdateManyWithWhereWithoutAttemptInput = {
+    where: RetailPaymentEventScalarWhereInput
+    data: XOR<RetailPaymentEventUpdateManyMutationInput, RetailPaymentEventUncheckedUpdateManyWithoutAttemptInput>
+  }
+
+  export type RetailPaymentEventScalarWhereInput = {
+    AND?: RetailPaymentEventScalarWhereInput | RetailPaymentEventScalarWhereInput[]
+    OR?: RetailPaymentEventScalarWhereInput[]
+    NOT?: RetailPaymentEventScalarWhereInput | RetailPaymentEventScalarWhereInput[]
+    id?: IntFilter<"RetailPaymentEvent"> | number
+    attemptId?: UuidFilter<"RetailPaymentEvent"> | string
+    eventHash?: StringFilter<"RetailPaymentEvent"> | string
+    source?: StringFilter<"RetailPaymentEvent"> | string
+    providerStatus?: StringFilter<"RetailPaymentEvent"> | string
+    outcome?: StringFilter<"RetailPaymentEvent"> | string
+    createdAt?: DateTimeFilter<"RetailPaymentEvent"> | Date | string
+  }
+
+  export type RetailPaymentAnomalyUpsertWithWhereUniqueWithoutAttemptInput = {
+    where: RetailPaymentAnomalyWhereUniqueInput
+    update: XOR<RetailPaymentAnomalyUpdateWithoutAttemptInput, RetailPaymentAnomalyUncheckedUpdateWithoutAttemptInput>
+    create: XOR<RetailPaymentAnomalyCreateWithoutAttemptInput, RetailPaymentAnomalyUncheckedCreateWithoutAttemptInput>
+  }
+
+  export type RetailPaymentAnomalyUpdateWithWhereUniqueWithoutAttemptInput = {
+    where: RetailPaymentAnomalyWhereUniqueInput
+    data: XOR<RetailPaymentAnomalyUpdateWithoutAttemptInput, RetailPaymentAnomalyUncheckedUpdateWithoutAttemptInput>
+  }
+
+  export type RetailPaymentAnomalyUpdateManyWithWhereWithoutAttemptInput = {
+    where: RetailPaymentAnomalyScalarWhereInput
+    data: XOR<RetailPaymentAnomalyUpdateManyMutationInput, RetailPaymentAnomalyUncheckedUpdateManyWithoutAttemptInput>
+  }
+
+  export type RetailPaymentAnomalyScalarWhereInput = {
+    AND?: RetailPaymentAnomalyScalarWhereInput | RetailPaymentAnomalyScalarWhereInput[]
+    OR?: RetailPaymentAnomalyScalarWhereInput[]
+    NOT?: RetailPaymentAnomalyScalarWhereInput | RetailPaymentAnomalyScalarWhereInput[]
+    id?: IntFilter<"RetailPaymentAnomaly"> | number
+    attemptId?: UuidFilter<"RetailPaymentAnomaly"> | string
+    reason?: StringFilter<"RetailPaymentAnomaly"> | string
+    resolvedAt?: DateTimeNullableFilter<"RetailPaymentAnomaly"> | Date | string | null
+    createdAt?: DateTimeFilter<"RetailPaymentAnomaly"> | Date | string
+  }
+
+  export type RetailPaymentAttemptCreateWithoutEventsInput = {
+    id: string
+    providerOrderId: string
+    environment: string
+    amount: number
+    currency?: string
+    status: string
+    snapUrl?: string | null
+    snapExpiresAt?: Date | string | null
+    providerTransactionId?: string | null
+    paymentType?: string | null
+    lastCheckedAt?: Date | string | null
+    settledAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    order: OnlineOrderCreateNestedOneWithoutPaymentAttemptInput
+    anomalies?: RetailPaymentAnomalyCreateNestedManyWithoutAttemptInput
+  }
+
+  export type RetailPaymentAttemptUncheckedCreateWithoutEventsInput = {
+    id: string
+    onlineOrderId: string
+    providerOrderId: string
+    environment: string
+    amount: number
+    currency?: string
+    status: string
+    snapUrl?: string | null
+    snapExpiresAt?: Date | string | null
+    providerTransactionId?: string | null
+    paymentType?: string | null
+    lastCheckedAt?: Date | string | null
+    settledAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    anomalies?: RetailPaymentAnomalyUncheckedCreateNestedManyWithoutAttemptInput
+  }
+
+  export type RetailPaymentAttemptCreateOrConnectWithoutEventsInput = {
+    where: RetailPaymentAttemptWhereUniqueInput
+    create: XOR<RetailPaymentAttemptCreateWithoutEventsInput, RetailPaymentAttemptUncheckedCreateWithoutEventsInput>
+  }
+
+  export type RetailPaymentAttemptUpsertWithoutEventsInput = {
+    update: XOR<RetailPaymentAttemptUpdateWithoutEventsInput, RetailPaymentAttemptUncheckedUpdateWithoutEventsInput>
+    create: XOR<RetailPaymentAttemptCreateWithoutEventsInput, RetailPaymentAttemptUncheckedCreateWithoutEventsInput>
+    where?: RetailPaymentAttemptWhereInput
+  }
+
+  export type RetailPaymentAttemptUpdateToOneWithWhereWithoutEventsInput = {
+    where?: RetailPaymentAttemptWhereInput
+    data: XOR<RetailPaymentAttemptUpdateWithoutEventsInput, RetailPaymentAttemptUncheckedUpdateWithoutEventsInput>
+  }
+
+  export type RetailPaymentAttemptUpdateWithoutEventsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerOrderId?: StringFieldUpdateOperationsInput | string
+    environment?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    snapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    snapExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    providerTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentType?: NullableStringFieldUpdateOperationsInput | string | null
+    lastCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: OnlineOrderUpdateOneRequiredWithoutPaymentAttemptNestedInput
+    anomalies?: RetailPaymentAnomalyUpdateManyWithoutAttemptNestedInput
+  }
+
+  export type RetailPaymentAttemptUncheckedUpdateWithoutEventsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    onlineOrderId?: StringFieldUpdateOperationsInput | string
+    providerOrderId?: StringFieldUpdateOperationsInput | string
+    environment?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    snapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    snapExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    providerTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentType?: NullableStringFieldUpdateOperationsInput | string | null
+    lastCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    anomalies?: RetailPaymentAnomalyUncheckedUpdateManyWithoutAttemptNestedInput
+  }
+
+  export type RetailPaymentAttemptCreateWithoutAnomaliesInput = {
+    id: string
+    providerOrderId: string
+    environment: string
+    amount: number
+    currency?: string
+    status: string
+    snapUrl?: string | null
+    snapExpiresAt?: Date | string | null
+    providerTransactionId?: string | null
+    paymentType?: string | null
+    lastCheckedAt?: Date | string | null
+    settledAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    order: OnlineOrderCreateNestedOneWithoutPaymentAttemptInput
+    events?: RetailPaymentEventCreateNestedManyWithoutAttemptInput
+  }
+
+  export type RetailPaymentAttemptUncheckedCreateWithoutAnomaliesInput = {
+    id: string
+    onlineOrderId: string
+    providerOrderId: string
+    environment: string
+    amount: number
+    currency?: string
+    status: string
+    snapUrl?: string | null
+    snapExpiresAt?: Date | string | null
+    providerTransactionId?: string | null
+    paymentType?: string | null
+    lastCheckedAt?: Date | string | null
+    settledAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: RetailPaymentEventUncheckedCreateNestedManyWithoutAttemptInput
+  }
+
+  export type RetailPaymentAttemptCreateOrConnectWithoutAnomaliesInput = {
+    where: RetailPaymentAttemptWhereUniqueInput
+    create: XOR<RetailPaymentAttemptCreateWithoutAnomaliesInput, RetailPaymentAttemptUncheckedCreateWithoutAnomaliesInput>
+  }
+
+  export type RetailPaymentAttemptUpsertWithoutAnomaliesInput = {
+    update: XOR<RetailPaymentAttemptUpdateWithoutAnomaliesInput, RetailPaymentAttemptUncheckedUpdateWithoutAnomaliesInput>
+    create: XOR<RetailPaymentAttemptCreateWithoutAnomaliesInput, RetailPaymentAttemptUncheckedCreateWithoutAnomaliesInput>
+    where?: RetailPaymentAttemptWhereInput
+  }
+
+  export type RetailPaymentAttemptUpdateToOneWithWhereWithoutAnomaliesInput = {
+    where?: RetailPaymentAttemptWhereInput
+    data: XOR<RetailPaymentAttemptUpdateWithoutAnomaliesInput, RetailPaymentAttemptUncheckedUpdateWithoutAnomaliesInput>
+  }
+
+  export type RetailPaymentAttemptUpdateWithoutAnomaliesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerOrderId?: StringFieldUpdateOperationsInput | string
+    environment?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    snapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    snapExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    providerTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentType?: NullableStringFieldUpdateOperationsInput | string | null
+    lastCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: OnlineOrderUpdateOneRequiredWithoutPaymentAttemptNestedInput
+    events?: RetailPaymentEventUpdateManyWithoutAttemptNestedInput
+  }
+
+  export type RetailPaymentAttemptUncheckedUpdateWithoutAnomaliesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    onlineOrderId?: StringFieldUpdateOperationsInput | string
+    providerOrderId?: StringFieldUpdateOperationsInput | string
+    environment?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    snapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    snapExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    providerTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentType?: NullableStringFieldUpdateOperationsInput | string | null
+    lastCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: RetailPaymentEventUncheckedUpdateManyWithoutAttemptNestedInput
   }
 
   export type CustomerCreateWithoutTransactionsInput = {
@@ -67654,6 +72935,68 @@ export namespace Prisma {
     settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPaymentEventCreateManyAttemptInput = {
+    id?: number
+    eventHash: string
+    source: string
+    providerStatus: string
+    outcome: string
+    createdAt?: Date | string
+  }
+
+  export type RetailPaymentAnomalyCreateManyAttemptInput = {
+    id?: number
+    reason: string
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type RetailPaymentEventUpdateWithoutAttemptInput = {
+    eventHash?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    providerStatus?: StringFieldUpdateOperationsInput | string
+    outcome?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPaymentEventUncheckedUpdateWithoutAttemptInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    eventHash?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    providerStatus?: StringFieldUpdateOperationsInput | string
+    outcome?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPaymentEventUncheckedUpdateManyWithoutAttemptInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    eventHash?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    providerStatus?: StringFieldUpdateOperationsInput | string
+    outcome?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPaymentAnomalyUpdateWithoutAttemptInput = {
+    reason?: StringFieldUpdateOperationsInput | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPaymentAnomalyUncheckedUpdateWithoutAttemptInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    reason?: StringFieldUpdateOperationsInput | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPaymentAnomalyUncheckedUpdateManyWithoutAttemptInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    reason?: StringFieldUpdateOperationsInput | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TransactionItemCreateManyTransactionInput = {

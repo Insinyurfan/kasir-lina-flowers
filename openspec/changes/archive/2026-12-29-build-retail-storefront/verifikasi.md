@@ -33,12 +33,13 @@ Belum terverifikasi: interaksi browser desktop/ponsel dengan produk retail nyata
 - Domain produksi `https://linaflowers.my.id/toko` merespons 404 karena produksi masih memakai rilis lama. Alias Preview `/toko` menunjuk deployment `READY` dan merespons 200 melalui akses Vercel terautentikasi. Login aplikasi pada domain produksi tidak menambahkan rute baru ke rilis lama.
 - Optimasi satu foto R2 yang gagal pada mesin lokal berhasil di Preview melalui `/_next/image` (HTTP 200, `image/jpeg`). Ini membuktikan jalur gambar contoh dapat dibaca dari lingkungan Vercel, tetapi galeri produk retail nyata tetap belum teruji karena belum ada produk terbit.
 
-## Pemeriksaan browser yang masih diperlukan
+## Pemeriksaan browser setelah penundaan
 
-Gunakan produk uji yang memang diterbitkan pada database nonproduksi, termasuk produk bervarian dengan harga/foto/status berbeda dan produk tanpa varian. Buka pada desktop dan ponsel:
+Pada 2026-12-29, `node scripts/uji-integrasi-akses.cjs --browser` lulus dengan PostgreSQL 18 sementara dan Chrome lokal. Uji ini mencakup 650 pemeriksaan status API, 95 operasi berhasil, serta pemeriksaan UI pada lebar 1440 dan 390 px. `playwright-core` hanya dipasang di direktori sementara komputer uji dan tidak menjadi dependensi aplikasi. Tidak ada produk sintetis diterbitkan pada Supabase aktif.
 
-1. Tanpa sesi dan dengan sesi Tamu tersimpan: buka `/toko` serta tautan langsung `/toko/p/[slug]`, lalu refresh. Pastikan tidak menuju login dan tidak ada menu staf.
-2. Coba pencarian, kategori, ketersediaan, seluruh urutan, daftar panjang, serta dua pencarian dengan jumlah hasil sama. Periksa harga awal varian dan reset pemuatan kartu.
-3. Pilih setiap varian dan periksa foto, zoom, geser sentuh, harga `/pcs`, status, dan rentang hari produksi. Periksa produk tanpa varian dan slug salah.
-4. Tarik produk dari publikasi di lingkungan uji, kembali ke detail dan fokuskan ulang tab. Pastikan rincian lama hilang. Simulasikan galat API dan pastikan tombol coba lagi tanpa harga lama.
-5. Buka `/`, keranjang manual, `/orderan`, dan `/lacak` di kedua ukuran layar. Pastikan permintaan manual tetap dapat diteruskan dan etalase retail tidak mengisi keranjang manual.
+- API nyata dari database sementara menampilkan produk terbit `katalog-uji` tanpa kolom stok/harga internal. Browser anonim memuat kartunya di `/toko` tanpa dialihkan ke login atau menampilkan menu staf.
+- Fixture katalog yang hanya diintersepsi pada browser uji memeriksa kartu responsif, harga varian “Mulai dari”, pencarian, kategori, ketersediaan, urutan harga, detail langsung, slug salah, produk yang ditarik, kegagalan API, serta pemulihan dengan “Coba lagi”. Uji domain terpisah sudah mencakup urutan lain, daftar panjang, dan reset pada dua pencarian dengan jumlah sama.
+- Pada kedua ukuran layar, detail memeriksa foto khusus varian, foto induk/tambahan, navigasi foto, zoom, pergantian pilihan dan jumlah foto, harga `/pcs`, pre-order, rentang produksi, status tidak tersedia, serta fallback produk tanpa varian dan tanpa foto. Pada lebar ponsel, geseran galeri diuji dengan event sentuh Chrome.
+- Pilihan retail ditambahkan ke keranjang, form tujuan terlihat, dan `lina_katalog_keranjang` tetap kosong. Suite browser yang sama menguji permintaan manual, pelacakan, POS dan halaman Owner; `/`, `/orderan`, dan `/lacak` tetap dapat dibuka pada kedua ukuran.
+
+Batas verifikasi: foto fixture memakai aset lokal dan data retail pada database aktif masih kosong. Karena itu tampilan produk retail nyata di Preview/produksi, variasi foto R2 nyata, serta pengisian data bisnis Owner tetap perlu diperiksa ketika produk resmi diterbitkan. Pemeriksaan ini menutup tugas visual Phase 2.1 pada data sintetis terisolasi, bukan persetujuan rilis produksi.

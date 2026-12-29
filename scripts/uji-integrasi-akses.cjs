@@ -573,7 +573,8 @@ async function browserChecks({phone,code,trx,saleId}) {
     {cwd:path.join(__dirname,".."),stdio:"ignore",windowsHide:true,env:{...process.env,NEXT_TELEMETRY_DISABLED:"1"}});
   let browser;
   try {
-    browser = await chromium.launch({headless:true});
+    browser = await chromium.launch({headless:true,
+      ...(process.env.PLAYWRIGHT_CHANNEL ? {channel:process.env.PLAYWRIGHT_CHANNEL} : {})});
     const context = await browser.newContext({baseURL,serviceWorkers:"block",viewport:{width:1440,height:900}});
     const page = await context.newPage();
     await context.route("**/*", route=>route.request().url().startsWith(baseURL+"/") ? route.continue() : route.abort());
@@ -930,10 +931,120 @@ async function browserChecks({phone,code,trx,saleId}) {
       await page.locator("#produk-form").waitFor();
       console.log("Browser katalog Owner, pengukuran, varian, muat ulang dan responsif OK",width);
     }
+    await retailBrowserChecks(browser,baseURL);
     assert.deepEqual(errors,[]);
     console.log("Browser: keluar, pergantian pengguna, cart Tamu, WhatsApp simulasi, gagal muat dan login ulang OK");
   } finally {
     await browser?.close();
     server.kill();
   }
+}
+
+async function retailBrowserChecks(browser,baseURL) {
+  const context=await browser.newContext({baseURL,serviceWorkers:"block",hasTouch:true});
+  const errors=[];
+  try {
+    const publicResponse=await context.request.get("/api/katalog-retail");
+    assert.equal(publicResponse.status(),200);
+    const published=await publicResponse.json();
+    assert(published.some(product=>product.slug==="katalog-uji"));
+    assert(!JSON.stringify(published).match(/"(?:stok|harga|purchasePrice)":/i));
+    const photo="/icons/lina-icon-192.png";
+    const products=[
+      {id:900001,slug:"etalase-uji-varian",name:"Uji Varian",description:"Deskripsi produk varian.",
+        category:{name:"Bando",slug:"bando"},photo,photos:["/icons/lina-icon-512.png"],options:[
+          {id:900011,name:"Merah",photo:"/icons/lina-apple-touch-icon.png",price:12000,available:true,status:"PRE_ORDER",estimate:{min:2,max:4}},
+          {id:900012,name:"Biru",photo:null,price:9000,available:false,status:"UNAVAILABLE",estimate:null}]},
+      {id:900002,slug:"etalase-uji-tanpa-varian",name:"Uji Tanpa Varian",description:"Bros sederhana.",
+        category:{name:"Bros",slug:"bros"},photo:null,photos:[],options:[
+          {id:null,name:"Produk",photo:null,price:5000,available:true,status:"AVAILABLE",estimate:null}]},
+      {id:900003,slug:"etalase-uji-tidak-tersedia",name:"Uji Tidak Tersedia",description:"Menunggu bahan.",
+        category:{name:"Bros",slug:"bros"},photo:null,photos:[],options:[
+          {id:null,name:"Produk",photo:null,price:7000,available:false,status:"UNAVAILABLE",estimate:null}]},
+    ];
+    for(const width of [1440,390]){
+      const page=await context.newPage();
+      await page.setViewportSize({width,height:844});
+      page.setDefaultTimeout(9000);
+      page.on("pageerror",error=>errors.push(error.name));
+      let catalog=products;
+      let failed=false;
+      try {
+        await page.goto("/toko");
+        await page.getByRole("heading",{name:published.find(product=>product.slug==="katalog-uji").name}).waitFor();
+        assert(!page.url().includes("/login"));
+        assert.equal(await page.getByText("Dashboard",{exact:true}).count(),0);
+        await page.route("**/api/katalog-retail",route=>route.fulfill({status:failed?503:200,
+          contentType:"application/json",body:JSON.stringify(failed?{error:"Unavailable"}:catalog)}));
+        await page.goto("/toko");
+        await page.getByText("3 produk ditemukan").waitFor();
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        const card=page.locator('main a[href="/toko/p/etalase-uji-varian"]');
+        assert.match(await card.innerText(),/Mulai dari.*9\.000.*\/pcs/s);
+        assert.doesNotMatch(await card.innerText(),/stok\s*\d+|harga grosir/i);
+        await page.getByLabel("Cari produk").fill("Uji Varian");
+        await page.getByText("1 produk ditemukan").waitFor();
+        await page.getByLabel("Kategori").selectOption("bros");
+        await page.getByText("Tidak ada produk yang cocok.").waitFor();
+        await page.getByRole("button",{name:"Hapus filter"}).click();
+        await page.getByLabel("Ketersediaan").selectOption("unavailable");
+        await page.getByText("1 produk ditemukan").waitFor();
+        await page.getByLabel("Ketersediaan").selectOption("all");
+        await page.getByLabel("Urutkan").selectOption("low");
+        await page.getByText("3 produk ditemukan").waitFor();
+        assert.equal(await page.locator('main a[href^="/toko/p/"]').first().getAttribute("href"),"/toko/p/etalase-uji-tanpa-varian");
+        await page.goto("/toko/p/etalase-uji-varian");
+        await page.getByRole("heading",{name:"Uji Varian"}).waitFor();
+        assert.match(await page.locator("main").innerText(),/12\.000.*\/pcs.*Pre-order.*Produksi 2–4 hari kalender/s);
+        if(width===390){
+          const photoBox=await page.getByRole("button",{name:"Perbesar foto"}).boundingBox();
+          assert(photoBox);
+          const session=await context.newCDPSession(page);
+          const y=photoBox.y+photoBox.height/2;
+          await session.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:photoBox.x+photoBox.width*0.8,y,id:1}]});
+          await session.send("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:[{x:photoBox.x+photoBox.width*0.2,y,id:1}]});
+          await session.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+          await session.detach();
+        } else await page.getByRole("button",{name:"Foto berikutnya"}).first().click();
+        await page.getByText("2 / 3").waitFor();
+        await page.getByRole("button",{name:"Perbesar foto"}).click();
+        await page.getByRole("dialog",{name:/Foto Uji Varian/}).waitFor();
+        await page.getByRole("button",{name:"Perbesar",exact:true}).click();
+        await page.getByRole("button",{name:"Tutup foto"}).click();
+        await page.getByRole("button",{name:/Biru/}).click();
+        await page.getByText("1 / 2").waitFor();
+        assert.match(await page.locator("main").innerText(),/9\.000.*Sementara tidak tersedia/s);
+        assert.equal(await page.getByRole("button",{name:"Tambah ke keranjang"}).isDisabled(),true);
+        await page.getByRole("button",{name:/Merah/}).click();
+        await page.getByRole("button",{name:"Tambah ke keranjang"}).click();
+        await page.getByRole("link",{name:"Lihat keranjang"}).click();
+        await page.getByText("Siapkan alamat pengiriman").waitFor();
+        assert.equal(await page.evaluate(()=>localStorage.getItem("lina_katalog_keranjang")),null);
+        await page.goto("/toko/p/etalase-uji-tanpa-varian");
+        await page.getByRole("heading",{name:"Uji Tanpa Varian"}).waitFor();
+        assert.match(await page.locator("main").innerText(),/5\.000.*\/pcs.*Dapat dipesan/s);
+        assert.equal(await page.getByRole("button",{name:"Pilih variasi"}).count(),0);
+        assert.equal(await page.getByRole("button",{name:"Perbesar foto"}).count(),0);
+        await page.goto("/toko/p/slug-tidak-ada");
+        await page.getByText("Produk tidak ditemukan atau tidak lagi ditampilkan.").waitFor();
+        catalog=products.filter(product=>product.slug!=="etalase-uji-varian");
+        await page.goto("/toko/p/etalase-uji-varian");
+        await page.getByText("Produk tidak ditemukan atau tidak lagi ditampilkan.").waitFor();
+        failed=true;
+        await page.goto("/toko");
+        await page.getByText("Katalog retail belum dapat dimuat.").waitFor();
+        assert(!((await page.locator("main").innerText()).includes("Rp12.000")));
+        failed=false;
+        await page.getByRole("button",{name:"Coba lagi"}).click();
+        await page.getByText("2 produk ditemukan").waitFor();
+        for(const route of ["/","/orderan","/lacak"]){
+          await page.goto(route);
+          assert.equal(new URL(page.url()).pathname,route);
+        }
+        assert(await page.evaluate(()=>Boolean(localStorage.getItem("lina_retail_cart_v1"))));
+        console.log("Browser retail: kartu, filter, galeri, varian, keranjang terpisah, fallback dan regresi navigasi OK",width);
+      } finally { await page.close(); }
+    }
+    assert.deepEqual(errors,[]);
+  } finally { await context.close(); }
 }

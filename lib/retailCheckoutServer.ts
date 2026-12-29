@@ -3,6 +3,20 @@ import type { CheckoutChoice, CheckoutSelection } from "./retailCheckout";
 import { loadRetailQuoteSnapshot, planRetailQuote, evaluateRetailQuote } from "./retailQuoteServer";
 import { reserveRetailQuoteBudget } from "./retailQuoteBudget";
 import type { RetailDestination } from "./retailShippingDestination";
+import prisma from "./prisma";
+import type { Prisma } from "./generated/prisma";
+import { voucherDiscount, voucherEligible } from "./retailVoucher";
+
+export class CheckoutVoucherConflict extends Error {}
+export async function loadCheckoutVoucher(code: string | null, db: typeof prisma | Prisma.TransactionClient = prisma) {
+  if (!code) return null;
+  const voucher = await db.retailVoucher.findUnique({ where: { code } });
+  if (!voucher) throw new CheckoutVoucherConflict("Kode voucher tidak tersedia. Tinjau kembali.");
+  const claims = await db.retailVoucherClaim.count({ where: { voucherId: voucher.id,
+    status: { in: ["RESERVED", "REDEEMED"] } } });
+  if (!voucherEligible(voucher, claims)) throw new CheckoutVoucherConflict("Voucher tidak aktif, di luar periode, atau kuota habis. Tinjau kembali.");
+  return voucher;
+}
 
 export const checkoutEnabled = () => process.env.RETAIL_CHECKOUT_ENABLED === "true";
 export type CheckoutPreviewResult = Awaited<ReturnType<typeof previewRetailCheckout>>;
@@ -25,8 +39,12 @@ export async function previewRetailCheckout(rows: CheckoutChoice[], destination:
   return { status: "READY" as const, snapshot, plan, quote };
 }
 
-export function checkoutOptionTotal(result: Extract<CheckoutPreviewResult, { status: "READY" }>, selection: CheckoutSelection) {
+export function checkoutOptionTotal(result: Extract<CheckoutPreviewResult, { status: "READY" }>, selection: CheckoutSelection,
+  voucher: { kind: string; amount: number } | null = null) {
   const option = chooseCheckoutRate(result.quote, selection);
   if (result.plan.fee.status !== "READY") throw Error("Biaya packing belum siap.");
-  return { option, components: calculateCheckoutComponents(result.snapshot.subtotal, result.plan.fee.amount, option.price) };
+  const discount = voucher ? voucherDiscount(voucher as { kind: "GOODS" | "SHIPPING"; amount: number },
+    result.snapshot.subtotal, option.price) : { discountGoods: 0, discountShipping: 0 };
+  return { option, components: calculateCheckoutComponents(result.snapshot.subtotal, result.plan.fee.amount,
+    option.price, discount.discountGoods, discount.discountShipping) };
 }

@@ -72,6 +72,7 @@ const KASIR: MenuNavigasi = { href: "/pos", label: "Kasir (POS)", Ikon: Shopping
 const PRODUK: MenuNavigasi = { href: "/produk", label: "Produk", Ikon: Package, syarat: "semua" };
 const ASAL_RETAIL: MenuNavigasi = { href: "/asal-pengiriman-retail", label: "Asal Pengiriman Retail", Ikon: MapPin, syarat: "ownerSaja" };
 const PENGIRIMAN_RETAIL: MenuNavigasi = { href: "/pengiriman-retail", label: "Pengiriman Retail", Ikon: PackageCheck, syarat: "ownerSaja" };
+const VOUCHER_RETAIL: MenuNavigasi = { href: "/voucher-retail", label: "Voucher Retail", Ikon: ReceiptHistoryIcon, syarat: "ownerAdmin" };
 const PELANGGAN: MenuNavigasi = { href: "/pelanggan", label: "Pelanggan", Ikon: Contact, syarat: "kecualiTamu" };
 const PENGRAJIN: MenuNavigasi = { href: "/pengrajin", label: "Pengrajin", Ikon: Users, syarat: "ownerAdmin" };
 
@@ -128,7 +129,7 @@ export const KELOMPOK_MENU: KelompokMenu[] = [
   {
     id: "keuangan",
     label: "Keuangan",
-    menu: [PIUTANG, PENGELUARAN, LABA_RUGI, LAPORAN],
+    menu: [PIUTANG, PENGELUARAN, VOUCHER_RETAIL, LABA_RUGI, LAPORAN],
   },
   {
     id: "data",
@@ -166,6 +167,7 @@ export const URUTAN_LACI_HP: MenuNavigasi[] = [
   PENGRAJIN,
   PIUTANG,
   PENGELUARAN,
+  VOUCHER_RETAIL,
   LABA_RUGI,
 ];
 

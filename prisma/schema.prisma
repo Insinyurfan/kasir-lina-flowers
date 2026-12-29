@@ -173,11 +173,16 @@ model OnlineOrder {
   shippingFee             Int
   discountShipping        Int      @default(0)
   total                   Int
+  voucherCode             String?
+  voucherKind             String?
+  voucherAmount           Int?
+  voucherVersion          Int?
   createdAt               DateTime @default(now())
   updatedAt               DateTime @updatedAt
   items                   OnlineOrderItem[]
   history                 OnlineOrderStatusHistory[]
   shipments               OnlineOrderShipment[]
+  voucherClaim            RetailVoucherClaim?
 
   @@index([createdAt])
   @@index([status, createdAt])
@@ -231,6 +236,40 @@ model OnlineOrderShipment {
 
   @@unique([onlineOrderId, parcelIndex])
   @@index([onlineOrderId])
+}
+
+model RetailVoucher {
+  id        Int                  @id @default(autoincrement())
+  code      String               @unique
+  name      String
+  kind      String
+  amount    Int
+  quota     Int?
+  active    Boolean              @default(false)
+  startsAt  DateTime?
+  endsAt    DateTime?
+  version   Int                  @default(0)
+  createdAt DateTime             @default(now())
+  updatedAt DateTime             @updatedAt
+  claims    RetailVoucherClaim[]
+
+  @@index([active, code])
+}
+
+model RetailVoucherClaim {
+  id            Int           @id @default(autoincrement())
+  voucherId     Int
+  voucher       RetailVoucher @relation(fields: [voucherId], references: [id], onDelete: Restrict)
+  onlineOrderId String        @unique @db.Uuid
+  order         OnlineOrder   @relation(fields: [onlineOrderId], references: [id], onDelete: Restrict)
+  status        String
+  discount      Int
+  reservedUntil DateTime
+  settledAt     DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([voucherId, status])
 }
 
 model Transaction {

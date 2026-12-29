@@ -74,6 +74,16 @@ export type OnlineOrderStatusHistory = $Result.DefaultSelection<Prisma.$OnlineOr
  */
 export type OnlineOrderShipment = $Result.DefaultSelection<Prisma.$OnlineOrderShipmentPayload>
 /**
+ * Model RetailVoucher
+ * 
+ */
+export type RetailVoucher = $Result.DefaultSelection<Prisma.$RetailVoucherPayload>
+/**
+ * Model RetailVoucherClaim
+ * 
+ */
+export type RetailVoucherClaim = $Result.DefaultSelection<Prisma.$RetailVoucherClaimPayload>
+/**
  * Model Transaction
  * 
  */
@@ -426,6 +436,26 @@ export class PrismaClient<
     * ```
     */
   get onlineOrderShipment(): Prisma.OnlineOrderShipmentDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.retailVoucher`: Exposes CRUD operations for the **RetailVoucher** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RetailVouchers
+    * const retailVouchers = await prisma.retailVoucher.findMany()
+    * ```
+    */
+  get retailVoucher(): Prisma.RetailVoucherDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.retailVoucherClaim`: Exposes CRUD operations for the **RetailVoucherClaim** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RetailVoucherClaims
+    * const retailVoucherClaims = await prisma.retailVoucherClaim.findMany()
+    * ```
+    */
+  get retailVoucherClaim(): Prisma.RetailVoucherClaimDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.transaction`: Exposes CRUD operations for the **Transaction** model.
@@ -1109,6 +1139,8 @@ export namespace Prisma {
     OnlineOrderItem: 'OnlineOrderItem',
     OnlineOrderStatusHistory: 'OnlineOrderStatusHistory',
     OnlineOrderShipment: 'OnlineOrderShipment',
+    RetailVoucher: 'RetailVoucher',
+    RetailVoucherClaim: 'RetailVoucherClaim',
     Transaction: 'Transaction',
     Payment: 'Payment',
     Expense: 'Expense',
@@ -1150,7 +1182,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "product" | "productVariant" | "catalogCategory" | "retailShippingOrigin" | "retailPackingRule" | "retailQuoteBudget" | "retailPackingFeePolicy" | "onlineOrder" | "onlineOrderItem" | "onlineOrderStatusHistory" | "onlineOrderShipment" | "transaction" | "payment" | "expense" | "transactionItem" | "kelompok" | "pengrajin" | "tarifPengrajin" | "penugasan" | "setoran" | "penarikan" | "storeSetting" | "customerPrice" | "customer" | "customerCode" | "notification" | "activityLog" | "userCart" | "userCartItem" | "orderRequest" | "orderStatusHistory" | "orderRequestItem" | "productUnit" | "productPrice"
+      modelProps: "user" | "product" | "productVariant" | "catalogCategory" | "retailShippingOrigin" | "retailPackingRule" | "retailQuoteBudget" | "retailPackingFeePolicy" | "onlineOrder" | "onlineOrderItem" | "onlineOrderStatusHistory" | "onlineOrderShipment" | "retailVoucher" | "retailVoucherClaim" | "transaction" | "payment" | "expense" | "transactionItem" | "kelompok" | "pengrajin" | "tarifPengrajin" | "penugasan" | "setoran" | "penarikan" | "storeSetting" | "customerPrice" | "customer" | "customerCode" | "notification" | "activityLog" | "userCart" | "userCartItem" | "orderRequest" | "orderStatusHistory" | "orderRequestItem" | "productUnit" | "productPrice"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2039,6 +2071,154 @@ export namespace Prisma {
           count: {
             args: Prisma.OnlineOrderShipmentCountArgs<ExtArgs>
             result: $Utils.Optional<OnlineOrderShipmentCountAggregateOutputType> | number
+          }
+        }
+      }
+      RetailVoucher: {
+        payload: Prisma.$RetailVoucherPayload<ExtArgs>
+        fields: Prisma.RetailVoucherFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RetailVoucherFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailVoucherPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RetailVoucherFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailVoucherPayload>
+          }
+          findFirst: {
+            args: Prisma.RetailVoucherFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailVoucherPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RetailVoucherFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailVoucherPayload>
+          }
+          findMany: {
+            args: Prisma.RetailVoucherFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailVoucherPayload>[]
+          }
+          create: {
+            args: Prisma.RetailVoucherCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailVoucherPayload>
+          }
+          createMany: {
+            args: Prisma.RetailVoucherCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RetailVoucherCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailVoucherPayload>[]
+          }
+          delete: {
+            args: Prisma.RetailVoucherDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailVoucherPayload>
+          }
+          update: {
+            args: Prisma.RetailVoucherUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailVoucherPayload>
+          }
+          deleteMany: {
+            args: Prisma.RetailVoucherDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RetailVoucherUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.RetailVoucherUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailVoucherPayload>[]
+          }
+          upsert: {
+            args: Prisma.RetailVoucherUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailVoucherPayload>
+          }
+          aggregate: {
+            args: Prisma.RetailVoucherAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRetailVoucher>
+          }
+          groupBy: {
+            args: Prisma.RetailVoucherGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RetailVoucherGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RetailVoucherCountArgs<ExtArgs>
+            result: $Utils.Optional<RetailVoucherCountAggregateOutputType> | number
+          }
+        }
+      }
+      RetailVoucherClaim: {
+        payload: Prisma.$RetailVoucherClaimPayload<ExtArgs>
+        fields: Prisma.RetailVoucherClaimFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RetailVoucherClaimFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailVoucherClaimPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RetailVoucherClaimFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailVoucherClaimPayload>
+          }
+          findFirst: {
+            args: Prisma.RetailVoucherClaimFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailVoucherClaimPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RetailVoucherClaimFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailVoucherClaimPayload>
+          }
+          findMany: {
+            args: Prisma.RetailVoucherClaimFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailVoucherClaimPayload>[]
+          }
+          create: {
+            args: Prisma.RetailVoucherClaimCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailVoucherClaimPayload>
+          }
+          createMany: {
+            args: Prisma.RetailVoucherClaimCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RetailVoucherClaimCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailVoucherClaimPayload>[]
+          }
+          delete: {
+            args: Prisma.RetailVoucherClaimDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailVoucherClaimPayload>
+          }
+          update: {
+            args: Prisma.RetailVoucherClaimUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailVoucherClaimPayload>
+          }
+          deleteMany: {
+            args: Prisma.RetailVoucherClaimDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RetailVoucherClaimUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.RetailVoucherClaimUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailVoucherClaimPayload>[]
+          }
+          upsert: {
+            args: Prisma.RetailVoucherClaimUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailVoucherClaimPayload>
+          }
+          aggregate: {
+            args: Prisma.RetailVoucherClaimAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRetailVoucherClaim>
+          }
+          groupBy: {
+            args: Prisma.RetailVoucherClaimGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RetailVoucherClaimGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RetailVoucherClaimCountArgs<ExtArgs>
+            result: $Utils.Optional<RetailVoucherClaimCountAggregateOutputType> | number
           }
         }
       }
@@ -3852,6 +4032,8 @@ export namespace Prisma {
     onlineOrderItem?: OnlineOrderItemOmit
     onlineOrderStatusHistory?: OnlineOrderStatusHistoryOmit
     onlineOrderShipment?: OnlineOrderShipmentOmit
+    retailVoucher?: RetailVoucherOmit
+    retailVoucherClaim?: RetailVoucherClaimOmit
     transaction?: TransactionOmit
     payment?: PaymentOmit
     expense?: ExpenseOmit
@@ -4183,6 +4365,37 @@ export namespace Prisma {
    */
   export type OnlineOrderCountOutputTypeCountShipmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: OnlineOrderShipmentWhereInput
+  }
+
+
+  /**
+   * Count Type RetailVoucherCountOutputType
+   */
+
+  export type RetailVoucherCountOutputType = {
+    claims: number
+  }
+
+  export type RetailVoucherCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    claims?: boolean | RetailVoucherCountOutputTypeCountClaimsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * RetailVoucherCountOutputType without action
+   */
+  export type RetailVoucherCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucherCountOutputType
+     */
+    select?: RetailVoucherCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * RetailVoucherCountOutputType without action
+   */
+  export type RetailVoucherCountOutputTypeCountClaimsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailVoucherClaimWhereInput
   }
 
 
@@ -14268,6 +14481,8 @@ export namespace Prisma {
     shippingFee: number | null
     discountShipping: number | null
     total: number | null
+    voucherAmount: number | null
+    voucherVersion: number | null
   }
 
   export type OnlineOrderSumAggregateOutputType = {
@@ -14278,6 +14493,8 @@ export namespace Prisma {
     shippingFee: number | null
     discountShipping: number | null
     total: number | null
+    voucherAmount: number | null
+    voucherVersion: number | null
   }
 
   export type OnlineOrderMinAggregateOutputType = {
@@ -14297,6 +14514,10 @@ export namespace Prisma {
     shippingFee: number | null
     discountShipping: number | null
     total: number | null
+    voucherCode: string | null
+    voucherKind: string | null
+    voucherAmount: number | null
+    voucherVersion: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -14318,6 +14539,10 @@ export namespace Prisma {
     shippingFee: number | null
     discountShipping: number | null
     total: number | null
+    voucherCode: string | null
+    voucherKind: string | null
+    voucherAmount: number | null
+    voucherVersion: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -14343,6 +14568,10 @@ export namespace Prisma {
     shippingFee: number
     discountShipping: number
     total: number
+    voucherCode: number
+    voucherKind: number
+    voucherAmount: number
+    voucherVersion: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -14357,6 +14586,8 @@ export namespace Prisma {
     shippingFee?: true
     discountShipping?: true
     total?: true
+    voucherAmount?: true
+    voucherVersion?: true
   }
 
   export type OnlineOrderSumAggregateInputType = {
@@ -14367,6 +14598,8 @@ export namespace Prisma {
     shippingFee?: true
     discountShipping?: true
     total?: true
+    voucherAmount?: true
+    voucherVersion?: true
   }
 
   export type OnlineOrderMinAggregateInputType = {
@@ -14386,6 +14619,10 @@ export namespace Prisma {
     shippingFee?: true
     discountShipping?: true
     total?: true
+    voucherCode?: true
+    voucherKind?: true
+    voucherAmount?: true
+    voucherVersion?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -14407,6 +14644,10 @@ export namespace Prisma {
     shippingFee?: true
     discountShipping?: true
     total?: true
+    voucherCode?: true
+    voucherKind?: true
+    voucherAmount?: true
+    voucherVersion?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -14432,6 +14673,10 @@ export namespace Prisma {
     shippingFee?: true
     discountShipping?: true
     total?: true
+    voucherCode?: true
+    voucherKind?: true
+    voucherAmount?: true
+    voucherVersion?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -14544,6 +14789,10 @@ export namespace Prisma {
     shippingFee: number
     discountShipping: number
     total: number
+    voucherCode: string | null
+    voucherKind: string | null
+    voucherAmount: number | null
+    voucherVersion: number | null
     createdAt: Date
     updatedAt: Date
     _count: OnlineOrderCountAggregateOutputType | null
@@ -14588,11 +14837,16 @@ export namespace Prisma {
     shippingFee?: boolean
     discountShipping?: boolean
     total?: boolean
+    voucherCode?: boolean
+    voucherKind?: boolean
+    voucherAmount?: boolean
+    voucherVersion?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     items?: boolean | OnlineOrder$itemsArgs<ExtArgs>
     history?: boolean | OnlineOrder$historyArgs<ExtArgs>
     shipments?: boolean | OnlineOrder$shipmentsArgs<ExtArgs>
+    voucherClaim?: boolean | OnlineOrder$voucherClaimArgs<ExtArgs>
     _count?: boolean | OnlineOrderCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["onlineOrder"]>
 
@@ -14617,6 +14871,10 @@ export namespace Prisma {
     shippingFee?: boolean
     discountShipping?: boolean
     total?: boolean
+    voucherCode?: boolean
+    voucherKind?: boolean
+    voucherAmount?: boolean
+    voucherVersion?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["onlineOrder"]>
@@ -14642,6 +14900,10 @@ export namespace Prisma {
     shippingFee?: boolean
     discountShipping?: boolean
     total?: boolean
+    voucherCode?: boolean
+    voucherKind?: boolean
+    voucherAmount?: boolean
+    voucherVersion?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["onlineOrder"]>
@@ -14667,15 +14929,20 @@ export namespace Prisma {
     shippingFee?: boolean
     discountShipping?: boolean
     total?: boolean
+    voucherCode?: boolean
+    voucherKind?: boolean
+    voucherAmount?: boolean
+    voucherVersion?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type OnlineOrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "idempotencyHash" | "requestHash" | "guestAccessHash" | "guestAccessExpiresAt" | "status" | "buyerEmail" | "destination" | "origin" | "service" | "parcels" | "packageVersion" | "packingFeePolicyVersion" | "itemSubtotal" | "discountGoods" | "packingFee" | "shippingFee" | "discountShipping" | "total" | "createdAt" | "updatedAt", ExtArgs["result"]["onlineOrder"]>
+  export type OnlineOrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "idempotencyHash" | "requestHash" | "guestAccessHash" | "guestAccessExpiresAt" | "status" | "buyerEmail" | "destination" | "origin" | "service" | "parcels" | "packageVersion" | "packingFeePolicyVersion" | "itemSubtotal" | "discountGoods" | "packingFee" | "shippingFee" | "discountShipping" | "total" | "voucherCode" | "voucherKind" | "voucherAmount" | "voucherVersion" | "createdAt" | "updatedAt", ExtArgs["result"]["onlineOrder"]>
   export type OnlineOrderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     items?: boolean | OnlineOrder$itemsArgs<ExtArgs>
     history?: boolean | OnlineOrder$historyArgs<ExtArgs>
     shipments?: boolean | OnlineOrder$shipmentsArgs<ExtArgs>
+    voucherClaim?: boolean | OnlineOrder$voucherClaimArgs<ExtArgs>
     _count?: boolean | OnlineOrderCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type OnlineOrderIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -14687,6 +14954,7 @@ export namespace Prisma {
       items: Prisma.$OnlineOrderItemPayload<ExtArgs>[]
       history: Prisma.$OnlineOrderStatusHistoryPayload<ExtArgs>[]
       shipments: Prisma.$OnlineOrderShipmentPayload<ExtArgs>[]
+      voucherClaim: Prisma.$RetailVoucherClaimPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -14709,6 +14977,10 @@ export namespace Prisma {
       shippingFee: number
       discountShipping: number
       total: number
+      voucherCode: string | null
+      voucherKind: string | null
+      voucherAmount: number | null
+      voucherVersion: number | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["onlineOrder"]>
@@ -15108,6 +15380,7 @@ export namespace Prisma {
     items<T extends OnlineOrder$itemsArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrder$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OnlineOrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     history<T extends OnlineOrder$historyArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrder$historyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OnlineOrderStatusHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     shipments<T extends OnlineOrder$shipmentsArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrder$shipmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OnlineOrderShipmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    voucherClaim<T extends OnlineOrder$voucherClaimArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrder$voucherClaimArgs<ExtArgs>>): Prisma__RetailVoucherClaimClient<$Result.GetResult<Prisma.$RetailVoucherClaimPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -15157,6 +15430,10 @@ export namespace Prisma {
     readonly shippingFee: FieldRef<"OnlineOrder", 'Int'>
     readonly discountShipping: FieldRef<"OnlineOrder", 'Int'>
     readonly total: FieldRef<"OnlineOrder", 'Int'>
+    readonly voucherCode: FieldRef<"OnlineOrder", 'String'>
+    readonly voucherKind: FieldRef<"OnlineOrder", 'String'>
+    readonly voucherAmount: FieldRef<"OnlineOrder", 'Int'>
+    readonly voucherVersion: FieldRef<"OnlineOrder", 'Int'>
     readonly createdAt: FieldRef<"OnlineOrder", 'DateTime'>
     readonly updatedAt: FieldRef<"OnlineOrder", 'DateTime'>
   }
@@ -15616,6 +15893,25 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: OnlineOrderShipmentScalarFieldEnum | OnlineOrderShipmentScalarFieldEnum[]
+  }
+
+  /**
+   * OnlineOrder.voucherClaim
+   */
+  export type OnlineOrder$voucherClaimArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucherClaim
+     */
+    select?: RetailVoucherClaimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucherClaim
+     */
+    omit?: RetailVoucherClaimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailVoucherClaimInclude<ExtArgs> | null
+    where?: RetailVoucherClaimWhereInput
   }
 
   /**
@@ -19154,6 +19450,2373 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: OnlineOrderShipmentInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model RetailVoucher
+   */
+
+  export type AggregateRetailVoucher = {
+    _count: RetailVoucherCountAggregateOutputType | null
+    _avg: RetailVoucherAvgAggregateOutputType | null
+    _sum: RetailVoucherSumAggregateOutputType | null
+    _min: RetailVoucherMinAggregateOutputType | null
+    _max: RetailVoucherMaxAggregateOutputType | null
+  }
+
+  export type RetailVoucherAvgAggregateOutputType = {
+    id: number | null
+    amount: number | null
+    quota: number | null
+    version: number | null
+  }
+
+  export type RetailVoucherSumAggregateOutputType = {
+    id: number | null
+    amount: number | null
+    quota: number | null
+    version: number | null
+  }
+
+  export type RetailVoucherMinAggregateOutputType = {
+    id: number | null
+    code: string | null
+    name: string | null
+    kind: string | null
+    amount: number | null
+    quota: number | null
+    active: boolean | null
+    startsAt: Date | null
+    endsAt: Date | null
+    version: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RetailVoucherMaxAggregateOutputType = {
+    id: number | null
+    code: string | null
+    name: string | null
+    kind: string | null
+    amount: number | null
+    quota: number | null
+    active: boolean | null
+    startsAt: Date | null
+    endsAt: Date | null
+    version: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RetailVoucherCountAggregateOutputType = {
+    id: number
+    code: number
+    name: number
+    kind: number
+    amount: number
+    quota: number
+    active: number
+    startsAt: number
+    endsAt: number
+    version: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type RetailVoucherAvgAggregateInputType = {
+    id?: true
+    amount?: true
+    quota?: true
+    version?: true
+  }
+
+  export type RetailVoucherSumAggregateInputType = {
+    id?: true
+    amount?: true
+    quota?: true
+    version?: true
+  }
+
+  export type RetailVoucherMinAggregateInputType = {
+    id?: true
+    code?: true
+    name?: true
+    kind?: true
+    amount?: true
+    quota?: true
+    active?: true
+    startsAt?: true
+    endsAt?: true
+    version?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RetailVoucherMaxAggregateInputType = {
+    id?: true
+    code?: true
+    name?: true
+    kind?: true
+    amount?: true
+    quota?: true
+    active?: true
+    startsAt?: true
+    endsAt?: true
+    version?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RetailVoucherCountAggregateInputType = {
+    id?: true
+    code?: true
+    name?: true
+    kind?: true
+    amount?: true
+    quota?: true
+    active?: true
+    startsAt?: true
+    endsAt?: true
+    version?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type RetailVoucherAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailVoucher to aggregate.
+     */
+    where?: RetailVoucherWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailVouchers to fetch.
+     */
+    orderBy?: RetailVoucherOrderByWithRelationInput | RetailVoucherOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RetailVoucherWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailVouchers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailVouchers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RetailVouchers
+    **/
+    _count?: true | RetailVoucherCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RetailVoucherAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RetailVoucherSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RetailVoucherMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RetailVoucherMaxAggregateInputType
+  }
+
+  export type GetRetailVoucherAggregateType<T extends RetailVoucherAggregateArgs> = {
+        [P in keyof T & keyof AggregateRetailVoucher]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRetailVoucher[P]>
+      : GetScalarType<T[P], AggregateRetailVoucher[P]>
+  }
+
+
+
+
+  export type RetailVoucherGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailVoucherWhereInput
+    orderBy?: RetailVoucherOrderByWithAggregationInput | RetailVoucherOrderByWithAggregationInput[]
+    by: RetailVoucherScalarFieldEnum[] | RetailVoucherScalarFieldEnum
+    having?: RetailVoucherScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RetailVoucherCountAggregateInputType | true
+    _avg?: RetailVoucherAvgAggregateInputType
+    _sum?: RetailVoucherSumAggregateInputType
+    _min?: RetailVoucherMinAggregateInputType
+    _max?: RetailVoucherMaxAggregateInputType
+  }
+
+  export type RetailVoucherGroupByOutputType = {
+    id: number
+    code: string
+    name: string
+    kind: string
+    amount: number
+    quota: number | null
+    active: boolean
+    startsAt: Date | null
+    endsAt: Date | null
+    version: number
+    createdAt: Date
+    updatedAt: Date
+    _count: RetailVoucherCountAggregateOutputType | null
+    _avg: RetailVoucherAvgAggregateOutputType | null
+    _sum: RetailVoucherSumAggregateOutputType | null
+    _min: RetailVoucherMinAggregateOutputType | null
+    _max: RetailVoucherMaxAggregateOutputType | null
+  }
+
+  type GetRetailVoucherGroupByPayload<T extends RetailVoucherGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RetailVoucherGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RetailVoucherGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RetailVoucherGroupByOutputType[P]>
+            : GetScalarType<T[P], RetailVoucherGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RetailVoucherSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    name?: boolean
+    kind?: boolean
+    amount?: boolean
+    quota?: boolean
+    active?: boolean
+    startsAt?: boolean
+    endsAt?: boolean
+    version?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    claims?: boolean | RetailVoucher$claimsArgs<ExtArgs>
+    _count?: boolean | RetailVoucherCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailVoucher"]>
+
+  export type RetailVoucherSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    name?: boolean
+    kind?: boolean
+    amount?: boolean
+    quota?: boolean
+    active?: boolean
+    startsAt?: boolean
+    endsAt?: boolean
+    version?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["retailVoucher"]>
+
+  export type RetailVoucherSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    name?: boolean
+    kind?: boolean
+    amount?: boolean
+    quota?: boolean
+    active?: boolean
+    startsAt?: boolean
+    endsAt?: boolean
+    version?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["retailVoucher"]>
+
+  export type RetailVoucherSelectScalar = {
+    id?: boolean
+    code?: boolean
+    name?: boolean
+    kind?: boolean
+    amount?: boolean
+    quota?: boolean
+    active?: boolean
+    startsAt?: boolean
+    endsAt?: boolean
+    version?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type RetailVoucherOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "name" | "kind" | "amount" | "quota" | "active" | "startsAt" | "endsAt" | "version" | "createdAt" | "updatedAt", ExtArgs["result"]["retailVoucher"]>
+  export type RetailVoucherInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    claims?: boolean | RetailVoucher$claimsArgs<ExtArgs>
+    _count?: boolean | RetailVoucherCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type RetailVoucherIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type RetailVoucherIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $RetailVoucherPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RetailVoucher"
+    objects: {
+      claims: Prisma.$RetailVoucherClaimPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      code: string
+      name: string
+      kind: string
+      amount: number
+      quota: number | null
+      active: boolean
+      startsAt: Date | null
+      endsAt: Date | null
+      version: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["retailVoucher"]>
+    composites: {}
+  }
+
+  type RetailVoucherGetPayload<S extends boolean | null | undefined | RetailVoucherDefaultArgs> = $Result.GetResult<Prisma.$RetailVoucherPayload, S>
+
+  type RetailVoucherCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RetailVoucherFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RetailVoucherCountAggregateInputType | true
+    }
+
+  export interface RetailVoucherDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RetailVoucher'], meta: { name: 'RetailVoucher' } }
+    /**
+     * Find zero or one RetailVoucher that matches the filter.
+     * @param {RetailVoucherFindUniqueArgs} args - Arguments to find a RetailVoucher
+     * @example
+     * // Get one RetailVoucher
+     * const retailVoucher = await prisma.retailVoucher.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RetailVoucherFindUniqueArgs>(args: SelectSubset<T, RetailVoucherFindUniqueArgs<ExtArgs>>): Prisma__RetailVoucherClient<$Result.GetResult<Prisma.$RetailVoucherPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one RetailVoucher that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RetailVoucherFindUniqueOrThrowArgs} args - Arguments to find a RetailVoucher
+     * @example
+     * // Get one RetailVoucher
+     * const retailVoucher = await prisma.retailVoucher.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RetailVoucherFindUniqueOrThrowArgs>(args: SelectSubset<T, RetailVoucherFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RetailVoucherClient<$Result.GetResult<Prisma.$RetailVoucherPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailVoucher that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailVoucherFindFirstArgs} args - Arguments to find a RetailVoucher
+     * @example
+     * // Get one RetailVoucher
+     * const retailVoucher = await prisma.retailVoucher.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RetailVoucherFindFirstArgs>(args?: SelectSubset<T, RetailVoucherFindFirstArgs<ExtArgs>>): Prisma__RetailVoucherClient<$Result.GetResult<Prisma.$RetailVoucherPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailVoucher that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailVoucherFindFirstOrThrowArgs} args - Arguments to find a RetailVoucher
+     * @example
+     * // Get one RetailVoucher
+     * const retailVoucher = await prisma.retailVoucher.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RetailVoucherFindFirstOrThrowArgs>(args?: SelectSubset<T, RetailVoucherFindFirstOrThrowArgs<ExtArgs>>): Prisma__RetailVoucherClient<$Result.GetResult<Prisma.$RetailVoucherPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more RetailVouchers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailVoucherFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RetailVouchers
+     * const retailVouchers = await prisma.retailVoucher.findMany()
+     * 
+     * // Get first 10 RetailVouchers
+     * const retailVouchers = await prisma.retailVoucher.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const retailVoucherWithIdOnly = await prisma.retailVoucher.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RetailVoucherFindManyArgs>(args?: SelectSubset<T, RetailVoucherFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailVoucherPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a RetailVoucher.
+     * @param {RetailVoucherCreateArgs} args - Arguments to create a RetailVoucher.
+     * @example
+     * // Create one RetailVoucher
+     * const RetailVoucher = await prisma.retailVoucher.create({
+     *   data: {
+     *     // ... data to create a RetailVoucher
+     *   }
+     * })
+     * 
+     */
+    create<T extends RetailVoucherCreateArgs>(args: SelectSubset<T, RetailVoucherCreateArgs<ExtArgs>>): Prisma__RetailVoucherClient<$Result.GetResult<Prisma.$RetailVoucherPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many RetailVouchers.
+     * @param {RetailVoucherCreateManyArgs} args - Arguments to create many RetailVouchers.
+     * @example
+     * // Create many RetailVouchers
+     * const retailVoucher = await prisma.retailVoucher.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RetailVoucherCreateManyArgs>(args?: SelectSubset<T, RetailVoucherCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many RetailVouchers and returns the data saved in the database.
+     * @param {RetailVoucherCreateManyAndReturnArgs} args - Arguments to create many RetailVouchers.
+     * @example
+     * // Create many RetailVouchers
+     * const retailVoucher = await prisma.retailVoucher.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many RetailVouchers and only return the `id`
+     * const retailVoucherWithIdOnly = await prisma.retailVoucher.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RetailVoucherCreateManyAndReturnArgs>(args?: SelectSubset<T, RetailVoucherCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailVoucherPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a RetailVoucher.
+     * @param {RetailVoucherDeleteArgs} args - Arguments to delete one RetailVoucher.
+     * @example
+     * // Delete one RetailVoucher
+     * const RetailVoucher = await prisma.retailVoucher.delete({
+     *   where: {
+     *     // ... filter to delete one RetailVoucher
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RetailVoucherDeleteArgs>(args: SelectSubset<T, RetailVoucherDeleteArgs<ExtArgs>>): Prisma__RetailVoucherClient<$Result.GetResult<Prisma.$RetailVoucherPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one RetailVoucher.
+     * @param {RetailVoucherUpdateArgs} args - Arguments to update one RetailVoucher.
+     * @example
+     * // Update one RetailVoucher
+     * const retailVoucher = await prisma.retailVoucher.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RetailVoucherUpdateArgs>(args: SelectSubset<T, RetailVoucherUpdateArgs<ExtArgs>>): Prisma__RetailVoucherClient<$Result.GetResult<Prisma.$RetailVoucherPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more RetailVouchers.
+     * @param {RetailVoucherDeleteManyArgs} args - Arguments to filter RetailVouchers to delete.
+     * @example
+     * // Delete a few RetailVouchers
+     * const { count } = await prisma.retailVoucher.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RetailVoucherDeleteManyArgs>(args?: SelectSubset<T, RetailVoucherDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailVouchers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailVoucherUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RetailVouchers
+     * const retailVoucher = await prisma.retailVoucher.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RetailVoucherUpdateManyArgs>(args: SelectSubset<T, RetailVoucherUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailVouchers and returns the data updated in the database.
+     * @param {RetailVoucherUpdateManyAndReturnArgs} args - Arguments to update many RetailVouchers.
+     * @example
+     * // Update many RetailVouchers
+     * const retailVoucher = await prisma.retailVoucher.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more RetailVouchers and only return the `id`
+     * const retailVoucherWithIdOnly = await prisma.retailVoucher.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends RetailVoucherUpdateManyAndReturnArgs>(args: SelectSubset<T, RetailVoucherUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailVoucherPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one RetailVoucher.
+     * @param {RetailVoucherUpsertArgs} args - Arguments to update or create a RetailVoucher.
+     * @example
+     * // Update or create a RetailVoucher
+     * const retailVoucher = await prisma.retailVoucher.upsert({
+     *   create: {
+     *     // ... data to create a RetailVoucher
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RetailVoucher we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RetailVoucherUpsertArgs>(args: SelectSubset<T, RetailVoucherUpsertArgs<ExtArgs>>): Prisma__RetailVoucherClient<$Result.GetResult<Prisma.$RetailVoucherPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of RetailVouchers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailVoucherCountArgs} args - Arguments to filter RetailVouchers to count.
+     * @example
+     * // Count the number of RetailVouchers
+     * const count = await prisma.retailVoucher.count({
+     *   where: {
+     *     // ... the filter for the RetailVouchers we want to count
+     *   }
+     * })
+    **/
+    count<T extends RetailVoucherCountArgs>(
+      args?: Subset<T, RetailVoucherCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RetailVoucherCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RetailVoucher.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailVoucherAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RetailVoucherAggregateArgs>(args: Subset<T, RetailVoucherAggregateArgs>): Prisma.PrismaPromise<GetRetailVoucherAggregateType<T>>
+
+    /**
+     * Group by RetailVoucher.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailVoucherGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RetailVoucherGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RetailVoucherGroupByArgs['orderBy'] }
+        : { orderBy?: RetailVoucherGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RetailVoucherGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRetailVoucherGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RetailVoucher model
+   */
+  readonly fields: RetailVoucherFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RetailVoucher.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RetailVoucherClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    claims<T extends RetailVoucher$claimsArgs<ExtArgs> = {}>(args?: Subset<T, RetailVoucher$claimsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailVoucherClaimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RetailVoucher model
+   */
+  interface RetailVoucherFieldRefs {
+    readonly id: FieldRef<"RetailVoucher", 'Int'>
+    readonly code: FieldRef<"RetailVoucher", 'String'>
+    readonly name: FieldRef<"RetailVoucher", 'String'>
+    readonly kind: FieldRef<"RetailVoucher", 'String'>
+    readonly amount: FieldRef<"RetailVoucher", 'Int'>
+    readonly quota: FieldRef<"RetailVoucher", 'Int'>
+    readonly active: FieldRef<"RetailVoucher", 'Boolean'>
+    readonly startsAt: FieldRef<"RetailVoucher", 'DateTime'>
+    readonly endsAt: FieldRef<"RetailVoucher", 'DateTime'>
+    readonly version: FieldRef<"RetailVoucher", 'Int'>
+    readonly createdAt: FieldRef<"RetailVoucher", 'DateTime'>
+    readonly updatedAt: FieldRef<"RetailVoucher", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RetailVoucher findUnique
+   */
+  export type RetailVoucherFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucher
+     */
+    select?: RetailVoucherSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucher
+     */
+    omit?: RetailVoucherOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailVoucherInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailVoucher to fetch.
+     */
+    where: RetailVoucherWhereUniqueInput
+  }
+
+  /**
+   * RetailVoucher findUniqueOrThrow
+   */
+  export type RetailVoucherFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucher
+     */
+    select?: RetailVoucherSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucher
+     */
+    omit?: RetailVoucherOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailVoucherInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailVoucher to fetch.
+     */
+    where: RetailVoucherWhereUniqueInput
+  }
+
+  /**
+   * RetailVoucher findFirst
+   */
+  export type RetailVoucherFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucher
+     */
+    select?: RetailVoucherSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucher
+     */
+    omit?: RetailVoucherOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailVoucherInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailVoucher to fetch.
+     */
+    where?: RetailVoucherWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailVouchers to fetch.
+     */
+    orderBy?: RetailVoucherOrderByWithRelationInput | RetailVoucherOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailVouchers.
+     */
+    cursor?: RetailVoucherWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailVouchers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailVouchers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailVouchers.
+     */
+    distinct?: RetailVoucherScalarFieldEnum | RetailVoucherScalarFieldEnum[]
+  }
+
+  /**
+   * RetailVoucher findFirstOrThrow
+   */
+  export type RetailVoucherFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucher
+     */
+    select?: RetailVoucherSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucher
+     */
+    omit?: RetailVoucherOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailVoucherInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailVoucher to fetch.
+     */
+    where?: RetailVoucherWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailVouchers to fetch.
+     */
+    orderBy?: RetailVoucherOrderByWithRelationInput | RetailVoucherOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailVouchers.
+     */
+    cursor?: RetailVoucherWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailVouchers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailVouchers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailVouchers.
+     */
+    distinct?: RetailVoucherScalarFieldEnum | RetailVoucherScalarFieldEnum[]
+  }
+
+  /**
+   * RetailVoucher findMany
+   */
+  export type RetailVoucherFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucher
+     */
+    select?: RetailVoucherSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucher
+     */
+    omit?: RetailVoucherOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailVoucherInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailVouchers to fetch.
+     */
+    where?: RetailVoucherWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailVouchers to fetch.
+     */
+    orderBy?: RetailVoucherOrderByWithRelationInput | RetailVoucherOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RetailVouchers.
+     */
+    cursor?: RetailVoucherWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailVouchers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailVouchers.
+     */
+    skip?: number
+    distinct?: RetailVoucherScalarFieldEnum | RetailVoucherScalarFieldEnum[]
+  }
+
+  /**
+   * RetailVoucher create
+   */
+  export type RetailVoucherCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucher
+     */
+    select?: RetailVoucherSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucher
+     */
+    omit?: RetailVoucherOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailVoucherInclude<ExtArgs> | null
+    /**
+     * The data needed to create a RetailVoucher.
+     */
+    data: XOR<RetailVoucherCreateInput, RetailVoucherUncheckedCreateInput>
+  }
+
+  /**
+   * RetailVoucher createMany
+   */
+  export type RetailVoucherCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RetailVouchers.
+     */
+    data: RetailVoucherCreateManyInput | RetailVoucherCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RetailVoucher createManyAndReturn
+   */
+  export type RetailVoucherCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucher
+     */
+    select?: RetailVoucherSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucher
+     */
+    omit?: RetailVoucherOmit<ExtArgs> | null
+    /**
+     * The data used to create many RetailVouchers.
+     */
+    data: RetailVoucherCreateManyInput | RetailVoucherCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RetailVoucher update
+   */
+  export type RetailVoucherUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucher
+     */
+    select?: RetailVoucherSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucher
+     */
+    omit?: RetailVoucherOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailVoucherInclude<ExtArgs> | null
+    /**
+     * The data needed to update a RetailVoucher.
+     */
+    data: XOR<RetailVoucherUpdateInput, RetailVoucherUncheckedUpdateInput>
+    /**
+     * Choose, which RetailVoucher to update.
+     */
+    where: RetailVoucherWhereUniqueInput
+  }
+
+  /**
+   * RetailVoucher updateMany
+   */
+  export type RetailVoucherUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RetailVouchers.
+     */
+    data: XOR<RetailVoucherUpdateManyMutationInput, RetailVoucherUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailVouchers to update
+     */
+    where?: RetailVoucherWhereInput
+    /**
+     * Limit how many RetailVouchers to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailVoucher updateManyAndReturn
+   */
+  export type RetailVoucherUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucher
+     */
+    select?: RetailVoucherSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucher
+     */
+    omit?: RetailVoucherOmit<ExtArgs> | null
+    /**
+     * The data used to update RetailVouchers.
+     */
+    data: XOR<RetailVoucherUpdateManyMutationInput, RetailVoucherUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailVouchers to update
+     */
+    where?: RetailVoucherWhereInput
+    /**
+     * Limit how many RetailVouchers to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailVoucher upsert
+   */
+  export type RetailVoucherUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucher
+     */
+    select?: RetailVoucherSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucher
+     */
+    omit?: RetailVoucherOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailVoucherInclude<ExtArgs> | null
+    /**
+     * The filter to search for the RetailVoucher to update in case it exists.
+     */
+    where: RetailVoucherWhereUniqueInput
+    /**
+     * In case the RetailVoucher found by the `where` argument doesn't exist, create a new RetailVoucher with this data.
+     */
+    create: XOR<RetailVoucherCreateInput, RetailVoucherUncheckedCreateInput>
+    /**
+     * In case the RetailVoucher was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RetailVoucherUpdateInput, RetailVoucherUncheckedUpdateInput>
+  }
+
+  /**
+   * RetailVoucher delete
+   */
+  export type RetailVoucherDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucher
+     */
+    select?: RetailVoucherSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucher
+     */
+    omit?: RetailVoucherOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailVoucherInclude<ExtArgs> | null
+    /**
+     * Filter which RetailVoucher to delete.
+     */
+    where: RetailVoucherWhereUniqueInput
+  }
+
+  /**
+   * RetailVoucher deleteMany
+   */
+  export type RetailVoucherDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailVouchers to delete
+     */
+    where?: RetailVoucherWhereInput
+    /**
+     * Limit how many RetailVouchers to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailVoucher.claims
+   */
+  export type RetailVoucher$claimsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucherClaim
+     */
+    select?: RetailVoucherClaimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucherClaim
+     */
+    omit?: RetailVoucherClaimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailVoucherClaimInclude<ExtArgs> | null
+    where?: RetailVoucherClaimWhereInput
+    orderBy?: RetailVoucherClaimOrderByWithRelationInput | RetailVoucherClaimOrderByWithRelationInput[]
+    cursor?: RetailVoucherClaimWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RetailVoucherClaimScalarFieldEnum | RetailVoucherClaimScalarFieldEnum[]
+  }
+
+  /**
+   * RetailVoucher without action
+   */
+  export type RetailVoucherDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucher
+     */
+    select?: RetailVoucherSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucher
+     */
+    omit?: RetailVoucherOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailVoucherInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model RetailVoucherClaim
+   */
+
+  export type AggregateRetailVoucherClaim = {
+    _count: RetailVoucherClaimCountAggregateOutputType | null
+    _avg: RetailVoucherClaimAvgAggregateOutputType | null
+    _sum: RetailVoucherClaimSumAggregateOutputType | null
+    _min: RetailVoucherClaimMinAggregateOutputType | null
+    _max: RetailVoucherClaimMaxAggregateOutputType | null
+  }
+
+  export type RetailVoucherClaimAvgAggregateOutputType = {
+    id: number | null
+    voucherId: number | null
+    discount: number | null
+  }
+
+  export type RetailVoucherClaimSumAggregateOutputType = {
+    id: number | null
+    voucherId: number | null
+    discount: number | null
+  }
+
+  export type RetailVoucherClaimMinAggregateOutputType = {
+    id: number | null
+    voucherId: number | null
+    onlineOrderId: string | null
+    status: string | null
+    discount: number | null
+    reservedUntil: Date | null
+    settledAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RetailVoucherClaimMaxAggregateOutputType = {
+    id: number | null
+    voucherId: number | null
+    onlineOrderId: string | null
+    status: string | null
+    discount: number | null
+    reservedUntil: Date | null
+    settledAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RetailVoucherClaimCountAggregateOutputType = {
+    id: number
+    voucherId: number
+    onlineOrderId: number
+    status: number
+    discount: number
+    reservedUntil: number
+    settledAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type RetailVoucherClaimAvgAggregateInputType = {
+    id?: true
+    voucherId?: true
+    discount?: true
+  }
+
+  export type RetailVoucherClaimSumAggregateInputType = {
+    id?: true
+    voucherId?: true
+    discount?: true
+  }
+
+  export type RetailVoucherClaimMinAggregateInputType = {
+    id?: true
+    voucherId?: true
+    onlineOrderId?: true
+    status?: true
+    discount?: true
+    reservedUntil?: true
+    settledAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RetailVoucherClaimMaxAggregateInputType = {
+    id?: true
+    voucherId?: true
+    onlineOrderId?: true
+    status?: true
+    discount?: true
+    reservedUntil?: true
+    settledAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RetailVoucherClaimCountAggregateInputType = {
+    id?: true
+    voucherId?: true
+    onlineOrderId?: true
+    status?: true
+    discount?: true
+    reservedUntil?: true
+    settledAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type RetailVoucherClaimAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailVoucherClaim to aggregate.
+     */
+    where?: RetailVoucherClaimWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailVoucherClaims to fetch.
+     */
+    orderBy?: RetailVoucherClaimOrderByWithRelationInput | RetailVoucherClaimOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RetailVoucherClaimWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailVoucherClaims from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailVoucherClaims.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RetailVoucherClaims
+    **/
+    _count?: true | RetailVoucherClaimCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RetailVoucherClaimAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RetailVoucherClaimSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RetailVoucherClaimMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RetailVoucherClaimMaxAggregateInputType
+  }
+
+  export type GetRetailVoucherClaimAggregateType<T extends RetailVoucherClaimAggregateArgs> = {
+        [P in keyof T & keyof AggregateRetailVoucherClaim]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRetailVoucherClaim[P]>
+      : GetScalarType<T[P], AggregateRetailVoucherClaim[P]>
+  }
+
+
+
+
+  export type RetailVoucherClaimGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailVoucherClaimWhereInput
+    orderBy?: RetailVoucherClaimOrderByWithAggregationInput | RetailVoucherClaimOrderByWithAggregationInput[]
+    by: RetailVoucherClaimScalarFieldEnum[] | RetailVoucherClaimScalarFieldEnum
+    having?: RetailVoucherClaimScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RetailVoucherClaimCountAggregateInputType | true
+    _avg?: RetailVoucherClaimAvgAggregateInputType
+    _sum?: RetailVoucherClaimSumAggregateInputType
+    _min?: RetailVoucherClaimMinAggregateInputType
+    _max?: RetailVoucherClaimMaxAggregateInputType
+  }
+
+  export type RetailVoucherClaimGroupByOutputType = {
+    id: number
+    voucherId: number
+    onlineOrderId: string
+    status: string
+    discount: number
+    reservedUntil: Date
+    settledAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: RetailVoucherClaimCountAggregateOutputType | null
+    _avg: RetailVoucherClaimAvgAggregateOutputType | null
+    _sum: RetailVoucherClaimSumAggregateOutputType | null
+    _min: RetailVoucherClaimMinAggregateOutputType | null
+    _max: RetailVoucherClaimMaxAggregateOutputType | null
+  }
+
+  type GetRetailVoucherClaimGroupByPayload<T extends RetailVoucherClaimGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RetailVoucherClaimGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RetailVoucherClaimGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RetailVoucherClaimGroupByOutputType[P]>
+            : GetScalarType<T[P], RetailVoucherClaimGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RetailVoucherClaimSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    voucherId?: boolean
+    onlineOrderId?: boolean
+    status?: boolean
+    discount?: boolean
+    reservedUntil?: boolean
+    settledAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    voucher?: boolean | RetailVoucherDefaultArgs<ExtArgs>
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailVoucherClaim"]>
+
+  export type RetailVoucherClaimSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    voucherId?: boolean
+    onlineOrderId?: boolean
+    status?: boolean
+    discount?: boolean
+    reservedUntil?: boolean
+    settledAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    voucher?: boolean | RetailVoucherDefaultArgs<ExtArgs>
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailVoucherClaim"]>
+
+  export type RetailVoucherClaimSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    voucherId?: boolean
+    onlineOrderId?: boolean
+    status?: boolean
+    discount?: boolean
+    reservedUntil?: boolean
+    settledAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    voucher?: boolean | RetailVoucherDefaultArgs<ExtArgs>
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailVoucherClaim"]>
+
+  export type RetailVoucherClaimSelectScalar = {
+    id?: boolean
+    voucherId?: boolean
+    onlineOrderId?: boolean
+    status?: boolean
+    discount?: boolean
+    reservedUntil?: boolean
+    settledAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type RetailVoucherClaimOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "voucherId" | "onlineOrderId" | "status" | "discount" | "reservedUntil" | "settledAt" | "createdAt" | "updatedAt", ExtArgs["result"]["retailVoucherClaim"]>
+  export type RetailVoucherClaimInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    voucher?: boolean | RetailVoucherDefaultArgs<ExtArgs>
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }
+  export type RetailVoucherClaimIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    voucher?: boolean | RetailVoucherDefaultArgs<ExtArgs>
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }
+  export type RetailVoucherClaimIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    voucher?: boolean | RetailVoucherDefaultArgs<ExtArgs>
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }
+
+  export type $RetailVoucherClaimPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RetailVoucherClaim"
+    objects: {
+      voucher: Prisma.$RetailVoucherPayload<ExtArgs>
+      order: Prisma.$OnlineOrderPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      voucherId: number
+      onlineOrderId: string
+      status: string
+      discount: number
+      reservedUntil: Date
+      settledAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["retailVoucherClaim"]>
+    composites: {}
+  }
+
+  type RetailVoucherClaimGetPayload<S extends boolean | null | undefined | RetailVoucherClaimDefaultArgs> = $Result.GetResult<Prisma.$RetailVoucherClaimPayload, S>
+
+  type RetailVoucherClaimCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RetailVoucherClaimFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RetailVoucherClaimCountAggregateInputType | true
+    }
+
+  export interface RetailVoucherClaimDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RetailVoucherClaim'], meta: { name: 'RetailVoucherClaim' } }
+    /**
+     * Find zero or one RetailVoucherClaim that matches the filter.
+     * @param {RetailVoucherClaimFindUniqueArgs} args - Arguments to find a RetailVoucherClaim
+     * @example
+     * // Get one RetailVoucherClaim
+     * const retailVoucherClaim = await prisma.retailVoucherClaim.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RetailVoucherClaimFindUniqueArgs>(args: SelectSubset<T, RetailVoucherClaimFindUniqueArgs<ExtArgs>>): Prisma__RetailVoucherClaimClient<$Result.GetResult<Prisma.$RetailVoucherClaimPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one RetailVoucherClaim that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RetailVoucherClaimFindUniqueOrThrowArgs} args - Arguments to find a RetailVoucherClaim
+     * @example
+     * // Get one RetailVoucherClaim
+     * const retailVoucherClaim = await prisma.retailVoucherClaim.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RetailVoucherClaimFindUniqueOrThrowArgs>(args: SelectSubset<T, RetailVoucherClaimFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RetailVoucherClaimClient<$Result.GetResult<Prisma.$RetailVoucherClaimPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailVoucherClaim that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailVoucherClaimFindFirstArgs} args - Arguments to find a RetailVoucherClaim
+     * @example
+     * // Get one RetailVoucherClaim
+     * const retailVoucherClaim = await prisma.retailVoucherClaim.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RetailVoucherClaimFindFirstArgs>(args?: SelectSubset<T, RetailVoucherClaimFindFirstArgs<ExtArgs>>): Prisma__RetailVoucherClaimClient<$Result.GetResult<Prisma.$RetailVoucherClaimPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailVoucherClaim that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailVoucherClaimFindFirstOrThrowArgs} args - Arguments to find a RetailVoucherClaim
+     * @example
+     * // Get one RetailVoucherClaim
+     * const retailVoucherClaim = await prisma.retailVoucherClaim.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RetailVoucherClaimFindFirstOrThrowArgs>(args?: SelectSubset<T, RetailVoucherClaimFindFirstOrThrowArgs<ExtArgs>>): Prisma__RetailVoucherClaimClient<$Result.GetResult<Prisma.$RetailVoucherClaimPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more RetailVoucherClaims that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailVoucherClaimFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RetailVoucherClaims
+     * const retailVoucherClaims = await prisma.retailVoucherClaim.findMany()
+     * 
+     * // Get first 10 RetailVoucherClaims
+     * const retailVoucherClaims = await prisma.retailVoucherClaim.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const retailVoucherClaimWithIdOnly = await prisma.retailVoucherClaim.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RetailVoucherClaimFindManyArgs>(args?: SelectSubset<T, RetailVoucherClaimFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailVoucherClaimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a RetailVoucherClaim.
+     * @param {RetailVoucherClaimCreateArgs} args - Arguments to create a RetailVoucherClaim.
+     * @example
+     * // Create one RetailVoucherClaim
+     * const RetailVoucherClaim = await prisma.retailVoucherClaim.create({
+     *   data: {
+     *     // ... data to create a RetailVoucherClaim
+     *   }
+     * })
+     * 
+     */
+    create<T extends RetailVoucherClaimCreateArgs>(args: SelectSubset<T, RetailVoucherClaimCreateArgs<ExtArgs>>): Prisma__RetailVoucherClaimClient<$Result.GetResult<Prisma.$RetailVoucherClaimPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many RetailVoucherClaims.
+     * @param {RetailVoucherClaimCreateManyArgs} args - Arguments to create many RetailVoucherClaims.
+     * @example
+     * // Create many RetailVoucherClaims
+     * const retailVoucherClaim = await prisma.retailVoucherClaim.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RetailVoucherClaimCreateManyArgs>(args?: SelectSubset<T, RetailVoucherClaimCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many RetailVoucherClaims and returns the data saved in the database.
+     * @param {RetailVoucherClaimCreateManyAndReturnArgs} args - Arguments to create many RetailVoucherClaims.
+     * @example
+     * // Create many RetailVoucherClaims
+     * const retailVoucherClaim = await prisma.retailVoucherClaim.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many RetailVoucherClaims and only return the `id`
+     * const retailVoucherClaimWithIdOnly = await prisma.retailVoucherClaim.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RetailVoucherClaimCreateManyAndReturnArgs>(args?: SelectSubset<T, RetailVoucherClaimCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailVoucherClaimPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a RetailVoucherClaim.
+     * @param {RetailVoucherClaimDeleteArgs} args - Arguments to delete one RetailVoucherClaim.
+     * @example
+     * // Delete one RetailVoucherClaim
+     * const RetailVoucherClaim = await prisma.retailVoucherClaim.delete({
+     *   where: {
+     *     // ... filter to delete one RetailVoucherClaim
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RetailVoucherClaimDeleteArgs>(args: SelectSubset<T, RetailVoucherClaimDeleteArgs<ExtArgs>>): Prisma__RetailVoucherClaimClient<$Result.GetResult<Prisma.$RetailVoucherClaimPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one RetailVoucherClaim.
+     * @param {RetailVoucherClaimUpdateArgs} args - Arguments to update one RetailVoucherClaim.
+     * @example
+     * // Update one RetailVoucherClaim
+     * const retailVoucherClaim = await prisma.retailVoucherClaim.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RetailVoucherClaimUpdateArgs>(args: SelectSubset<T, RetailVoucherClaimUpdateArgs<ExtArgs>>): Prisma__RetailVoucherClaimClient<$Result.GetResult<Prisma.$RetailVoucherClaimPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more RetailVoucherClaims.
+     * @param {RetailVoucherClaimDeleteManyArgs} args - Arguments to filter RetailVoucherClaims to delete.
+     * @example
+     * // Delete a few RetailVoucherClaims
+     * const { count } = await prisma.retailVoucherClaim.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RetailVoucherClaimDeleteManyArgs>(args?: SelectSubset<T, RetailVoucherClaimDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailVoucherClaims.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailVoucherClaimUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RetailVoucherClaims
+     * const retailVoucherClaim = await prisma.retailVoucherClaim.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RetailVoucherClaimUpdateManyArgs>(args: SelectSubset<T, RetailVoucherClaimUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailVoucherClaims and returns the data updated in the database.
+     * @param {RetailVoucherClaimUpdateManyAndReturnArgs} args - Arguments to update many RetailVoucherClaims.
+     * @example
+     * // Update many RetailVoucherClaims
+     * const retailVoucherClaim = await prisma.retailVoucherClaim.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more RetailVoucherClaims and only return the `id`
+     * const retailVoucherClaimWithIdOnly = await prisma.retailVoucherClaim.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends RetailVoucherClaimUpdateManyAndReturnArgs>(args: SelectSubset<T, RetailVoucherClaimUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailVoucherClaimPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one RetailVoucherClaim.
+     * @param {RetailVoucherClaimUpsertArgs} args - Arguments to update or create a RetailVoucherClaim.
+     * @example
+     * // Update or create a RetailVoucherClaim
+     * const retailVoucherClaim = await prisma.retailVoucherClaim.upsert({
+     *   create: {
+     *     // ... data to create a RetailVoucherClaim
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RetailVoucherClaim we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RetailVoucherClaimUpsertArgs>(args: SelectSubset<T, RetailVoucherClaimUpsertArgs<ExtArgs>>): Prisma__RetailVoucherClaimClient<$Result.GetResult<Prisma.$RetailVoucherClaimPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of RetailVoucherClaims.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailVoucherClaimCountArgs} args - Arguments to filter RetailVoucherClaims to count.
+     * @example
+     * // Count the number of RetailVoucherClaims
+     * const count = await prisma.retailVoucherClaim.count({
+     *   where: {
+     *     // ... the filter for the RetailVoucherClaims we want to count
+     *   }
+     * })
+    **/
+    count<T extends RetailVoucherClaimCountArgs>(
+      args?: Subset<T, RetailVoucherClaimCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RetailVoucherClaimCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RetailVoucherClaim.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailVoucherClaimAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RetailVoucherClaimAggregateArgs>(args: Subset<T, RetailVoucherClaimAggregateArgs>): Prisma.PrismaPromise<GetRetailVoucherClaimAggregateType<T>>
+
+    /**
+     * Group by RetailVoucherClaim.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailVoucherClaimGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RetailVoucherClaimGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RetailVoucherClaimGroupByArgs['orderBy'] }
+        : { orderBy?: RetailVoucherClaimGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RetailVoucherClaimGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRetailVoucherClaimGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RetailVoucherClaim model
+   */
+  readonly fields: RetailVoucherClaimFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RetailVoucherClaim.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RetailVoucherClaimClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    voucher<T extends RetailVoucherDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RetailVoucherDefaultArgs<ExtArgs>>): Prisma__RetailVoucherClient<$Result.GetResult<Prisma.$RetailVoucherPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    order<T extends OnlineOrderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrderDefaultArgs<ExtArgs>>): Prisma__OnlineOrderClient<$Result.GetResult<Prisma.$OnlineOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RetailVoucherClaim model
+   */
+  interface RetailVoucherClaimFieldRefs {
+    readonly id: FieldRef<"RetailVoucherClaim", 'Int'>
+    readonly voucherId: FieldRef<"RetailVoucherClaim", 'Int'>
+    readonly onlineOrderId: FieldRef<"RetailVoucherClaim", 'String'>
+    readonly status: FieldRef<"RetailVoucherClaim", 'String'>
+    readonly discount: FieldRef<"RetailVoucherClaim", 'Int'>
+    readonly reservedUntil: FieldRef<"RetailVoucherClaim", 'DateTime'>
+    readonly settledAt: FieldRef<"RetailVoucherClaim", 'DateTime'>
+    readonly createdAt: FieldRef<"RetailVoucherClaim", 'DateTime'>
+    readonly updatedAt: FieldRef<"RetailVoucherClaim", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RetailVoucherClaim findUnique
+   */
+  export type RetailVoucherClaimFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucherClaim
+     */
+    select?: RetailVoucherClaimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucherClaim
+     */
+    omit?: RetailVoucherClaimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailVoucherClaimInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailVoucherClaim to fetch.
+     */
+    where: RetailVoucherClaimWhereUniqueInput
+  }
+
+  /**
+   * RetailVoucherClaim findUniqueOrThrow
+   */
+  export type RetailVoucherClaimFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucherClaim
+     */
+    select?: RetailVoucherClaimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucherClaim
+     */
+    omit?: RetailVoucherClaimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailVoucherClaimInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailVoucherClaim to fetch.
+     */
+    where: RetailVoucherClaimWhereUniqueInput
+  }
+
+  /**
+   * RetailVoucherClaim findFirst
+   */
+  export type RetailVoucherClaimFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucherClaim
+     */
+    select?: RetailVoucherClaimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucherClaim
+     */
+    omit?: RetailVoucherClaimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailVoucherClaimInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailVoucherClaim to fetch.
+     */
+    where?: RetailVoucherClaimWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailVoucherClaims to fetch.
+     */
+    orderBy?: RetailVoucherClaimOrderByWithRelationInput | RetailVoucherClaimOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailVoucherClaims.
+     */
+    cursor?: RetailVoucherClaimWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailVoucherClaims from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailVoucherClaims.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailVoucherClaims.
+     */
+    distinct?: RetailVoucherClaimScalarFieldEnum | RetailVoucherClaimScalarFieldEnum[]
+  }
+
+  /**
+   * RetailVoucherClaim findFirstOrThrow
+   */
+  export type RetailVoucherClaimFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucherClaim
+     */
+    select?: RetailVoucherClaimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucherClaim
+     */
+    omit?: RetailVoucherClaimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailVoucherClaimInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailVoucherClaim to fetch.
+     */
+    where?: RetailVoucherClaimWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailVoucherClaims to fetch.
+     */
+    orderBy?: RetailVoucherClaimOrderByWithRelationInput | RetailVoucherClaimOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailVoucherClaims.
+     */
+    cursor?: RetailVoucherClaimWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailVoucherClaims from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailVoucherClaims.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailVoucherClaims.
+     */
+    distinct?: RetailVoucherClaimScalarFieldEnum | RetailVoucherClaimScalarFieldEnum[]
+  }
+
+  /**
+   * RetailVoucherClaim findMany
+   */
+  export type RetailVoucherClaimFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucherClaim
+     */
+    select?: RetailVoucherClaimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucherClaim
+     */
+    omit?: RetailVoucherClaimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailVoucherClaimInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailVoucherClaims to fetch.
+     */
+    where?: RetailVoucherClaimWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailVoucherClaims to fetch.
+     */
+    orderBy?: RetailVoucherClaimOrderByWithRelationInput | RetailVoucherClaimOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RetailVoucherClaims.
+     */
+    cursor?: RetailVoucherClaimWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailVoucherClaims from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailVoucherClaims.
+     */
+    skip?: number
+    distinct?: RetailVoucherClaimScalarFieldEnum | RetailVoucherClaimScalarFieldEnum[]
+  }
+
+  /**
+   * RetailVoucherClaim create
+   */
+  export type RetailVoucherClaimCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucherClaim
+     */
+    select?: RetailVoucherClaimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucherClaim
+     */
+    omit?: RetailVoucherClaimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailVoucherClaimInclude<ExtArgs> | null
+    /**
+     * The data needed to create a RetailVoucherClaim.
+     */
+    data: XOR<RetailVoucherClaimCreateInput, RetailVoucherClaimUncheckedCreateInput>
+  }
+
+  /**
+   * RetailVoucherClaim createMany
+   */
+  export type RetailVoucherClaimCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RetailVoucherClaims.
+     */
+    data: RetailVoucherClaimCreateManyInput | RetailVoucherClaimCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RetailVoucherClaim createManyAndReturn
+   */
+  export type RetailVoucherClaimCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucherClaim
+     */
+    select?: RetailVoucherClaimSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucherClaim
+     */
+    omit?: RetailVoucherClaimOmit<ExtArgs> | null
+    /**
+     * The data used to create many RetailVoucherClaims.
+     */
+    data: RetailVoucherClaimCreateManyInput | RetailVoucherClaimCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailVoucherClaimIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailVoucherClaim update
+   */
+  export type RetailVoucherClaimUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucherClaim
+     */
+    select?: RetailVoucherClaimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucherClaim
+     */
+    omit?: RetailVoucherClaimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailVoucherClaimInclude<ExtArgs> | null
+    /**
+     * The data needed to update a RetailVoucherClaim.
+     */
+    data: XOR<RetailVoucherClaimUpdateInput, RetailVoucherClaimUncheckedUpdateInput>
+    /**
+     * Choose, which RetailVoucherClaim to update.
+     */
+    where: RetailVoucherClaimWhereUniqueInput
+  }
+
+  /**
+   * RetailVoucherClaim updateMany
+   */
+  export type RetailVoucherClaimUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RetailVoucherClaims.
+     */
+    data: XOR<RetailVoucherClaimUpdateManyMutationInput, RetailVoucherClaimUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailVoucherClaims to update
+     */
+    where?: RetailVoucherClaimWhereInput
+    /**
+     * Limit how many RetailVoucherClaims to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailVoucherClaim updateManyAndReturn
+   */
+  export type RetailVoucherClaimUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucherClaim
+     */
+    select?: RetailVoucherClaimSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucherClaim
+     */
+    omit?: RetailVoucherClaimOmit<ExtArgs> | null
+    /**
+     * The data used to update RetailVoucherClaims.
+     */
+    data: XOR<RetailVoucherClaimUpdateManyMutationInput, RetailVoucherClaimUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailVoucherClaims to update
+     */
+    where?: RetailVoucherClaimWhereInput
+    /**
+     * Limit how many RetailVoucherClaims to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailVoucherClaimIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailVoucherClaim upsert
+   */
+  export type RetailVoucherClaimUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucherClaim
+     */
+    select?: RetailVoucherClaimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucherClaim
+     */
+    omit?: RetailVoucherClaimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailVoucherClaimInclude<ExtArgs> | null
+    /**
+     * The filter to search for the RetailVoucherClaim to update in case it exists.
+     */
+    where: RetailVoucherClaimWhereUniqueInput
+    /**
+     * In case the RetailVoucherClaim found by the `where` argument doesn't exist, create a new RetailVoucherClaim with this data.
+     */
+    create: XOR<RetailVoucherClaimCreateInput, RetailVoucherClaimUncheckedCreateInput>
+    /**
+     * In case the RetailVoucherClaim was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RetailVoucherClaimUpdateInput, RetailVoucherClaimUncheckedUpdateInput>
+  }
+
+  /**
+   * RetailVoucherClaim delete
+   */
+  export type RetailVoucherClaimDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucherClaim
+     */
+    select?: RetailVoucherClaimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucherClaim
+     */
+    omit?: RetailVoucherClaimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailVoucherClaimInclude<ExtArgs> | null
+    /**
+     * Filter which RetailVoucherClaim to delete.
+     */
+    where: RetailVoucherClaimWhereUniqueInput
+  }
+
+  /**
+   * RetailVoucherClaim deleteMany
+   */
+  export type RetailVoucherClaimDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailVoucherClaims to delete
+     */
+    where?: RetailVoucherClaimWhereInput
+    /**
+     * Limit how many RetailVoucherClaims to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailVoucherClaim without action
+   */
+  export type RetailVoucherClaimDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailVoucherClaim
+     */
+    select?: RetailVoucherClaimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailVoucherClaim
+     */
+    omit?: RetailVoucherClaimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailVoucherClaimInclude<ExtArgs> | null
   }
 
 
@@ -46344,6 +49007,10 @@ export namespace Prisma {
     shippingFee: 'shippingFee',
     discountShipping: 'discountShipping',
     total: 'total',
+    voucherCode: 'voucherCode',
+    voucherKind: 'voucherKind',
+    voucherAmount: 'voucherAmount',
+    voucherVersion: 'voucherVersion',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -46398,6 +49065,39 @@ export namespace Prisma {
   };
 
   export type OnlineOrderShipmentScalarFieldEnum = (typeof OnlineOrderShipmentScalarFieldEnum)[keyof typeof OnlineOrderShipmentScalarFieldEnum]
+
+
+  export const RetailVoucherScalarFieldEnum: {
+    id: 'id',
+    code: 'code',
+    name: 'name',
+    kind: 'kind',
+    amount: 'amount',
+    quota: 'quota',
+    active: 'active',
+    startsAt: 'startsAt',
+    endsAt: 'endsAt',
+    version: 'version',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type RetailVoucherScalarFieldEnum = (typeof RetailVoucherScalarFieldEnum)[keyof typeof RetailVoucherScalarFieldEnum]
+
+
+  export const RetailVoucherClaimScalarFieldEnum: {
+    id: 'id',
+    voucherId: 'voucherId',
+    onlineOrderId: 'onlineOrderId',
+    status: 'status',
+    discount: 'discount',
+    reservedUntil: 'reservedUntil',
+    settledAt: 'settledAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type RetailVoucherClaimScalarFieldEnum = (typeof RetailVoucherClaimScalarFieldEnum)[keyof typeof RetailVoucherClaimScalarFieldEnum]
 
 
   export const TransactionScalarFieldEnum: {
@@ -47651,11 +50351,16 @@ export namespace Prisma {
     shippingFee?: IntFilter<"OnlineOrder"> | number
     discountShipping?: IntFilter<"OnlineOrder"> | number
     total?: IntFilter<"OnlineOrder"> | number
+    voucherCode?: StringNullableFilter<"OnlineOrder"> | string | null
+    voucherKind?: StringNullableFilter<"OnlineOrder"> | string | null
+    voucherAmount?: IntNullableFilter<"OnlineOrder"> | number | null
+    voucherVersion?: IntNullableFilter<"OnlineOrder"> | number | null
     createdAt?: DateTimeFilter<"OnlineOrder"> | Date | string
     updatedAt?: DateTimeFilter<"OnlineOrder"> | Date | string
     items?: OnlineOrderItemListRelationFilter
     history?: OnlineOrderStatusHistoryListRelationFilter
     shipments?: OnlineOrderShipmentListRelationFilter
+    voucherClaim?: XOR<RetailVoucherClaimNullableScalarRelationFilter, RetailVoucherClaimWhereInput> | null
   }
 
   export type OnlineOrderOrderByWithRelationInput = {
@@ -47679,11 +50384,16 @@ export namespace Prisma {
     shippingFee?: SortOrder
     discountShipping?: SortOrder
     total?: SortOrder
+    voucherCode?: SortOrderInput | SortOrder
+    voucherKind?: SortOrderInput | SortOrder
+    voucherAmount?: SortOrderInput | SortOrder
+    voucherVersion?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     items?: OnlineOrderItemOrderByRelationAggregateInput
     history?: OnlineOrderStatusHistoryOrderByRelationAggregateInput
     shipments?: OnlineOrderShipmentOrderByRelationAggregateInput
+    voucherClaim?: RetailVoucherClaimOrderByWithRelationInput
   }
 
   export type OnlineOrderWhereUniqueInput = Prisma.AtLeast<{
@@ -47710,11 +50420,16 @@ export namespace Prisma {
     shippingFee?: IntFilter<"OnlineOrder"> | number
     discountShipping?: IntFilter<"OnlineOrder"> | number
     total?: IntFilter<"OnlineOrder"> | number
+    voucherCode?: StringNullableFilter<"OnlineOrder"> | string | null
+    voucherKind?: StringNullableFilter<"OnlineOrder"> | string | null
+    voucherAmount?: IntNullableFilter<"OnlineOrder"> | number | null
+    voucherVersion?: IntNullableFilter<"OnlineOrder"> | number | null
     createdAt?: DateTimeFilter<"OnlineOrder"> | Date | string
     updatedAt?: DateTimeFilter<"OnlineOrder"> | Date | string
     items?: OnlineOrderItemListRelationFilter
     history?: OnlineOrderStatusHistoryListRelationFilter
     shipments?: OnlineOrderShipmentListRelationFilter
+    voucherClaim?: XOR<RetailVoucherClaimNullableScalarRelationFilter, RetailVoucherClaimWhereInput> | null
   }, "id" | "code" | "idempotencyHash" | "guestAccessHash">
 
   export type OnlineOrderOrderByWithAggregationInput = {
@@ -47738,6 +50453,10 @@ export namespace Prisma {
     shippingFee?: SortOrder
     discountShipping?: SortOrder
     total?: SortOrder
+    voucherCode?: SortOrderInput | SortOrder
+    voucherKind?: SortOrderInput | SortOrder
+    voucherAmount?: SortOrderInput | SortOrder
+    voucherVersion?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: OnlineOrderCountOrderByAggregateInput
@@ -47771,6 +50490,10 @@ export namespace Prisma {
     shippingFee?: IntWithAggregatesFilter<"OnlineOrder"> | number
     discountShipping?: IntWithAggregatesFilter<"OnlineOrder"> | number
     total?: IntWithAggregatesFilter<"OnlineOrder"> | number
+    voucherCode?: StringNullableWithAggregatesFilter<"OnlineOrder"> | string | null
+    voucherKind?: StringNullableWithAggregatesFilter<"OnlineOrder"> | string | null
+    voucherAmount?: IntNullableWithAggregatesFilter<"OnlineOrder"> | number | null
+    voucherVersion?: IntNullableWithAggregatesFilter<"OnlineOrder"> | number | null
     createdAt?: DateTimeWithAggregatesFilter<"OnlineOrder"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"OnlineOrder"> | Date | string
   }
@@ -48025,6 +50748,178 @@ export namespace Prisma {
     updatedByName?: StringNullableWithAggregatesFilter<"OnlineOrderShipment"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"OnlineOrderShipment"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"OnlineOrderShipment"> | Date | string
+  }
+
+  export type RetailVoucherWhereInput = {
+    AND?: RetailVoucherWhereInput | RetailVoucherWhereInput[]
+    OR?: RetailVoucherWhereInput[]
+    NOT?: RetailVoucherWhereInput | RetailVoucherWhereInput[]
+    id?: IntFilter<"RetailVoucher"> | number
+    code?: StringFilter<"RetailVoucher"> | string
+    name?: StringFilter<"RetailVoucher"> | string
+    kind?: StringFilter<"RetailVoucher"> | string
+    amount?: IntFilter<"RetailVoucher"> | number
+    quota?: IntNullableFilter<"RetailVoucher"> | number | null
+    active?: BoolFilter<"RetailVoucher"> | boolean
+    startsAt?: DateTimeNullableFilter<"RetailVoucher"> | Date | string | null
+    endsAt?: DateTimeNullableFilter<"RetailVoucher"> | Date | string | null
+    version?: IntFilter<"RetailVoucher"> | number
+    createdAt?: DateTimeFilter<"RetailVoucher"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailVoucher"> | Date | string
+    claims?: RetailVoucherClaimListRelationFilter
+  }
+
+  export type RetailVoucherOrderByWithRelationInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    kind?: SortOrder
+    amount?: SortOrder
+    quota?: SortOrderInput | SortOrder
+    active?: SortOrder
+    startsAt?: SortOrderInput | SortOrder
+    endsAt?: SortOrderInput | SortOrder
+    version?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    claims?: RetailVoucherClaimOrderByRelationAggregateInput
+  }
+
+  export type RetailVoucherWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    code?: string
+    AND?: RetailVoucherWhereInput | RetailVoucherWhereInput[]
+    OR?: RetailVoucherWhereInput[]
+    NOT?: RetailVoucherWhereInput | RetailVoucherWhereInput[]
+    name?: StringFilter<"RetailVoucher"> | string
+    kind?: StringFilter<"RetailVoucher"> | string
+    amount?: IntFilter<"RetailVoucher"> | number
+    quota?: IntNullableFilter<"RetailVoucher"> | number | null
+    active?: BoolFilter<"RetailVoucher"> | boolean
+    startsAt?: DateTimeNullableFilter<"RetailVoucher"> | Date | string | null
+    endsAt?: DateTimeNullableFilter<"RetailVoucher"> | Date | string | null
+    version?: IntFilter<"RetailVoucher"> | number
+    createdAt?: DateTimeFilter<"RetailVoucher"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailVoucher"> | Date | string
+    claims?: RetailVoucherClaimListRelationFilter
+  }, "id" | "code">
+
+  export type RetailVoucherOrderByWithAggregationInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    kind?: SortOrder
+    amount?: SortOrder
+    quota?: SortOrderInput | SortOrder
+    active?: SortOrder
+    startsAt?: SortOrderInput | SortOrder
+    endsAt?: SortOrderInput | SortOrder
+    version?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: RetailVoucherCountOrderByAggregateInput
+    _avg?: RetailVoucherAvgOrderByAggregateInput
+    _max?: RetailVoucherMaxOrderByAggregateInput
+    _min?: RetailVoucherMinOrderByAggregateInput
+    _sum?: RetailVoucherSumOrderByAggregateInput
+  }
+
+  export type RetailVoucherScalarWhereWithAggregatesInput = {
+    AND?: RetailVoucherScalarWhereWithAggregatesInput | RetailVoucherScalarWhereWithAggregatesInput[]
+    OR?: RetailVoucherScalarWhereWithAggregatesInput[]
+    NOT?: RetailVoucherScalarWhereWithAggregatesInput | RetailVoucherScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"RetailVoucher"> | number
+    code?: StringWithAggregatesFilter<"RetailVoucher"> | string
+    name?: StringWithAggregatesFilter<"RetailVoucher"> | string
+    kind?: StringWithAggregatesFilter<"RetailVoucher"> | string
+    amount?: IntWithAggregatesFilter<"RetailVoucher"> | number
+    quota?: IntNullableWithAggregatesFilter<"RetailVoucher"> | number | null
+    active?: BoolWithAggregatesFilter<"RetailVoucher"> | boolean
+    startsAt?: DateTimeNullableWithAggregatesFilter<"RetailVoucher"> | Date | string | null
+    endsAt?: DateTimeNullableWithAggregatesFilter<"RetailVoucher"> | Date | string | null
+    version?: IntWithAggregatesFilter<"RetailVoucher"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"RetailVoucher"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"RetailVoucher"> | Date | string
+  }
+
+  export type RetailVoucherClaimWhereInput = {
+    AND?: RetailVoucherClaimWhereInput | RetailVoucherClaimWhereInput[]
+    OR?: RetailVoucherClaimWhereInput[]
+    NOT?: RetailVoucherClaimWhereInput | RetailVoucherClaimWhereInput[]
+    id?: IntFilter<"RetailVoucherClaim"> | number
+    voucherId?: IntFilter<"RetailVoucherClaim"> | number
+    onlineOrderId?: UuidFilter<"RetailVoucherClaim"> | string
+    status?: StringFilter<"RetailVoucherClaim"> | string
+    discount?: IntFilter<"RetailVoucherClaim"> | number
+    reservedUntil?: DateTimeFilter<"RetailVoucherClaim"> | Date | string
+    settledAt?: DateTimeNullableFilter<"RetailVoucherClaim"> | Date | string | null
+    createdAt?: DateTimeFilter<"RetailVoucherClaim"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailVoucherClaim"> | Date | string
+    voucher?: XOR<RetailVoucherScalarRelationFilter, RetailVoucherWhereInput>
+    order?: XOR<OnlineOrderScalarRelationFilter, OnlineOrderWhereInput>
+  }
+
+  export type RetailVoucherClaimOrderByWithRelationInput = {
+    id?: SortOrder
+    voucherId?: SortOrder
+    onlineOrderId?: SortOrder
+    status?: SortOrder
+    discount?: SortOrder
+    reservedUntil?: SortOrder
+    settledAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    voucher?: RetailVoucherOrderByWithRelationInput
+    order?: OnlineOrderOrderByWithRelationInput
+  }
+
+  export type RetailVoucherClaimWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    onlineOrderId?: string
+    AND?: RetailVoucherClaimWhereInput | RetailVoucherClaimWhereInput[]
+    OR?: RetailVoucherClaimWhereInput[]
+    NOT?: RetailVoucherClaimWhereInput | RetailVoucherClaimWhereInput[]
+    voucherId?: IntFilter<"RetailVoucherClaim"> | number
+    status?: StringFilter<"RetailVoucherClaim"> | string
+    discount?: IntFilter<"RetailVoucherClaim"> | number
+    reservedUntil?: DateTimeFilter<"RetailVoucherClaim"> | Date | string
+    settledAt?: DateTimeNullableFilter<"RetailVoucherClaim"> | Date | string | null
+    createdAt?: DateTimeFilter<"RetailVoucherClaim"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailVoucherClaim"> | Date | string
+    voucher?: XOR<RetailVoucherScalarRelationFilter, RetailVoucherWhereInput>
+    order?: XOR<OnlineOrderScalarRelationFilter, OnlineOrderWhereInput>
+  }, "id" | "onlineOrderId">
+
+  export type RetailVoucherClaimOrderByWithAggregationInput = {
+    id?: SortOrder
+    voucherId?: SortOrder
+    onlineOrderId?: SortOrder
+    status?: SortOrder
+    discount?: SortOrder
+    reservedUntil?: SortOrder
+    settledAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: RetailVoucherClaimCountOrderByAggregateInput
+    _avg?: RetailVoucherClaimAvgOrderByAggregateInput
+    _max?: RetailVoucherClaimMaxOrderByAggregateInput
+    _min?: RetailVoucherClaimMinOrderByAggregateInput
+    _sum?: RetailVoucherClaimSumOrderByAggregateInput
+  }
+
+  export type RetailVoucherClaimScalarWhereWithAggregatesInput = {
+    AND?: RetailVoucherClaimScalarWhereWithAggregatesInput | RetailVoucherClaimScalarWhereWithAggregatesInput[]
+    OR?: RetailVoucherClaimScalarWhereWithAggregatesInput[]
+    NOT?: RetailVoucherClaimScalarWhereWithAggregatesInput | RetailVoucherClaimScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"RetailVoucherClaim"> | number
+    voucherId?: IntWithAggregatesFilter<"RetailVoucherClaim"> | number
+    onlineOrderId?: UuidWithAggregatesFilter<"RetailVoucherClaim"> | string
+    status?: StringWithAggregatesFilter<"RetailVoucherClaim"> | string
+    discount?: IntWithAggregatesFilter<"RetailVoucherClaim"> | number
+    reservedUntil?: DateTimeWithAggregatesFilter<"RetailVoucherClaim"> | Date | string
+    settledAt?: DateTimeNullableWithAggregatesFilter<"RetailVoucherClaim"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"RetailVoucherClaim"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"RetailVoucherClaim"> | Date | string
   }
 
   export type TransactionWhereInput = {
@@ -50733,11 +53628,16 @@ export namespace Prisma {
     shippingFee: number
     discountShipping?: number
     total: number
+    voucherCode?: string | null
+    voucherKind?: string | null
+    voucherAmount?: number | null
+    voucherVersion?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OnlineOrderItemCreateNestedManyWithoutOrderInput
     history?: OnlineOrderStatusHistoryCreateNestedManyWithoutOrderInput
     shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
+    voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
   }
 
   export type OnlineOrderUncheckedCreateInput = {
@@ -50761,11 +53661,16 @@ export namespace Prisma {
     shippingFee: number
     discountShipping?: number
     total: number
+    voucherCode?: string | null
+    voucherKind?: string | null
+    voucherAmount?: number | null
+    voucherVersion?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OnlineOrderItemUncheckedCreateNestedManyWithoutOrderInput
     history?: OnlineOrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
     shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
+    voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OnlineOrderUpdateInput = {
@@ -50789,11 +53694,16 @@ export namespace Prisma {
     shippingFee?: IntFieldUpdateOperationsInput | number
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
+    voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherKind?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    voucherVersion?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OnlineOrderItemUpdateManyWithoutOrderNestedInput
     history?: OnlineOrderStatusHistoryUpdateManyWithoutOrderNestedInput
     shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
+    voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
   }
 
   export type OnlineOrderUncheckedUpdateInput = {
@@ -50817,11 +53727,16 @@ export namespace Prisma {
     shippingFee?: IntFieldUpdateOperationsInput | number
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
+    voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherKind?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    voucherVersion?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OnlineOrderItemUncheckedUpdateManyWithoutOrderNestedInput
     history?: OnlineOrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
     shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
+    voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
   }
 
   export type OnlineOrderCreateManyInput = {
@@ -50845,6 +53760,10 @@ export namespace Prisma {
     shippingFee: number
     discountShipping?: number
     total: number
+    voucherCode?: string | null
+    voucherKind?: string | null
+    voucherAmount?: number | null
+    voucherVersion?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -50870,6 +53789,10 @@ export namespace Prisma {
     shippingFee?: IntFieldUpdateOperationsInput | number
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
+    voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherKind?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    voucherVersion?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -50895,6 +53818,10 @@ export namespace Prisma {
     shippingFee?: IntFieldUpdateOperationsInput | number
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
+    voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherKind?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    voucherVersion?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -51163,6 +54090,191 @@ export namespace Prisma {
     version?: IntFieldUpdateOperationsInput | number
     updatedById?: NullableIntFieldUpdateOperationsInput | number | null
     updatedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailVoucherCreateInput = {
+    code: string
+    name: string
+    kind: string
+    amount: number
+    quota?: number | null
+    active?: boolean
+    startsAt?: Date | string | null
+    endsAt?: Date | string | null
+    version?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    claims?: RetailVoucherClaimCreateNestedManyWithoutVoucherInput
+  }
+
+  export type RetailVoucherUncheckedCreateInput = {
+    id?: number
+    code: string
+    name: string
+    kind: string
+    amount: number
+    quota?: number | null
+    active?: boolean
+    startsAt?: Date | string | null
+    endsAt?: Date | string | null
+    version?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    claims?: RetailVoucherClaimUncheckedCreateNestedManyWithoutVoucherInput
+  }
+
+  export type RetailVoucherUpdateInput = {
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    quota?: NullableIntFieldUpdateOperationsInput | number | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    claims?: RetailVoucherClaimUpdateManyWithoutVoucherNestedInput
+  }
+
+  export type RetailVoucherUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    quota?: NullableIntFieldUpdateOperationsInput | number | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    claims?: RetailVoucherClaimUncheckedUpdateManyWithoutVoucherNestedInput
+  }
+
+  export type RetailVoucherCreateManyInput = {
+    id?: number
+    code: string
+    name: string
+    kind: string
+    amount: number
+    quota?: number | null
+    active?: boolean
+    startsAt?: Date | string | null
+    endsAt?: Date | string | null
+    version?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailVoucherUpdateManyMutationInput = {
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    quota?: NullableIntFieldUpdateOperationsInput | number | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailVoucherUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    quota?: NullableIntFieldUpdateOperationsInput | number | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailVoucherClaimCreateInput = {
+    status: string
+    discount: number
+    reservedUntil: Date | string
+    settledAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    voucher: RetailVoucherCreateNestedOneWithoutClaimsInput
+    order: OnlineOrderCreateNestedOneWithoutVoucherClaimInput
+  }
+
+  export type RetailVoucherClaimUncheckedCreateInput = {
+    id?: number
+    voucherId: number
+    onlineOrderId: string
+    status: string
+    discount: number
+    reservedUntil: Date | string
+    settledAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailVoucherClaimUpdateInput = {
+    status?: StringFieldUpdateOperationsInput | string
+    discount?: IntFieldUpdateOperationsInput | number
+    reservedUntil?: DateTimeFieldUpdateOperationsInput | Date | string
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    voucher?: RetailVoucherUpdateOneRequiredWithoutClaimsNestedInput
+    order?: OnlineOrderUpdateOneRequiredWithoutVoucherClaimNestedInput
+  }
+
+  export type RetailVoucherClaimUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    voucherId?: IntFieldUpdateOperationsInput | number
+    onlineOrderId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    discount?: IntFieldUpdateOperationsInput | number
+    reservedUntil?: DateTimeFieldUpdateOperationsInput | Date | string
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailVoucherClaimCreateManyInput = {
+    id?: number
+    voucherId: number
+    onlineOrderId: string
+    status: string
+    discount: number
+    reservedUntil: Date | string
+    settledAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailVoucherClaimUpdateManyMutationInput = {
+    status?: StringFieldUpdateOperationsInput | string
+    discount?: IntFieldUpdateOperationsInput | number
+    reservedUntil?: DateTimeFieldUpdateOperationsInput | Date | string
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailVoucherClaimUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    voucherId?: IntFieldUpdateOperationsInput | number
+    onlineOrderId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    discount?: IntFieldUpdateOperationsInput | number
+    reservedUntil?: DateTimeFieldUpdateOperationsInput | Date | string
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -53967,6 +57079,11 @@ export namespace Prisma {
     none?: OnlineOrderShipmentWhereInput
   }
 
+  export type RetailVoucherClaimNullableScalarRelationFilter = {
+    is?: RetailVoucherClaimWhereInput | null
+    isNot?: RetailVoucherClaimWhereInput | null
+  }
+
   export type OnlineOrderItemOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -54000,6 +57117,10 @@ export namespace Prisma {
     shippingFee?: SortOrder
     discountShipping?: SortOrder
     total?: SortOrder
+    voucherCode?: SortOrder
+    voucherKind?: SortOrder
+    voucherAmount?: SortOrder
+    voucherVersion?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -54012,6 +57133,8 @@ export namespace Prisma {
     shippingFee?: SortOrder
     discountShipping?: SortOrder
     total?: SortOrder
+    voucherAmount?: SortOrder
+    voucherVersion?: SortOrder
   }
 
   export type OnlineOrderMaxOrderByAggregateInput = {
@@ -54031,6 +57154,10 @@ export namespace Prisma {
     shippingFee?: SortOrder
     discountShipping?: SortOrder
     total?: SortOrder
+    voucherCode?: SortOrder
+    voucherKind?: SortOrder
+    voucherAmount?: SortOrder
+    voucherVersion?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -54052,6 +57179,10 @@ export namespace Prisma {
     shippingFee?: SortOrder
     discountShipping?: SortOrder
     total?: SortOrder
+    voucherCode?: SortOrder
+    voucherKind?: SortOrder
+    voucherAmount?: SortOrder
+    voucherVersion?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -54064,6 +57195,8 @@ export namespace Prisma {
     shippingFee?: SortOrder
     discountShipping?: SortOrder
     total?: SortOrder
+    voucherAmount?: SortOrder
+    voucherVersion?: SortOrder
   }
 
   export type UuidWithAggregatesFilter<$PrismaModel = never> = {
@@ -54251,6 +57384,153 @@ export namespace Prisma {
     parcelIndex?: SortOrder
     version?: SortOrder
     updatedById?: SortOrder
+  }
+
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type RetailVoucherClaimListRelationFilter = {
+    every?: RetailVoucherClaimWhereInput
+    some?: RetailVoucherClaimWhereInput
+    none?: RetailVoucherClaimWhereInput
+  }
+
+  export type RetailVoucherClaimOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type RetailVoucherCountOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    kind?: SortOrder
+    amount?: SortOrder
+    quota?: SortOrder
+    active?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+    version?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailVoucherAvgOrderByAggregateInput = {
+    id?: SortOrder
+    amount?: SortOrder
+    quota?: SortOrder
+    version?: SortOrder
+  }
+
+  export type RetailVoucherMaxOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    kind?: SortOrder
+    amount?: SortOrder
+    quota?: SortOrder
+    active?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+    version?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailVoucherMinOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    kind?: SortOrder
+    amount?: SortOrder
+    quota?: SortOrder
+    active?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+    version?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailVoucherSumOrderByAggregateInput = {
+    id?: SortOrder
+    amount?: SortOrder
+    quota?: SortOrder
+    version?: SortOrder
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type RetailVoucherScalarRelationFilter = {
+    is?: RetailVoucherWhereInput
+    isNot?: RetailVoucherWhereInput
+  }
+
+  export type RetailVoucherClaimCountOrderByAggregateInput = {
+    id?: SortOrder
+    voucherId?: SortOrder
+    onlineOrderId?: SortOrder
+    status?: SortOrder
+    discount?: SortOrder
+    reservedUntil?: SortOrder
+    settledAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailVoucherClaimAvgOrderByAggregateInput = {
+    id?: SortOrder
+    voucherId?: SortOrder
+    discount?: SortOrder
+  }
+
+  export type RetailVoucherClaimMaxOrderByAggregateInput = {
+    id?: SortOrder
+    voucherId?: SortOrder
+    onlineOrderId?: SortOrder
+    status?: SortOrder
+    discount?: SortOrder
+    reservedUntil?: SortOrder
+    settledAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailVoucherClaimMinOrderByAggregateInput = {
+    id?: SortOrder
+    voucherId?: SortOrder
+    onlineOrderId?: SortOrder
+    status?: SortOrder
+    discount?: SortOrder
+    reservedUntil?: SortOrder
+    settledAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailVoucherClaimSumOrderByAggregateInput = {
+    id?: SortOrder
+    voucherId?: SortOrder
+    discount?: SortOrder
   }
 
   export type CustomerNullableScalarRelationFilter = {
@@ -54471,17 +57751,6 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
-  export type DateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
   export type PenugasanListRelationFilter = {
     every?: PenugasanWhereInput
     some?: PenugasanWhereInput
@@ -54601,20 +57870,6 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedJsonNullableFilter<$PrismaModel>
     _max?: NestedJsonNullableFilter<$PrismaModel>
-  }
-
-  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type PengrajinNullableScalarRelationFilter = {
@@ -56233,6 +59488,12 @@ export namespace Prisma {
     connect?: OnlineOrderShipmentWhereUniqueInput | OnlineOrderShipmentWhereUniqueInput[]
   }
 
+  export type RetailVoucherClaimCreateNestedOneWithoutOrderInput = {
+    create?: XOR<RetailVoucherClaimCreateWithoutOrderInput, RetailVoucherClaimUncheckedCreateWithoutOrderInput>
+    connectOrCreate?: RetailVoucherClaimCreateOrConnectWithoutOrderInput
+    connect?: RetailVoucherClaimWhereUniqueInput
+  }
+
   export type OnlineOrderItemUncheckedCreateNestedManyWithoutOrderInput = {
     create?: XOR<OnlineOrderItemCreateWithoutOrderInput, OnlineOrderItemUncheckedCreateWithoutOrderInput> | OnlineOrderItemCreateWithoutOrderInput[] | OnlineOrderItemUncheckedCreateWithoutOrderInput[]
     connectOrCreate?: OnlineOrderItemCreateOrConnectWithoutOrderInput | OnlineOrderItemCreateOrConnectWithoutOrderInput[]
@@ -56252,6 +59513,12 @@ export namespace Prisma {
     connectOrCreate?: OnlineOrderShipmentCreateOrConnectWithoutOrderInput | OnlineOrderShipmentCreateOrConnectWithoutOrderInput[]
     createMany?: OnlineOrderShipmentCreateManyOrderInputEnvelope
     connect?: OnlineOrderShipmentWhereUniqueInput | OnlineOrderShipmentWhereUniqueInput[]
+  }
+
+  export type RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput = {
+    create?: XOR<RetailVoucherClaimCreateWithoutOrderInput, RetailVoucherClaimUncheckedCreateWithoutOrderInput>
+    connectOrCreate?: RetailVoucherClaimCreateOrConnectWithoutOrderInput
+    connect?: RetailVoucherClaimWhereUniqueInput
   }
 
   export type OnlineOrderItemUpdateManyWithoutOrderNestedInput = {
@@ -56296,6 +59563,16 @@ export namespace Prisma {
     deleteMany?: OnlineOrderShipmentScalarWhereInput | OnlineOrderShipmentScalarWhereInput[]
   }
 
+  export type RetailVoucherClaimUpdateOneWithoutOrderNestedInput = {
+    create?: XOR<RetailVoucherClaimCreateWithoutOrderInput, RetailVoucherClaimUncheckedCreateWithoutOrderInput>
+    connectOrCreate?: RetailVoucherClaimCreateOrConnectWithoutOrderInput
+    upsert?: RetailVoucherClaimUpsertWithoutOrderInput
+    disconnect?: RetailVoucherClaimWhereInput | boolean
+    delete?: RetailVoucherClaimWhereInput | boolean
+    connect?: RetailVoucherClaimWhereUniqueInput
+    update?: XOR<XOR<RetailVoucherClaimUpdateToOneWithWhereWithoutOrderInput, RetailVoucherClaimUpdateWithoutOrderInput>, RetailVoucherClaimUncheckedUpdateWithoutOrderInput>
+  }
+
   export type OnlineOrderItemUncheckedUpdateManyWithoutOrderNestedInput = {
     create?: XOR<OnlineOrderItemCreateWithoutOrderInput, OnlineOrderItemUncheckedCreateWithoutOrderInput> | OnlineOrderItemCreateWithoutOrderInput[] | OnlineOrderItemUncheckedCreateWithoutOrderInput[]
     connectOrCreate?: OnlineOrderItemCreateOrConnectWithoutOrderInput | OnlineOrderItemCreateOrConnectWithoutOrderInput[]
@@ -56338,6 +59615,16 @@ export namespace Prisma {
     deleteMany?: OnlineOrderShipmentScalarWhereInput | OnlineOrderShipmentScalarWhereInput[]
   }
 
+  export type RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput = {
+    create?: XOR<RetailVoucherClaimCreateWithoutOrderInput, RetailVoucherClaimUncheckedCreateWithoutOrderInput>
+    connectOrCreate?: RetailVoucherClaimCreateOrConnectWithoutOrderInput
+    upsert?: RetailVoucherClaimUpsertWithoutOrderInput
+    disconnect?: RetailVoucherClaimWhereInput | boolean
+    delete?: RetailVoucherClaimWhereInput | boolean
+    connect?: RetailVoucherClaimWhereUniqueInput
+    update?: XOR<XOR<RetailVoucherClaimUpdateToOneWithWhereWithoutOrderInput, RetailVoucherClaimUpdateWithoutOrderInput>, RetailVoucherClaimUncheckedUpdateWithoutOrderInput>
+  }
+
   export type OnlineOrderCreateNestedOneWithoutItemsInput = {
     create?: XOR<OnlineOrderCreateWithoutItemsInput, OnlineOrderUncheckedCreateWithoutItemsInput>
     connectOrCreate?: OnlineOrderCreateOrConnectWithoutItemsInput
@@ -56378,6 +59665,80 @@ export namespace Prisma {
     upsert?: OnlineOrderUpsertWithoutShipmentsInput
     connect?: OnlineOrderWhereUniqueInput
     update?: XOR<XOR<OnlineOrderUpdateToOneWithWhereWithoutShipmentsInput, OnlineOrderUpdateWithoutShipmentsInput>, OnlineOrderUncheckedUpdateWithoutShipmentsInput>
+  }
+
+  export type RetailVoucherClaimCreateNestedManyWithoutVoucherInput = {
+    create?: XOR<RetailVoucherClaimCreateWithoutVoucherInput, RetailVoucherClaimUncheckedCreateWithoutVoucherInput> | RetailVoucherClaimCreateWithoutVoucherInput[] | RetailVoucherClaimUncheckedCreateWithoutVoucherInput[]
+    connectOrCreate?: RetailVoucherClaimCreateOrConnectWithoutVoucherInput | RetailVoucherClaimCreateOrConnectWithoutVoucherInput[]
+    createMany?: RetailVoucherClaimCreateManyVoucherInputEnvelope
+    connect?: RetailVoucherClaimWhereUniqueInput | RetailVoucherClaimWhereUniqueInput[]
+  }
+
+  export type RetailVoucherClaimUncheckedCreateNestedManyWithoutVoucherInput = {
+    create?: XOR<RetailVoucherClaimCreateWithoutVoucherInput, RetailVoucherClaimUncheckedCreateWithoutVoucherInput> | RetailVoucherClaimCreateWithoutVoucherInput[] | RetailVoucherClaimUncheckedCreateWithoutVoucherInput[]
+    connectOrCreate?: RetailVoucherClaimCreateOrConnectWithoutVoucherInput | RetailVoucherClaimCreateOrConnectWithoutVoucherInput[]
+    createMany?: RetailVoucherClaimCreateManyVoucherInputEnvelope
+    connect?: RetailVoucherClaimWhereUniqueInput | RetailVoucherClaimWhereUniqueInput[]
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
+  }
+
+  export type RetailVoucherClaimUpdateManyWithoutVoucherNestedInput = {
+    create?: XOR<RetailVoucherClaimCreateWithoutVoucherInput, RetailVoucherClaimUncheckedCreateWithoutVoucherInput> | RetailVoucherClaimCreateWithoutVoucherInput[] | RetailVoucherClaimUncheckedCreateWithoutVoucherInput[]
+    connectOrCreate?: RetailVoucherClaimCreateOrConnectWithoutVoucherInput | RetailVoucherClaimCreateOrConnectWithoutVoucherInput[]
+    upsert?: RetailVoucherClaimUpsertWithWhereUniqueWithoutVoucherInput | RetailVoucherClaimUpsertWithWhereUniqueWithoutVoucherInput[]
+    createMany?: RetailVoucherClaimCreateManyVoucherInputEnvelope
+    set?: RetailVoucherClaimWhereUniqueInput | RetailVoucherClaimWhereUniqueInput[]
+    disconnect?: RetailVoucherClaimWhereUniqueInput | RetailVoucherClaimWhereUniqueInput[]
+    delete?: RetailVoucherClaimWhereUniqueInput | RetailVoucherClaimWhereUniqueInput[]
+    connect?: RetailVoucherClaimWhereUniqueInput | RetailVoucherClaimWhereUniqueInput[]
+    update?: RetailVoucherClaimUpdateWithWhereUniqueWithoutVoucherInput | RetailVoucherClaimUpdateWithWhereUniqueWithoutVoucherInput[]
+    updateMany?: RetailVoucherClaimUpdateManyWithWhereWithoutVoucherInput | RetailVoucherClaimUpdateManyWithWhereWithoutVoucherInput[]
+    deleteMany?: RetailVoucherClaimScalarWhereInput | RetailVoucherClaimScalarWhereInput[]
+  }
+
+  export type RetailVoucherClaimUncheckedUpdateManyWithoutVoucherNestedInput = {
+    create?: XOR<RetailVoucherClaimCreateWithoutVoucherInput, RetailVoucherClaimUncheckedCreateWithoutVoucherInput> | RetailVoucherClaimCreateWithoutVoucherInput[] | RetailVoucherClaimUncheckedCreateWithoutVoucherInput[]
+    connectOrCreate?: RetailVoucherClaimCreateOrConnectWithoutVoucherInput | RetailVoucherClaimCreateOrConnectWithoutVoucherInput[]
+    upsert?: RetailVoucherClaimUpsertWithWhereUniqueWithoutVoucherInput | RetailVoucherClaimUpsertWithWhereUniqueWithoutVoucherInput[]
+    createMany?: RetailVoucherClaimCreateManyVoucherInputEnvelope
+    set?: RetailVoucherClaimWhereUniqueInput | RetailVoucherClaimWhereUniqueInput[]
+    disconnect?: RetailVoucherClaimWhereUniqueInput | RetailVoucherClaimWhereUniqueInput[]
+    delete?: RetailVoucherClaimWhereUniqueInput | RetailVoucherClaimWhereUniqueInput[]
+    connect?: RetailVoucherClaimWhereUniqueInput | RetailVoucherClaimWhereUniqueInput[]
+    update?: RetailVoucherClaimUpdateWithWhereUniqueWithoutVoucherInput | RetailVoucherClaimUpdateWithWhereUniqueWithoutVoucherInput[]
+    updateMany?: RetailVoucherClaimUpdateManyWithWhereWithoutVoucherInput | RetailVoucherClaimUpdateManyWithWhereWithoutVoucherInput[]
+    deleteMany?: RetailVoucherClaimScalarWhereInput | RetailVoucherClaimScalarWhereInput[]
+  }
+
+  export type RetailVoucherCreateNestedOneWithoutClaimsInput = {
+    create?: XOR<RetailVoucherCreateWithoutClaimsInput, RetailVoucherUncheckedCreateWithoutClaimsInput>
+    connectOrCreate?: RetailVoucherCreateOrConnectWithoutClaimsInput
+    connect?: RetailVoucherWhereUniqueInput
+  }
+
+  export type OnlineOrderCreateNestedOneWithoutVoucherClaimInput = {
+    create?: XOR<OnlineOrderCreateWithoutVoucherClaimInput, OnlineOrderUncheckedCreateWithoutVoucherClaimInput>
+    connectOrCreate?: OnlineOrderCreateOrConnectWithoutVoucherClaimInput
+    connect?: OnlineOrderWhereUniqueInput
+  }
+
+  export type RetailVoucherUpdateOneRequiredWithoutClaimsNestedInput = {
+    create?: XOR<RetailVoucherCreateWithoutClaimsInput, RetailVoucherUncheckedCreateWithoutClaimsInput>
+    connectOrCreate?: RetailVoucherCreateOrConnectWithoutClaimsInput
+    upsert?: RetailVoucherUpsertWithoutClaimsInput
+    connect?: RetailVoucherWhereUniqueInput
+    update?: XOR<XOR<RetailVoucherUpdateToOneWithWhereWithoutClaimsInput, RetailVoucherUpdateWithoutClaimsInput>, RetailVoucherUncheckedUpdateWithoutClaimsInput>
+  }
+
+  export type OnlineOrderUpdateOneRequiredWithoutVoucherClaimNestedInput = {
+    create?: XOR<OnlineOrderCreateWithoutVoucherClaimInput, OnlineOrderUncheckedCreateWithoutVoucherClaimInput>
+    connectOrCreate?: OnlineOrderCreateOrConnectWithoutVoucherClaimInput
+    upsert?: OnlineOrderUpsertWithoutVoucherClaimInput
+    connect?: OnlineOrderWhereUniqueInput
+    update?: XOR<XOR<OnlineOrderUpdateToOneWithWhereWithoutVoucherClaimInput, OnlineOrderUpdateWithoutVoucherClaimInput>, OnlineOrderUncheckedUpdateWithoutVoucherClaimInput>
   }
 
   export type CustomerCreateNestedOneWithoutTransactionsInput = {
@@ -56592,10 +59953,6 @@ export namespace Prisma {
     connectOrCreate?: PenugasanCreateOrConnectWithoutTransactionItemInput | PenugasanCreateOrConnectWithoutTransactionItemInput[]
     createMany?: PenugasanCreateManyTransactionItemInputEnvelope
     connect?: PenugasanWhereUniqueInput | PenugasanWhereUniqueInput[]
-  }
-
-  export type NullableDateTimeFieldUpdateOperationsInput = {
-    set?: Date | string | null
   }
 
   export type TransactionUpdateOneRequiredWithoutItemsNestedInput = {
@@ -57790,6 +61147,20 @@ export namespace Prisma {
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
   export type NestedJsonNullableFilter<$PrismaModel = never> =
     | PatchUndefined<
         Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
@@ -57812,20 +61183,6 @@ export namespace Prisma {
     gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
-
-  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type UserCartCreateWithoutUserInput = {
@@ -59176,6 +62533,32 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type RetailVoucherClaimCreateWithoutOrderInput = {
+    status: string
+    discount: number
+    reservedUntil: Date | string
+    settledAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    voucher: RetailVoucherCreateNestedOneWithoutClaimsInput
+  }
+
+  export type RetailVoucherClaimUncheckedCreateWithoutOrderInput = {
+    id?: number
+    voucherId: number
+    status: string
+    discount: number
+    reservedUntil: Date | string
+    settledAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailVoucherClaimCreateOrConnectWithoutOrderInput = {
+    where: RetailVoucherClaimWhereUniqueInput
+    create: XOR<RetailVoucherClaimCreateWithoutOrderInput, RetailVoucherClaimUncheckedCreateWithoutOrderInput>
+  }
+
   export type OnlineOrderItemUpsertWithWhereUniqueWithoutOrderInput = {
     where: OnlineOrderItemWhereUniqueInput
     update: XOR<OnlineOrderItemUpdateWithoutOrderInput, OnlineOrderItemUncheckedUpdateWithoutOrderInput>
@@ -59273,6 +62656,38 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"OnlineOrderShipment"> | Date | string
   }
 
+  export type RetailVoucherClaimUpsertWithoutOrderInput = {
+    update: XOR<RetailVoucherClaimUpdateWithoutOrderInput, RetailVoucherClaimUncheckedUpdateWithoutOrderInput>
+    create: XOR<RetailVoucherClaimCreateWithoutOrderInput, RetailVoucherClaimUncheckedCreateWithoutOrderInput>
+    where?: RetailVoucherClaimWhereInput
+  }
+
+  export type RetailVoucherClaimUpdateToOneWithWhereWithoutOrderInput = {
+    where?: RetailVoucherClaimWhereInput
+    data: XOR<RetailVoucherClaimUpdateWithoutOrderInput, RetailVoucherClaimUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type RetailVoucherClaimUpdateWithoutOrderInput = {
+    status?: StringFieldUpdateOperationsInput | string
+    discount?: IntFieldUpdateOperationsInput | number
+    reservedUntil?: DateTimeFieldUpdateOperationsInput | Date | string
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    voucher?: RetailVoucherUpdateOneRequiredWithoutClaimsNestedInput
+  }
+
+  export type RetailVoucherClaimUncheckedUpdateWithoutOrderInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    voucherId?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    discount?: IntFieldUpdateOperationsInput | number
+    reservedUntil?: DateTimeFieldUpdateOperationsInput | Date | string
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type OnlineOrderCreateWithoutItemsInput = {
     id: string
     code: string
@@ -59294,10 +62709,15 @@ export namespace Prisma {
     shippingFee: number
     discountShipping?: number
     total: number
+    voucherCode?: string | null
+    voucherKind?: string | null
+    voucherAmount?: number | null
+    voucherVersion?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     history?: OnlineOrderStatusHistoryCreateNestedManyWithoutOrderInput
     shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
+    voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
   }
 
   export type OnlineOrderUncheckedCreateWithoutItemsInput = {
@@ -59321,10 +62741,15 @@ export namespace Prisma {
     shippingFee: number
     discountShipping?: number
     total: number
+    voucherCode?: string | null
+    voucherKind?: string | null
+    voucherAmount?: number | null
+    voucherVersion?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     history?: OnlineOrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
     shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
+    voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OnlineOrderCreateOrConnectWithoutItemsInput = {
@@ -59364,10 +62789,15 @@ export namespace Prisma {
     shippingFee?: IntFieldUpdateOperationsInput | number
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
+    voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherKind?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    voucherVersion?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     history?: OnlineOrderStatusHistoryUpdateManyWithoutOrderNestedInput
     shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
+    voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
   }
 
   export type OnlineOrderUncheckedUpdateWithoutItemsInput = {
@@ -59391,10 +62821,15 @@ export namespace Prisma {
     shippingFee?: IntFieldUpdateOperationsInput | number
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
+    voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherKind?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    voucherVersion?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     history?: OnlineOrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
     shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
+    voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
   }
 
   export type OnlineOrderCreateWithoutHistoryInput = {
@@ -59418,10 +62853,15 @@ export namespace Prisma {
     shippingFee: number
     discountShipping?: number
     total: number
+    voucherCode?: string | null
+    voucherKind?: string | null
+    voucherAmount?: number | null
+    voucherVersion?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OnlineOrderItemCreateNestedManyWithoutOrderInput
     shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
+    voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
   }
 
   export type OnlineOrderUncheckedCreateWithoutHistoryInput = {
@@ -59445,10 +62885,15 @@ export namespace Prisma {
     shippingFee: number
     discountShipping?: number
     total: number
+    voucherCode?: string | null
+    voucherKind?: string | null
+    voucherAmount?: number | null
+    voucherVersion?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OnlineOrderItemUncheckedCreateNestedManyWithoutOrderInput
     shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
+    voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OnlineOrderCreateOrConnectWithoutHistoryInput = {
@@ -59488,10 +62933,15 @@ export namespace Prisma {
     shippingFee?: IntFieldUpdateOperationsInput | number
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
+    voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherKind?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    voucherVersion?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OnlineOrderItemUpdateManyWithoutOrderNestedInput
     shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
+    voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
   }
 
   export type OnlineOrderUncheckedUpdateWithoutHistoryInput = {
@@ -59515,10 +62965,15 @@ export namespace Prisma {
     shippingFee?: IntFieldUpdateOperationsInput | number
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
+    voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherKind?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    voucherVersion?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OnlineOrderItemUncheckedUpdateManyWithoutOrderNestedInput
     shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
+    voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
   }
 
   export type OnlineOrderCreateWithoutShipmentsInput = {
@@ -59542,10 +62997,15 @@ export namespace Prisma {
     shippingFee: number
     discountShipping?: number
     total: number
+    voucherCode?: string | null
+    voucherKind?: string | null
+    voucherAmount?: number | null
+    voucherVersion?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OnlineOrderItemCreateNestedManyWithoutOrderInput
     history?: OnlineOrderStatusHistoryCreateNestedManyWithoutOrderInput
+    voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
   }
 
   export type OnlineOrderUncheckedCreateWithoutShipmentsInput = {
@@ -59569,10 +63029,15 @@ export namespace Prisma {
     shippingFee: number
     discountShipping?: number
     total: number
+    voucherCode?: string | null
+    voucherKind?: string | null
+    voucherAmount?: number | null
+    voucherVersion?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OnlineOrderItemUncheckedCreateNestedManyWithoutOrderInput
     history?: OnlineOrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
+    voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OnlineOrderCreateOrConnectWithoutShipmentsInput = {
@@ -59612,10 +63077,15 @@ export namespace Prisma {
     shippingFee?: IntFieldUpdateOperationsInput | number
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
+    voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherKind?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    voucherVersion?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OnlineOrderItemUpdateManyWithoutOrderNestedInput
     history?: OnlineOrderStatusHistoryUpdateManyWithoutOrderNestedInput
+    voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
   }
 
   export type OnlineOrderUncheckedUpdateWithoutShipmentsInput = {
@@ -59639,10 +63109,295 @@ export namespace Prisma {
     shippingFee?: IntFieldUpdateOperationsInput | number
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
+    voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherKind?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    voucherVersion?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OnlineOrderItemUncheckedUpdateManyWithoutOrderNestedInput
     history?: OnlineOrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
+    voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
+  }
+
+  export type RetailVoucherClaimCreateWithoutVoucherInput = {
+    status: string
+    discount: number
+    reservedUntil: Date | string
+    settledAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    order: OnlineOrderCreateNestedOneWithoutVoucherClaimInput
+  }
+
+  export type RetailVoucherClaimUncheckedCreateWithoutVoucherInput = {
+    id?: number
+    onlineOrderId: string
+    status: string
+    discount: number
+    reservedUntil: Date | string
+    settledAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailVoucherClaimCreateOrConnectWithoutVoucherInput = {
+    where: RetailVoucherClaimWhereUniqueInput
+    create: XOR<RetailVoucherClaimCreateWithoutVoucherInput, RetailVoucherClaimUncheckedCreateWithoutVoucherInput>
+  }
+
+  export type RetailVoucherClaimCreateManyVoucherInputEnvelope = {
+    data: RetailVoucherClaimCreateManyVoucherInput | RetailVoucherClaimCreateManyVoucherInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type RetailVoucherClaimUpsertWithWhereUniqueWithoutVoucherInput = {
+    where: RetailVoucherClaimWhereUniqueInput
+    update: XOR<RetailVoucherClaimUpdateWithoutVoucherInput, RetailVoucherClaimUncheckedUpdateWithoutVoucherInput>
+    create: XOR<RetailVoucherClaimCreateWithoutVoucherInput, RetailVoucherClaimUncheckedCreateWithoutVoucherInput>
+  }
+
+  export type RetailVoucherClaimUpdateWithWhereUniqueWithoutVoucherInput = {
+    where: RetailVoucherClaimWhereUniqueInput
+    data: XOR<RetailVoucherClaimUpdateWithoutVoucherInput, RetailVoucherClaimUncheckedUpdateWithoutVoucherInput>
+  }
+
+  export type RetailVoucherClaimUpdateManyWithWhereWithoutVoucherInput = {
+    where: RetailVoucherClaimScalarWhereInput
+    data: XOR<RetailVoucherClaimUpdateManyMutationInput, RetailVoucherClaimUncheckedUpdateManyWithoutVoucherInput>
+  }
+
+  export type RetailVoucherClaimScalarWhereInput = {
+    AND?: RetailVoucherClaimScalarWhereInput | RetailVoucherClaimScalarWhereInput[]
+    OR?: RetailVoucherClaimScalarWhereInput[]
+    NOT?: RetailVoucherClaimScalarWhereInput | RetailVoucherClaimScalarWhereInput[]
+    id?: IntFilter<"RetailVoucherClaim"> | number
+    voucherId?: IntFilter<"RetailVoucherClaim"> | number
+    onlineOrderId?: UuidFilter<"RetailVoucherClaim"> | string
+    status?: StringFilter<"RetailVoucherClaim"> | string
+    discount?: IntFilter<"RetailVoucherClaim"> | number
+    reservedUntil?: DateTimeFilter<"RetailVoucherClaim"> | Date | string
+    settledAt?: DateTimeNullableFilter<"RetailVoucherClaim"> | Date | string | null
+    createdAt?: DateTimeFilter<"RetailVoucherClaim"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailVoucherClaim"> | Date | string
+  }
+
+  export type RetailVoucherCreateWithoutClaimsInput = {
+    code: string
+    name: string
+    kind: string
+    amount: number
+    quota?: number | null
+    active?: boolean
+    startsAt?: Date | string | null
+    endsAt?: Date | string | null
+    version?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailVoucherUncheckedCreateWithoutClaimsInput = {
+    id?: number
+    code: string
+    name: string
+    kind: string
+    amount: number
+    quota?: number | null
+    active?: boolean
+    startsAt?: Date | string | null
+    endsAt?: Date | string | null
+    version?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailVoucherCreateOrConnectWithoutClaimsInput = {
+    where: RetailVoucherWhereUniqueInput
+    create: XOR<RetailVoucherCreateWithoutClaimsInput, RetailVoucherUncheckedCreateWithoutClaimsInput>
+  }
+
+  export type OnlineOrderCreateWithoutVoucherClaimInput = {
+    id: string
+    code: string
+    idempotencyHash: string
+    requestHash: string
+    guestAccessHash: string
+    guestAccessExpiresAt: Date | string
+    status: string
+    buyerEmail: string
+    destination: JsonNullValueInput | InputJsonValue
+    origin: JsonNullValueInput | InputJsonValue
+    service: JsonNullValueInput | InputJsonValue
+    parcels: JsonNullValueInput | InputJsonValue
+    packageVersion: string
+    packingFeePolicyVersion: number
+    itemSubtotal: number
+    discountGoods?: number
+    packingFee: number
+    shippingFee: number
+    discountShipping?: number
+    total: number
+    voucherCode?: string | null
+    voucherKind?: string | null
+    voucherAmount?: number | null
+    voucherVersion?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: OnlineOrderItemCreateNestedManyWithoutOrderInput
+    history?: OnlineOrderStatusHistoryCreateNestedManyWithoutOrderInput
+    shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
+  }
+
+  export type OnlineOrderUncheckedCreateWithoutVoucherClaimInput = {
+    id: string
+    code: string
+    idempotencyHash: string
+    requestHash: string
+    guestAccessHash: string
+    guestAccessExpiresAt: Date | string
+    status: string
+    buyerEmail: string
+    destination: JsonNullValueInput | InputJsonValue
+    origin: JsonNullValueInput | InputJsonValue
+    service: JsonNullValueInput | InputJsonValue
+    parcels: JsonNullValueInput | InputJsonValue
+    packageVersion: string
+    packingFeePolicyVersion: number
+    itemSubtotal: number
+    discountGoods?: number
+    packingFee: number
+    shippingFee: number
+    discountShipping?: number
+    total: number
+    voucherCode?: string | null
+    voucherKind?: string | null
+    voucherAmount?: number | null
+    voucherVersion?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: OnlineOrderItemUncheckedCreateNestedManyWithoutOrderInput
+    history?: OnlineOrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
+    shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
+  }
+
+  export type OnlineOrderCreateOrConnectWithoutVoucherClaimInput = {
+    where: OnlineOrderWhereUniqueInput
+    create: XOR<OnlineOrderCreateWithoutVoucherClaimInput, OnlineOrderUncheckedCreateWithoutVoucherClaimInput>
+  }
+
+  export type RetailVoucherUpsertWithoutClaimsInput = {
+    update: XOR<RetailVoucherUpdateWithoutClaimsInput, RetailVoucherUncheckedUpdateWithoutClaimsInput>
+    create: XOR<RetailVoucherCreateWithoutClaimsInput, RetailVoucherUncheckedCreateWithoutClaimsInput>
+    where?: RetailVoucherWhereInput
+  }
+
+  export type RetailVoucherUpdateToOneWithWhereWithoutClaimsInput = {
+    where?: RetailVoucherWhereInput
+    data: XOR<RetailVoucherUpdateWithoutClaimsInput, RetailVoucherUncheckedUpdateWithoutClaimsInput>
+  }
+
+  export type RetailVoucherUpdateWithoutClaimsInput = {
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    quota?: NullableIntFieldUpdateOperationsInput | number | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailVoucherUncheckedUpdateWithoutClaimsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    quota?: NullableIntFieldUpdateOperationsInput | number | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OnlineOrderUpsertWithoutVoucherClaimInput = {
+    update: XOR<OnlineOrderUpdateWithoutVoucherClaimInput, OnlineOrderUncheckedUpdateWithoutVoucherClaimInput>
+    create: XOR<OnlineOrderCreateWithoutVoucherClaimInput, OnlineOrderUncheckedCreateWithoutVoucherClaimInput>
+    where?: OnlineOrderWhereInput
+  }
+
+  export type OnlineOrderUpdateToOneWithWhereWithoutVoucherClaimInput = {
+    where?: OnlineOrderWhereInput
+    data: XOR<OnlineOrderUpdateWithoutVoucherClaimInput, OnlineOrderUncheckedUpdateWithoutVoucherClaimInput>
+  }
+
+  export type OnlineOrderUpdateWithoutVoucherClaimInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    idempotencyHash?: StringFieldUpdateOperationsInput | string
+    requestHash?: StringFieldUpdateOperationsInput | string
+    guestAccessHash?: StringFieldUpdateOperationsInput | string
+    guestAccessExpiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    buyerEmail?: StringFieldUpdateOperationsInput | string
+    destination?: JsonNullValueInput | InputJsonValue
+    origin?: JsonNullValueInput | InputJsonValue
+    service?: JsonNullValueInput | InputJsonValue
+    parcels?: JsonNullValueInput | InputJsonValue
+    packageVersion?: StringFieldUpdateOperationsInput | string
+    packingFeePolicyVersion?: IntFieldUpdateOperationsInput | number
+    itemSubtotal?: IntFieldUpdateOperationsInput | number
+    discountGoods?: IntFieldUpdateOperationsInput | number
+    packingFee?: IntFieldUpdateOperationsInput | number
+    shippingFee?: IntFieldUpdateOperationsInput | number
+    discountShipping?: IntFieldUpdateOperationsInput | number
+    total?: IntFieldUpdateOperationsInput | number
+    voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherKind?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    voucherVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: OnlineOrderItemUpdateManyWithoutOrderNestedInput
+    history?: OnlineOrderStatusHistoryUpdateManyWithoutOrderNestedInput
+    shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
+  }
+
+  export type OnlineOrderUncheckedUpdateWithoutVoucherClaimInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    idempotencyHash?: StringFieldUpdateOperationsInput | string
+    requestHash?: StringFieldUpdateOperationsInput | string
+    guestAccessHash?: StringFieldUpdateOperationsInput | string
+    guestAccessExpiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    buyerEmail?: StringFieldUpdateOperationsInput | string
+    destination?: JsonNullValueInput | InputJsonValue
+    origin?: JsonNullValueInput | InputJsonValue
+    service?: JsonNullValueInput | InputJsonValue
+    parcels?: JsonNullValueInput | InputJsonValue
+    packageVersion?: StringFieldUpdateOperationsInput | string
+    packingFeePolicyVersion?: IntFieldUpdateOperationsInput | number
+    itemSubtotal?: IntFieldUpdateOperationsInput | number
+    discountGoods?: IntFieldUpdateOperationsInput | number
+    packingFee?: IntFieldUpdateOperationsInput | number
+    shippingFee?: IntFieldUpdateOperationsInput | number
+    discountShipping?: IntFieldUpdateOperationsInput | number
+    total?: IntFieldUpdateOperationsInput | number
+    voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherKind?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    voucherVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: OnlineOrderItemUncheckedUpdateManyWithoutOrderNestedInput
+    history?: OnlineOrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
+    shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type CustomerCreateWithoutTransactionsInput = {
@@ -63854,6 +67609,49 @@ export namespace Prisma {
     version?: IntFieldUpdateOperationsInput | number
     updatedById?: NullableIntFieldUpdateOperationsInput | number | null
     updatedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailVoucherClaimCreateManyVoucherInput = {
+    id?: number
+    onlineOrderId: string
+    status: string
+    discount: number
+    reservedUntil: Date | string
+    settledAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailVoucherClaimUpdateWithoutVoucherInput = {
+    status?: StringFieldUpdateOperationsInput | string
+    discount?: IntFieldUpdateOperationsInput | number
+    reservedUntil?: DateTimeFieldUpdateOperationsInput | Date | string
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: OnlineOrderUpdateOneRequiredWithoutVoucherClaimNestedInput
+  }
+
+  export type RetailVoucherClaimUncheckedUpdateWithoutVoucherInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    onlineOrderId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    discount?: IntFieldUpdateOperationsInput | number
+    reservedUntil?: DateTimeFieldUpdateOperationsInput | Date | string
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailVoucherClaimUncheckedUpdateManyWithoutVoucherInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    onlineOrderId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    discount?: IntFieldUpdateOperationsInput | number
+    reservedUntil?: DateTimeFieldUpdateOperationsInput | Date | string
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

@@ -2,13 +2,14 @@ import { readRetailShippingDestination } from "./retailShippingDestination.ts";
 import type { RetailDestination } from "./retailShippingDestination.ts";
 import type { RetailShippingQuoteResult } from "./retailShippingQuote.ts";
 import type { RateOption } from "./biteshipRateQuote.ts";
+import { readVoucherCode, RetailVoucherError } from "./retailVoucher.ts";
 
 export type CheckoutChoice = { productId: number; variantId: number | null; quantity: number };
 export type CheckoutComponents = { itemSubtotal: number; discountGoods: number; packingFee: number;
   shippingFee: number; discountShipping: number; total: number };
 export type CheckoutSelection = { mode: "REGULAR" | "INSTANT"; courierCode: string; serviceCode: string };
 export type CheckoutRequest = { rows: CheckoutChoice[]; destination: RetailDestination; buyerEmail: string;
-  selection: CheckoutSelection; accepted: CheckoutComponents; idempotencyKey: string };
+  selection: CheckoutSelection; accepted: CheckoutComponents; idempotencyKey: string; voucherCode: string | null };
 export class CheckoutInputError extends Error {}
 const record = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -38,12 +39,17 @@ export function readCheckoutChoices(value: unknown): CheckoutChoice[] {
   return rows;
 }
 
-export function readCheckoutPreviewRequest(value: unknown): { rows: CheckoutChoice[]; destination: RetailDestination } {
-  if (!record(value) || !keys(value, ["rows", "destination"])) throw new CheckoutInputError("Pratinjau checkout tidak sah.");
+function checkoutVoucherCode(value: unknown): string | null {
+  try { return readVoucherCode(value); }
+  catch (error) { if (error instanceof RetailVoucherError) throw new CheckoutInputError(error.message); throw error; }
+}
+
+export function readCheckoutPreviewRequest(value: unknown): { rows: CheckoutChoice[]; destination: RetailDestination; voucherCode: string | null } {
+  if (!record(value) || !keys(value, ["rows", "destination", "voucherCode"])) throw new CheckoutInputError("Pratinjau checkout tidak sah.");
   const rows = readCheckoutChoices(value.rows);
   const destination = readRetailShippingDestination(value.destination);
   if (!destination.ok) throw new CheckoutInputError(destination.errors.join(" "));
-  return { rows, destination: destination.value };
+  return { rows, destination: destination.value, voucherCode: checkoutVoucherCode(value.voucherCode) };
 }
 
 export function readCheckoutSelection(value: unknown): CheckoutSelection {
@@ -92,7 +98,7 @@ export function sameCheckoutComponents(left: CheckoutComponents, right: Checkout
 }
 
 export function readCheckoutRequest(value: unknown): CheckoutRequest {
-  if (!record(value) || !keys(value, ["rows", "destination", "buyerEmail", "selection", "accepted", "idempotencyKey"])) {
+  if (!record(value) || !keys(value, ["rows", "destination", "buyerEmail", "selection", "accepted", "idempotencyKey", "voucherCode"])) {
     throw new CheckoutInputError("Permintaan checkout tidak sah.");
   }
   const rows = readCheckoutChoices(value.rows);
@@ -106,5 +112,5 @@ export function readCheckoutRequest(value: unknown): CheckoutRequest {
   }
   return { rows, destination: destination.value, buyerEmail: value.buyerEmail.trim().toLowerCase(),
     selection: readCheckoutSelection(value.selection), accepted: readCheckoutAcceptance(value.accepted),
-    idempotencyKey: value.idempotencyKey.toLowerCase() };
+    idempotencyKey: value.idempotencyKey.toLowerCase(), voucherCode: checkoutVoucherCode(value.voucherCode) };
 }

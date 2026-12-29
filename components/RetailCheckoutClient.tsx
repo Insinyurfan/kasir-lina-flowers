@@ -14,7 +14,8 @@ import type { RetailShippingQuoteResult } from "@/lib/retailShippingQuote";
 
 type ReadyMode = Extract<RetailShippingQuoteResult, { status: "EVALUATED" }>["regular"];
 type Preview = { status: "READY"; itemSubtotal: number; packingFee: number; parcelCount: number;
-  checkedAt: string | null; regular: ReadyMode; instant: ReadyMode; requiresRecheckBeforeBilling: true };
+  checkedAt: string | null; regular: ReadyMode; instant: ReadyMode; requiresRecheckBeforeBilling: true;
+  voucher: { code: string; kind: "GOODS" | "SHIPPING"; amount: number } | null };
 const fieldClass = "mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm";
 const fields: { key: keyof RetailDestinationDraft; label: string; max: number }[] = [
   { key: "recipientName", label: "Nama penerima", max: 120 }, { key: "phone", label: "Nomor telepon/WhatsApp", max: 20 },
@@ -26,6 +27,7 @@ const coordinateForMap = (value: string) => value.trim() && Number.isFinite(Numb
 function CheckoutForm({ rows }: { rows: RetailCartRow[] }) {
   const [destination, setDestination] = useState<RetailDestinationDraft>({ ...emptyRetailDestination });
   const [email, setEmail] = useState("");
+  const [voucherCode, setVoucherCode] = useState("");
   const [preview, setPreview] = useState<Preview | null>(null);
   const [selection, setSelection] = useState<CheckoutSelection | null>(null);
   const [agreed, setAgreed] = useState(false);
@@ -42,8 +44,12 @@ function CheckoutForm({ rows }: { rows: RetailCartRow[] }) {
   const selected = options.find(item => item.mode === selection?.mode &&
     item.option.courierCode === selection.courierCode && item.option.serviceCode === selection.serviceCode);
   let components: CheckoutComponents | null = null;
-  try { if (preview && selected) components = calculateCheckoutComponents(preview.itemSubtotal,
-    preview.packingFee, selected.option.price); } catch { /* Nominal dari pratinjau tidak sah. */ }
+  try { if (preview && selected) {
+    const discountGoods = preview.voucher?.kind === "GOODS" ? Math.min(preview.voucher.amount, preview.itemSubtotal) : 0;
+    const discountShipping = preview.voucher?.kind === "SHIPPING" ? Math.min(preview.voucher.amount, selected.option.price) : 0;
+    components = calculateCheckoutComponents(preview.itemSubtotal, preview.packingFee, selected.option.price,
+      discountGoods, discountShipping);
+  } } catch { /* Nominal dari pratinjau tidak sah. */ }
   const invalidate = () => { quoteController.current?.abort(); setPreview(null); setSelection(null);
     setAgreed(false); setMessage(""); setBusy(false); idempotencyKey.current = null; };
   const setField = (key: keyof RetailDestinationDraft, value: string) => {
@@ -60,7 +66,8 @@ function CheckoutForm({ rows }: { rows: RetailCartRow[] }) {
     try {
       const response = await fetch("/api/checkout-retail/pratinjau", { method: "POST", cache: "no-store",
         headers: { "Content-Type": "application/json" }, signal: active.signal, body: JSON.stringify({
-          rows: rows.map(row => ({ productId: row.productId, variantId: row.variantId, quantity: row.quantity })), destination }) });
+          rows: rows.map(row => ({ productId: row.productId, variantId: row.variantId, quantity: row.quantity })),
+          destination, voucherCode: voucherCode.trim() || null }) });
       const data = await response.json();
       if (active.signal.aborted) return;
       if (!response.ok) throw Error(data.error ?? "Checkout belum dapat diperiksa.");
@@ -80,6 +87,7 @@ function CheckoutForm({ rows }: { rows: RetailCartRow[] }) {
         headers: { "Content-Type": "application/json" }, body: JSON.stringify({
           rows: rows.map(row => ({ productId: row.productId, variantId: row.variantId, quantity: row.quantity })),
           destination, buyerEmail: email, selection, accepted: components,
+          voucherCode: preview.voucher?.code ?? null,
           idempotencyKey: idempotencyKey.current }) });
       const data = await response.json();
       if (!response.ok) {
@@ -109,6 +117,11 @@ function CheckoutForm({ rows }: { rows: RetailCartRow[] }) {
     <label className="block text-sm font-semibold">Email pembeli
       <input className={fieldClass} type="email" maxLength={254} required value={email} onChange={event => { setEmail(event.target.value); invalidate(); }} />
     </label>
+    <label className="block text-sm font-semibold">Kode voucher (opsional)
+      <input className={`${fieldClass} uppercase`} value={voucherCode} maxLength={24} autoComplete="off"
+        onChange={event => { setVoucherCode(event.target.value.toUpperCase()); invalidate(); }} />
+      <span className="mt-1 block text-xs font-normal text-slate-600">Masukkan satu kode. Potongan dihitung setelah layanan pengiriman dipilih.</span>
+    </label>
     <div className="grid gap-4 sm:grid-cols-2">{fields.map(field => <label key={field.key} className="text-sm font-semibold">{field.label}
       <input className={fieldClass} required maxLength={field.max} value={destination[field.key]}
         onChange={event => setField(field.key, event.target.value)} />
@@ -126,6 +139,7 @@ function CheckoutForm({ rows }: { rows: RetailCartRow[] }) {
     <button type="submit" disabled={busy} className="rounded-xl bg-pink-600 px-5 py-2.5 font-bold text-white disabled:opacity-50">{busy ? "Memeriksa…" : "Periksa rincian checkout"}</button>
     {message && <p role="alert" className="rounded-xl bg-amber-50 p-3 text-sm text-amber-950">{message}</p>}
     {preview && <section className="rounded-xl bg-pink-50 p-4"><h2 className="text-lg font-bold">Pilih layanan dan tinjau tagihan</h2>
+      {preview.voucher && <p className="mt-1 text-sm font-semibold text-pink-800">Voucher {preview.voucher.code}: potongan {preview.voucher.kind === "GOODS" ? "barang" : "ongkir"} sampai {rupiah(preview.voucher.amount)}</p>}
       <p className="mt-1 text-sm">{preview.parcelCount} paket · Tarif diperiksa {preview.checkedAt ? new Date(preview.checkedAt).toLocaleString("id-ID") : "belum berhasil"}</p>
       {options.length === 0 && <p className="mt-2 text-sm text-amber-800">Tidak ada layanan yang siap.</p>}
       <div className="mt-3 space-y-2">{options.map(item => <label key={`${item.mode}:${item.option.courierCode}:${item.option.serviceCode}`}

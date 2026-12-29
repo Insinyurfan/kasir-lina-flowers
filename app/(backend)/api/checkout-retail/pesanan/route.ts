@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { Prisma } from "@/lib/generated/prisma";
 import prisma from "@/lib/prisma";
 import { CheckoutInputError, readCheckoutRequest, sameCheckoutComponents } from "@/lib/retailCheckout";
-import { checkoutEnabled, checkoutOptionTotal, previewRetailCheckout } from "@/lib/retailCheckoutServer";
+import { CheckoutVoucherConflict, checkoutEnabled, checkoutOptionTotal, loadCheckoutVoucher, previewRetailCheckout } from "@/lib/retailCheckoutServer";
 import { retailQuoteSnapshotFingerprint, RetailQuoteServerError, loadRetailQuoteSnapshot } from "@/lib/retailQuoteServer";
 import { RetailQuoteBudgetError } from "@/lib/retailQuoteBudget";
 import { checkRateLimit, getClientIp, recordHit } from "@/lib/rateLimit";
@@ -50,8 +50,9 @@ export async function POST(request: Request) {
     recordHit(`checkout-order:${ip}`, rule);
     const preview = await previewRetailCheckout(input.rows, input.destination, ip);
     if (preview.status === "NOT_READY") return NextResponse.json(preview, { status: 409, headers });
+    const voucher = await loadCheckoutVoucher(input.voucherCode);
     let selected;
-    try { selected = checkoutOptionTotal(preview, input.selection); }
+    try { selected = checkoutOptionTotal(preview, input.selection, voucher); }
     catch { return NextResponse.json({ error: "Layanan berubah. Periksa ongkir kembali." }, { status: 409, headers }); }
     if (!sameCheckoutComponents(selected.components, input.accepted)) {
       return NextResponse.json({ error: "Rincian tagihan berubah. Tinjau dan setujui kembali.",
@@ -70,6 +71,12 @@ export async function POST(request: Request) {
         }
         const origin = latest.origin!;
         if (preview.plan.status !== "READY" || preview.plan.fee.status !== "READY") throw new CheckoutConflict("Paket berubah.");
+        if (voucher) {
+          await tx.$queryRaw`SELECT pg_advisory_xact_lock(69817511, ${voucher.id}::integer)::text AS locked`;
+          const currentVoucher = await loadCheckoutVoucher(voucher.code, tx);
+          if (!currentVoucher || currentVoucher.id !== voucher.id || currentVoucher.version !== voucher.version)
+            throw new CheckoutConflict("Voucher berubah. Tinjau kembali.");
+        }
         return tx.onlineOrder.create({ data: {
           id, code, idempotencyHash, requestHash, guestAccessHash, guestAccessExpiresAt, status: "WAITING_PAYMENT",
           buyerEmail: input.buyerEmail, destination: asJson(input.destination), origin: asJson({
@@ -82,6 +89,11 @@ export async function POST(request: Request) {
           packageVersion: preview.quote.packageVersion,
           packingFeePolicyVersion: preview.plan.fee.policyVersion,
           ...selected.components,
+          ...(voucher && { voucherCode: voucher.code, voucherKind: voucher.kind,
+            voucherAmount: voucher.amount, voucherVersion: voucher.version,
+            voucherClaim: { create: { voucherId: voucher.id, status: "RESERVED",
+              discount: selected.components.discountGoods + selected.components.discountShipping,
+              reservedUntil: new Date(Date.now() + 30 * 60 * 1000) } } }),
           items: { create: latest.selections.map(item => ({ productId: item.line.productId,
             variantId: item.line.variantId, productName: item.name, variantName: item.variantName,
             quantity: item.line.quantity, unitPrice: item.price, subtotal: item.line.quantity * item.price,
@@ -93,7 +105,7 @@ export async function POST(request: Request) {
       }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
       return NextResponse.json({ ...order, guestToken }, { status: 201, headers });
     } catch (error) {
-      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && ["P2002", "P2034"].includes(error.code)) {
         const winner = await prisma.onlineOrder.findUnique({ where: { idempotencyHash }, select: { id: true,
           code: true, status: true, requestHash: true, guestAccessHash: true, guestAccessExpiresAt: true } });
         if (winner && winner.requestHash === requestHash) return NextResponse.json(repeatResult(winner, tokenFor), { headers });
@@ -103,6 +115,7 @@ export async function POST(request: Request) {
   } catch (error) {
     if (error instanceof CheckoutInputError) return NextResponse.json({ error: error.message }, { status: 400, headers });
     if (error instanceof CheckoutConflict) return NextResponse.json({ error: error.message }, { status: 409, headers });
+    if (error instanceof CheckoutVoucherConflict) return NextResponse.json({ error: error.message }, { status: 409, headers });
     if (error instanceof RetailQuoteServerError) return NextResponse.json({ error: error.message }, { status: error.status, headers });
     if (error instanceof RetailQuoteBudgetError) return NextResponse.json({ error: error.message },
       { status: error.status, headers: { ...headers, ...(error.retryAfterSeconds > 0 && { "Retry-After": String(error.retryAfterSeconds) }) } });

@@ -41,15 +41,19 @@ const integer = (value: unknown, min: number, max: number): value is number =>
 const coordinate = (value: unknown, min: number, max: number): value is number =>
   typeof value === "number" && Number.isFinite(value) && value >= min && value <= max;
 const postal = (value: unknown): value is string => typeof value === "string" && /^\d{5}$/.test(value);
+const postalReady = (value: unknown): value is { postalCode: string } => object(value) && postal(value.postalCode);
 const pointReady = (value: unknown): value is RatePoint => object(value) && postal(value.postalCode) &&
   coordinate(value.latitude, -90, 90) && coordinate(value.longitude, -180, 180);
+const pointAbsent = (value: unknown): boolean => object(value) && value.latitude === null && value.longitude === null;
 
 export function prepareBiteshipRateRequest(input: RateInput, mode: RateMode):
   | { status: "NOT_READY"; reasons: string[] }
   | { status: "READY"; body: ProviderBody } {
   const reasons: string[] = [];
   if (mode !== "REGULAR" && mode !== "INSTANT") reasons.push("Mode kurir tidak sah.");
-  if (!object(input?.origin) || input.origin.active !== true || !pointReady(input.origin)) reasons.push("Asal pengiriman belum siap.");
+  if (!object(input?.origin) || input.origin.active !== true ||
+    (mode === "INSTANT" ? !pointReady(input.origin) :
+      !postalReady(input.origin) || (!pointReady(input.origin) && !pointAbsent(input.origin)))) reasons.push("Asal pengiriman belum siap.");
   if (!pointReady(input?.destination)) reasons.push("Tujuan pengiriman belum lengkap.");
   if (!integer(input?.declaredValue, 1, 2_147_483_647)) reasons.push("Nilai barang belum sah.");
   const estimate = input?.packages;

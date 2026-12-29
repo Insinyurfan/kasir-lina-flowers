@@ -11,3 +11,4 @@
 ## 3. Verifikasi
 
 - [x] 3.1 Jalankan suite adapter, ESLint terarah, TypeScript, build dan OpenSpec strict; catat hasil serta batas satu paket dan belum adanya API key nyata pada `verifikasi.md`.
+- [x] 3.2 Bedakan kesiapan pin asal menurut mode: SiCepat REG memakai kode pos walau pin asal belum diisi, kurir instan tetap memerlukan dua pin; uji tanpa request jaringan dan validasi OpenSpec strict.

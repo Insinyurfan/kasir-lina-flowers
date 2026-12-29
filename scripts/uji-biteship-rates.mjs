@@ -22,12 +22,15 @@ assert.equal(instant.body.couriers, "gojek,grab");
 assert.equal(instant.body.origin_latitude, -6.2);
 assert.equal(instant.body.destination_longitude, 106.9);
 assert.ok(!("origin_postal_code" in instant.body));
+const originWithoutPin = { ...input, origin: { ...input.origin, latitude: null, longitude: null } };
+assert.equal(prepareBiteshipRateRequest(originWithoutPin, "REGULAR").status, "READY");
+assert.equal(prepareBiteshipRateRequest(originWithoutPin, "INSTANT").status, "NOT_READY");
+assert.equal(prepareBiteshipRateRequest({ ...input, origin: { ...input.origin, latitude: null } }, "REGULAR").status, "NOT_READY");
 
 let calls = 0;
 const never = () => { calls++; throw Error("fetch seharusnya tidak dipanggil"); };
 const incomplete = [
   { ...input, origin: { ...input.origin, active: false } },
-  { ...input, origin: { ...input.origin, latitude: null } },
   { ...input, destination: { ...input.destination, postalCode: "" } },
   { ...input, destination: { ...input.destination, longitude: 200 } },
   { ...input, declaredValue: 0 },
@@ -38,6 +41,7 @@ const incomplete = [
 for (const invalid of incomplete) {
   assert.equal((await quoteBiteshipRates(invalid, "REGULAR", "biteship_test.fake", never)).status, "NOT_READY");
 }
+assert.equal((await quoteBiteshipRates(originWithoutPin, "INSTANT", "biteship_test.fake", never)).status, "NOT_READY");
 assert.equal(calls, 0);
 assert.equal((await quoteBiteshipRates(input, "REGULAR", undefined, never)).status, "UNAVAILABLE");
 assert.equal(calls, 0);

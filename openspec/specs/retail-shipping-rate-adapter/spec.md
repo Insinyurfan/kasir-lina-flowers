@@ -2,11 +2,11 @@
 
 Menyiapkan penawaran ongkir retail dari data lokasi dan paket yang terukur tanpa membuka kunci provider atau menampilkan tarif buatan ketika data belum siap.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Tarif hanya diminta untuk rute dan paket siap
 
-Sistem MUST menolak permintaan tarif bila asal/tujuan, kode pos, koordinat, nilai barang, atau paket fisik belum sah. Sistem MUST NOT mengirim permintaan ke provider untuk data belum siap.
+Sistem MUST menolak permintaan tarif bila asal/tujuan, kode pos, titik tujuan, nilai barang, atau paket fisik belum sah. Koordinat asal MUST sah untuk kurir instan, sedangkan lokasi asal tanpa koordinat MAY dipakai untuk tarif reguler berbasis kode pos. Sistem MUST NOT mengirim permintaan ke provider untuk data belum siap.
 
 #### Scenario: Rencana paket belum lengkap
 - **WHEN** rencana paket belum siap atau berisi lebih dari satu paket yang belum didukung oleh kontrak tarif
@@ -15,6 +15,11 @@ Sistem MUST menolak permintaan tarif bila asal/tujuan, kode pos, koordinat, nila
 #### Scenario: Titik tujuan belum sah
 - **WHEN** kode pos atau pin tujuan kosong, di luar rentang, atau bukan koordinat berpasangan
 - **THEN** hasil menyatakan belum siap tanpa panggilan provider
+
+#### Scenario: Asal tanpa pin untuk SiCepat reguler
+- **WHEN** asal aktif mempunyai kode pos sah tetapi belum mempunyai koordinat dan tujuan lengkap
+- **THEN** mode reguler dapat menyiapkan payload berbasis kode pos tanpa koordinat asal
+- **AND** mode instan menyatakan belum siap tanpa panggilan provider
 
 ### Requirement: Tarif reguler dan instan dibedakan
 

@@ -16,10 +16,12 @@ const reactMock = { ...React,
   useEffect: () => {},
   useCallback: fn => fn,
 };
+const PinMock = () => React.createElement("button", { type: "button" }, "Pilih pin di peta");
 const cache = new Map();
 function load(name) {
   if (name === "react") return reactMock;
   if (name === "@/lib/userSession") return { getSavedUserSession: () => ({ role: "Owner" }) };
+  if (name === "@/components/LocationPinPicker") return { __esModule: true, default: PinMock };
   if (!name.startsWith("@/")) return require(name);
   if (cache.has(name)) return cache.get(name);
   const base = path.join(__dirname, "..", name.slice(2));
@@ -48,9 +50,19 @@ const findForm = node => {
   }
   return null;
 };
+const findPin = node => {
+  if (!node || typeof node !== "object") return null;
+  if (node.type === PinMock) return node;
+  const children = node.props?.children;
+  for (const child of Array.isArray(children) ? children : [children]) {
+    const found = findPin(child); if (found) return found;
+  }
+  return null;
+};
 const blank = render([]);
 let html = renderToStaticMarkup(blank);
 assert(html.includes("Tambah lokasi") && html.includes("Latitude") && html.includes("Memuat lokasi"));
+assert(html.includes("Pilih pin di peta"));
 assert(!html.includes("Jl. Contoh") && !html.includes("Alamat privat"));
 html = renderToStaticMarkup(render([[], "ready"]));
 assert(html.includes("Belum ada lokasi"));
@@ -66,6 +78,11 @@ global.fetch = async (_url, options) => { calls.push(options?.method ?? "GET"); 
   json: async () => options?.method ? { id: 1 } : [] }; };
 (async () => {
   const tree = render([[], "ready", null, form]);
+  const pin = findPin(tree);
+  assert(pin);
+  assert.equal(pin.props.latitude, -6.1);
+  pin.props.onChange(-6.11, 106.82);
+  assert(states.some(([n, value]) => n === 3 && value.latitude === "-6.11" && value.longitude === "106.82"));
   await findForm(tree).props.onSubmit({ preventDefault() {} });
   assert.deepEqual(calls, ["POST", "GET"]);
   assert(states.some(([n, value]) => n === 5 && value === "Lokasi asal berhasil disimpan."));

@@ -21,6 +21,11 @@ Sistem MUST memungkinkan Owner membuat dan memperbarui nama lokasi, kontak opera
 - **WHEN** Owner hanya mengisi latitude, hanya longitude, atau angka di luar rentang bumi
 - **THEN** penyimpanan ditolak tanpa mengaktifkan lokasi untuk penawaran instan
 
+#### Scenario: Pilih titik pickup di peta
+- **WHEN** Owner memilih titik pada peta atau memakai lokasi perangkat dengan izin browser
+- **THEN** formulir mengisi latitude dan longitude berpasangan, tetap dapat ditinjau sebelum disimpan
+- **AND** bila peta gagal dimuat Owner tetap dapat mengisi koordinat secara manual
+
 ### Requirement: Satu default aktif
 
 Sistem MUST menjamin paling banyak satu lokasi asal default dan lokasi itu MUST aktif. Owner MUST dapat mengganti default secara atomik. Menonaktifkan default MUST ditolak sampai default dipindah, sementara ketiadaan lokasi atau default MUST berarti tarif retail belum siap.

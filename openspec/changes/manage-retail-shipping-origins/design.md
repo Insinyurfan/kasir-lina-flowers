@@ -31,3 +31,7 @@ API `GET/POST/PATCH /api/asal-pengiriman-retail` memakai `requireRole(Owner)` se
 ## Migration Plan
 
 Bangun dan uji SQL idempoten pada PostgreSQL sementara dengan data lama tetap utuh. Backup serta pemeriksaan skema aktif dilakukan sebelum penerapan Supabase setelah Owner menyetujui migrasi baru. Deploy aplikasi dengan tabel kosong; tidak ada lokasi atau tarif yang diaktifkan otomatis.
+
+### Pemilih pin setelah fondasi asal terpasang
+
+Form Owner memakai komponen peta klien yang dimuat hanya setelah tombol pemilih pin ditekan. OpenFreeMap menyediakan tile publik tanpa key dan MapLibre menampilkan atribusi. Klik peta atau izin geolokasi perangkat mengisi pasangan koordinat; input angka tetap tersedia agar tidak bergantung pada tile, WebGL, atau geolokasi. Peta tidak menebak alamat, kecamatan, maupun kode pos. Komponen dapat dipakai ulang pada tujuan checkout, tetapi perubahan ini belum membuka checkout.

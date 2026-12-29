@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
 import { MapPin, Plus } from "lucide-react";
+import LocationPinPicker from "@/components/LocationPinPicker";
 import { getSavedUserSession } from "@/lib/userSession";
 import { OriginInputError, readShippingOriginInput, type ShippingOriginInput } from "@/lib/shippingOrigin";
 
@@ -118,6 +119,10 @@ export default function ShippingOriginsPage() {
         <label className="block text-sm font-semibold">Longitude (opsional, isi bersama latitude)
           <input className={`${inputClass} mt-1`} type="number" step="any" min="-180" max="180" value={form.longitude} onChange={event => setField("longitude", event.target.value)} />
         </label>
+        <LocationPinPicker latitude={form.latitude.trim() === "" ? null : Number(form.latitude)}
+          longitude={form.longitude.trim() === "" ? null : Number(form.longitude)}
+          onChange={(latitude, longitude) => setForm(current => ({ ...current,
+            latitude: String(latitude), longitude: String(longitude) }))} />
         <label className="block text-sm font-semibold sm:col-span-2">Catatan penjemputan (opsional)
           <textarea className={`${inputClass} mt-1`} value={form.pickupNotes ?? ""} onChange={event => setField("pickupNotes", event.target.value)} maxLength={500} />
         </label>

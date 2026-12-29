@@ -12,3 +12,4 @@
 
 - [x] 3.1 Sediakan halaman dan navigasi Owner untuk tambah, ubah, aktif/nonaktif dan pilih default tanpa data contoh; uji keadaan kosong, galat dan pengiriman formulir.
 - [x] 3.2 Jalankan lint terarah, TypeScript/build, pengujian akses/regresi serta OpenSpec strict; catat hasil dan batas migrasi Supabase/penyedia tarif pada `verifikasi.md`.
+- [x] 3.3 Tambahkan pemilih pin peta yang dimuat sesuai permintaan pada form Owner dan fallback input manual; uji SSR, perubahan koordinat, lint, build dan akses formulir.

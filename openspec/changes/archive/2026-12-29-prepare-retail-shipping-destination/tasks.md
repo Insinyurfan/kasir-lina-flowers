@@ -9,4 +9,4 @@
 
 ## 3. Verifikasi
 
-- [ ] 3.1 Jalankan uji validator/form, ESLint terarah, TypeScript, build dan OpenSpec strict; periksa `/toko/keranjang` pada Preview dan catat keterbatasan interaksi browser nyata.
+- [x] 3.1 Jalankan uji validator/form, ESLint terarah, TypeScript, build dan OpenSpec strict; periksa `/toko/keranjang` pada Preview dan catat keterbatasan interaksi browser nyata.

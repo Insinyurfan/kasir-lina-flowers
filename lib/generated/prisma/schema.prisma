@@ -158,6 +158,7 @@ model OnlineOrder {
   idempotencyHash         String                     @unique
   requestHash             String
   guestAccessHash         String                     @unique
+  guestAccessExpiresAt    DateTime
   status                  String
   buyerEmail              String
   destination             Json
@@ -176,6 +177,7 @@ model OnlineOrder {
   updatedAt               DateTime                   @updatedAt
   items                   OnlineOrderItem[]
   history                 OnlineOrderStatusHistory[]
+  shipments               OnlineOrderShipment[]
 
   @@index([createdAt])
   @@index([status, createdAt])
@@ -211,6 +213,24 @@ model OnlineOrderStatusHistory {
   createdAt     DateTime    @default(now())
 
   @@index([onlineOrderId, createdAt])
+}
+
+model OnlineOrderShipment {
+  id             Int         @id @default(autoincrement())
+  onlineOrderId  String      @db.Uuid
+  order          OnlineOrder @relation(fields: [onlineOrderId], references: [id], onDelete: Restrict)
+  parcelIndex    Int
+  courierName    String
+  trackingNumber String
+  trackingUrl    String
+  version        Int         @default(0)
+  updatedById    Int?
+  updatedByName  String?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  @@unique([onlineOrderId, parcelIndex])
+  @@index([onlineOrderId])
 }
 
 model Transaction {

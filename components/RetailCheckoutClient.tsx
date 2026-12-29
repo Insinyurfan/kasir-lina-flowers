@@ -31,7 +31,7 @@ function CheckoutForm({ rows }: { rows: RetailCartRow[] }) {
   const [agreed, setAgreed] = useState(false);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
-  const [created, setCreated] = useState<{ code: string; status: string } | null>(null);
+  const [created, setCreated] = useState<{ code: string; status: string; guestToken: string | null } | null>(null);
   const idempotencyKey = useRef<string | null>(null);
   const quoteController = useRef<AbortController | null>(null);
   useEffect(() => () => quoteController.current?.abort(), []);
@@ -87,7 +87,8 @@ function CheckoutForm({ rows }: { rows: RetailCartRow[] }) {
         throw Error(data.error ?? data.reasons?.join(" ") ?? "Pesanan belum dapat dibuat.");
       }
       if (!/^LF-[0-9A-F]{12}$/.test(data.code)) throw Error("Respons pesanan tidak sah.");
-      setCreated({ code: data.code, status: data.status });
+      setCreated({ code: data.code, status: data.status,
+        guestToken: typeof data.guestToken === "string" && /^[0-9a-f]{64}$/.test(data.guestToken) ? data.guestToken : null });
     } catch (error) { setMessage(error instanceof Error ? error.message : "Pesanan belum dapat dibuat."); }
     finally { setBusy(false); }
   };
@@ -95,7 +96,12 @@ function CheckoutForm({ rows }: { rows: RetailCartRow[] }) {
     <h2 className="text-2xl font-bold text-rose-950">Pesanan tersimpan</h2>
     <p className="mt-2">Kode pesanan: <strong>{created.code}</strong></p>
     <p className="mt-2 text-sm text-slate-600">Status: menunggu pembayaran. Pesanan belum masuk produksi dan belum dikirim.</p>
-    <p className="mt-2 text-sm text-slate-600">Simpan kode ini. Petunjuk pembayaran dan pelacakan akan tersedia ketika layanan resmi diaktifkan.</p>
+    {created.guestToken ? <><label className="mt-4 block text-sm font-semibold">Kunci akses pribadi
+      <textarea className={`${fieldClass} break-all font-mono`} rows={3} readOnly value={created.guestToken} onFocus={event => event.target.select()} />
+    </label><p className="mt-2 text-sm text-slate-600">Simpan kode dan kunci ini secara pribadi. Kunci tidak dikirim lewat email saat ini dan berlaku 180 hari.</p>
+      <Link href="/toko/lacak" className="mt-3 inline-block font-bold text-pink-700 underline">Lacak pesanan retail</Link></> :
+      <p className="mt-2 text-sm text-slate-600">Kunci akses sudah diganti atau kedaluwarsa. Hubungi toko untuk memperoleh akses baru.</p>}
+    <p className="mt-2 text-sm text-slate-600">Petunjuk pembayaran akan tersedia ketika layanan resmi diaktifkan.</p>
   </section>;
   return <form onSubmit={quote} className="mt-6 space-y-5 rounded-2xl border border-pink-100 bg-white p-5">
     <div><h2 className="text-xl font-bold">Kontak dan alamat pengiriman</h2>

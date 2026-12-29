@@ -13,6 +13,13 @@ const rule = { limit: 6, windowMs: 60_000 };
 class CheckoutConflict extends Error {}
 const asJson = (value: unknown): Prisma.InputJsonValue => JSON.parse(JSON.stringify(value)) as Prisma.InputJsonValue;
 const hmac = (secret: string, value: string) => createHmac("sha256", secret).update(value).digest("hex");
+const accessHash = (token: string) => createHash("sha256").update(token).digest("hex");
+const repeatResult = (order: { id: string; code: string; status: string; guestAccessHash: string;
+  guestAccessExpiresAt: Date }, tokenFor: (id: string) => string) => {
+  const token = tokenFor(order.id);
+  return { code: order.code, status: order.status,
+    ...(order.guestAccessExpiresAt > new Date() && order.guestAccessHash === accessHash(token) ? { guestToken: token } : {}) };
+};
 
 export async function POST(request: Request) {
   if (!checkoutEnabled()) return NextResponse.json({ error: "Checkout retail belum dibuka." }, { status: 503, headers });
@@ -31,10 +38,10 @@ export async function POST(request: Request) {
     const requestHash = hmac(secret, `retail-checkout-intent:${JSON.stringify(intent)}`);
     const tokenFor = (id: string) => hmac(secret, `retail-guest-access:${id}:${input.idempotencyKey}`);
     const existing = await prisma.onlineOrder.findUnique({ where: { idempotencyHash }, select: { id: true,
-      code: true, status: true, requestHash: true } });
+      code: true, status: true, requestHash: true, guestAccessHash: true, guestAccessExpiresAt: true } });
     if (existing) {
       if (existing.requestHash !== requestHash) throw new CheckoutConflict("Kunci checkout sudah digunakan untuk isi berbeda.");
-      return NextResponse.json({ code: existing.code, status: existing.status, guestToken: tokenFor(existing.id) }, { headers });
+      return NextResponse.json(repeatResult(existing, tokenFor), { headers });
     }
     const ip = getClientIp(request);
     const limit = checkRateLimit(`checkout-order:${ip}`, rule);
@@ -53,7 +60,8 @@ export async function POST(request: Request) {
     const id = randomUUID();
     const code = `LF-${randomBytes(6).toString("hex").toUpperCase()}`;
     const guestToken = tokenFor(id);
-    const guestAccessHash = createHash("sha256").update(guestToken).digest("hex");
+    const guestAccessHash = accessHash(guestToken);
+    const guestAccessExpiresAt = new Date(Date.now() + 180 * 24 * 60 * 60 * 1000);
     try {
       const order = await prisma.$transaction(async tx => {
         const latest = await loadRetailQuoteSnapshot(input.rows, tx);
@@ -63,7 +71,7 @@ export async function POST(request: Request) {
         const origin = latest.origin!;
         if (preview.plan.status !== "READY" || preview.plan.fee.status !== "READY") throw new CheckoutConflict("Paket berubah.");
         return tx.onlineOrder.create({ data: {
-          id, code, idempotencyHash, requestHash, guestAccessHash, status: "WAITING_PAYMENT",
+          id, code, idempotencyHash, requestHash, guestAccessHash, guestAccessExpiresAt, status: "WAITING_PAYMENT",
           buyerEmail: input.buyerEmail, destination: asJson(input.destination), origin: asJson({
             id: origin.id, name: origin.name, contactName: origin.contactName, phone: origin.phone,
             address: origin.address, province: origin.province, city: origin.city,
@@ -87,9 +95,8 @@ export async function POST(request: Request) {
     } catch (error) {
       if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
         const winner = await prisma.onlineOrder.findUnique({ where: { idempotencyHash }, select: { id: true,
-          code: true, status: true, requestHash: true } });
-        if (winner && winner.requestHash === requestHash) return NextResponse.json({ code: winner.code,
-          status: winner.status, guestToken: tokenFor(winner.id) }, { headers });
+          code: true, status: true, requestHash: true, guestAccessHash: true, guestAccessExpiresAt: true } });
+        if (winner && winner.requestHash === requestHash) return NextResponse.json(repeatResult(winner, tokenFor), { headers });
       }
       throw error;
     }

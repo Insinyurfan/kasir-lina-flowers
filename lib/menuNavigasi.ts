@@ -71,6 +71,7 @@ const KASIR: MenuNavigasi = { href: "/pos", label: "Kasir (POS)", Ikon: Shopping
 
 const PRODUK: MenuNavigasi = { href: "/produk", label: "Produk", Ikon: Package, syarat: "semua" };
 const ASAL_RETAIL: MenuNavigasi = { href: "/asal-pengiriman-retail", label: "Asal Pengiriman Retail", Ikon: MapPin, syarat: "ownerSaja" };
+const PENGIRIMAN_RETAIL: MenuNavigasi = { href: "/pengiriman-retail", label: "Pengiriman Retail", Ikon: PackageCheck, syarat: "ownerSaja" };
 const PELANGGAN: MenuNavigasi = { href: "/pelanggan", label: "Pelanggan", Ikon: Contact, syarat: "kecualiTamu" };
 const PENGRAJIN: MenuNavigasi = { href: "/pengrajin", label: "Pengrajin", Ikon: Users, syarat: "ownerAdmin" };
 
@@ -117,7 +118,7 @@ export const KELOMPOK_MENU: KelompokMenu[] = [
   {
     id: "orderan",
     label: "Orderan",
-    menu: [REQUEST_PESANAN, STATUS_PESANAN, RIWAYAT_PENJUALAN, UNDUH_NOTA],
+    menu: [REQUEST_PESANAN, STATUS_PESANAN, PENGIRIMAN_RETAIL, RIWAYAT_PENJUALAN, UNDUH_NOTA],
   },
   {
     id: "tugas",
@@ -153,6 +154,7 @@ export const URUTAN_LACI_HP: MenuNavigasi[] = [
   ASAL_RETAIL,
   REQUEST_PESANAN,
   STATUS_PESANAN,
+  PENGIRIMAN_RETAIL,
   CHECKLIST_PACKING,
   PELANGGAN,
   RIWAYAT_PENJUALAN,

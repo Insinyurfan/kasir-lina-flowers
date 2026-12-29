@@ -47,6 +47,7 @@ async function main() {
       .replace(/model OnlineOrder \{[^]*?\n\}/,"")
       .replace(/model OnlineOrderItem \{[^]*?\n\}/,"")
       .replace(/model OnlineOrderStatusHistory \{[^]*?\n\}/,"")
+      .replace(/model OnlineOrderShipment \{[^]*?\n\}/,"")
       .replace(/^ +(?:categoryId|category |catalogSlug|catalogDescription|weightGrams|lengthMm|widthMm|heightMm|posEnabled|retailEnabled|catalogSlugLocked|catalogVersion|retailPublished|packingRules) +.*$/gm,"");
     assert.notEqual(catalogFree,schema);
     const mto = catalogFree.replace(/model ProductUnit \{[^]*?\n\}/,"").replace(/model ProductPrice \{[^]*?\n\}/,"")
@@ -162,6 +163,9 @@ async function main() {
     assert.equal(await db.onlineOrder.count(),0);
     assert.equal(await db.onlineOrderItem.count(),0);
     assert.equal(await db.onlineOrderStatusHistory.count(),0);
+    migrate("pelacakan-pesanan-retail.sql");
+    migrate("pelacakan-pesanan-retail.sql");
+    assert.equal(await db.onlineOrderShipment.count(),0);
     setDatabase(db);
     const hash = await bcrypt.hash(pwd, 4);
     for (const [i, role] of ["Owner","Admin","Tamu","Asing","Admin"].entries()) {
@@ -577,7 +581,8 @@ async function suite() {
   await require("./uji-asal-pengiriman-api.cjs")({db,call,get,post,patch,assert});
   await require("./uji-aturan-kemasan-api.cjs")({db,call,get,post,patch,request,assert});
   await require("./uji-biaya-kemasan-api.cjs")({db,request,assert});
-  await require("./uji-checkout-retail-api.cjs")({db,request,call,assert});
+  const retailOrder = await require("./uji-checkout-retail-api.cjs")({db,request,call,assert});
+  await require("./uji-pelacakan-retail-api.cjs")({db,request,assert,retailOrder});
   const missing = [...rules.keys()].filter(k=>!seen.has(k) && !k.startsWith("upload/"));
   assert.deepEqual(missing,[]);
   console.log(checked,"pemeriksaan status,",rules.size-2,"operasi berhasil dengan PostgreSQL");
@@ -1000,6 +1005,7 @@ async function browserChecks({phone,code,trx,saleId}) {
       await page.locator("#produk-form").waitFor();
       console.log("Browser katalog Owner, pengukuran, varian, muat ulang dan responsif OK",width);
     }
+    await ownerRetailTrackingBrowserChecks(page,answers);
     await retailBrowserChecks(browser,baseURL);
     assert.deepEqual(errors,[]);
     console.log("Browser: keluar, pergantian pengguna, cart Tamu, WhatsApp simulasi, gagal muat dan login ulang OK");
@@ -1007,6 +1013,41 @@ async function browserChecks({phone,code,trx,saleId}) {
     await browser?.close();
     server.kill();
   }
+}
+
+async function ownerRetailTrackingBrowserChecks(page,answers) {
+  const routePattern="**/api/pesanan-online/pengiriman*";
+  const accessPattern="**/api/pesanan-online/akses";
+  const order={code:"LF-ABCDEF123456",status:"PAID",parcelCount:1,shipments:[]};
+  await page.route(routePattern,async route=>{
+    if(route.request().method()==="PUT") {
+      const input=route.request().postDataJSON();
+      order.shipments=[{parcelIndex:0,courierName:input.courierName,trackingNumber:input.trackingNumber,
+        trackingUrl:input.trackingUrl,version:0}];
+      await route.fulfill({status:201,contentType:"application/json",body:JSON.stringify(order.shipments[0])});
+    } else await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify([order])});
+  });
+  await page.route(accessPattern,route=>route.fulfill({status:200,contentType:"application/json",
+    body:JSON.stringify({code:order.code,guestToken:"b".repeat(64),expiresAt:"2027-06-28T00:00:00.000Z"})}));
+  try {
+    await page.goto("/pengiriman-retail");
+    await page.getByRole("heading",{name:"Pengiriman dan akses retail"}).waitFor();
+    await page.getByLabel("Pesanan terbaru").selectOption(order.code);
+    await page.getByLabel("Kurir",{exact:true}).fill("SiCepat");
+    await page.getByLabel("Nomor resi").fill("SCP123456");
+    await page.getByLabel("Tautan lacak HTTPS dari kurir").fill("https://sicepat.com/track/SCP123456");
+    await page.getByRole("button",{name:"Simpan resi"}).click();
+    await page.getByText("Resi tersimpan.").waitFor();
+    answers.push(true);
+    await page.getByRole("button",{name:"Terbitkan ulang kunci akses"}).click();
+    await page.getByText("Kunci baru hanya ditampilkan sekarang").waitFor();
+    await page.reload();
+    assert.equal(await page.getByText("Kunci baru hanya ditampilkan sekarang").count(),0);
+    await page.setViewportSize({width:390,height:844});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.setViewportSize({width:1440,height:900});
+    console.log("Browser Owner resi dan rotasi akses retail OK");
+  } finally { await page.unroute(routePattern); await page.unroute(accessPattern); }
 }
 
 async function retailBrowserChecks(browser,baseURL) {
@@ -1125,7 +1166,7 @@ async function retailBrowserChecks(browser,baseURL) {
         await page.route("**/api/checkout-retail/pesanan",async route=>{
           submitted=route.request().postDataJSON();
           await route.fulfill({status:201,contentType:"application/json",
-            body:JSON.stringify({code:"LF-ABCDEF123456",status:"WAITING_PAYMENT",guestToken:"fixture-secret"})});
+            body:JSON.stringify({code:"LF-ABCDEF123456",status:"WAITING_PAYMENT",guestToken:"a".repeat(64)})});
         });
         await page.getByLabel("Email pembeli").fill("pembeli@example.test");
         await page.getByLabel("Nama penerima").fill("Pembeli Uji");
@@ -1155,6 +1196,25 @@ async function retailBrowserChecks(browser,baseURL) {
         assert.equal(submitted.destination.address,"Jalan Uji nomor 2");
         assert.equal(submitted.rows[0].quantity,2);
         assert(!JSON.stringify(await page.evaluate(()=>Object.entries(localStorage))).includes("pembeli@example.test"));
+        await page.getByRole("link",{name:"Lacak pesanan retail"}).last().click();
+        await page.getByRole("heading",{name:"Lacak pesanan retail"}).waitFor();
+        let trackingFailed=true;
+        await page.route("**/api/pesanan-online/lacak",route=>route.fulfill({status:trackingFailed?404:200,
+          contentType:"application/json",body:JSON.stringify(trackingFailed?{error:"Pesanan atau akses tidak ditemukan."}:{
+            code:"LF-ABCDEF123456",status:"WAITING_PAYMENT",total:41000,
+            items:[{productName:"Uji Varian",variantName:"Merah",quantity:2,subtotal:24000}],
+            shipments:[{parcelIndex:0,courierName:"SiCepat",trackingNumber:"SCP123456",
+              trackingUrl:"https://sicepat.com/track/SCP123456"}]})}));
+        await page.getByLabel("Kode pesanan").fill("LF-ABCDEF123456");
+        await page.getByLabel("Kunci akses pribadi").fill("a".repeat(64));
+        await page.getByRole("button",{name:"Buka pesanan"}).click();
+        await page.getByRole("alert").getByText("Pesanan atau akses tidak ditemukan.").waitFor();
+        trackingFailed=false;
+        await page.getByRole("button",{name:"Buka pesanan"}).click();
+        await page.getByText("SCP123456").waitFor();
+        assert.equal(await page.getByRole("link",{name:"Buka pelacakan kurir"}).getAttribute("rel"),"noopener noreferrer");
+        assert(!page.url().includes("a".repeat(64)));
+        assert(!JSON.stringify(await page.evaluate(()=>Object.entries(localStorage))).includes("a".repeat(64)));
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
         assert.equal(await page.evaluate(()=>localStorage.getItem("lina_katalog_keranjang")),manualCartBefore);
         await page.goto("/toko/p/etalase-uji-tanpa-varian");

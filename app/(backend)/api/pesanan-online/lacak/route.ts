@@ -1,0 +1,47 @@
+import { createHash, timingSafeEqual } from "node:crypto";
+import { NextResponse } from "next/server";
+import prisma from "@/lib/prisma";
+import { checkRateLimit, getClientIp, recordHit } from "@/lib/rateLimit";
+
+const headers = { "Cache-Control": "private, no-store" };
+const denied = () => NextResponse.json({ error: "Pesanan atau akses tidak ditemukan." }, { status: 404, headers });
+const limitRule = { limit: 8, windowMs: 60_000 };
+
+export async function POST(request: Request) {
+  if (new URL(request.url).search) return denied();
+  const ip = getClientIp(request);
+  const limit = checkRateLimit(`retail-tracking:${ip}`, limitRule);
+  if (limit.limited) return NextResponse.json({ error: "Terlalu banyak percobaan. Coba lagi nanti." },
+    { status: 429, headers: { ...headers, "Retry-After": String(limit.retryAfterSeconds) } });
+  recordHit(`retail-tracking:${ip}`, limitRule);
+  const raw = await request.text();
+  if (raw.length > 2000) return denied();
+  let input: unknown;
+  try { input = JSON.parse(raw); } catch { return denied(); }
+  if (!input || typeof input !== "object" || Array.isArray(input)) return denied();
+  const { code, guestToken } = input as Record<string, unknown>;
+  if (typeof code !== "string" || !/^LF-[0-9A-F]{12}$/.test(code) ||
+    typeof guestToken !== "string" || !/^[0-9a-f]{64}$/.test(guestToken)) return denied();
+  try {
+    const order = await prisma.onlineOrder.findUnique({ where: { code }, include: {
+      items: { orderBy: { id: "asc" } }, shipments: { orderBy: { parcelIndex: "asc" } },
+      history: { orderBy: { createdAt: "asc" } },
+    } });
+    if (!order) return denied();
+    const supplied = createHash("sha256").update(guestToken).digest();
+    const stored = Buffer.from(order.guestAccessHash, "hex");
+    if (stored.length !== supplied.length || !timingSafeEqual(stored, supplied) ||
+      order.guestAccessExpiresAt <= new Date()) return denied();
+    return NextResponse.json({ code: order.code, status: order.status, createdAt: order.createdAt,
+      destination: order.destination, service: order.service, parcels: order.parcels,
+      itemSubtotal: order.itemSubtotal, discountGoods: order.discountGoods, packingFee: order.packingFee,
+      shippingFee: order.shippingFee, discountShipping: order.discountShipping, total: order.total,
+      items: order.items.map(item => ({ productName: item.productName, variantName: item.variantName,
+        quantity: item.quantity, unitPrice: item.unitPrice, subtotal: item.subtotal,
+        fulfillment: item.fulfillment, mtoMin: item.mtoMin, mtoMax: item.mtoMax })),
+      shipments: order.shipments.map(shipment => ({ parcelIndex: shipment.parcelIndex,
+        courierName: shipment.courierName, trackingNumber: shipment.trackingNumber,
+        trackingUrl: shipment.trackingUrl, updatedAt: shipment.updatedAt })),
+      history: order.history.map(entry => ({ status: entry.toStatus, createdAt: entry.createdAt })) }, { headers });
+  } catch { return NextResponse.json({ error: "Pelacakan belum dapat dimuat." }, { status: 500, headers }); }
+}

@@ -18,7 +18,7 @@ Pembeli yang membuktikan akses order MAY meminta atau melanjutkan satu percobaan
 
 ### Requirement: Dana diverifikasi sebelum status lunas
 
-Server MUST memverifikasi autentisitas notifikasi dan mengonfirmasi status resmi provider sebelum mengubah order. Referensi, merchant, lingkungan, mata uang dan nominal MUST sesuai snapshot. Hanya status sukses yang sah dan diterima risiko yang MAY menandai order `PAID` dan klaim voucher `REDEEMED` satu kali. Callback browser, notifikasi ganda, pending terlambat, atau respons tidak dikenal MUST NOT membuat penjualan atau mengubah status lunas.
+Server MUST memverifikasi autentisitas notifikasi dan mengonfirmasi status resmi provider sebelum mengubah order. Referensi, merchant, lingkungan, mata uang dan nominal MUST sesuai snapshot. Hanya status sukses yang sah dan status risiko `accept` bila disertakan provider yang MAY menandai order `PAID` dan klaim voucher `REDEEMED` satu kali. Callback browser, notifikasi ganda, pending terlambat, atau respons tidak dikenal MUST NOT membuat penjualan atau mengubah status lunas.
 
 #### Scenario: Notifikasi sah berulang
 - **WHEN** provider mengirim settlement yang sama lebih dari sekali

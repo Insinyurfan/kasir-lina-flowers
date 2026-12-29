@@ -51,6 +51,7 @@ module.exports = async ({ db, request, call, assert, paymentOrder, voucherOrder,
     await request("pesanan-online/pengiriman", "PUT", 1, shipment, 409);
     assert.equal(await db.retailPaymentAnomaly.count({ where: { reason: "PAYMENT_REVERSAL" } }), 1);
     providerStatus = statusFor(voucherOrder.code, voucherStored.total, "capture");
+    delete providerStatus.fraud_status;
     assert.equal((await request(reconcile, "POST", 2, { providerOrderId: providerStatus.order_id })).status, "PAID");
     assert.equal((await db.onlineOrder.findUniqueOrThrow({ where: { code: voucherOrder.code } })).status, "PAID");
     assert.equal((await db.retailVoucherClaim.findUniqueOrThrow({ where: { onlineOrderId: voucherStored.id } })).status, "REDEEMED");

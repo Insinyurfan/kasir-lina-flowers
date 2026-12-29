@@ -66,7 +66,8 @@ export function readMidtransStatus(value: unknown): MidtransStatus {
   const status = value.transaction_status.toLowerCase();
   const fraud = typeof value.fraud_status === "string" ? value.fraud_status.toLowerCase() : null;
   let phase: PaymentPhase;
-  if (["settlement", "capture"].includes(status) && value.status_code === "200" && fraud === "accept") phase = "PAID";
+  if (["settlement", "capture"].includes(status) && value.status_code === "200" &&
+    (fraud === null || fraud === "accept")) phase = "PAID";
   else if (status === "pending") phase = "PENDING";
   else if (status === "expire") phase = "EXPIRED";
   else if (["cancel", "deny", "failure"].includes(status)) phase = "FAILED";

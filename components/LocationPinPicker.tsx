@@ -104,6 +104,6 @@ export default function LocationPinPicker({ latitude, longitude, onChange }: Pro
         <div ref={container} className="h-72 w-full" aria-label="Peta pemilih titik pickup" />
       </div></>}
     {error && <p role="alert" className="mt-2 text-sm text-rose-700">{error}</p>}
-    <p className="mt-2 text-xs text-slate-500">Peta: © OpenMapTiles, data © OpenStreetMap. Formulir koordinat manual tetap tersedia.</p>
+    <p className="mt-2 text-xs text-slate-500">Peta: OpenFreeMap, © OpenMapTiles, data © OpenStreetMap. Formulir koordinat manual tetap tersedia.</p>
   </div>;
 }

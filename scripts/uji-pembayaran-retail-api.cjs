@@ -42,6 +42,8 @@ module.exports = async ({ db, request, call, assert, paymentOrder, voucherOrder 
     assert.equal(providerCalls, 1);
     const stored = await db.retailPaymentAttempt.findUniqueOrThrow({ where: { providerOrderId: paymentOrder.code + "-P1" } });
     assert.equal(stored.status, "READY");
+    assert.equal(await db.retailEmailOutbox.count({ where: { onlineOrderId: stored.onlineOrderId,
+      kind: "PAYMENT_READY" } }), 1);
     assert.equal(stored.currency, "IDR");
     assert(stored.snapExpiresAt > new Date());
     await db.retailPaymentAttempt.update({ where: { id: stored.id }, data: { snapExpiresAt: new Date(0) } });

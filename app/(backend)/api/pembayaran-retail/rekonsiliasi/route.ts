@@ -5,6 +5,7 @@ import { requireRole } from "@/lib/apiAuth";
 import { midtransConfig } from "@/lib/midtransSnap";
 import { getMidtransRefundDetails } from "@/lib/midtransRefundStatus";
 import { reconcilePaymentOrRefund } from "@/lib/retailRefundWorkflow";
+import { scheduleRetailEmailDelivery } from "@/lib/retailEmailSchedule";
 
 const headers = { "Cache-Control": "private, no-store" };
 async function authorize(request: Request) {
@@ -53,6 +54,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ status: "UNCONFIRMED" }, { headers });
     }
     const outcome = await reconcilePaymentOrRefund(attempt, details, config, "RECONCILE");
+    scheduleRetailEmailDelivery();
     return NextResponse.json({ status: outcome.outcome, orderStatus: outcome.orderStatus }, { headers });
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2034")

@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { Prisma } from "@/lib/generated/prisma";
 import prisma from "@/lib/prisma";
 import { actorFromUser, requireRole } from "@/lib/apiAuth";
+import { enqueueRetailEmail } from "@/lib/retailEmail";
+import { scheduleRetailEmailDelivery } from "@/lib/retailEmailSchedule";
 
 const headers = { "Cache-Control": "private, no-store" };
 const codePattern = /^LF-[0-9A-F]{12}$/;
@@ -81,7 +83,8 @@ export async function PUT(request: Request) {
       const reference = await tx.onlineOrder.findUnique({ where: { code }, select: { id: true } });
       if (!reference) throw new ShipmentError(404, "Pesanan tidak ditemukan.");
       await tx.$queryRaw`SELECT id FROM "OnlineOrder" WHERE id = ${reference.id}::uuid FOR UPDATE`;
-      const order = await tx.onlineOrder.findUnique({ where: { code }, select: { id: true, status: true, paymentHold: true, parcels: true } });
+      const order = await tx.onlineOrder.findUnique({ where: { code }, select: {
+        id: true, status: true, paymentHold: true, parcels: true, buyerEmail: true } });
       if (!order) throw new ShipmentError(404, "Pesanan tidak ditemukan.");
       if (order.status !== "PAID" || order.paymentHold) throw new ShipmentError(409, "Resi memerlukan pembayaran terverifikasi tanpa penahanan.");
       const blocked = await tx.retailRefundRequest.findFirst({ where: {
@@ -107,8 +110,12 @@ export async function PUT(request: Request) {
         description: `Pesanan ${code}, paket ${parcelIndex + 1}`, actorId: actor.id,
         actorName: actor.name, actorRole: actor.role,
         metadata: { code, parcelIndex, courierName, hasTrackingUrl: true, version: saved.version } } });
+      await enqueueRetailEmail(tx, { orderId: order.id,
+        eventKey: `shipment:${saved.id}:${saved.version}`, kind: "SHIPMENT_RECORDED",
+        toEmail: order.buyerEmail, code, parcelIndex });
       return saved;
     });
+    scheduleRetailEmailDelivery();
     return NextResponse.json(shipment, { status: expectedVersion === null ? 201 : 200, headers });
   } catch (error) { return fail(error); }
 }

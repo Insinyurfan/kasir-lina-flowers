@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const os = require("node:os");
-const { randomUUID } = require("node:crypto");
+const { randomUUID, randomBytes } = require("node:crypto");
 const { execFileSync } = require("node:child_process");
 const bcrypt = require("bcryptjs");
 const bin = process.env.PG_BIN || (process.platform === "win32" ? "C:/Program Files/PostgreSQL/18/bin" : "");
@@ -16,6 +16,11 @@ const secret = randomUUID();
 const pwd = randomUUID();
 const url = `postgresql://lina_test:${secret}@127.0.0.1:${port}/postgres`;
 process.env.DATABASE_URL = process.env.DIRECT_URL = url;
+process.env.RETAIL_EMAIL_OUTBOX_KEY = randomBytes(32).toString("base64url");
+process.env.RETAIL_PUBLIC_BASE_URL = "https://linaflowers.example.invalid";
+process.env.RESEND_API_KEY = "re_testing_key_only_not_real";
+process.env.RETAIL_EMAIL_FROM = "testing@example.invalid";
+process.env.RETAIL_EMAIL_ENABLED = "true";
 const { call, rules, setDatabase } = require("./uji-akses.cjs");
 const { PrismaClient } = require("../lib/generated/prisma");
 const db = new PrismaClient({ datasourceUrl: url });
@@ -55,8 +60,10 @@ async function main() {
       .replace(/model RetailPaymentAnomaly \{[^]*?\n\}/,"")
       .replace(/model RetailRefundRequest \{[^]*?\n\}/,"")
       .replace(/model RetailRefundEvent \{[^]*?\n\}/,"")
+      .replace(/model RetailEmailOutbox \{[^]*?\n\}/,"")
       .replace(/^ +paymentAttempt +.*$/gm,"")
       .replace(/^ +refunds +.*$/gm,"")
+      .replace(/^ +emails +.*$/gm,"")
       .replace(/^ +(?:categoryId|category |catalogSlug|catalogDescription|weightGrams|lengthMm|widthMm|heightMm|posEnabled|retailEnabled|catalogSlugLocked|catalogVersion|retailPublished|packingRules) +.*$/gm,"");
     assert.notEqual(catalogFree,schema);
     const mto = catalogFree.replace(/model ProductUnit \{[^]*?\n\}/,"").replace(/model ProductPrice \{[^]*?\n\}/,"")
@@ -188,6 +195,9 @@ async function main() {
     migrate("refund-retail.sql");
     assert.equal(await db.retailRefundRequest.count(),0);
     assert.equal(await db.retailRefundEvent.count(),0);
+    migrate("email-outbox-retail.sql");
+    migrate("email-outbox-retail.sql");
+    assert.equal(await db.retailEmailOutbox.count(),0);
     setDatabase(db);
     const hash = await bcrypt.hash(pwd, 4);
     for (const [i, role] of ["Owner","Admin","Tamu","Asing","Admin"].entries()) {
@@ -567,7 +577,7 @@ async function suite() {
   const queries = {penugasan:"?transactionItemId="+itemId, pembayaran:"?transactionId="+tid,penarikan:"?pengrajinId="+worker.id};
   for(const [key, level] of rules) {
     const [name,method] = key.split(" ");
-    if (method!=="GET" || ["cart","akun"].includes(name)) continue;
+    if (method!=="GET" || ["cart","akun","email-retail/cron"].includes(name)) continue;
     for(const role of level==="owner"?[1]:[1,2]) await get(name+(queries[name]||""),role);
   }
   await del("penarikan/[id]",2,{},param(withdrawal.penarikan.id));
@@ -612,7 +622,8 @@ async function suite() {
   await require("./uji-pembayaran-status-api.cjs")({db,request,call,assert,paymentOrder:retailOrder.paymentOrder,
     voucherOrder:voucherOrder.shippingOrder,goodsOrder:voucherOrder.goodsOrder});
   await require("./uji-refund-retail-api.cjs")({db,request,call,assert,paymentOrder:retailOrder.paymentOrder});
-  const missing = [...rules.keys()].filter(k=>!seen.has(k) && !k.startsWith("upload/"));
+  await require("./uji-email-outbox-api.cjs")({db,assert,retailOrder,request});
+  const missing = [...rules.keys()].filter(k=>!seen.has(k) && !k.startsWith("upload/") && k!=="email-retail/cron GET");
   assert.deepEqual(missing,[]);
   console.log(checked,"pemeriksaan status,",rules.size-2,"operasi berhasil dengan PostgreSQL");
   if (process.argv.includes("--browser")) await browserChecks({phone,code:pending.code,trx:tracking.trx,saleId:sale.id});
@@ -1038,6 +1049,7 @@ async function browserChecks({phone,code,trx,saleId}) {
     await ownerRetailVoucherBrowserChecks(page);
     await ownerRetailPaymentBrowserChecks(page);
     await ownerRetailRefundBrowserChecks(page);
+    await ownerRetailEmailBrowserChecks(page);
     await retailBrowserChecks(browser,baseURL);
     assert.deepEqual(errors,[]);
     console.log("Browser: keluar, pergantian pengguna, cart Tamu, WhatsApp simulasi, gagal muat dan login ulang OK");
@@ -1070,6 +1082,35 @@ async function ownerRetailPaymentBrowserChecks(page) {
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.setViewportSize({width:1440,height:900});
     console.log("Browser Owner rekonsiliasi pembayaran dan responsif OK");
+  } finally { await page.unroute(pattern); }
+}
+
+async function ownerRetailEmailBrowserChecks(page) {
+  const item={id:randomUUID(),code:"LF-EMAIL-UJI",kind:"ORDER_CREATED",toEmail:"uji@example.invalid",
+    status:"REVIEW",attemptCount:1,errorCode:"RETRY_WINDOW_ENDED",hasMessage:true,
+    createdAt:"2026-12-29T00:00:00.000Z",sentAt:null,version:2};
+  const pattern="**/api/email-retail";
+  await page.route(pattern,async route=>{
+    if(route.request().method()==="POST") {
+      const input=route.request().postDataJSON();
+      assert.equal(input.action,"CANCEL");
+      assert.equal(input.version,2);
+      item.status="CANCELLED"; item.version=3;
+      await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({action:"CANCEL"})});
+    } else await route.fulfill({status:200,contentType:"application/json",
+      body:JSON.stringify({enabled:true,rows:[item]})});
+  });
+  try {
+    await page.goto("/email-retail");
+    await page.getByRole("heading",{name:"Email Retail"}).waitFor();
+    await page.getByText("LF-EMAIL-UJI").waitFor();
+    await page.getByLabel("Alasan keputusan Owner").fill("Sudah dikonfirmasi melalui kanal lain");
+    await page.getByRole("button",{name:"Batalkan"}).click();
+    await page.getByText("Dibatalkan").waitFor();
+    await page.setViewportSize({width:390,height:844});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.setViewportSize({width:1440,height:900});
+    console.log("Browser Owner antrean email dan keputusan responsif OK");
   } finally { await page.unroute(pattern); }
 }
 

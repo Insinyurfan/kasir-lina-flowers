@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { Prisma } from "./generated/prisma";
 import prisma from "./prisma";
 import type { MidtransConfig, MidtransStatus } from "./midtransSnap";
+import { enqueueRetailEmail } from "./retailEmail";
 
 export type PaymentSource = "WEBHOOK" | "RECONCILE";
 export class RetailPaymentNotFound extends Error {}
@@ -48,6 +49,8 @@ export async function settleRetailPayment(attemptId: string, status: MidtransSta
         await tx.onlineOrderStatusHistory.create({ data: { onlineOrderId: order.id,
           fromStatus: "WAITING_PAYMENT", toStatus: "PAID", actor: "MIDTRANS",
           reason: "Pembayaran diverifikasi melalui status resmi" } });
+        await enqueueRetailEmail(tx, { orderId: order.id, eventKey: `payment:${attemptId}:paid`,
+          kind: "PAYMENT_PAID", toEmail: order.buyerEmail, code: order.code });
         outcome = "PAID";
       }
     } else if (status.phase === "PENDING") {
@@ -70,6 +73,9 @@ export async function settleRetailPayment(attemptId: string, status: MidtransSta
         await tx.onlineOrderStatusHistory.create({ data: { onlineOrderId: order.id,
           fromStatus: "WAITING_PAYMENT", toStatus: next, actor: "MIDTRANS",
           reason: "Pembayaran dinyatakan tidak berhasil oleh provider" } });
+        if (next === "EXPIRED") await enqueueRetailEmail(tx, { orderId: order.id,
+          eventKey: `payment:${attemptId}:expired`, kind: "PAYMENT_EXPIRED",
+          toEmail: order.buyerEmail, code: order.code });
         outcome = status.phase;
       }
     } else await anomaly("UNKNOWN_PROVIDER_STATUS");

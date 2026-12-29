@@ -5,6 +5,8 @@ import prisma from "@/lib/prisma";
 import { canCreateMidtransPayments, createSnapTransaction, midtransConfig, MidtransError, readSnapUrl } from "@/lib/midtransSnap";
 import { readRetailGuestProof, validRetailGuestProof } from "@/lib/retailGuestProof";
 import { checkRateLimit, getClientIp, recordHit } from "@/lib/rateLimit";
+import { enqueueRetailEmail } from "@/lib/retailEmail";
+import { scheduleRetailEmailDelivery } from "@/lib/retailEmailSchedule";
 
 const headers = { "Cache-Control": "private, no-store" };
 const denied = () => NextResponse.json({ error: "Pesanan atau akses tidak ditemukan." }, { status: 404, headers });
@@ -55,9 +57,16 @@ export async function POST(request: Request) {
     try {
       const snap = await createSnapTransaction(config, providerOrderId, order.total);
       const expiresAt = new Date(Date.now() + 30 * 60 * 1000);
-      const updated = await prisma.retailPaymentAttempt.updateMany({ where: { id, status: "CREATING" },
-        data: { status: "READY", snapUrl: snap.redirectUrl, snapExpiresAt: expiresAt } });
+      const updated = await prisma.$transaction(async tx => {
+        const result = await tx.retailPaymentAttempt.updateMany({ where: { id, status: "CREATING" },
+          data: { status: "READY", snapUrl: snap.redirectUrl, snapExpiresAt: expiresAt } });
+        if (result.count === 1) await enqueueRetailEmail(tx, { orderId: order.id,
+          eventKey: `payment:${id}:ready`, kind: "PAYMENT_READY", toEmail: order.buyerEmail,
+          code: order.code });
+        return result;
+      });
       if (updated.count !== 1) return NextResponse.json({ status: "REVIEW", redirectUrl: null }, { status: 409, headers });
+      scheduleRetailEmailDelivery();
       return NextResponse.json({ status: "READY", redirectUrl: snap.redirectUrl }, { status: 201, headers });
     } catch (error) {
       await prisma.retailPaymentAttempt.updateMany({ where: { id, status: "CREATING" }, data: { status: "UNKNOWN" } });

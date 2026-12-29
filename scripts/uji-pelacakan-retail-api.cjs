@@ -23,6 +23,12 @@ module.exports = async ({ db, request, assert, retailOrder }) => {
   assert.equal(rotated.guestToken.length, 64);
   assert.notEqual(rotated.guestToken, guestToken);
   assert(!JSON.stringify(await db.activityLog.findFirstOrThrow({ where: { entity: "Akses Pesanan Online" } })).includes(rotated.guestToken));
+  const mails = await db.retailEmailOutbox.findMany({ where: { onlineOrderId: order.id } });
+  assert.equal(mails.length, 2);
+  assert.equal(mails.find(mail => mail.kind === "ORDER_CREATED").proofHash, order.guestAccessHash);
+  assert.equal(mails.find(mail => mail.kind === "ACCESS_ROTATED").proofHash,
+    (await db.onlineOrder.findUniqueOrThrow({ where: { id: order.id } })).guestAccessHash);
+  assert(!JSON.stringify(mails).includes(rotated.guestToken));
   const oldFlag = process.env.RETAIL_CHECKOUT_ENABLED;
   try {
     process.env.RETAIL_CHECKOUT_ENABLED = "true";
@@ -43,6 +49,8 @@ module.exports = async ({ db, request, assert, retailOrder }) => {
   await request(kirim, "PUT", 1, { ...shipment, parcelIndex: 20 }, 400);
   const created = await request(kirim, "PUT", 1, shipment, 201);
   assert.equal(created.version, 0);
+  assert.equal(await db.retailEmailOutbox.count({ where: { onlineOrderId: order.id,
+    kind: "SHIPMENT_RECORDED" } }), 1);
   assert.equal((await request(kirim + "?code=" + code, "GET", 1)).shipments.length, 1);
   await request(kirim, "PUT", 1, shipment, 409);
   const edited = await request(kirim, "PUT", 1, { ...shipment, trackingNumber: "SCP654321", expectedVersion: 0 });

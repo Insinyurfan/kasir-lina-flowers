@@ -185,6 +185,7 @@ model OnlineOrder {
   shipments               OnlineOrderShipment[]
   voucherClaim            RetailVoucherClaim?
   paymentAttempt          RetailPaymentAttempt?
+  emails                  RetailEmailOutbox[]
 
   @@index([createdAt])
   @@index([status, createdAt])
@@ -363,6 +364,32 @@ model RetailRefundEvent {
   createdAt DateTime            @default(now())
 
   @@index([refundId, createdAt])
+}
+
+model RetailEmailOutbox {
+  id                String      @id @db.Uuid
+  onlineOrderId     String      @db.Uuid
+  order             OnlineOrder @relation(fields: [onlineOrderId], references: [id], onDelete: Restrict)
+  eventKey          String      @unique
+  kind              String
+  toEmail           String
+  fromEmail         String?
+  ciphertext        String?
+  proofHash         String?
+  status            String      @default("PENDING")
+  version           Int         @default(0)
+  attemptCount      Int         @default(0)
+  firstAttemptAt    DateTime?
+  nextAttemptAt     DateTime?
+  leaseUntil        DateTime?
+  providerMessageId String?
+  errorCode         String?
+  sentAt            DateTime?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+
+  @@index([status, nextAttemptAt, createdAt])
+  @@index([onlineOrderId, createdAt])
 }
 
 model Transaction {

@@ -3,6 +3,7 @@ import { Prisma } from "@/lib/generated/prisma";
 import { requireRole } from "@/lib/apiAuth";
 import { reconcileRefund } from "@/lib/retailRefundWorkflow";
 import { RetailRefundError } from "@/lib/retailRefundService";
+import { scheduleRetailEmailDelivery } from "@/lib/retailEmailSchedule";
 
 const headers = { "Cache-Control": "private, no-store" };
 export async function POST(request: Request) {
@@ -19,7 +20,9 @@ export async function POST(request: Request) {
     const id = (input as Record<string, unknown>).id;
     if (typeof id !== "string" || !/^[0-9a-f-]{36}$/i.test(id))
       return NextResponse.json({ error: "Referensi tidak sah." }, { status: 400, headers });
-    return NextResponse.json(await reconcileRefund(id), { headers });
+    const result = await reconcileRefund(id);
+    scheduleRetailEmailDelivery();
+    return NextResponse.json(result, { headers });
   } catch (error) {
     if (error instanceof RetailRefundError) return NextResponse.json({ error: error.message },
       { status: error.statusCode, headers });

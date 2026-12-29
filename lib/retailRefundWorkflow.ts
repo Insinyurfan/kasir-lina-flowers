@@ -6,6 +6,7 @@ import { refundGateOpen, refundMethodSupported, requestMidtransRefund } from "./
 import { RetailRefundError } from "./retailRefundService";
 import { settleRetailPayment, type PaymentSource } from "./retailPaymentSettlement";
 import type { SessionUser } from "./apiAuth";
+import { enqueueRetailEmail } from "./retailEmail";
 
 const paymentMatches = (details: MidtransRefundDetails, attempt: { providerOrderId: string;
   providerTransactionId: string | null; amount: number; environment: string }, config: MidtransConfig) => {
@@ -137,6 +138,13 @@ export async function reconcileRefund(id: string, details?: MidtransRefundDetail
       providerAcceptedAt: current.providerAcceptedAt ?? new Date(), bankConfirmedAt: confirmed,
       lastCheckedAt: new Date(), version: { increment: 1 } } });
     await tx.retailRefundEvent.create({ data: { refundId: id, action: next } });
+    if (next === "CONFIRMED") {
+      const order = await tx.onlineOrder.findUniqueOrThrow({ where: { id: attempt.onlineOrderId },
+        select: { id: true, code: true, buyerEmail: true } });
+      await enqueueRetailEmail(tx, { orderId: order.id, eventKey: `refund:${id}:confirmed`,
+        kind: "REFUND_CONFIRMED", toEmail: order.buyerEmail, code: order.code,
+        amount: current.amount });
+    }
     return { status: next };
   }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
 }

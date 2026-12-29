@@ -2,6 +2,8 @@ import { createHash, randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { actorFromUser, requireRole } from "@/lib/apiAuth";
+import { enqueueRetailEmail } from "@/lib/retailEmail";
+import { scheduleRetailEmailDelivery } from "@/lib/retailEmailSchedule";
 
 const headers = { "Cache-Control": "private, no-store" };
 export async function POST(request: Request) {
@@ -22,8 +24,14 @@ export async function POST(request: Request) {
     const guestAccessHash = createHash("sha256").update(token).digest("hex");
     const expiresAt = new Date(Date.now() + 180 * 24 * 60 * 60 * 1000);
     const result = await prisma.$transaction(async tx => {
-      const before = await tx.onlineOrder.findUnique({ where: { code }, select: { id: true, guestAccessHash: true } });
+      const before = await tx.onlineOrder.findUnique({ where: { code },
+        select: { id: true, guestAccessHash: true, buyerEmail: true } });
       if (!before) return "missing";
+      await tx.$queryRaw`SELECT id FROM "OnlineOrder" WHERE id = ${before.id}::uuid FOR UPDATE`;
+      const sending = await tx.retailEmailOutbox.findFirst({ where: { onlineOrderId: before.id,
+        proofHash: before.guestAccessHash, status: "SENDING", leaseUntil: { gt: new Date() } },
+        select: { id: true } });
+      if (sending) return "conflict";
       const updated = await tx.onlineOrder.updateMany({ where: { id: before.id,
         guestAccessHash: before.guestAccessHash }, data: { guestAccessHash, guestAccessExpiresAt: expiresAt } });
       if (updated.count !== 1) return "conflict";
@@ -31,10 +39,14 @@ export async function POST(request: Request) {
         action: "ROTASI", title: "Akses tamu diterbitkan ulang", description: `Pesanan ${code}`,
         actorId: actor.id, actorName: actor.name, actorRole: actor.role,
         metadata: { code, expiresAt: expiresAt.toISOString() } } });
+      await enqueueRetailEmail(tx, { orderId: before.id, eventKey: `order:${before.id}:access:${guestAccessHash}`,
+        kind: "ACCESS_ROTATED", toEmail: before.buyerEmail, code,
+        proof: token, proofHash: guestAccessHash });
       return "ok";
     });
     if (result === "missing") return NextResponse.json({ error: "Pesanan tidak ditemukan." }, { status: 404, headers });
     if (result === "conflict") return NextResponse.json({ error: "Akses berubah. Muat ulang." }, { status: 409, headers });
+    scheduleRetailEmailDelivery();
     return NextResponse.json({ code, guestToken: token, expiresAt }, { headers });
   } catch { return NextResponse.json({ error: "Akses belum dapat diterbitkan ulang." }, { status: 500, headers }); }
 }

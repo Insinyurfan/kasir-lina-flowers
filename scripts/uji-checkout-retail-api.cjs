@@ -74,6 +74,12 @@ module.exports = async ({ db, request, call, assert }) => {
     assert.equal(stored.history[0].toStatus, "WAITING_PAYMENT");
     assert.notEqual(stored.idempotencyHash, body.idempotencyKey);
     assert.notEqual(stored.guestAccessHash, created.guestToken);
+    const firstMail = await db.retailEmailOutbox.findFirstOrThrow({ where: {
+      onlineOrderId: stored.id, kind: "ORDER_CREATED" } });
+    assert.equal(firstMail.status, "PENDING");
+    assert.equal(firstMail.proofHash, stored.guestAccessHash);
+    assert(!firstMail.ciphertext.includes(created.guestToken));
+    assert.equal(await db.retailEmailOutbox.count({ where: { onlineOrderId: stored.id } }), 1);
     assert.equal(await db.transaction.count(), countBefore);
     const duplicateBody = { ...body, idempotencyKey: randomUUID() };
     const parallel = await Promise.all([call(orderPath, "POST", 0, duplicateBody),
@@ -82,6 +88,7 @@ module.exports = async ({ db, request, call, assert }) => {
     const parallelOrders = await Promise.all(parallel.map(response => response.json()));
     assert.equal(parallelOrders[0].code, parallelOrders[1].code);
     assert.equal(await db.onlineOrder.count(), 2);
+    assert.equal(await db.retailEmailOutbox.count({ where: { kind: "ORDER_CREATED" } }), 2);
     const variantPrice = await db.productPrice.findFirstOrThrow({ where: { productId: product.id,
       channel: "RETAIL", variantId: option.id } });
     const price = variantPrice.mode === "INHERIT" ? await db.productPrice.findFirstOrThrow({ where: {

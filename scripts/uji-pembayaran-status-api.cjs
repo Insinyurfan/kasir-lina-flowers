@@ -39,6 +39,8 @@ module.exports = async ({ db, request, call, assert, paymentOrder, voucherOrder,
     await request(webhook, "POST", 0, signed(paid));
     assert.equal((await db.onlineOrder.findUniqueOrThrow({ where: { code: paymentOrder.code } })).status, "PAID");
     assert.equal(await db.onlineOrderStatusHistory.count({ where: { onlineOrderId: paidOrder.id, toStatus: "PAID" } }), 1);
+    assert.equal(await db.retailEmailOutbox.count({ where: { onlineOrderId: paidOrder.id,
+      kind: "PAYMENT_PAID" } }), 1);
     assert.equal(await db.retailPaymentEvent.count({ where: { attempt: { providerOrderId: paid.order_id } } }), 1);
     providerStatus = statusFor(paymentOrder.code, paidOrder.total, "pending", "201");
     await request(webhook, "POST", 0, signed(providerStatus));
@@ -60,6 +62,8 @@ module.exports = async ({ db, request, call, assert, paymentOrder, voucherOrder,
     providerStatus = statusFor(goodsOrder.code, goodsStored.total, "expire", "202");
     assert.equal((await request(reconcile, "POST", 1, { providerOrderId: providerStatus.order_id })).status, "EXPIRED");
     assert.equal((await db.onlineOrder.findUniqueOrThrow({ where: { code: goodsOrder.code } })).status, "EXPIRED");
+    assert.equal(await db.retailEmailOutbox.count({ where: { onlineOrderId: goodsStored.id,
+      kind: "PAYMENT_EXPIRED" } }), 1);
     assert.equal((await db.retailVoucherClaim.findUniqueOrThrow({ where: { onlineOrderId: goodsStored.id } })).status, "RELEASED");
     providerStatus = statusFor(goodsOrder.code, goodsStored.total, "settlement");
     await request(webhook, "POST", 0, signed(providerStatus));

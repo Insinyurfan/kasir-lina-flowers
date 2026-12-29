@@ -4,6 +4,7 @@ import prisma from "@/lib/prisma";
 import { midtransConfig, validMidtransSignature } from "@/lib/midtransSnap";
 import { getMidtransRefundDetails } from "@/lib/midtransRefundStatus";
 import { reconcilePaymentOrRefund } from "@/lib/retailRefundWorkflow";
+import { scheduleRetailEmailDelivery } from "@/lib/retailEmailSchedule";
 
 const headers = { "Cache-Control": "no-store" };
 export async function POST(request: Request) {
@@ -26,6 +27,7 @@ export async function POST(request: Request) {
     const details = await getMidtransRefundDetails(config, lookup);
     if (!details) return NextResponse.json({ error: "Status provider belum tersedia." }, { status: 503, headers });
     await reconcilePaymentOrRefund(attempt, details, config, "WEBHOOK");
+    scheduleRetailEmailDelivery();
     return NextResponse.json({ received: true }, { headers });
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2034")

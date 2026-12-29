@@ -6,6 +6,7 @@ import type { RetailDestination } from "./retailShippingDestination";
 import prisma from "./prisma";
 import type { Prisma } from "./generated/prisma";
 import { voucherDiscount, voucherEligible } from "./retailVoucher";
+import { retailEmailCheckoutReady } from "./retailEmail";
 
 export class CheckoutVoucherConflict extends Error {}
 export async function loadCheckoutVoucher(code: string | null, db: typeof prisma | Prisma.TransactionClient = prisma) {
@@ -18,7 +19,7 @@ export async function loadCheckoutVoucher(code: string | null, db: typeof prisma
   return voucher;
 }
 
-export const checkoutEnabled = () => process.env.RETAIL_CHECKOUT_ENABLED === "true";
+export const checkoutEnabled = () => process.env.RETAIL_CHECKOUT_ENABLED === "true" && retailEmailCheckoutReady();
 export type CheckoutPreviewResult = Awaited<ReturnType<typeof previewRetailCheckout>>;
 
 export async function previewRetailCheckout(rows: CheckoutChoice[], destination: RetailDestination, ip: string) {

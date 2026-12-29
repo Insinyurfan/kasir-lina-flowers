@@ -75,6 +75,7 @@ const PENGIRIMAN_RETAIL: MenuNavigasi = { href: "/pengiriman-retail", label: "Pe
 const VOUCHER_RETAIL: MenuNavigasi = { href: "/voucher-retail", label: "Voucher Retail", Ikon: ReceiptHistoryIcon, syarat: "ownerAdmin" };
 const PEMBAYARAN_RETAIL: MenuNavigasi = { href: "/pembayaran-retail", label: "Pembayaran Retail", Ikon: HandCoins, syarat: "ownerAdmin" };
 const REFUND_RETAIL: MenuNavigasi = { href: "/refund-retail", label: "Refund Retail", Ikon: Wallet, syarat: "ownerAdmin" };
+const EMAIL_RETAIL: MenuNavigasi = { href: "/email-retail", label: "Email Retail", Ikon: Inbox, syarat: "ownerAdmin" };
 const PELANGGAN: MenuNavigasi = { href: "/pelanggan", label: "Pelanggan", Ikon: Contact, syarat: "kecualiTamu" };
 const PENGRAJIN: MenuNavigasi = { href: "/pengrajin", label: "Pengrajin", Ikon: Users, syarat: "ownerAdmin" };
 
@@ -131,7 +132,7 @@ export const KELOMPOK_MENU: KelompokMenu[] = [
   {
     id: "keuangan",
     label: "Keuangan",
-    menu: [PIUTANG, PENGELUARAN, VOUCHER_RETAIL, PEMBAYARAN_RETAIL, REFUND_RETAIL, LABA_RUGI, LAPORAN],
+    menu: [PIUTANG, PENGELUARAN, VOUCHER_RETAIL, PEMBAYARAN_RETAIL, REFUND_RETAIL, EMAIL_RETAIL, LABA_RUGI, LAPORAN],
   },
   {
     id: "data",
@@ -172,6 +173,7 @@ export const URUTAN_LACI_HP: MenuNavigasi[] = [
   VOUCHER_RETAIL,
   PEMBAYARAN_RETAIL,
   REFUND_RETAIL,
+  EMAIL_RETAIL,
   LABA_RUGI,
 ];
 

@@ -86,6 +86,8 @@ module.exports = async ({ db, request, call, assert, paymentOrder }) => {
     assert.equal((await request(path + "/rekonsiliasi", "POST", 1, { id: approved[0].id })).status, "CONFIRMED");
     assert.equal((await request(path + "/rekonsiliasi", "POST", 1, { id: approved[0].id })).status, "CONFIRMED");
     assert.equal(await db.retailRefundEvent.count({ where: { refundId: approved[0].id, action: "CONFIRMED" } }), 1);
+    assert.equal(await db.retailEmailOutbox.count({ where: { onlineOrderId: order.id,
+      kind: "REFUND_CONFIRMED" } }), 1);
     const callback = { order_id: code + "-P1", status_code: "200", gross_amount: order.total + ".00",
       transaction_id: transactionId, transaction_status: "partial_refund" };
     callback.signature_key = createHash("sha512").update(callback.order_id + callback.status_code +
@@ -93,6 +95,8 @@ module.exports = async ({ db, request, call, assert, paymentOrder }) => {
     await request("pembayaran-retail/webhook", "POST", 0, callback);
     await request("pembayaran-retail/webhook", "POST", 0, callback);
     assert.equal(await db.retailRefundEvent.count({ where: { refundId: approved[0].id, action: "CONFIRMED" } }), 1);
+    assert.equal(await db.retailEmailOutbox.count({ where: { onlineOrderId: order.id,
+      kind: "REFUND_CONFIRMED" } }), 1);
     assert.equal(await db.retailPaymentAnomaly.count({ where: { attempt: { onlineOrderId: order.id } } }), 0);
     require("./uji-akses.cjs").load("@/lib/rateLimit").clearRateLimit("retail-tracking:unknown");
     await request("pesanan-online/lacak", "POST", 0, { code, guestToken: "b".repeat(64) }, 404);

@@ -109,6 +109,11 @@ export type RetailRefundRequest = $Result.DefaultSelection<Prisma.$RetailRefundR
  */
 export type RetailRefundEvent = $Result.DefaultSelection<Prisma.$RetailRefundEventPayload>
 /**
+ * Model RetailEmailOutbox
+ * 
+ */
+export type RetailEmailOutbox = $Result.DefaultSelection<Prisma.$RetailEmailOutboxPayload>
+/**
  * Model Transaction
  * 
  */
@@ -531,6 +536,16 @@ export class PrismaClient<
     * ```
     */
   get retailRefundEvent(): Prisma.RetailRefundEventDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.retailEmailOutbox`: Exposes CRUD operations for the **RetailEmailOutbox** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RetailEmailOutboxes
+    * const retailEmailOutboxes = await prisma.retailEmailOutbox.findMany()
+    * ```
+    */
+  get retailEmailOutbox(): Prisma.RetailEmailOutboxDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.transaction`: Exposes CRUD operations for the **Transaction** model.
@@ -1221,6 +1236,7 @@ export namespace Prisma {
     RetailPaymentAnomaly: 'RetailPaymentAnomaly',
     RetailRefundRequest: 'RetailRefundRequest',
     RetailRefundEvent: 'RetailRefundEvent',
+    RetailEmailOutbox: 'RetailEmailOutbox',
     Transaction: 'Transaction',
     Payment: 'Payment',
     Expense: 'Expense',
@@ -1262,7 +1278,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "product" | "productVariant" | "catalogCategory" | "retailShippingOrigin" | "retailPackingRule" | "retailQuoteBudget" | "retailPackingFeePolicy" | "onlineOrder" | "onlineOrderItem" | "onlineOrderStatusHistory" | "onlineOrderShipment" | "retailVoucher" | "retailVoucherClaim" | "retailPaymentAttempt" | "retailPaymentEvent" | "retailPaymentAnomaly" | "retailRefundRequest" | "retailRefundEvent" | "transaction" | "payment" | "expense" | "transactionItem" | "kelompok" | "pengrajin" | "tarifPengrajin" | "penugasan" | "setoran" | "penarikan" | "storeSetting" | "customerPrice" | "customer" | "customerCode" | "notification" | "activityLog" | "userCart" | "userCartItem" | "orderRequest" | "orderStatusHistory" | "orderRequestItem" | "productUnit" | "productPrice"
+      modelProps: "user" | "product" | "productVariant" | "catalogCategory" | "retailShippingOrigin" | "retailPackingRule" | "retailQuoteBudget" | "retailPackingFeePolicy" | "onlineOrder" | "onlineOrderItem" | "onlineOrderStatusHistory" | "onlineOrderShipment" | "retailVoucher" | "retailVoucherClaim" | "retailPaymentAttempt" | "retailPaymentEvent" | "retailPaymentAnomaly" | "retailRefundRequest" | "retailRefundEvent" | "retailEmailOutbox" | "transaction" | "payment" | "expense" | "transactionItem" | "kelompok" | "pengrajin" | "tarifPengrajin" | "penugasan" | "setoran" | "penarikan" | "storeSetting" | "customerPrice" | "customer" | "customerCode" | "notification" | "activityLog" | "userCart" | "userCartItem" | "orderRequest" | "orderStatusHistory" | "orderRequestItem" | "productUnit" | "productPrice"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2669,6 +2685,80 @@ export namespace Prisma {
           count: {
             args: Prisma.RetailRefundEventCountArgs<ExtArgs>
             result: $Utils.Optional<RetailRefundEventCountAggregateOutputType> | number
+          }
+        }
+      }
+      RetailEmailOutbox: {
+        payload: Prisma.$RetailEmailOutboxPayload<ExtArgs>
+        fields: Prisma.RetailEmailOutboxFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RetailEmailOutboxFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailEmailOutboxPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RetailEmailOutboxFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailEmailOutboxPayload>
+          }
+          findFirst: {
+            args: Prisma.RetailEmailOutboxFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailEmailOutboxPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RetailEmailOutboxFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailEmailOutboxPayload>
+          }
+          findMany: {
+            args: Prisma.RetailEmailOutboxFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailEmailOutboxPayload>[]
+          }
+          create: {
+            args: Prisma.RetailEmailOutboxCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailEmailOutboxPayload>
+          }
+          createMany: {
+            args: Prisma.RetailEmailOutboxCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RetailEmailOutboxCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailEmailOutboxPayload>[]
+          }
+          delete: {
+            args: Prisma.RetailEmailOutboxDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailEmailOutboxPayload>
+          }
+          update: {
+            args: Prisma.RetailEmailOutboxUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailEmailOutboxPayload>
+          }
+          deleteMany: {
+            args: Prisma.RetailEmailOutboxDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RetailEmailOutboxUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.RetailEmailOutboxUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailEmailOutboxPayload>[]
+          }
+          upsert: {
+            args: Prisma.RetailEmailOutboxUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailEmailOutboxPayload>
+          }
+          aggregate: {
+            args: Prisma.RetailEmailOutboxAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRetailEmailOutbox>
+          }
+          groupBy: {
+            args: Prisma.RetailEmailOutboxGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RetailEmailOutboxGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RetailEmailOutboxCountArgs<ExtArgs>
+            result: $Utils.Optional<RetailEmailOutboxCountAggregateOutputType> | number
           }
         }
       }
@@ -4489,6 +4579,7 @@ export namespace Prisma {
     retailPaymentAnomaly?: RetailPaymentAnomalyOmit
     retailRefundRequest?: RetailRefundRequestOmit
     retailRefundEvent?: RetailRefundEventOmit
+    retailEmailOutbox?: RetailEmailOutboxOmit
     transaction?: TransactionOmit
     payment?: PaymentOmit
     expense?: ExpenseOmit
@@ -4782,12 +4873,14 @@ export namespace Prisma {
     items: number
     history: number
     shipments: number
+    emails: number
   }
 
   export type OnlineOrderCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     items?: boolean | OnlineOrderCountOutputTypeCountItemsArgs
     history?: boolean | OnlineOrderCountOutputTypeCountHistoryArgs
     shipments?: boolean | OnlineOrderCountOutputTypeCountShipmentsArgs
+    emails?: boolean | OnlineOrderCountOutputTypeCountEmailsArgs
   }
 
   // Custom InputTypes
@@ -4820,6 +4913,13 @@ export namespace Prisma {
    */
   export type OnlineOrderCountOutputTypeCountShipmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: OnlineOrderShipmentWhereInput
+  }
+
+  /**
+   * OnlineOrderCountOutputType without action
+   */
+  export type OnlineOrderCountOutputTypeCountEmailsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailEmailOutboxWhereInput
   }
 
 
@@ -15391,6 +15491,7 @@ export namespace Prisma {
     shipments?: boolean | OnlineOrder$shipmentsArgs<ExtArgs>
     voucherClaim?: boolean | OnlineOrder$voucherClaimArgs<ExtArgs>
     paymentAttempt?: boolean | OnlineOrder$paymentAttemptArgs<ExtArgs>
+    emails?: boolean | OnlineOrder$emailsArgs<ExtArgs>
     _count?: boolean | OnlineOrderCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["onlineOrder"]>
 
@@ -15491,6 +15592,7 @@ export namespace Prisma {
     shipments?: boolean | OnlineOrder$shipmentsArgs<ExtArgs>
     voucherClaim?: boolean | OnlineOrder$voucherClaimArgs<ExtArgs>
     paymentAttempt?: boolean | OnlineOrder$paymentAttemptArgs<ExtArgs>
+    emails?: boolean | OnlineOrder$emailsArgs<ExtArgs>
     _count?: boolean | OnlineOrderCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type OnlineOrderIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -15504,6 +15606,7 @@ export namespace Prisma {
       shipments: Prisma.$OnlineOrderShipmentPayload<ExtArgs>[]
       voucherClaim: Prisma.$RetailVoucherClaimPayload<ExtArgs> | null
       paymentAttempt: Prisma.$RetailPaymentAttemptPayload<ExtArgs> | null
+      emails: Prisma.$RetailEmailOutboxPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -15932,6 +16035,7 @@ export namespace Prisma {
     shipments<T extends OnlineOrder$shipmentsArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrder$shipmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OnlineOrderShipmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     voucherClaim<T extends OnlineOrder$voucherClaimArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrder$voucherClaimArgs<ExtArgs>>): Prisma__RetailVoucherClaimClient<$Result.GetResult<Prisma.$RetailVoucherClaimPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     paymentAttempt<T extends OnlineOrder$paymentAttemptArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrder$paymentAttemptArgs<ExtArgs>>): Prisma__RetailPaymentAttemptClient<$Result.GetResult<Prisma.$RetailPaymentAttemptPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    emails<T extends OnlineOrder$emailsArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrder$emailsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailEmailOutboxPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -16483,6 +16587,30 @@ export namespace Prisma {
      */
     include?: RetailPaymentAttemptInclude<ExtArgs> | null
     where?: RetailPaymentAttemptWhereInput
+  }
+
+  /**
+   * OnlineOrder.emails
+   */
+  export type OnlineOrder$emailsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailEmailOutbox
+     */
+    select?: RetailEmailOutboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailEmailOutbox
+     */
+    omit?: RetailEmailOutboxOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailEmailOutboxInclude<ExtArgs> | null
+    where?: RetailEmailOutboxWhereInput
+    orderBy?: RetailEmailOutboxOrderByWithRelationInput | RetailEmailOutboxOrderByWithRelationInput[]
+    cursor?: RetailEmailOutboxWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RetailEmailOutboxScalarFieldEnum | RetailEmailOutboxScalarFieldEnum[]
   }
 
   /**
@@ -28395,6 +28523,1284 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: RetailRefundEventInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model RetailEmailOutbox
+   */
+
+  export type AggregateRetailEmailOutbox = {
+    _count: RetailEmailOutboxCountAggregateOutputType | null
+    _avg: RetailEmailOutboxAvgAggregateOutputType | null
+    _sum: RetailEmailOutboxSumAggregateOutputType | null
+    _min: RetailEmailOutboxMinAggregateOutputType | null
+    _max: RetailEmailOutboxMaxAggregateOutputType | null
+  }
+
+  export type RetailEmailOutboxAvgAggregateOutputType = {
+    version: number | null
+    attemptCount: number | null
+  }
+
+  export type RetailEmailOutboxSumAggregateOutputType = {
+    version: number | null
+    attemptCount: number | null
+  }
+
+  export type RetailEmailOutboxMinAggregateOutputType = {
+    id: string | null
+    onlineOrderId: string | null
+    eventKey: string | null
+    kind: string | null
+    toEmail: string | null
+    fromEmail: string | null
+    ciphertext: string | null
+    proofHash: string | null
+    status: string | null
+    version: number | null
+    attemptCount: number | null
+    firstAttemptAt: Date | null
+    nextAttemptAt: Date | null
+    leaseUntil: Date | null
+    providerMessageId: string | null
+    errorCode: string | null
+    sentAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RetailEmailOutboxMaxAggregateOutputType = {
+    id: string | null
+    onlineOrderId: string | null
+    eventKey: string | null
+    kind: string | null
+    toEmail: string | null
+    fromEmail: string | null
+    ciphertext: string | null
+    proofHash: string | null
+    status: string | null
+    version: number | null
+    attemptCount: number | null
+    firstAttemptAt: Date | null
+    nextAttemptAt: Date | null
+    leaseUntil: Date | null
+    providerMessageId: string | null
+    errorCode: string | null
+    sentAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RetailEmailOutboxCountAggregateOutputType = {
+    id: number
+    onlineOrderId: number
+    eventKey: number
+    kind: number
+    toEmail: number
+    fromEmail: number
+    ciphertext: number
+    proofHash: number
+    status: number
+    version: number
+    attemptCount: number
+    firstAttemptAt: number
+    nextAttemptAt: number
+    leaseUntil: number
+    providerMessageId: number
+    errorCode: number
+    sentAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type RetailEmailOutboxAvgAggregateInputType = {
+    version?: true
+    attemptCount?: true
+  }
+
+  export type RetailEmailOutboxSumAggregateInputType = {
+    version?: true
+    attemptCount?: true
+  }
+
+  export type RetailEmailOutboxMinAggregateInputType = {
+    id?: true
+    onlineOrderId?: true
+    eventKey?: true
+    kind?: true
+    toEmail?: true
+    fromEmail?: true
+    ciphertext?: true
+    proofHash?: true
+    status?: true
+    version?: true
+    attemptCount?: true
+    firstAttemptAt?: true
+    nextAttemptAt?: true
+    leaseUntil?: true
+    providerMessageId?: true
+    errorCode?: true
+    sentAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RetailEmailOutboxMaxAggregateInputType = {
+    id?: true
+    onlineOrderId?: true
+    eventKey?: true
+    kind?: true
+    toEmail?: true
+    fromEmail?: true
+    ciphertext?: true
+    proofHash?: true
+    status?: true
+    version?: true
+    attemptCount?: true
+    firstAttemptAt?: true
+    nextAttemptAt?: true
+    leaseUntil?: true
+    providerMessageId?: true
+    errorCode?: true
+    sentAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RetailEmailOutboxCountAggregateInputType = {
+    id?: true
+    onlineOrderId?: true
+    eventKey?: true
+    kind?: true
+    toEmail?: true
+    fromEmail?: true
+    ciphertext?: true
+    proofHash?: true
+    status?: true
+    version?: true
+    attemptCount?: true
+    firstAttemptAt?: true
+    nextAttemptAt?: true
+    leaseUntil?: true
+    providerMessageId?: true
+    errorCode?: true
+    sentAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type RetailEmailOutboxAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailEmailOutbox to aggregate.
+     */
+    where?: RetailEmailOutboxWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailEmailOutboxes to fetch.
+     */
+    orderBy?: RetailEmailOutboxOrderByWithRelationInput | RetailEmailOutboxOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RetailEmailOutboxWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailEmailOutboxes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailEmailOutboxes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RetailEmailOutboxes
+    **/
+    _count?: true | RetailEmailOutboxCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RetailEmailOutboxAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RetailEmailOutboxSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RetailEmailOutboxMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RetailEmailOutboxMaxAggregateInputType
+  }
+
+  export type GetRetailEmailOutboxAggregateType<T extends RetailEmailOutboxAggregateArgs> = {
+        [P in keyof T & keyof AggregateRetailEmailOutbox]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRetailEmailOutbox[P]>
+      : GetScalarType<T[P], AggregateRetailEmailOutbox[P]>
+  }
+
+
+
+
+  export type RetailEmailOutboxGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailEmailOutboxWhereInput
+    orderBy?: RetailEmailOutboxOrderByWithAggregationInput | RetailEmailOutboxOrderByWithAggregationInput[]
+    by: RetailEmailOutboxScalarFieldEnum[] | RetailEmailOutboxScalarFieldEnum
+    having?: RetailEmailOutboxScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RetailEmailOutboxCountAggregateInputType | true
+    _avg?: RetailEmailOutboxAvgAggregateInputType
+    _sum?: RetailEmailOutboxSumAggregateInputType
+    _min?: RetailEmailOutboxMinAggregateInputType
+    _max?: RetailEmailOutboxMaxAggregateInputType
+  }
+
+  export type RetailEmailOutboxGroupByOutputType = {
+    id: string
+    onlineOrderId: string
+    eventKey: string
+    kind: string
+    toEmail: string
+    fromEmail: string | null
+    ciphertext: string | null
+    proofHash: string | null
+    status: string
+    version: number
+    attemptCount: number
+    firstAttemptAt: Date | null
+    nextAttemptAt: Date | null
+    leaseUntil: Date | null
+    providerMessageId: string | null
+    errorCode: string | null
+    sentAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: RetailEmailOutboxCountAggregateOutputType | null
+    _avg: RetailEmailOutboxAvgAggregateOutputType | null
+    _sum: RetailEmailOutboxSumAggregateOutputType | null
+    _min: RetailEmailOutboxMinAggregateOutputType | null
+    _max: RetailEmailOutboxMaxAggregateOutputType | null
+  }
+
+  type GetRetailEmailOutboxGroupByPayload<T extends RetailEmailOutboxGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RetailEmailOutboxGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RetailEmailOutboxGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RetailEmailOutboxGroupByOutputType[P]>
+            : GetScalarType<T[P], RetailEmailOutboxGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RetailEmailOutboxSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    onlineOrderId?: boolean
+    eventKey?: boolean
+    kind?: boolean
+    toEmail?: boolean
+    fromEmail?: boolean
+    ciphertext?: boolean
+    proofHash?: boolean
+    status?: boolean
+    version?: boolean
+    attemptCount?: boolean
+    firstAttemptAt?: boolean
+    nextAttemptAt?: boolean
+    leaseUntil?: boolean
+    providerMessageId?: boolean
+    errorCode?: boolean
+    sentAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailEmailOutbox"]>
+
+  export type RetailEmailOutboxSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    onlineOrderId?: boolean
+    eventKey?: boolean
+    kind?: boolean
+    toEmail?: boolean
+    fromEmail?: boolean
+    ciphertext?: boolean
+    proofHash?: boolean
+    status?: boolean
+    version?: boolean
+    attemptCount?: boolean
+    firstAttemptAt?: boolean
+    nextAttemptAt?: boolean
+    leaseUntil?: boolean
+    providerMessageId?: boolean
+    errorCode?: boolean
+    sentAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailEmailOutbox"]>
+
+  export type RetailEmailOutboxSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    onlineOrderId?: boolean
+    eventKey?: boolean
+    kind?: boolean
+    toEmail?: boolean
+    fromEmail?: boolean
+    ciphertext?: boolean
+    proofHash?: boolean
+    status?: boolean
+    version?: boolean
+    attemptCount?: boolean
+    firstAttemptAt?: boolean
+    nextAttemptAt?: boolean
+    leaseUntil?: boolean
+    providerMessageId?: boolean
+    errorCode?: boolean
+    sentAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailEmailOutbox"]>
+
+  export type RetailEmailOutboxSelectScalar = {
+    id?: boolean
+    onlineOrderId?: boolean
+    eventKey?: boolean
+    kind?: boolean
+    toEmail?: boolean
+    fromEmail?: boolean
+    ciphertext?: boolean
+    proofHash?: boolean
+    status?: boolean
+    version?: boolean
+    attemptCount?: boolean
+    firstAttemptAt?: boolean
+    nextAttemptAt?: boolean
+    leaseUntil?: boolean
+    providerMessageId?: boolean
+    errorCode?: boolean
+    sentAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type RetailEmailOutboxOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "onlineOrderId" | "eventKey" | "kind" | "toEmail" | "fromEmail" | "ciphertext" | "proofHash" | "status" | "version" | "attemptCount" | "firstAttemptAt" | "nextAttemptAt" | "leaseUntil" | "providerMessageId" | "errorCode" | "sentAt" | "createdAt" | "updatedAt", ExtArgs["result"]["retailEmailOutbox"]>
+  export type RetailEmailOutboxInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }
+  export type RetailEmailOutboxIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }
+  export type RetailEmailOutboxIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }
+
+  export type $RetailEmailOutboxPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RetailEmailOutbox"
+    objects: {
+      order: Prisma.$OnlineOrderPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      onlineOrderId: string
+      eventKey: string
+      kind: string
+      toEmail: string
+      fromEmail: string | null
+      ciphertext: string | null
+      proofHash: string | null
+      status: string
+      version: number
+      attemptCount: number
+      firstAttemptAt: Date | null
+      nextAttemptAt: Date | null
+      leaseUntil: Date | null
+      providerMessageId: string | null
+      errorCode: string | null
+      sentAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["retailEmailOutbox"]>
+    composites: {}
+  }
+
+  type RetailEmailOutboxGetPayload<S extends boolean | null | undefined | RetailEmailOutboxDefaultArgs> = $Result.GetResult<Prisma.$RetailEmailOutboxPayload, S>
+
+  type RetailEmailOutboxCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RetailEmailOutboxFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RetailEmailOutboxCountAggregateInputType | true
+    }
+
+  export interface RetailEmailOutboxDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RetailEmailOutbox'], meta: { name: 'RetailEmailOutbox' } }
+    /**
+     * Find zero or one RetailEmailOutbox that matches the filter.
+     * @param {RetailEmailOutboxFindUniqueArgs} args - Arguments to find a RetailEmailOutbox
+     * @example
+     * // Get one RetailEmailOutbox
+     * const retailEmailOutbox = await prisma.retailEmailOutbox.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RetailEmailOutboxFindUniqueArgs>(args: SelectSubset<T, RetailEmailOutboxFindUniqueArgs<ExtArgs>>): Prisma__RetailEmailOutboxClient<$Result.GetResult<Prisma.$RetailEmailOutboxPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one RetailEmailOutbox that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RetailEmailOutboxFindUniqueOrThrowArgs} args - Arguments to find a RetailEmailOutbox
+     * @example
+     * // Get one RetailEmailOutbox
+     * const retailEmailOutbox = await prisma.retailEmailOutbox.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RetailEmailOutboxFindUniqueOrThrowArgs>(args: SelectSubset<T, RetailEmailOutboxFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RetailEmailOutboxClient<$Result.GetResult<Prisma.$RetailEmailOutboxPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailEmailOutbox that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailEmailOutboxFindFirstArgs} args - Arguments to find a RetailEmailOutbox
+     * @example
+     * // Get one RetailEmailOutbox
+     * const retailEmailOutbox = await prisma.retailEmailOutbox.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RetailEmailOutboxFindFirstArgs>(args?: SelectSubset<T, RetailEmailOutboxFindFirstArgs<ExtArgs>>): Prisma__RetailEmailOutboxClient<$Result.GetResult<Prisma.$RetailEmailOutboxPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailEmailOutbox that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailEmailOutboxFindFirstOrThrowArgs} args - Arguments to find a RetailEmailOutbox
+     * @example
+     * // Get one RetailEmailOutbox
+     * const retailEmailOutbox = await prisma.retailEmailOutbox.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RetailEmailOutboxFindFirstOrThrowArgs>(args?: SelectSubset<T, RetailEmailOutboxFindFirstOrThrowArgs<ExtArgs>>): Prisma__RetailEmailOutboxClient<$Result.GetResult<Prisma.$RetailEmailOutboxPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more RetailEmailOutboxes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailEmailOutboxFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RetailEmailOutboxes
+     * const retailEmailOutboxes = await prisma.retailEmailOutbox.findMany()
+     * 
+     * // Get first 10 RetailEmailOutboxes
+     * const retailEmailOutboxes = await prisma.retailEmailOutbox.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const retailEmailOutboxWithIdOnly = await prisma.retailEmailOutbox.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RetailEmailOutboxFindManyArgs>(args?: SelectSubset<T, RetailEmailOutboxFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailEmailOutboxPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a RetailEmailOutbox.
+     * @param {RetailEmailOutboxCreateArgs} args - Arguments to create a RetailEmailOutbox.
+     * @example
+     * // Create one RetailEmailOutbox
+     * const RetailEmailOutbox = await prisma.retailEmailOutbox.create({
+     *   data: {
+     *     // ... data to create a RetailEmailOutbox
+     *   }
+     * })
+     * 
+     */
+    create<T extends RetailEmailOutboxCreateArgs>(args: SelectSubset<T, RetailEmailOutboxCreateArgs<ExtArgs>>): Prisma__RetailEmailOutboxClient<$Result.GetResult<Prisma.$RetailEmailOutboxPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many RetailEmailOutboxes.
+     * @param {RetailEmailOutboxCreateManyArgs} args - Arguments to create many RetailEmailOutboxes.
+     * @example
+     * // Create many RetailEmailOutboxes
+     * const retailEmailOutbox = await prisma.retailEmailOutbox.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RetailEmailOutboxCreateManyArgs>(args?: SelectSubset<T, RetailEmailOutboxCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many RetailEmailOutboxes and returns the data saved in the database.
+     * @param {RetailEmailOutboxCreateManyAndReturnArgs} args - Arguments to create many RetailEmailOutboxes.
+     * @example
+     * // Create many RetailEmailOutboxes
+     * const retailEmailOutbox = await prisma.retailEmailOutbox.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many RetailEmailOutboxes and only return the `id`
+     * const retailEmailOutboxWithIdOnly = await prisma.retailEmailOutbox.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RetailEmailOutboxCreateManyAndReturnArgs>(args?: SelectSubset<T, RetailEmailOutboxCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailEmailOutboxPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a RetailEmailOutbox.
+     * @param {RetailEmailOutboxDeleteArgs} args - Arguments to delete one RetailEmailOutbox.
+     * @example
+     * // Delete one RetailEmailOutbox
+     * const RetailEmailOutbox = await prisma.retailEmailOutbox.delete({
+     *   where: {
+     *     // ... filter to delete one RetailEmailOutbox
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RetailEmailOutboxDeleteArgs>(args: SelectSubset<T, RetailEmailOutboxDeleteArgs<ExtArgs>>): Prisma__RetailEmailOutboxClient<$Result.GetResult<Prisma.$RetailEmailOutboxPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one RetailEmailOutbox.
+     * @param {RetailEmailOutboxUpdateArgs} args - Arguments to update one RetailEmailOutbox.
+     * @example
+     * // Update one RetailEmailOutbox
+     * const retailEmailOutbox = await prisma.retailEmailOutbox.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RetailEmailOutboxUpdateArgs>(args: SelectSubset<T, RetailEmailOutboxUpdateArgs<ExtArgs>>): Prisma__RetailEmailOutboxClient<$Result.GetResult<Prisma.$RetailEmailOutboxPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more RetailEmailOutboxes.
+     * @param {RetailEmailOutboxDeleteManyArgs} args - Arguments to filter RetailEmailOutboxes to delete.
+     * @example
+     * // Delete a few RetailEmailOutboxes
+     * const { count } = await prisma.retailEmailOutbox.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RetailEmailOutboxDeleteManyArgs>(args?: SelectSubset<T, RetailEmailOutboxDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailEmailOutboxes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailEmailOutboxUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RetailEmailOutboxes
+     * const retailEmailOutbox = await prisma.retailEmailOutbox.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RetailEmailOutboxUpdateManyArgs>(args: SelectSubset<T, RetailEmailOutboxUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailEmailOutboxes and returns the data updated in the database.
+     * @param {RetailEmailOutboxUpdateManyAndReturnArgs} args - Arguments to update many RetailEmailOutboxes.
+     * @example
+     * // Update many RetailEmailOutboxes
+     * const retailEmailOutbox = await prisma.retailEmailOutbox.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more RetailEmailOutboxes and only return the `id`
+     * const retailEmailOutboxWithIdOnly = await prisma.retailEmailOutbox.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends RetailEmailOutboxUpdateManyAndReturnArgs>(args: SelectSubset<T, RetailEmailOutboxUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailEmailOutboxPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one RetailEmailOutbox.
+     * @param {RetailEmailOutboxUpsertArgs} args - Arguments to update or create a RetailEmailOutbox.
+     * @example
+     * // Update or create a RetailEmailOutbox
+     * const retailEmailOutbox = await prisma.retailEmailOutbox.upsert({
+     *   create: {
+     *     // ... data to create a RetailEmailOutbox
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RetailEmailOutbox we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RetailEmailOutboxUpsertArgs>(args: SelectSubset<T, RetailEmailOutboxUpsertArgs<ExtArgs>>): Prisma__RetailEmailOutboxClient<$Result.GetResult<Prisma.$RetailEmailOutboxPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of RetailEmailOutboxes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailEmailOutboxCountArgs} args - Arguments to filter RetailEmailOutboxes to count.
+     * @example
+     * // Count the number of RetailEmailOutboxes
+     * const count = await prisma.retailEmailOutbox.count({
+     *   where: {
+     *     // ... the filter for the RetailEmailOutboxes we want to count
+     *   }
+     * })
+    **/
+    count<T extends RetailEmailOutboxCountArgs>(
+      args?: Subset<T, RetailEmailOutboxCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RetailEmailOutboxCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RetailEmailOutbox.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailEmailOutboxAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RetailEmailOutboxAggregateArgs>(args: Subset<T, RetailEmailOutboxAggregateArgs>): Prisma.PrismaPromise<GetRetailEmailOutboxAggregateType<T>>
+
+    /**
+     * Group by RetailEmailOutbox.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailEmailOutboxGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RetailEmailOutboxGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RetailEmailOutboxGroupByArgs['orderBy'] }
+        : { orderBy?: RetailEmailOutboxGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RetailEmailOutboxGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRetailEmailOutboxGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RetailEmailOutbox model
+   */
+  readonly fields: RetailEmailOutboxFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RetailEmailOutbox.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RetailEmailOutboxClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    order<T extends OnlineOrderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrderDefaultArgs<ExtArgs>>): Prisma__OnlineOrderClient<$Result.GetResult<Prisma.$OnlineOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RetailEmailOutbox model
+   */
+  interface RetailEmailOutboxFieldRefs {
+    readonly id: FieldRef<"RetailEmailOutbox", 'String'>
+    readonly onlineOrderId: FieldRef<"RetailEmailOutbox", 'String'>
+    readonly eventKey: FieldRef<"RetailEmailOutbox", 'String'>
+    readonly kind: FieldRef<"RetailEmailOutbox", 'String'>
+    readonly toEmail: FieldRef<"RetailEmailOutbox", 'String'>
+    readonly fromEmail: FieldRef<"RetailEmailOutbox", 'String'>
+    readonly ciphertext: FieldRef<"RetailEmailOutbox", 'String'>
+    readonly proofHash: FieldRef<"RetailEmailOutbox", 'String'>
+    readonly status: FieldRef<"RetailEmailOutbox", 'String'>
+    readonly version: FieldRef<"RetailEmailOutbox", 'Int'>
+    readonly attemptCount: FieldRef<"RetailEmailOutbox", 'Int'>
+    readonly firstAttemptAt: FieldRef<"RetailEmailOutbox", 'DateTime'>
+    readonly nextAttemptAt: FieldRef<"RetailEmailOutbox", 'DateTime'>
+    readonly leaseUntil: FieldRef<"RetailEmailOutbox", 'DateTime'>
+    readonly providerMessageId: FieldRef<"RetailEmailOutbox", 'String'>
+    readonly errorCode: FieldRef<"RetailEmailOutbox", 'String'>
+    readonly sentAt: FieldRef<"RetailEmailOutbox", 'DateTime'>
+    readonly createdAt: FieldRef<"RetailEmailOutbox", 'DateTime'>
+    readonly updatedAt: FieldRef<"RetailEmailOutbox", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RetailEmailOutbox findUnique
+   */
+  export type RetailEmailOutboxFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailEmailOutbox
+     */
+    select?: RetailEmailOutboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailEmailOutbox
+     */
+    omit?: RetailEmailOutboxOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailEmailOutboxInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailEmailOutbox to fetch.
+     */
+    where: RetailEmailOutboxWhereUniqueInput
+  }
+
+  /**
+   * RetailEmailOutbox findUniqueOrThrow
+   */
+  export type RetailEmailOutboxFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailEmailOutbox
+     */
+    select?: RetailEmailOutboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailEmailOutbox
+     */
+    omit?: RetailEmailOutboxOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailEmailOutboxInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailEmailOutbox to fetch.
+     */
+    where: RetailEmailOutboxWhereUniqueInput
+  }
+
+  /**
+   * RetailEmailOutbox findFirst
+   */
+  export type RetailEmailOutboxFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailEmailOutbox
+     */
+    select?: RetailEmailOutboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailEmailOutbox
+     */
+    omit?: RetailEmailOutboxOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailEmailOutboxInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailEmailOutbox to fetch.
+     */
+    where?: RetailEmailOutboxWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailEmailOutboxes to fetch.
+     */
+    orderBy?: RetailEmailOutboxOrderByWithRelationInput | RetailEmailOutboxOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailEmailOutboxes.
+     */
+    cursor?: RetailEmailOutboxWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailEmailOutboxes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailEmailOutboxes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailEmailOutboxes.
+     */
+    distinct?: RetailEmailOutboxScalarFieldEnum | RetailEmailOutboxScalarFieldEnum[]
+  }
+
+  /**
+   * RetailEmailOutbox findFirstOrThrow
+   */
+  export type RetailEmailOutboxFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailEmailOutbox
+     */
+    select?: RetailEmailOutboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailEmailOutbox
+     */
+    omit?: RetailEmailOutboxOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailEmailOutboxInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailEmailOutbox to fetch.
+     */
+    where?: RetailEmailOutboxWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailEmailOutboxes to fetch.
+     */
+    orderBy?: RetailEmailOutboxOrderByWithRelationInput | RetailEmailOutboxOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailEmailOutboxes.
+     */
+    cursor?: RetailEmailOutboxWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailEmailOutboxes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailEmailOutboxes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailEmailOutboxes.
+     */
+    distinct?: RetailEmailOutboxScalarFieldEnum | RetailEmailOutboxScalarFieldEnum[]
+  }
+
+  /**
+   * RetailEmailOutbox findMany
+   */
+  export type RetailEmailOutboxFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailEmailOutbox
+     */
+    select?: RetailEmailOutboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailEmailOutbox
+     */
+    omit?: RetailEmailOutboxOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailEmailOutboxInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailEmailOutboxes to fetch.
+     */
+    where?: RetailEmailOutboxWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailEmailOutboxes to fetch.
+     */
+    orderBy?: RetailEmailOutboxOrderByWithRelationInput | RetailEmailOutboxOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RetailEmailOutboxes.
+     */
+    cursor?: RetailEmailOutboxWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailEmailOutboxes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailEmailOutboxes.
+     */
+    skip?: number
+    distinct?: RetailEmailOutboxScalarFieldEnum | RetailEmailOutboxScalarFieldEnum[]
+  }
+
+  /**
+   * RetailEmailOutbox create
+   */
+  export type RetailEmailOutboxCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailEmailOutbox
+     */
+    select?: RetailEmailOutboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailEmailOutbox
+     */
+    omit?: RetailEmailOutboxOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailEmailOutboxInclude<ExtArgs> | null
+    /**
+     * The data needed to create a RetailEmailOutbox.
+     */
+    data: XOR<RetailEmailOutboxCreateInput, RetailEmailOutboxUncheckedCreateInput>
+  }
+
+  /**
+   * RetailEmailOutbox createMany
+   */
+  export type RetailEmailOutboxCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RetailEmailOutboxes.
+     */
+    data: RetailEmailOutboxCreateManyInput | RetailEmailOutboxCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RetailEmailOutbox createManyAndReturn
+   */
+  export type RetailEmailOutboxCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailEmailOutbox
+     */
+    select?: RetailEmailOutboxSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailEmailOutbox
+     */
+    omit?: RetailEmailOutboxOmit<ExtArgs> | null
+    /**
+     * The data used to create many RetailEmailOutboxes.
+     */
+    data: RetailEmailOutboxCreateManyInput | RetailEmailOutboxCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailEmailOutboxIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailEmailOutbox update
+   */
+  export type RetailEmailOutboxUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailEmailOutbox
+     */
+    select?: RetailEmailOutboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailEmailOutbox
+     */
+    omit?: RetailEmailOutboxOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailEmailOutboxInclude<ExtArgs> | null
+    /**
+     * The data needed to update a RetailEmailOutbox.
+     */
+    data: XOR<RetailEmailOutboxUpdateInput, RetailEmailOutboxUncheckedUpdateInput>
+    /**
+     * Choose, which RetailEmailOutbox to update.
+     */
+    where: RetailEmailOutboxWhereUniqueInput
+  }
+
+  /**
+   * RetailEmailOutbox updateMany
+   */
+  export type RetailEmailOutboxUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RetailEmailOutboxes.
+     */
+    data: XOR<RetailEmailOutboxUpdateManyMutationInput, RetailEmailOutboxUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailEmailOutboxes to update
+     */
+    where?: RetailEmailOutboxWhereInput
+    /**
+     * Limit how many RetailEmailOutboxes to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailEmailOutbox updateManyAndReturn
+   */
+  export type RetailEmailOutboxUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailEmailOutbox
+     */
+    select?: RetailEmailOutboxSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailEmailOutbox
+     */
+    omit?: RetailEmailOutboxOmit<ExtArgs> | null
+    /**
+     * The data used to update RetailEmailOutboxes.
+     */
+    data: XOR<RetailEmailOutboxUpdateManyMutationInput, RetailEmailOutboxUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailEmailOutboxes to update
+     */
+    where?: RetailEmailOutboxWhereInput
+    /**
+     * Limit how many RetailEmailOutboxes to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailEmailOutboxIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailEmailOutbox upsert
+   */
+  export type RetailEmailOutboxUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailEmailOutbox
+     */
+    select?: RetailEmailOutboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailEmailOutbox
+     */
+    omit?: RetailEmailOutboxOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailEmailOutboxInclude<ExtArgs> | null
+    /**
+     * The filter to search for the RetailEmailOutbox to update in case it exists.
+     */
+    where: RetailEmailOutboxWhereUniqueInput
+    /**
+     * In case the RetailEmailOutbox found by the `where` argument doesn't exist, create a new RetailEmailOutbox with this data.
+     */
+    create: XOR<RetailEmailOutboxCreateInput, RetailEmailOutboxUncheckedCreateInput>
+    /**
+     * In case the RetailEmailOutbox was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RetailEmailOutboxUpdateInput, RetailEmailOutboxUncheckedUpdateInput>
+  }
+
+  /**
+   * RetailEmailOutbox delete
+   */
+  export type RetailEmailOutboxDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailEmailOutbox
+     */
+    select?: RetailEmailOutboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailEmailOutbox
+     */
+    omit?: RetailEmailOutboxOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailEmailOutboxInclude<ExtArgs> | null
+    /**
+     * Filter which RetailEmailOutbox to delete.
+     */
+    where: RetailEmailOutboxWhereUniqueInput
+  }
+
+  /**
+   * RetailEmailOutbox deleteMany
+   */
+  export type RetailEmailOutboxDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailEmailOutboxes to delete
+     */
+    where?: RetailEmailOutboxWhereInput
+    /**
+     * Limit how many RetailEmailOutboxes to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailEmailOutbox without action
+   */
+  export type RetailEmailOutboxDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailEmailOutbox
+     */
+    select?: RetailEmailOutboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailEmailOutbox
+     */
+    omit?: RetailEmailOutboxOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailEmailOutboxInclude<ExtArgs> | null
   }
 
 
@@ -55765,6 +57171,31 @@ export namespace Prisma {
   export type RetailRefundEventScalarFieldEnum = (typeof RetailRefundEventScalarFieldEnum)[keyof typeof RetailRefundEventScalarFieldEnum]
 
 
+  export const RetailEmailOutboxScalarFieldEnum: {
+    id: 'id',
+    onlineOrderId: 'onlineOrderId',
+    eventKey: 'eventKey',
+    kind: 'kind',
+    toEmail: 'toEmail',
+    fromEmail: 'fromEmail',
+    ciphertext: 'ciphertext',
+    proofHash: 'proofHash',
+    status: 'status',
+    version: 'version',
+    attemptCount: 'attemptCount',
+    firstAttemptAt: 'firstAttemptAt',
+    nextAttemptAt: 'nextAttemptAt',
+    leaseUntil: 'leaseUntil',
+    providerMessageId: 'providerMessageId',
+    errorCode: 'errorCode',
+    sentAt: 'sentAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type RetailEmailOutboxScalarFieldEnum = (typeof RetailEmailOutboxScalarFieldEnum)[keyof typeof RetailEmailOutboxScalarFieldEnum]
+
+
   export const TransactionScalarFieldEnum: {
     id: 'id',
     trxNumber: 'trxNumber',
@@ -57028,6 +58459,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentListRelationFilter
     voucherClaim?: XOR<RetailVoucherClaimNullableScalarRelationFilter, RetailVoucherClaimWhereInput> | null
     paymentAttempt?: XOR<RetailPaymentAttemptNullableScalarRelationFilter, RetailPaymentAttemptWhereInput> | null
+    emails?: RetailEmailOutboxListRelationFilter
   }
 
   export type OnlineOrderOrderByWithRelationInput = {
@@ -57063,6 +58495,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentOrderByRelationAggregateInput
     voucherClaim?: RetailVoucherClaimOrderByWithRelationInput
     paymentAttempt?: RetailPaymentAttemptOrderByWithRelationInput
+    emails?: RetailEmailOutboxOrderByRelationAggregateInput
   }
 
   export type OnlineOrderWhereUniqueInput = Prisma.AtLeast<{
@@ -57101,6 +58534,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentListRelationFilter
     voucherClaim?: XOR<RetailVoucherClaimNullableScalarRelationFilter, RetailVoucherClaimWhereInput> | null
     paymentAttempt?: XOR<RetailPaymentAttemptNullableScalarRelationFilter, RetailPaymentAttemptWhereInput> | null
+    emails?: RetailEmailOutboxListRelationFilter
   }, "id" | "code" | "idempotencyHash" | "guestAccessHash">
 
   export type OnlineOrderOrderByWithAggregationInput = {
@@ -58045,6 +59479,133 @@ export namespace Prisma {
     actorName?: StringNullableWithAggregatesFilter<"RetailRefundEvent"> | string | null
     note?: StringNullableWithAggregatesFilter<"RetailRefundEvent"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"RetailRefundEvent"> | Date | string
+  }
+
+  export type RetailEmailOutboxWhereInput = {
+    AND?: RetailEmailOutboxWhereInput | RetailEmailOutboxWhereInput[]
+    OR?: RetailEmailOutboxWhereInput[]
+    NOT?: RetailEmailOutboxWhereInput | RetailEmailOutboxWhereInput[]
+    id?: UuidFilter<"RetailEmailOutbox"> | string
+    onlineOrderId?: UuidFilter<"RetailEmailOutbox"> | string
+    eventKey?: StringFilter<"RetailEmailOutbox"> | string
+    kind?: StringFilter<"RetailEmailOutbox"> | string
+    toEmail?: StringFilter<"RetailEmailOutbox"> | string
+    fromEmail?: StringNullableFilter<"RetailEmailOutbox"> | string | null
+    ciphertext?: StringNullableFilter<"RetailEmailOutbox"> | string | null
+    proofHash?: StringNullableFilter<"RetailEmailOutbox"> | string | null
+    status?: StringFilter<"RetailEmailOutbox"> | string
+    version?: IntFilter<"RetailEmailOutbox"> | number
+    attemptCount?: IntFilter<"RetailEmailOutbox"> | number
+    firstAttemptAt?: DateTimeNullableFilter<"RetailEmailOutbox"> | Date | string | null
+    nextAttemptAt?: DateTimeNullableFilter<"RetailEmailOutbox"> | Date | string | null
+    leaseUntil?: DateTimeNullableFilter<"RetailEmailOutbox"> | Date | string | null
+    providerMessageId?: StringNullableFilter<"RetailEmailOutbox"> | string | null
+    errorCode?: StringNullableFilter<"RetailEmailOutbox"> | string | null
+    sentAt?: DateTimeNullableFilter<"RetailEmailOutbox"> | Date | string | null
+    createdAt?: DateTimeFilter<"RetailEmailOutbox"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailEmailOutbox"> | Date | string
+    order?: XOR<OnlineOrderScalarRelationFilter, OnlineOrderWhereInput>
+  }
+
+  export type RetailEmailOutboxOrderByWithRelationInput = {
+    id?: SortOrder
+    onlineOrderId?: SortOrder
+    eventKey?: SortOrder
+    kind?: SortOrder
+    toEmail?: SortOrder
+    fromEmail?: SortOrderInput | SortOrder
+    ciphertext?: SortOrderInput | SortOrder
+    proofHash?: SortOrderInput | SortOrder
+    status?: SortOrder
+    version?: SortOrder
+    attemptCount?: SortOrder
+    firstAttemptAt?: SortOrderInput | SortOrder
+    nextAttemptAt?: SortOrderInput | SortOrder
+    leaseUntil?: SortOrderInput | SortOrder
+    providerMessageId?: SortOrderInput | SortOrder
+    errorCode?: SortOrderInput | SortOrder
+    sentAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    order?: OnlineOrderOrderByWithRelationInput
+  }
+
+  export type RetailEmailOutboxWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    eventKey?: string
+    AND?: RetailEmailOutboxWhereInput | RetailEmailOutboxWhereInput[]
+    OR?: RetailEmailOutboxWhereInput[]
+    NOT?: RetailEmailOutboxWhereInput | RetailEmailOutboxWhereInput[]
+    onlineOrderId?: UuidFilter<"RetailEmailOutbox"> | string
+    kind?: StringFilter<"RetailEmailOutbox"> | string
+    toEmail?: StringFilter<"RetailEmailOutbox"> | string
+    fromEmail?: StringNullableFilter<"RetailEmailOutbox"> | string | null
+    ciphertext?: StringNullableFilter<"RetailEmailOutbox"> | string | null
+    proofHash?: StringNullableFilter<"RetailEmailOutbox"> | string | null
+    status?: StringFilter<"RetailEmailOutbox"> | string
+    version?: IntFilter<"RetailEmailOutbox"> | number
+    attemptCount?: IntFilter<"RetailEmailOutbox"> | number
+    firstAttemptAt?: DateTimeNullableFilter<"RetailEmailOutbox"> | Date | string | null
+    nextAttemptAt?: DateTimeNullableFilter<"RetailEmailOutbox"> | Date | string | null
+    leaseUntil?: DateTimeNullableFilter<"RetailEmailOutbox"> | Date | string | null
+    providerMessageId?: StringNullableFilter<"RetailEmailOutbox"> | string | null
+    errorCode?: StringNullableFilter<"RetailEmailOutbox"> | string | null
+    sentAt?: DateTimeNullableFilter<"RetailEmailOutbox"> | Date | string | null
+    createdAt?: DateTimeFilter<"RetailEmailOutbox"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailEmailOutbox"> | Date | string
+    order?: XOR<OnlineOrderScalarRelationFilter, OnlineOrderWhereInput>
+  }, "id" | "eventKey">
+
+  export type RetailEmailOutboxOrderByWithAggregationInput = {
+    id?: SortOrder
+    onlineOrderId?: SortOrder
+    eventKey?: SortOrder
+    kind?: SortOrder
+    toEmail?: SortOrder
+    fromEmail?: SortOrderInput | SortOrder
+    ciphertext?: SortOrderInput | SortOrder
+    proofHash?: SortOrderInput | SortOrder
+    status?: SortOrder
+    version?: SortOrder
+    attemptCount?: SortOrder
+    firstAttemptAt?: SortOrderInput | SortOrder
+    nextAttemptAt?: SortOrderInput | SortOrder
+    leaseUntil?: SortOrderInput | SortOrder
+    providerMessageId?: SortOrderInput | SortOrder
+    errorCode?: SortOrderInput | SortOrder
+    sentAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: RetailEmailOutboxCountOrderByAggregateInput
+    _avg?: RetailEmailOutboxAvgOrderByAggregateInput
+    _max?: RetailEmailOutboxMaxOrderByAggregateInput
+    _min?: RetailEmailOutboxMinOrderByAggregateInput
+    _sum?: RetailEmailOutboxSumOrderByAggregateInput
+  }
+
+  export type RetailEmailOutboxScalarWhereWithAggregatesInput = {
+    AND?: RetailEmailOutboxScalarWhereWithAggregatesInput | RetailEmailOutboxScalarWhereWithAggregatesInput[]
+    OR?: RetailEmailOutboxScalarWhereWithAggregatesInput[]
+    NOT?: RetailEmailOutboxScalarWhereWithAggregatesInput | RetailEmailOutboxScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"RetailEmailOutbox"> | string
+    onlineOrderId?: UuidWithAggregatesFilter<"RetailEmailOutbox"> | string
+    eventKey?: StringWithAggregatesFilter<"RetailEmailOutbox"> | string
+    kind?: StringWithAggregatesFilter<"RetailEmailOutbox"> | string
+    toEmail?: StringWithAggregatesFilter<"RetailEmailOutbox"> | string
+    fromEmail?: StringNullableWithAggregatesFilter<"RetailEmailOutbox"> | string | null
+    ciphertext?: StringNullableWithAggregatesFilter<"RetailEmailOutbox"> | string | null
+    proofHash?: StringNullableWithAggregatesFilter<"RetailEmailOutbox"> | string | null
+    status?: StringWithAggregatesFilter<"RetailEmailOutbox"> | string
+    version?: IntWithAggregatesFilter<"RetailEmailOutbox"> | number
+    attemptCount?: IntWithAggregatesFilter<"RetailEmailOutbox"> | number
+    firstAttemptAt?: DateTimeNullableWithAggregatesFilter<"RetailEmailOutbox"> | Date | string | null
+    nextAttemptAt?: DateTimeNullableWithAggregatesFilter<"RetailEmailOutbox"> | Date | string | null
+    leaseUntil?: DateTimeNullableWithAggregatesFilter<"RetailEmailOutbox"> | Date | string | null
+    providerMessageId?: StringNullableWithAggregatesFilter<"RetailEmailOutbox"> | string | null
+    errorCode?: StringNullableWithAggregatesFilter<"RetailEmailOutbox"> | string | null
+    sentAt?: DateTimeNullableWithAggregatesFilter<"RetailEmailOutbox"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"RetailEmailOutbox"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"RetailEmailOutbox"> | Date | string
   }
 
   export type TransactionWhereInput = {
@@ -60765,6 +62326,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
+    emails?: RetailEmailOutboxCreateNestedManyWithoutOrderInput
   }
 
   export type OnlineOrderUncheckedCreateInput = {
@@ -60800,6 +62362,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
+    emails?: RetailEmailOutboxUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type OnlineOrderUpdateInput = {
@@ -60835,6 +62398,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
+    emails?: RetailEmailOutboxUpdateManyWithoutOrderNestedInput
   }
 
   export type OnlineOrderUncheckedUpdateInput = {
@@ -60870,6 +62434,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
+    emails?: RetailEmailOutboxUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type OnlineOrderCreateManyInput = {
@@ -61912,6 +63477,159 @@ export namespace Prisma {
     actorName?: NullableStringFieldUpdateOperationsInput | string | null
     note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailEmailOutboxCreateInput = {
+    id: string
+    eventKey: string
+    kind: string
+    toEmail: string
+    fromEmail?: string | null
+    ciphertext?: string | null
+    proofHash?: string | null
+    status?: string
+    version?: number
+    attemptCount?: number
+    firstAttemptAt?: Date | string | null
+    nextAttemptAt?: Date | string | null
+    leaseUntil?: Date | string | null
+    providerMessageId?: string | null
+    errorCode?: string | null
+    sentAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    order: OnlineOrderCreateNestedOneWithoutEmailsInput
+  }
+
+  export type RetailEmailOutboxUncheckedCreateInput = {
+    id: string
+    onlineOrderId: string
+    eventKey: string
+    kind: string
+    toEmail: string
+    fromEmail?: string | null
+    ciphertext?: string | null
+    proofHash?: string | null
+    status?: string
+    version?: number
+    attemptCount?: number
+    firstAttemptAt?: Date | string | null
+    nextAttemptAt?: Date | string | null
+    leaseUntil?: Date | string | null
+    providerMessageId?: string | null
+    errorCode?: string | null
+    sentAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailEmailOutboxUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventKey?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    toEmail?: StringFieldUpdateOperationsInput | string
+    fromEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    ciphertext?: NullableStringFieldUpdateOperationsInput | string | null
+    proofHash?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    attemptCount?: IntFieldUpdateOperationsInput | number
+    firstAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nextAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leaseUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    providerMessageId?: NullableStringFieldUpdateOperationsInput | string | null
+    errorCode?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: OnlineOrderUpdateOneRequiredWithoutEmailsNestedInput
+  }
+
+  export type RetailEmailOutboxUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    onlineOrderId?: StringFieldUpdateOperationsInput | string
+    eventKey?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    toEmail?: StringFieldUpdateOperationsInput | string
+    fromEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    ciphertext?: NullableStringFieldUpdateOperationsInput | string | null
+    proofHash?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    attemptCount?: IntFieldUpdateOperationsInput | number
+    firstAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nextAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leaseUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    providerMessageId?: NullableStringFieldUpdateOperationsInput | string | null
+    errorCode?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailEmailOutboxCreateManyInput = {
+    id: string
+    onlineOrderId: string
+    eventKey: string
+    kind: string
+    toEmail: string
+    fromEmail?: string | null
+    ciphertext?: string | null
+    proofHash?: string | null
+    status?: string
+    version?: number
+    attemptCount?: number
+    firstAttemptAt?: Date | string | null
+    nextAttemptAt?: Date | string | null
+    leaseUntil?: Date | string | null
+    providerMessageId?: string | null
+    errorCode?: string | null
+    sentAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailEmailOutboxUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventKey?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    toEmail?: StringFieldUpdateOperationsInput | string
+    fromEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    ciphertext?: NullableStringFieldUpdateOperationsInput | string | null
+    proofHash?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    attemptCount?: IntFieldUpdateOperationsInput | number
+    firstAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nextAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leaseUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    providerMessageId?: NullableStringFieldUpdateOperationsInput | string | null
+    errorCode?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailEmailOutboxUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    onlineOrderId?: StringFieldUpdateOperationsInput | string
+    eventKey?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    toEmail?: StringFieldUpdateOperationsInput | string
+    fromEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    ciphertext?: NullableStringFieldUpdateOperationsInput | string | null
+    proofHash?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    attemptCount?: IntFieldUpdateOperationsInput | number
+    firstAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nextAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leaseUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    providerMessageId?: NullableStringFieldUpdateOperationsInput | string | null
+    errorCode?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TransactionCreateInput = {
@@ -64724,6 +66442,12 @@ export namespace Prisma {
     isNot?: RetailPaymentAttemptWhereInput | null
   }
 
+  export type RetailEmailOutboxListRelationFilter = {
+    every?: RetailEmailOutboxWhereInput
+    some?: RetailEmailOutboxWhereInput
+    none?: RetailEmailOutboxWhereInput
+  }
+
   export type OnlineOrderItemOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -64733,6 +66457,10 @@ export namespace Prisma {
   }
 
   export type OnlineOrderShipmentOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type RetailEmailOutboxOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -65491,6 +67219,82 @@ export namespace Prisma {
   export type RetailRefundEventSumOrderByAggregateInput = {
     id?: SortOrder
     actorId?: SortOrder
+  }
+
+  export type RetailEmailOutboxCountOrderByAggregateInput = {
+    id?: SortOrder
+    onlineOrderId?: SortOrder
+    eventKey?: SortOrder
+    kind?: SortOrder
+    toEmail?: SortOrder
+    fromEmail?: SortOrder
+    ciphertext?: SortOrder
+    proofHash?: SortOrder
+    status?: SortOrder
+    version?: SortOrder
+    attemptCount?: SortOrder
+    firstAttemptAt?: SortOrder
+    nextAttemptAt?: SortOrder
+    leaseUntil?: SortOrder
+    providerMessageId?: SortOrder
+    errorCode?: SortOrder
+    sentAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailEmailOutboxAvgOrderByAggregateInput = {
+    version?: SortOrder
+    attemptCount?: SortOrder
+  }
+
+  export type RetailEmailOutboxMaxOrderByAggregateInput = {
+    id?: SortOrder
+    onlineOrderId?: SortOrder
+    eventKey?: SortOrder
+    kind?: SortOrder
+    toEmail?: SortOrder
+    fromEmail?: SortOrder
+    ciphertext?: SortOrder
+    proofHash?: SortOrder
+    status?: SortOrder
+    version?: SortOrder
+    attemptCount?: SortOrder
+    firstAttemptAt?: SortOrder
+    nextAttemptAt?: SortOrder
+    leaseUntil?: SortOrder
+    providerMessageId?: SortOrder
+    errorCode?: SortOrder
+    sentAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailEmailOutboxMinOrderByAggregateInput = {
+    id?: SortOrder
+    onlineOrderId?: SortOrder
+    eventKey?: SortOrder
+    kind?: SortOrder
+    toEmail?: SortOrder
+    fromEmail?: SortOrder
+    ciphertext?: SortOrder
+    proofHash?: SortOrder
+    status?: SortOrder
+    version?: SortOrder
+    attemptCount?: SortOrder
+    firstAttemptAt?: SortOrder
+    nextAttemptAt?: SortOrder
+    leaseUntil?: SortOrder
+    providerMessageId?: SortOrder
+    errorCode?: SortOrder
+    sentAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailEmailOutboxSumOrderByAggregateInput = {
+    version?: SortOrder
+    attemptCount?: SortOrder
   }
 
   export type CustomerNullableScalarRelationFilter = {
@@ -67460,6 +69264,13 @@ export namespace Prisma {
     connect?: RetailPaymentAttemptWhereUniqueInput
   }
 
+  export type RetailEmailOutboxCreateNestedManyWithoutOrderInput = {
+    create?: XOR<RetailEmailOutboxCreateWithoutOrderInput, RetailEmailOutboxUncheckedCreateWithoutOrderInput> | RetailEmailOutboxCreateWithoutOrderInput[] | RetailEmailOutboxUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: RetailEmailOutboxCreateOrConnectWithoutOrderInput | RetailEmailOutboxCreateOrConnectWithoutOrderInput[]
+    createMany?: RetailEmailOutboxCreateManyOrderInputEnvelope
+    connect?: RetailEmailOutboxWhereUniqueInput | RetailEmailOutboxWhereUniqueInput[]
+  }
+
   export type OnlineOrderItemUncheckedCreateNestedManyWithoutOrderInput = {
     create?: XOR<OnlineOrderItemCreateWithoutOrderInput, OnlineOrderItemUncheckedCreateWithoutOrderInput> | OnlineOrderItemCreateWithoutOrderInput[] | OnlineOrderItemUncheckedCreateWithoutOrderInput[]
     connectOrCreate?: OnlineOrderItemCreateOrConnectWithoutOrderInput | OnlineOrderItemCreateOrConnectWithoutOrderInput[]
@@ -67491,6 +69302,13 @@ export namespace Prisma {
     create?: XOR<RetailPaymentAttemptCreateWithoutOrderInput, RetailPaymentAttemptUncheckedCreateWithoutOrderInput>
     connectOrCreate?: RetailPaymentAttemptCreateOrConnectWithoutOrderInput
     connect?: RetailPaymentAttemptWhereUniqueInput
+  }
+
+  export type RetailEmailOutboxUncheckedCreateNestedManyWithoutOrderInput = {
+    create?: XOR<RetailEmailOutboxCreateWithoutOrderInput, RetailEmailOutboxUncheckedCreateWithoutOrderInput> | RetailEmailOutboxCreateWithoutOrderInput[] | RetailEmailOutboxUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: RetailEmailOutboxCreateOrConnectWithoutOrderInput | RetailEmailOutboxCreateOrConnectWithoutOrderInput[]
+    createMany?: RetailEmailOutboxCreateManyOrderInputEnvelope
+    connect?: RetailEmailOutboxWhereUniqueInput | RetailEmailOutboxWhereUniqueInput[]
   }
 
   export type OnlineOrderItemUpdateManyWithoutOrderNestedInput = {
@@ -67555,6 +69373,20 @@ export namespace Prisma {
     update?: XOR<XOR<RetailPaymentAttemptUpdateToOneWithWhereWithoutOrderInput, RetailPaymentAttemptUpdateWithoutOrderInput>, RetailPaymentAttemptUncheckedUpdateWithoutOrderInput>
   }
 
+  export type RetailEmailOutboxUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<RetailEmailOutboxCreateWithoutOrderInput, RetailEmailOutboxUncheckedCreateWithoutOrderInput> | RetailEmailOutboxCreateWithoutOrderInput[] | RetailEmailOutboxUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: RetailEmailOutboxCreateOrConnectWithoutOrderInput | RetailEmailOutboxCreateOrConnectWithoutOrderInput[]
+    upsert?: RetailEmailOutboxUpsertWithWhereUniqueWithoutOrderInput | RetailEmailOutboxUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: RetailEmailOutboxCreateManyOrderInputEnvelope
+    set?: RetailEmailOutboxWhereUniqueInput | RetailEmailOutboxWhereUniqueInput[]
+    disconnect?: RetailEmailOutboxWhereUniqueInput | RetailEmailOutboxWhereUniqueInput[]
+    delete?: RetailEmailOutboxWhereUniqueInput | RetailEmailOutboxWhereUniqueInput[]
+    connect?: RetailEmailOutboxWhereUniqueInput | RetailEmailOutboxWhereUniqueInput[]
+    update?: RetailEmailOutboxUpdateWithWhereUniqueWithoutOrderInput | RetailEmailOutboxUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: RetailEmailOutboxUpdateManyWithWhereWithoutOrderInput | RetailEmailOutboxUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: RetailEmailOutboxScalarWhereInput | RetailEmailOutboxScalarWhereInput[]
+  }
+
   export type OnlineOrderItemUncheckedUpdateManyWithoutOrderNestedInput = {
     create?: XOR<OnlineOrderItemCreateWithoutOrderInput, OnlineOrderItemUncheckedCreateWithoutOrderInput> | OnlineOrderItemCreateWithoutOrderInput[] | OnlineOrderItemUncheckedCreateWithoutOrderInput[]
     connectOrCreate?: OnlineOrderItemCreateOrConnectWithoutOrderInput | OnlineOrderItemCreateOrConnectWithoutOrderInput[]
@@ -67615,6 +69447,20 @@ export namespace Prisma {
     delete?: RetailPaymentAttemptWhereInput | boolean
     connect?: RetailPaymentAttemptWhereUniqueInput
     update?: XOR<XOR<RetailPaymentAttemptUpdateToOneWithWhereWithoutOrderInput, RetailPaymentAttemptUpdateWithoutOrderInput>, RetailPaymentAttemptUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type RetailEmailOutboxUncheckedUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<RetailEmailOutboxCreateWithoutOrderInput, RetailEmailOutboxUncheckedCreateWithoutOrderInput> | RetailEmailOutboxCreateWithoutOrderInput[] | RetailEmailOutboxUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: RetailEmailOutboxCreateOrConnectWithoutOrderInput | RetailEmailOutboxCreateOrConnectWithoutOrderInput[]
+    upsert?: RetailEmailOutboxUpsertWithWhereUniqueWithoutOrderInput | RetailEmailOutboxUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: RetailEmailOutboxCreateManyOrderInputEnvelope
+    set?: RetailEmailOutboxWhereUniqueInput | RetailEmailOutboxWhereUniqueInput[]
+    disconnect?: RetailEmailOutboxWhereUniqueInput | RetailEmailOutboxWhereUniqueInput[]
+    delete?: RetailEmailOutboxWhereUniqueInput | RetailEmailOutboxWhereUniqueInput[]
+    connect?: RetailEmailOutboxWhereUniqueInput | RetailEmailOutboxWhereUniqueInput[]
+    update?: RetailEmailOutboxUpdateWithWhereUniqueWithoutOrderInput | RetailEmailOutboxUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: RetailEmailOutboxUpdateManyWithWhereWithoutOrderInput | RetailEmailOutboxUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: RetailEmailOutboxScalarWhereInput | RetailEmailOutboxScalarWhereInput[]
   }
 
   export type OnlineOrderCreateNestedOneWithoutItemsInput = {
@@ -67969,6 +69815,20 @@ export namespace Prisma {
     upsert?: RetailRefundRequestUpsertWithoutEventsInput
     connect?: RetailRefundRequestWhereUniqueInput
     update?: XOR<XOR<RetailRefundRequestUpdateToOneWithWhereWithoutEventsInput, RetailRefundRequestUpdateWithoutEventsInput>, RetailRefundRequestUncheckedUpdateWithoutEventsInput>
+  }
+
+  export type OnlineOrderCreateNestedOneWithoutEmailsInput = {
+    create?: XOR<OnlineOrderCreateWithoutEmailsInput, OnlineOrderUncheckedCreateWithoutEmailsInput>
+    connectOrCreate?: OnlineOrderCreateOrConnectWithoutEmailsInput
+    connect?: OnlineOrderWhereUniqueInput
+  }
+
+  export type OnlineOrderUpdateOneRequiredWithoutEmailsNestedInput = {
+    create?: XOR<OnlineOrderCreateWithoutEmailsInput, OnlineOrderUncheckedCreateWithoutEmailsInput>
+    connectOrCreate?: OnlineOrderCreateOrConnectWithoutEmailsInput
+    upsert?: OnlineOrderUpsertWithoutEmailsInput
+    connect?: OnlineOrderWhereUniqueInput
+    update?: XOR<XOR<OnlineOrderUpdateToOneWithWhereWithoutEmailsInput, OnlineOrderUpdateWithoutEmailsInput>, OnlineOrderUncheckedUpdateWithoutEmailsInput>
   }
 
   export type CustomerCreateNestedOneWithoutTransactionsInput = {
@@ -70834,6 +72694,58 @@ export namespace Prisma {
     create: XOR<RetailPaymentAttemptCreateWithoutOrderInput, RetailPaymentAttemptUncheckedCreateWithoutOrderInput>
   }
 
+  export type RetailEmailOutboxCreateWithoutOrderInput = {
+    id: string
+    eventKey: string
+    kind: string
+    toEmail: string
+    fromEmail?: string | null
+    ciphertext?: string | null
+    proofHash?: string | null
+    status?: string
+    version?: number
+    attemptCount?: number
+    firstAttemptAt?: Date | string | null
+    nextAttemptAt?: Date | string | null
+    leaseUntil?: Date | string | null
+    providerMessageId?: string | null
+    errorCode?: string | null
+    sentAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailEmailOutboxUncheckedCreateWithoutOrderInput = {
+    id: string
+    eventKey: string
+    kind: string
+    toEmail: string
+    fromEmail?: string | null
+    ciphertext?: string | null
+    proofHash?: string | null
+    status?: string
+    version?: number
+    attemptCount?: number
+    firstAttemptAt?: Date | string | null
+    nextAttemptAt?: Date | string | null
+    leaseUntil?: Date | string | null
+    providerMessageId?: string | null
+    errorCode?: string | null
+    sentAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailEmailOutboxCreateOrConnectWithoutOrderInput = {
+    where: RetailEmailOutboxWhereUniqueInput
+    create: XOR<RetailEmailOutboxCreateWithoutOrderInput, RetailEmailOutboxUncheckedCreateWithoutOrderInput>
+  }
+
+  export type RetailEmailOutboxCreateManyOrderInputEnvelope = {
+    data: RetailEmailOutboxCreateManyOrderInput | RetailEmailOutboxCreateManyOrderInput[]
+    skipDuplicates?: boolean
+  }
+
   export type OnlineOrderItemUpsertWithWhereUniqueWithoutOrderInput = {
     where: OnlineOrderItemWhereUniqueInput
     update: XOR<OnlineOrderItemUpdateWithoutOrderInput, OnlineOrderItemUncheckedUpdateWithoutOrderInput>
@@ -71014,6 +72926,47 @@ export namespace Prisma {
     refunds?: RetailRefundRequestUncheckedUpdateManyWithoutPaymentAttemptNestedInput
   }
 
+  export type RetailEmailOutboxUpsertWithWhereUniqueWithoutOrderInput = {
+    where: RetailEmailOutboxWhereUniqueInput
+    update: XOR<RetailEmailOutboxUpdateWithoutOrderInput, RetailEmailOutboxUncheckedUpdateWithoutOrderInput>
+    create: XOR<RetailEmailOutboxCreateWithoutOrderInput, RetailEmailOutboxUncheckedCreateWithoutOrderInput>
+  }
+
+  export type RetailEmailOutboxUpdateWithWhereUniqueWithoutOrderInput = {
+    where: RetailEmailOutboxWhereUniqueInput
+    data: XOR<RetailEmailOutboxUpdateWithoutOrderInput, RetailEmailOutboxUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type RetailEmailOutboxUpdateManyWithWhereWithoutOrderInput = {
+    where: RetailEmailOutboxScalarWhereInput
+    data: XOR<RetailEmailOutboxUpdateManyMutationInput, RetailEmailOutboxUncheckedUpdateManyWithoutOrderInput>
+  }
+
+  export type RetailEmailOutboxScalarWhereInput = {
+    AND?: RetailEmailOutboxScalarWhereInput | RetailEmailOutboxScalarWhereInput[]
+    OR?: RetailEmailOutboxScalarWhereInput[]
+    NOT?: RetailEmailOutboxScalarWhereInput | RetailEmailOutboxScalarWhereInput[]
+    id?: UuidFilter<"RetailEmailOutbox"> | string
+    onlineOrderId?: UuidFilter<"RetailEmailOutbox"> | string
+    eventKey?: StringFilter<"RetailEmailOutbox"> | string
+    kind?: StringFilter<"RetailEmailOutbox"> | string
+    toEmail?: StringFilter<"RetailEmailOutbox"> | string
+    fromEmail?: StringNullableFilter<"RetailEmailOutbox"> | string | null
+    ciphertext?: StringNullableFilter<"RetailEmailOutbox"> | string | null
+    proofHash?: StringNullableFilter<"RetailEmailOutbox"> | string | null
+    status?: StringFilter<"RetailEmailOutbox"> | string
+    version?: IntFilter<"RetailEmailOutbox"> | number
+    attemptCount?: IntFilter<"RetailEmailOutbox"> | number
+    firstAttemptAt?: DateTimeNullableFilter<"RetailEmailOutbox"> | Date | string | null
+    nextAttemptAt?: DateTimeNullableFilter<"RetailEmailOutbox"> | Date | string | null
+    leaseUntil?: DateTimeNullableFilter<"RetailEmailOutbox"> | Date | string | null
+    providerMessageId?: StringNullableFilter<"RetailEmailOutbox"> | string | null
+    errorCode?: StringNullableFilter<"RetailEmailOutbox"> | string | null
+    sentAt?: DateTimeNullableFilter<"RetailEmailOutbox"> | Date | string | null
+    createdAt?: DateTimeFilter<"RetailEmailOutbox"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailEmailOutbox"> | Date | string
+  }
+
   export type OnlineOrderCreateWithoutItemsInput = {
     id: string
     code: string
@@ -71046,6 +72999,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
+    emails?: RetailEmailOutboxCreateNestedManyWithoutOrderInput
   }
 
   export type OnlineOrderUncheckedCreateWithoutItemsInput = {
@@ -71080,6 +73034,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
+    emails?: RetailEmailOutboxUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type OnlineOrderCreateOrConnectWithoutItemsInput = {
@@ -71130,6 +73085,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
+    emails?: RetailEmailOutboxUpdateManyWithoutOrderNestedInput
   }
 
   export type OnlineOrderUncheckedUpdateWithoutItemsInput = {
@@ -71164,6 +73120,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
+    emails?: RetailEmailOutboxUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type OnlineOrderCreateWithoutHistoryInput = {
@@ -71198,6 +73155,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
+    emails?: RetailEmailOutboxCreateNestedManyWithoutOrderInput
   }
 
   export type OnlineOrderUncheckedCreateWithoutHistoryInput = {
@@ -71232,6 +73190,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
+    emails?: RetailEmailOutboxUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type OnlineOrderCreateOrConnectWithoutHistoryInput = {
@@ -71282,6 +73241,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
+    emails?: RetailEmailOutboxUpdateManyWithoutOrderNestedInput
   }
 
   export type OnlineOrderUncheckedUpdateWithoutHistoryInput = {
@@ -71316,6 +73276,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
+    emails?: RetailEmailOutboxUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type OnlineOrderCreateWithoutShipmentsInput = {
@@ -71350,6 +73311,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
+    emails?: RetailEmailOutboxCreateNestedManyWithoutOrderInput
   }
 
   export type OnlineOrderUncheckedCreateWithoutShipmentsInput = {
@@ -71384,6 +73346,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
+    emails?: RetailEmailOutboxUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type OnlineOrderCreateOrConnectWithoutShipmentsInput = {
@@ -71434,6 +73397,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
+    emails?: RetailEmailOutboxUpdateManyWithoutOrderNestedInput
   }
 
   export type OnlineOrderUncheckedUpdateWithoutShipmentsInput = {
@@ -71468,6 +73432,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
+    emails?: RetailEmailOutboxUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type RetailVoucherClaimCreateWithoutVoucherInput = {
@@ -71598,6 +73563,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryCreateNestedManyWithoutOrderInput
     shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
+    emails?: RetailEmailOutboxCreateNestedManyWithoutOrderInput
   }
 
   export type OnlineOrderUncheckedCreateWithoutVoucherClaimInput = {
@@ -71632,6 +73598,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
     shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
+    emails?: RetailEmailOutboxUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type OnlineOrderCreateOrConnectWithoutVoucherClaimInput = {
@@ -71722,6 +73689,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryUpdateManyWithoutOrderNestedInput
     shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
+    emails?: RetailEmailOutboxUpdateManyWithoutOrderNestedInput
   }
 
   export type OnlineOrderUncheckedUpdateWithoutVoucherClaimInput = {
@@ -71756,6 +73724,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
     shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
+    emails?: RetailEmailOutboxUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type OnlineOrderCreateWithoutPaymentAttemptInput = {
@@ -71790,6 +73759,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryCreateNestedManyWithoutOrderInput
     shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
+    emails?: RetailEmailOutboxCreateNestedManyWithoutOrderInput
   }
 
   export type OnlineOrderUncheckedCreateWithoutPaymentAttemptInput = {
@@ -71824,6 +73794,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
     shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
+    emails?: RetailEmailOutboxUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type OnlineOrderCreateOrConnectWithoutPaymentAttemptInput = {
@@ -71984,6 +73955,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryUpdateManyWithoutOrderNestedInput
     shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
+    emails?: RetailEmailOutboxUpdateManyWithoutOrderNestedInput
   }
 
   export type OnlineOrderUncheckedUpdateWithoutPaymentAttemptInput = {
@@ -72018,6 +73990,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
     shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
+    emails?: RetailEmailOutboxUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type RetailPaymentEventUpsertWithWhereUniqueWithoutAttemptInput = {
@@ -72578,6 +74551,162 @@ export namespace Prisma {
     lastCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OnlineOrderCreateWithoutEmailsInput = {
+    id: string
+    code: string
+    idempotencyHash: string
+    requestHash: string
+    guestAccessHash: string
+    guestAccessExpiresAt: Date | string
+    status: string
+    paymentHold?: boolean
+    buyerEmail: string
+    destination: JsonNullValueInput | InputJsonValue
+    origin: JsonNullValueInput | InputJsonValue
+    service: JsonNullValueInput | InputJsonValue
+    parcels: JsonNullValueInput | InputJsonValue
+    packageVersion: string
+    packingFeePolicyVersion: number
+    itemSubtotal: number
+    discountGoods?: number
+    packingFee: number
+    shippingFee: number
+    discountShipping?: number
+    total: number
+    voucherCode?: string | null
+    voucherKind?: string | null
+    voucherAmount?: number | null
+    voucherVersion?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: OnlineOrderItemCreateNestedManyWithoutOrderInput
+    history?: OnlineOrderStatusHistoryCreateNestedManyWithoutOrderInput
+    shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
+    voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
+    paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
+  }
+
+  export type OnlineOrderUncheckedCreateWithoutEmailsInput = {
+    id: string
+    code: string
+    idempotencyHash: string
+    requestHash: string
+    guestAccessHash: string
+    guestAccessExpiresAt: Date | string
+    status: string
+    paymentHold?: boolean
+    buyerEmail: string
+    destination: JsonNullValueInput | InputJsonValue
+    origin: JsonNullValueInput | InputJsonValue
+    service: JsonNullValueInput | InputJsonValue
+    parcels: JsonNullValueInput | InputJsonValue
+    packageVersion: string
+    packingFeePolicyVersion: number
+    itemSubtotal: number
+    discountGoods?: number
+    packingFee: number
+    shippingFee: number
+    discountShipping?: number
+    total: number
+    voucherCode?: string | null
+    voucherKind?: string | null
+    voucherAmount?: number | null
+    voucherVersion?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: OnlineOrderItemUncheckedCreateNestedManyWithoutOrderInput
+    history?: OnlineOrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
+    shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
+    voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
+    paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
+  }
+
+  export type OnlineOrderCreateOrConnectWithoutEmailsInput = {
+    where: OnlineOrderWhereUniqueInput
+    create: XOR<OnlineOrderCreateWithoutEmailsInput, OnlineOrderUncheckedCreateWithoutEmailsInput>
+  }
+
+  export type OnlineOrderUpsertWithoutEmailsInput = {
+    update: XOR<OnlineOrderUpdateWithoutEmailsInput, OnlineOrderUncheckedUpdateWithoutEmailsInput>
+    create: XOR<OnlineOrderCreateWithoutEmailsInput, OnlineOrderUncheckedCreateWithoutEmailsInput>
+    where?: OnlineOrderWhereInput
+  }
+
+  export type OnlineOrderUpdateToOneWithWhereWithoutEmailsInput = {
+    where?: OnlineOrderWhereInput
+    data: XOR<OnlineOrderUpdateWithoutEmailsInput, OnlineOrderUncheckedUpdateWithoutEmailsInput>
+  }
+
+  export type OnlineOrderUpdateWithoutEmailsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    idempotencyHash?: StringFieldUpdateOperationsInput | string
+    requestHash?: StringFieldUpdateOperationsInput | string
+    guestAccessHash?: StringFieldUpdateOperationsInput | string
+    guestAccessExpiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    paymentHold?: BoolFieldUpdateOperationsInput | boolean
+    buyerEmail?: StringFieldUpdateOperationsInput | string
+    destination?: JsonNullValueInput | InputJsonValue
+    origin?: JsonNullValueInput | InputJsonValue
+    service?: JsonNullValueInput | InputJsonValue
+    parcels?: JsonNullValueInput | InputJsonValue
+    packageVersion?: StringFieldUpdateOperationsInput | string
+    packingFeePolicyVersion?: IntFieldUpdateOperationsInput | number
+    itemSubtotal?: IntFieldUpdateOperationsInput | number
+    discountGoods?: IntFieldUpdateOperationsInput | number
+    packingFee?: IntFieldUpdateOperationsInput | number
+    shippingFee?: IntFieldUpdateOperationsInput | number
+    discountShipping?: IntFieldUpdateOperationsInput | number
+    total?: IntFieldUpdateOperationsInput | number
+    voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherKind?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    voucherVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: OnlineOrderItemUpdateManyWithoutOrderNestedInput
+    history?: OnlineOrderStatusHistoryUpdateManyWithoutOrderNestedInput
+    shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
+    voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
+    paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
+  }
+
+  export type OnlineOrderUncheckedUpdateWithoutEmailsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    idempotencyHash?: StringFieldUpdateOperationsInput | string
+    requestHash?: StringFieldUpdateOperationsInput | string
+    guestAccessHash?: StringFieldUpdateOperationsInput | string
+    guestAccessExpiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    paymentHold?: BoolFieldUpdateOperationsInput | boolean
+    buyerEmail?: StringFieldUpdateOperationsInput | string
+    destination?: JsonNullValueInput | InputJsonValue
+    origin?: JsonNullValueInput | InputJsonValue
+    service?: JsonNullValueInput | InputJsonValue
+    parcels?: JsonNullValueInput | InputJsonValue
+    packageVersion?: StringFieldUpdateOperationsInput | string
+    packingFeePolicyVersion?: IntFieldUpdateOperationsInput | number
+    itemSubtotal?: IntFieldUpdateOperationsInput | number
+    discountGoods?: IntFieldUpdateOperationsInput | number
+    packingFee?: IntFieldUpdateOperationsInput | number
+    shippingFee?: IntFieldUpdateOperationsInput | number
+    discountShipping?: IntFieldUpdateOperationsInput | number
+    total?: IntFieldUpdateOperationsInput | number
+    voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherKind?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    voucherVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: OnlineOrderItemUncheckedUpdateManyWithoutOrderNestedInput
+    history?: OnlineOrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
+    shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
+    voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
+    paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
   }
 
   export type CustomerCreateWithoutTransactionsInput = {
@@ -76685,6 +78814,27 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type RetailEmailOutboxCreateManyOrderInput = {
+    id: string
+    eventKey: string
+    kind: string
+    toEmail: string
+    fromEmail?: string | null
+    ciphertext?: string | null
+    proofHash?: string | null
+    status?: string
+    version?: number
+    attemptCount?: number
+    firstAttemptAt?: Date | string | null
+    nextAttemptAt?: Date | string | null
+    leaseUntil?: Date | string | null
+    providerMessageId?: string | null
+    errorCode?: string | null
+    sentAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type OnlineOrderItemUpdateWithoutOrderInput = {
     productId?: IntFieldUpdateOperationsInput | number
     variantId?: NullableIntFieldUpdateOperationsInput | number | null
@@ -76789,6 +78939,69 @@ export namespace Prisma {
     version?: IntFieldUpdateOperationsInput | number
     updatedById?: NullableIntFieldUpdateOperationsInput | number | null
     updatedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailEmailOutboxUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventKey?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    toEmail?: StringFieldUpdateOperationsInput | string
+    fromEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    ciphertext?: NullableStringFieldUpdateOperationsInput | string | null
+    proofHash?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    attemptCount?: IntFieldUpdateOperationsInput | number
+    firstAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nextAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leaseUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    providerMessageId?: NullableStringFieldUpdateOperationsInput | string | null
+    errorCode?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailEmailOutboxUncheckedUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventKey?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    toEmail?: StringFieldUpdateOperationsInput | string
+    fromEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    ciphertext?: NullableStringFieldUpdateOperationsInput | string | null
+    proofHash?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    attemptCount?: IntFieldUpdateOperationsInput | number
+    firstAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nextAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leaseUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    providerMessageId?: NullableStringFieldUpdateOperationsInput | string | null
+    errorCode?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailEmailOutboxUncheckedUpdateManyWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventKey?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    toEmail?: StringFieldUpdateOperationsInput | string
+    fromEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    ciphertext?: NullableStringFieldUpdateOperationsInput | string | null
+    proofHash?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    attemptCount?: IntFieldUpdateOperationsInput | number
+    firstAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nextAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leaseUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    providerMessageId?: NullableStringFieldUpdateOperationsInput | string | null
+    errorCode?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

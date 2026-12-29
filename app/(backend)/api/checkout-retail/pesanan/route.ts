@@ -7,6 +7,8 @@ import { CheckoutVoucherConflict, checkoutEnabled, checkoutOptionTotal, loadChec
 import { retailQuoteSnapshotFingerprint, RetailQuoteServerError, loadRetailQuoteSnapshot } from "@/lib/retailQuoteServer";
 import { RetailQuoteBudgetError } from "@/lib/retailQuoteBudget";
 import { checkRateLimit, getClientIp, recordHit } from "@/lib/rateLimit";
+import { enqueueRetailEmail } from "@/lib/retailEmail";
+import { scheduleRetailEmailDelivery } from "@/lib/retailEmailSchedule";
 
 const headers = { "Cache-Control": "no-store" };
 const rule = { limit: 6, windowMs: 60_000 };
@@ -77,7 +79,7 @@ export async function POST(request: Request) {
           if (!currentVoucher || currentVoucher.id !== voucher.id || currentVoucher.version !== voucher.version)
             throw new CheckoutConflict("Voucher berubah. Tinjau kembali.");
         }
-        return tx.onlineOrder.create({ data: {
+        const created = await tx.onlineOrder.create({ data: {
           id, code, idempotencyHash, requestHash, guestAccessHash, guestAccessExpiresAt, status: "WAITING_PAYMENT",
           buyerEmail: input.buyerEmail, destination: asJson(input.destination), origin: asJson({
             id: origin.id, name: origin.name, contactName: origin.contactName, phone: origin.phone,
@@ -102,7 +104,12 @@ export async function POST(request: Request) {
           history: { create: { fromStatus: null, toStatus: "WAITING_PAYMENT", actor: "SYSTEM",
             reason: "Checkout tamu dibuat" } },
         }, select: { code: true, status: true } });
+        await enqueueRetailEmail(tx, { orderId: id, eventKey: `order:${id}:created`,
+          kind: "ORDER_CREATED", toEmail: input.buyerEmail, code,
+          proof: guestToken, proofHash: guestAccessHash });
+        return created;
       }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+      scheduleRetailEmailDelivery();
       return NextResponse.json({ ...order, guestToken }, { status: 201, headers });
     } catch (error) {
       if (error instanceof Prisma.PrismaClientKnownRequestError && ["P2002", "P2034"].includes(error.code)) {

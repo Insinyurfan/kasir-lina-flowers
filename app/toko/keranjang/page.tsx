@@ -63,6 +63,11 @@ export default function RetailCartPage() {
   const [message, setMessage] = useState("");
   const total = products ? retailCartTotal(rows, products) : null;
   const availableCount = products ? rows.reduce((count, row) => count + (findCartOption(products, row)?.option.available ? row.quantity : 0), 0) : 0;
+  const quoteKey = products ? JSON.stringify(rows.map(row => {
+    const current = findCartOption(products, row);
+    return [row.productId, row.variantId, row.quantity, current?.option.price, current?.option.available,
+      current?.option.status, current?.option.estimate];
+  })) : "";
 
   return <div className="min-h-screen bg-gradient-to-b from-pink-50 to-white text-slate-800"><RetailHeader />
     <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
@@ -79,9 +84,10 @@ export default function RetailCartPage() {
         <section className="mt-6 rounded-2xl border border-pink-100 bg-white p-5" aria-label="Ringkasan keranjang">
           <div className="flex justify-between gap-4"><span>Jumlah pcs tersedia</span><strong>{availableCount}</strong></div>
           <div className="mt-3 flex justify-between gap-4 text-lg"><span>Subtotal sementara</span><strong>{total === null ? "Periksa jumlah" : rupiah(total)}</strong></div>
-          <p className="mt-3 text-sm text-slate-600">Subtotal berasal dari harga retail per pcs saat ini. Ongkir belum termasuk. Checkout dan pembayaran retail belum tersedia.</p>
+          <p className="mt-3 text-sm text-slate-600">Subtotal berasal dari harga retail per pcs saat ini. Ongkir dapat diperiksa setelah alamat dan pin diisi. Checkout dan pembayaran retail belum tersedia.</p>
         </section>
-        <RetailShippingDestinationForm />
+        <RetailShippingDestinationForm key={quoteKey}
+          rows={rows.map(row => ({ productId: row.productId, variantId: row.variantId, quantity: row.quantity }))} />
       </>}
     </main>
   </div>;

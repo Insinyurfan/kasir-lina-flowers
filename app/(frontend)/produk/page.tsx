@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { HargaRetail } from "@/components/HargaRetail";
+import Link from "next/link";
 import { KatalogProduk } from "@/components/KatalogProduk";
 import { ProductionFields, ShopDays } from "@/components/ProduksiMto";
 import { mtoText, positive, type Mto, type MtoFields } from "@/lib/mto";
@@ -544,6 +545,10 @@ export default function ManajemenProdukPage() {
           <p className="text-slate-500 text-sm mt-1">
             {isGuest ? `Halo ${user?.fullName || "Tamu"}, silakan lihat produk Lina Flowers.` : "Kelola barang, stok, foto, dan barcode."}
           </p>
+          {!isAdmin && <p className="mt-2 flex flex-wrap gap-3 text-sm font-semibold">
+            <Link href="/asal-pengiriman-retail" className="text-pink-700 underline">Asal pengiriman retail</Link>
+            <Link href="/aturan-kemasan-retail" className="text-pink-700 underline">Aturan kemasan retail</Link>
+          </p>}
         </div>
         <div className="flex items-center gap-3 w-full md:w-auto">
           <div className="relative min-w-0 flex-1 md:w-64">

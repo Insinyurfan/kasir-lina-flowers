@@ -33,7 +33,11 @@ function load(name) {
   }).outputText;
   const out = {};
   files.set(name, out);
-  new Function("require", "exports", js)(load, out);
+  new Function("require", "exports", js)((child) => {
+    if (!child.startsWith(".")) return load(child);
+    const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(name.slice(2)), child)).replace(/\.ts$/, "");
+    return load("@/" + resolved);
+  }, out);
   return out;
 }
 const session = load("@/lib/serverSession");
@@ -48,9 +52,9 @@ const call = async (route, method, id, body, params = { id: "1" }) => {
 
 // Setiap ekspor harus masuk tepat satu kelompok. Cabang non-default diperiksa terpisah.
 const groups = {
-  publik: "katalog-retail:GET login:POST,DELETE request-pesanan:POST,PUT",
+  publik: "katalog-retail:GET login:POST,DELETE ongkir-retail:POST request-pesanan:POST,PUT",
   sendiri: "akun:GET,PATCH cart:GET,PUT,DELETE",
-  owner: "akun:POST,DELETE asal-pengiriman-retail:GET,POST,PATCH kategori-katalog:GET,POST,PATCH,DELETE laba-rugi:GET laporan:GET log-aktivitas:DELETE pengaturan:POST produk:DELETE produk/[id]:DELETE produk/[id]/katalog:GET,PUT produk/[id]/variants:PATCH,DELETE produk/[id]/harga-retail:GET,PUT produk/[id]/harga-retail/pratinjau:POST transaksi:DELETE transaksi/bulk-delete:POST upah:GET",
+  owner: "akun:POST,DELETE asal-pengiriman-retail:GET,POST,PATCH aturan-kemasan-retail:GET,POST,PATCH kategori-katalog:GET,POST,PATCH,DELETE laba-rugi:GET laporan:GET log-aktivitas:DELETE pengaturan:POST produk:DELETE produk/[id]:DELETE produk/[id]/katalog:GET,PUT produk/[id]/variants:PATCH,DELETE produk/[id]/harga-retail:GET,PUT produk/[id]/harga-retail/pratinjau:POST transaksi:DELETE transaksi/bulk-delete:POST upah:GET",
   staf: [
     "dashboard:GET harga-pelanggan:GET,POST,DELETE kelompok:GET,POST,PATCH,DELETE kode-pelanggan:GET",
     "log-aktivitas:GET notifikasi:GET,POST,PATCH,DELETE packing:GET,PATCH papan-tugas:GET",
@@ -79,7 +83,7 @@ const methods = fs.readdirSync(api, {recursive:true}).filter(s => /route\.ts$/.t
     .filter(k => /^[A-Z]+$/.test(k)).map(k => route + " " + k);
 });
 assert.deepEqual(methods.sort(), [...rules.keys()].sort(), "Selisih inventaris operasi");
-assert.equal(methods.length, 97);
+assert.equal(methods.length, 101);
 
 // Mode tambahan pada rute bercabang harus ikut matriks, sekalipun ekspor tidak berubah.
 function checkModes() {

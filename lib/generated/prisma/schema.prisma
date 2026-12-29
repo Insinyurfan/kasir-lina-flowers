@@ -22,34 +22,35 @@ model User {
 
 model Product {
   categoryId         Int?
-  category           CatalogCategory?   @relation(fields: [categoryId], references: [id], onDelete: Restrict)
-  catalogSlug        String?            @unique
-  catalogDescription String?            @db.Text
+  category           CatalogCategory?    @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  catalogSlug        String?             @unique
+  catalogDescription String?             @db.Text
   weightGrams        Int?
   lengthMm           Int?
   widthMm            Int?
   heightMm           Int?
-  posEnabled         Boolean            @default(true)
-  retailEnabled      Boolean            @default(false)
-  catalogSlugLocked  Boolean            @default(false)
-  catalogVersion     Int                @default(0)
+  posEnabled         Boolean             @default(true)
+  retailEnabled      Boolean             @default(false)
+  catalogSlugLocked  Boolean             @default(false)
+  catalogVersion     Int                 @default(0)
   retailUnits        ProductUnit[]
-  fulfillment        String             @default("LEGACY")
-  mtoStockUnknown    Boolean            @default(false)
+  packingRules       RetailPackingRule[]
+  fulfillment        String              @default("LEGACY")
+  mtoStockUnknown    Boolean             @default(false)
   mtoStatus          String?
   mtoMin             Int?
   mtoMax             Int?
-  id                 Int                @id @default(autoincrement())
+  id                 Int                 @id @default(autoincrement())
   nama_produk        String
   harga              Int
-  satuanHarga        String             @default("pcs")
+  satuanHarga        String              @default("pcs")
   stok               Int
-  barcode            String?            @unique
+  barcode            String?             @unique
   gambar             String?
-  gambarTambahan     String[]           @default([])
-  gambarPosX         Int                @default(50)
-  gambarPosY         Int                @default(50)
-  isArchived         Boolean            @default(false)
+  gambarTambahan     String[]            @default([])
+  gambarPosX         Int                 @default(50)
+  gambarPosY         Int                 @default(50)
+  isArchived         Boolean             @default(false)
   TransactionItems   TransactionItem[]
   cartItems          UserCartItem[]
   orderRequestItems  OrderRequestItem[]
@@ -58,24 +59,25 @@ model Product {
 }
 
 model ProductVariant {
-  retailPublished Boolean        @default(false)
+  retailPublished Boolean             @default(false)
   weightGrams     Int?
   lengthMm        Int?
   widthMm         Int?
   heightMm        Int?
   retailPrices    ProductPrice[]
+  packingRules    RetailPackingRule[]
   mtoStatus       String?
   mtoMin          Int?
   mtoMax          Int?
-  id              Int            @id @default(autoincrement())
+  id              Int                 @id @default(autoincrement())
   productId       Int
-  product         Product        @relation(fields: [productId], references: [id], onDelete: Cascade)
+  product         Product             @relation(fields: [productId], references: [id], onDelete: Cascade)
   name            String // "S", "M", "L", "Merah", "Biru", etc
   gambar          String?
   priceModifier   Int? // Absolute price for this variant (nullable, match DB)
-  order           Int            @default(0)
-  createdAt       DateTime       @default(now())
-  updatedAt       DateTime       @updatedAt
+  order           Int                 @default(0)
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
 
   @@unique([productId, id]) // retail
   @@unique([productId, name])
@@ -109,6 +111,34 @@ model RetailShippingOrigin {
   version     Int      @default(0)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+
+model RetailPackingRule {
+  id        Int             @id @default(autoincrement())
+  productId Int
+  product   Product         @relation(fields: [productId], references: [id], onDelete: Restrict)
+  variantId Int?
+  variant   ProductVariant? @relation(fields: [productId, variantId], references: [productId, id], onDelete: Cascade)
+  maxPieces Int
+  tareGrams Int
+  lengthMm  Int
+  widthMm   Int
+  heightMm  Int
+  active    Boolean         @default(true)
+  version   Int             @default(0)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+
+  @@unique([productId, variantId])
+  @@index([productId])
+}
+
+model RetailQuoteBudget {
+  bucketKey String   @id
+  hits      Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
 }
 
 model Transaction {

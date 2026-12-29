@@ -41,7 +41,9 @@ async function main() {
     // Bangun skema sebelum H1 dan jalankan SQL transisi persis seperti yang disertakan.
     const schema = fs.readFileSync(path.join(__dirname,"../prisma/schema.prisma"),"utf8");
     const catalogFree = schema.replace(/model CatalogCategory \{[^]*?\n\}/,"")
-      .replace(/^ +(?:categoryId|category |catalogSlug|catalogDescription|weightGrams|lengthMm|widthMm|heightMm|posEnabled|retailEnabled|catalogSlugLocked|catalogVersion|retailPublished) +.*$/gm,"");
+      .replace(/model RetailPackingRule \{[^]*?\n\}/,"")
+      .replace(/model RetailQuoteBudget \{[^]*?\n\}/,"")
+      .replace(/^ +(?:categoryId|category |catalogSlug|catalogDescription|weightGrams|lengthMm|widthMm|heightMm|posEnabled|retailEnabled|catalogSlugLocked|catalogVersion|retailPublished|packingRules) +.*$/gm,"");
     assert.notEqual(catalogFree,schema);
     const mto = catalogFree.replace(/model ProductUnit \{[^]*?\n\}/,"").replace(/model ProductPrice \{[^]*?\n\}/,"")
       .replace(/^ +(?:retailUnits |retailPrices |pcsFactor |@@unique\(\[productId, id\]\)).*$/gm,"");
@@ -144,6 +146,10 @@ async function main() {
     await db.storeSetting.delete({where:{id:1}});
     await db.transaction.delete({where:{id:-1}});
     await db.product.delete({where:{id:-1}});
+    migrate("aturan-kemasan-retail.sql");
+    migrate("aturan-kemasan-retail.sql");
+    assert.equal(await db.retailPackingRule.count(),0);
+    assert.equal(await db.retailQuoteBudget.count(),0);
     setDatabase(db);
     const hash = await bcrypt.hash(pwd, 4);
     for (const [i, role] of ["Owner","Admin","Tamu","Asing","Admin"].entries()) {
@@ -557,6 +563,7 @@ async function suite() {
   await require("./uji-harga-retail.cjs")({db,call,request,assert,concurrent});
   await require("./uji-katalog-retail.cjs")({db,call,request,assert,concurrent});
   await require("./uji-asal-pengiriman-api.cjs")({db,call,get,post,patch,assert});
+  await require("./uji-aturan-kemasan-api.cjs")({db,call,get,post,patch,request,assert});
   const missing = [...rules.keys()].filter(k=>!seen.has(k) && !k.startsWith("upload/"));
   assert.deepEqual(missing,[]);
   console.log(checked,"pemeriksaan status,",rules.size-2,"operasi berhasil dengan PostgreSQL");
@@ -787,6 +794,21 @@ async function browserChecks({phone,code,trx,saleId}) {
     await page.reload();
     await page.waitForURL("**/login");
     await login(1);
+    await page.goto("/aturan-kemasan-retail");
+    await page.getByRole("heading",{name:"Aturan kemasan retail"}).waitFor();
+    await page.getByRole("heading",{name:"Aturan tersimpan"}).waitFor();
+    await page.locator("main select").first().selectOption({label:"ALFA BARU"});
+    await page.getByLabel("Maksimum pcs per paket").fill("2");
+    await page.getByLabel("Berat kemasan (gram)").fill("30");
+    await page.getByLabel("Panjang luar (cm)").fill("25");
+    await page.getByLabel("Lebar luar (cm)").fill("18");
+    await page.getByLabel("Tinggi luar (cm)").fill("10");
+    await page.getByRole("button",{name:"Simpan aturan"}).click();
+    await page.getByText("Aturan kemasan tersimpan.").waitFor();
+    await page.locator("article").filter({hasText:"ALFA BARU"}).getByRole("button",{name:"Ubah"}).click();
+    await page.getByLabel("Aturan aktif").uncheck();
+    await page.getByRole("button",{name:"Simpan aturan"}).click();
+    await page.locator("article").filter({hasText:"ALFA BARU"}).getByText("Nonaktif").waitFor();
     await selectProduct();
     const active = page.locator("tr:visible").filter({hasText:"ALFA BARU"});
     const remove = active.getByTitle("Hapus Produk");
@@ -972,6 +994,7 @@ async function retailBrowserChecks(browser,baseURL) {
       try {
         await page.goto("/toko");
         await page.getByRole("heading",{name:published.find(product=>product.slug==="katalog-uji").name}).waitFor();
+        const manualCartBefore = await page.evaluate(()=>localStorage.getItem("lina_katalog_keranjang"));
         assert(!page.url().includes("/login"));
         assert.equal(await page.getByText("Dashboard",{exact:true}).count(),0);
         await page.route("**/api/katalog-retail",route=>route.fulfill({status:failed?503:200,
@@ -1019,7 +1042,28 @@ async function retailBrowserChecks(browser,baseURL) {
         await page.getByRole("button",{name:"Tambah ke keranjang"}).click();
         await page.getByRole("link",{name:"Lihat keranjang"}).click();
         await page.getByText("Siapkan alamat pengiriman").waitFor();
-        assert.equal(await page.evaluate(()=>localStorage.getItem("lina_katalog_keranjang")),null);
+        await page.route("**/api/ongkir-retail",route=>route.fulfill({status:200,contentType:"application/json",
+          body:JSON.stringify({status:"EVALUATED",packageVersion:"rule-uji-v1",parcelCount:1,
+            subtotal:12000,checkedAt:"2026-12-29T12:00:00.000Z",requiresRecheckBeforeBilling:true,
+            regular:{status:"READY",mode:"REGULAR",options:[{courierCode:"sicepat",courierName:"SiCepat",
+              serviceCode:"reg",serviceName:"REG",duration:"1 hari",price:15000,currency:"IDR"}]},
+            instant:{status:"NO_SERVICE",mode:"INSTANT"}})}));
+        await page.getByLabel("Nama penerima").fill("Pembeli Uji");
+        await page.getByLabel("Nomor telepon/WhatsApp").fill("081234567890");
+        await page.getByLabel("Provinsi").fill("DKI Jakarta");
+        await page.getByLabel("Kota/kabupaten").fill("Jakarta Pusat");
+        await page.getByLabel("Kecamatan").fill("Gambir");
+        await page.getByLabel("Kode pos").fill("10110");
+        await page.getByLabel("Alamat lengkap").fill("Jalan Uji nomor 1");
+        await page.getByLabel("Latitude").fill("-6.1");
+        await page.getByLabel("Longitude").fill("106.8");
+        await page.getByRole("button",{name:"Cek ongkir"}).click();
+        await page.getByText("SiCepat reguler").waitFor();
+        assert.match(await page.locator("main").innerText(),/15\.000/);
+        await page.getByRole("button",{name:"Tambah jumlah Uji Varian"}).click();
+        assert.equal(await page.getByText("SiCepat reguler").count(),0);
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        assert.equal(await page.evaluate(()=>localStorage.getItem("lina_katalog_keranjang")),manualCartBefore);
         await page.goto("/toko/p/etalase-uji-tanpa-varian");
         await page.getByRole("heading",{name:"Uji Tanpa Varian"}).waitFor();
         assert.match(await page.locator("main").innerText(),/5\.000.*\/pcs.*Dapat dipesan/s);

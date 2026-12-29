@@ -34,6 +34,7 @@ model Product {
   catalogSlugLocked Boolean            @default(false)
   catalogVersion    Int                @default(0)
   retailUnits       ProductUnit[]
+  packingRules      RetailPackingRule[]
   fulfillment       String   @default("LEGACY")
   mtoStockUnknown   Boolean  @default(false)
   mtoStatus         String?
@@ -64,6 +65,7 @@ model ProductVariant {
   widthMm         Int?
   heightMm        Int?
   retailPrices ProductPrice[]
+  packingRules RetailPackingRule[]
   @@unique([productId, id]) // retail
   mtoStatus String?
   mtoMin    Int?
@@ -109,6 +111,34 @@ model RetailShippingOrigin {
   version      Int      @default(0)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+}
+
+model RetailPackingRule {
+  id          Int            @id @default(autoincrement())
+  productId   Int
+  product     Product        @relation(fields: [productId], references: [id], onDelete: Restrict)
+  variantId   Int?
+  variant     ProductVariant? @relation(fields: [productId, variantId], references: [productId, id], onDelete: Cascade)
+  maxPieces   Int
+  tareGrams   Int
+  lengthMm    Int
+  widthMm     Int
+  heightMm    Int
+  active      Boolean        @default(true)
+  version     Int            @default(0)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@unique([productId, variantId])
+  @@index([productId])
+}
+
+model RetailQuoteBudget {
+  bucketKey String   @id
+  hits      Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
 }
 
 model Transaction {

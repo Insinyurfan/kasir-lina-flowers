@@ -53,6 +53,9 @@ async function main() {
       .replace(/model OnlineOrderItem \{[^]*?\n\}/,"")
       .replace(/model OnlineOrderStatusHistory \{[^]*?\n\}/,"")
       .replace(/model OnlineOrderShipment \{[^]*?\n\}/,"")
+      .replace(/model RetailShippingCost \{[^]*?\n\}/,"")
+      .replace(/model RetailShippingCostEvent \{[^]*?\n\}/,"")
+      .replace(/model RetailShippingCostApproval \{[^]*?\n\}/,"")
       .replace(/model RetailVoucher \{[^]*?\n\}/,"")
       .replace(/model RetailVoucherClaim \{[^]*?\n\}/,"")
       .replace(/model RetailPaymentAttempt \{[^]*?\n\}/,"")
@@ -64,6 +67,7 @@ async function main() {
       .replace(/^ +paymentAttempt +.*$/gm,"")
       .replace(/^ +refunds +.*$/gm,"")
       .replace(/^ +emails +.*$/gm,"")
+      .replace(/^ +(?:shippingCostRevision|shippingCosts|shippingCostApproval|events) +.*$/gm,"")
       .replace(/^ +(?:onlineOrderItems|sourceOrder|sourceOrderId|retailCode|retailBreakdown|channel|sale) +.*$/gm,"")
       .replace(/^ +(?:categoryId|category |catalogSlug|catalogDescription|weightGrams|lengthMm|widthMm|heightMm|posEnabled|retailEnabled|catalogSlugLocked|catalogVersion|retailPublished|packingRules) +.*$/gm,"");
     assert.notEqual(catalogFree,schema);
@@ -201,6 +205,10 @@ async function main() {
     assert.equal(await db.retailEmailOutbox.count(),0);
     migrate("penjualan-online-pos.sql");
     migrate("penjualan-online-pos.sql");
+    migrate("rekonsiliasi-ongkir-retail.sql");
+    migrate("rekonsiliasi-ongkir-retail.sql");
+    assert.equal(await db.retailShippingCost.count(),0);
+    assert.equal(await db.retailShippingCostEvent.count(),0);
     assert.match((await db.$queryRaw`SELECT column_default AS value FROM information_schema.columns
       WHERE table_name='Transaction' AND column_name='channel'`)[0].value,/LEGACY/);
     setDatabase(db);
@@ -1234,14 +1242,29 @@ async function ownerRetailVoucherBrowserChecks(page) {
 async function ownerRetailTrackingBrowserChecks(page,answers) {
   const routePattern="**/api/pesanan-online/pengiriman*";
   const accessPattern="**/api/pesanan-online/akses";
-  const order={code:"LF-ABCDEF123456",status:"PAID",parcelCount:1,shipments:[]};
+  const costPattern="**/api/pesanan-online/rekonsiliasi";
+  const order={code:"LF-ABCDEF123456",status:"PAID",paymentHold:false,parcelCount:1,shipments:[],
+    shippingCosts:[],shippingCostRevision:0,shippingCostApproval:null,
+    shippingSummary:{quotedGross:1000,promoShipping:0,customerNet:1000,actualTotal:null,
+      differenceFromQuote:null,businessContribution:null,excess:null,complete:false,approved:false,ready:false}};
   await page.route(routePattern,async route=>{
     if(route.request().method()==="PUT") {
       const input=route.request().postDataJSON();
       order.shipments=[{parcelIndex:0,courierName:input.courierName,trackingNumber:input.trackingNumber,
         trackingUrl:input.trackingUrl,version:0}];
       await route.fulfill({status:201,contentType:"application/json",body:JSON.stringify(order.shipments[0])});
-    } else await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify([order])});
+    } else await route.fulfill({status:200,contentType:"application/json",
+      body:JSON.stringify(route.request().url().includes("?code=")?order:[order])});
+  });
+  await page.route(costPattern,async route=>{
+    const input=route.request().postDataJSON();
+    order.shippingCosts=[{parcelIndex:0,actualFee:input.actualFee,reference:input.reference,version:0,
+      events:[{id:1,actualFee:input.actualFee,reference:input.reference,actorName:"Owner",createdAt:new Date().toISOString()}]}];
+    order.shippingCostRevision=1;
+    order.shippingSummary={quotedGross:1000,promoShipping:0,customerNet:1000,actualTotal:input.actualFee,
+      differenceFromQuote:input.actualFee-1000,businessContribution:1000-input.actualFee,
+      excess:0,complete:true,approved:false,ready:true};
+    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify(order.shippingCosts[0])});
   });
   await page.route(accessPattern,route=>route.fulfill({status:200,contentType:"application/json",
     body:JSON.stringify({code:order.code,guestToken:"b".repeat(64),expiresAt:"2027-06-28T00:00:00.000Z"})}));
@@ -1249,6 +1272,12 @@ async function ownerRetailTrackingBrowserChecks(page,answers) {
     await page.goto("/pengiriman-retail");
     await page.getByRole("heading",{name:"Pengiriman dan akses retail"}).waitFor();
     await page.getByLabel("Pesanan terbaru").selectOption(order.code);
+    assert(await page.getByRole("button",{name:"Simpan resi"}).isDisabled());
+    await page.getByLabel("Ongkir aktual (Rp)").fill("900");
+    await page.getByLabel("Rujukan tagihan/quote kurir").fill("tagihan-uji");
+    await page.getByRole("button",{name:"Simpan biaya"}).click();
+    await page.getByText("Biaya kurir tersimpan.").waitFor();
+    await page.getByText("Siap untuk pencatatan resi").waitFor();
     await page.getByLabel("Kurir",{exact:true}).fill("SiCepat");
     await page.getByLabel("Nomor resi").fill("SCP123456");
     await page.getByLabel("Tautan lacak HTTPS dari kurir").fill("https://sicepat.com/track/SCP123456");
@@ -1263,7 +1292,7 @@ async function ownerRetailTrackingBrowserChecks(page,answers) {
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.setViewportSize({width:1440,height:900});
     console.log("Browser Owner resi dan rotasi akses retail OK");
-  } finally { await page.unroute(routePattern); await page.unroute(accessPattern); }
+  } finally { await page.unroute(routePattern); await page.unroute(accessPattern); await page.unroute(costPattern); }
 }
 
 async function retailBrowserChecks(browser,baseURL) {

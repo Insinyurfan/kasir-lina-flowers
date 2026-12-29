@@ -4,6 +4,7 @@ import prisma from "@/lib/prisma";
 import { actorFromUser, requireRole } from "@/lib/apiAuth";
 import { enqueueRetailEmail } from "@/lib/retailEmail";
 import { scheduleRetailEmailDelivery } from "@/lib/retailEmailSchedule";
+import { summarizeShippingCosts } from "@/lib/retailShippingReconciliation";
 
 const headers = { "Cache-Control": "private, no-store" };
 const codePattern = /^LF-[0-9A-F]{12}$/;
@@ -31,7 +32,18 @@ function readLink(value: unknown) {
   return link.toString();
 }
 const orderSelect = { id: true, code: true, status: true, paymentHold: true, parcels: true,
-  shipments: { orderBy: { parcelIndex: "asc" as const } } };
+  shippingFee: true, discountShipping: true, shippingCostRevision: true,
+  shippingCosts: { orderBy: { parcelIndex: "asc" as const }, include: { events: { orderBy: { createdAt: "desc" as const }, take: 10 } } },
+  shippingCostApproval: true, shipments: { orderBy: { parcelIndex: "asc" as const } } } as const;
+function present(order: Prisma.OnlineOrderGetPayload<{ select: typeof orderSelect }>) {
+  const parcelCount = Array.isArray(order.parcels) ? order.parcels.length : 0;
+  return { code: order.code, status: order.status, paymentHold: order.paymentHold, parcelCount,
+    shipments: order.shipments, shippingCosts: order.shippingCosts,
+    shippingCostRevision: order.shippingCostRevision, shippingCostApproval: order.shippingCostApproval,
+    shippingSummary: summarizeShippingCosts({ shippingFee: order.shippingFee,
+      discountShipping: order.discountShipping, parcelCount, revision: order.shippingCostRevision,
+      costs: order.shippingCosts, approval: order.shippingCostApproval }) };
+}
 
 export async function GET(request: Request) {
   const auth = await authorize(request);
@@ -42,16 +54,12 @@ export async function GET(request: Request) {
     if (url.searchParams.size === 0) {
       const orders = await prisma.onlineOrder.findMany({ select: orderSelect,
         orderBy: { createdAt: "desc" }, take: 50 });
-      return NextResponse.json(orders.map(order => ({ code: order.code, status: order.status,
-        parcelCount: Array.isArray(order.parcels) ? order.parcels.length : 0,
-        shipments: order.shipments })), { headers });
+      return NextResponse.json(orders.map(present), { headers });
     }
     if (url.searchParams.size !== 1 || !code || !codePattern.test(code)) throw new ShipmentError(400, "Kode pesanan tidak sah.");
     const order = await prisma.onlineOrder.findUnique({ where: { code }, select: orderSelect });
     if (!order) throw new ShipmentError(404, "Pesanan tidak ditemukan.");
-    return NextResponse.json({ code: order.code, status: order.status,
-      parcelCount: Array.isArray(order.parcels) ? order.parcels.length : 0,
-      shipments: order.shipments }, { headers });
+    return NextResponse.json(present(order), { headers });
   } catch (error) { return fail(error); }
 }
 
@@ -84,7 +92,9 @@ export async function PUT(request: Request) {
       if (!reference) throw new ShipmentError(404, "Pesanan tidak ditemukan.");
       await tx.$queryRaw`SELECT id FROM "OnlineOrder" WHERE id = ${reference.id}::uuid FOR UPDATE`;
       const order = await tx.onlineOrder.findUnique({ where: { code }, select: {
-        id: true, status: true, paymentHold: true, parcels: true, buyerEmail: true } });
+        id: true, status: true, paymentHold: true, parcels: true, buyerEmail: true,
+        shippingFee: true, discountShipping: true, shippingCostRevision: true,
+        shippingCosts: true, shippingCostApproval: true } });
       if (!order) throw new ShipmentError(404, "Pesanan tidak ditemukan.");
       if (order.status !== "PAID" || order.paymentHold) throw new ShipmentError(409, "Resi memerlukan pembayaran terverifikasi tanpa penahanan.");
       const blocked = await tx.retailRefundRequest.findFirst({ where: {
@@ -93,6 +103,11 @@ export async function PUT(request: Request) {
       }, select: { id: true } });
       if (blocked) throw new ShipmentError(409, "Resi ditahan karena refund memerlukan keputusan operasional Owner.");
       if (!Array.isArray(order.parcels) || parcelIndex >= order.parcels.length) throw new ShipmentError(400, "Nomor paket di luar pesanan.");
+      const summary = summarizeShippingCosts({ shippingFee: order.shippingFee,
+        discountShipping: order.discountShipping, parcelCount: order.parcels.length,
+        revision: order.shippingCostRevision, costs: order.shippingCosts,
+        approval: order.shippingCostApproval });
+      if (!summary.ready) throw new ShipmentError(409, "Rekonsiliasi ongkir belum lengkap atau selisih belum disetujui.");
       const before = await tx.onlineOrderShipment.findUnique({ where: {
         onlineOrderId_parcelIndex: { onlineOrderId: order.id, parcelIndex } } });
       if ((before?.version ?? null) !== expectedVersion) throw new ShipmentError(409, "Data paket berubah. Muat ulang.");

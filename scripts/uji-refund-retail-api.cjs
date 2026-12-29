@@ -172,6 +172,10 @@ module.exports = async ({ db, request, call, assert, paymentOrder }) => {
     await db.retailPaymentAttempt.create({ data: { id: randomUUID(), onlineOrderId: shipped.id,
       providerOrderId: shippedCode + "-P1", environment: "sandbox", amount: shipped.total,
       status: "PAID", paymentType: "qris", providerTransactionId: "tx-" + shippedCode } });
+    for (let parcelIndex = 0; parcelIndex < shipped.parcels.length; parcelIndex++)
+      await db.retailShippingCost.create({ data: { onlineOrderId: shipped.id, parcelIndex,
+        actualFee: parcelIndex === 0 ? shipped.shippingFee : 0, reference: "tagihan refund uji",
+        updatedById: 1, updatedByName: "Owner" } });
     await db.onlineOrderShipment.create({ data: { onlineOrderId: shipped.id, parcelIndex: 0,
       courierName: "SiCepat", trackingNumber: "ALREADY123", trackingUrl: "https://sicepat.com/" } });
     const shippedRefundId = randomUUID();

@@ -162,6 +162,7 @@ model OnlineOrder {
   guestAccessExpiresAt    DateTime
   status                  String
   paymentHold             Boolean  @default(false)
+  shippingCostRevision    Int      @default(0)
   buyerEmail              String
   destination             Json
   origin                  Json
@@ -184,6 +185,8 @@ model OnlineOrder {
   items                   OnlineOrderItem[]
   history                 OnlineOrderStatusHistory[]
   shipments               OnlineOrderShipment[]
+  shippingCosts           RetailShippingCost[]
+  shippingCostApproval    RetailShippingCostApproval?
   voucherClaim            RetailVoucherClaim?
   paymentAttempt          RetailPaymentAttempt?
   emails                  RetailEmailOutbox[]
@@ -243,6 +246,50 @@ model OnlineOrderShipment {
 
   @@unique([onlineOrderId, parcelIndex])
   @@index([onlineOrderId])
+}
+
+model RetailShippingCost {
+  id              Int         @id @default(autoincrement())
+  onlineOrderId   String      @db.Uuid
+  order           OnlineOrder @relation(fields: [onlineOrderId], references: [id], onDelete: Restrict)
+  parcelIndex     Int
+  actualFee       Int
+  reference       String
+  version         Int         @default(0)
+  updatedById     Int
+  updatedByName   String
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  events          RetailShippingCostEvent[]
+
+  @@unique([onlineOrderId, parcelIndex])
+  @@index([onlineOrderId])
+}
+
+model RetailShippingCostEvent {
+  id            Int                @id @default(autoincrement())
+  costId        Int
+  cost          RetailShippingCost @relation(fields: [costId], references: [id], onDelete: Restrict)
+  actualFee     Int
+  reference     String
+  version       Int
+  actorId       Int
+  actorName     String
+  createdAt     DateTime           @default(now())
+
+  @@index([costId, createdAt])
+}
+
+model RetailShippingCostApproval {
+  onlineOrderId String      @id @db.Uuid
+  order         OnlineOrder @relation(fields: [onlineOrderId], references: [id], onDelete: Restrict)
+  orderRevision Int
+  actualTotal   Int
+  excess        Int
+  reason        String
+  approvedById  Int
+  approvedByName String
+  approvedAt    DateTime    @default(now())
 }
 
 model RetailVoucher {

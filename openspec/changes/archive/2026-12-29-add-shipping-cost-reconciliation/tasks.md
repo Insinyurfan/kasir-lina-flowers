@@ -12,4 +12,4 @@
 ## 3. Verifikasi dan penyelesaian
 
 - [x] 3.1 Jalankan regresi PostgreSQL, browser, TypeScript, lint, build dan validasi OpenSpec; catat hasil.
-- [ ] 3.2 Cadangkan dan rehearse migrasi target, terapkan bila aman, sinkronkan spesifikasi, arsipkan change dan periksa Preview dengan gate checkout tetap mati.
+- [x] 3.2 Cadangkan dan rehearse migrasi target, terapkan bila aman, sinkronkan spesifikasi, arsipkan change dan periksa Preview dengan gate checkout tetap mati.

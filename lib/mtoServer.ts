@@ -1,6 +1,7 @@
 import { availability, defaultDays, orderable, positive, sameMto, validFields, type MtoFields, type MtoProduct } from "@/lib/mto";
 import { ProductConflict, type lockProducts } from "@/lib/integritasProduk";
 import type { Prisma } from "@/lib/generated/prisma";
+import { isRetailReviewProduct } from "@/lib/retailReviewProducts";
 
 const invalid = (text: string) => new ProductConflict(400, text);
 type Input = Record<string, unknown>;
@@ -70,6 +71,9 @@ type Catalog = Awaited<ReturnType<typeof lockProducts>>;
 type Reference = { productId: number; variantId?: number | null; mto?: unknown };
 export function checkSelection(catalog: Catalog, row: Reference, days: typeof defaultDays, inquiry = false) {
   const product = catalog.products.get(row.productId)!;
+  if (isRetailReviewProduct(product.catalogSlug)) {
+    throw new ProductConflict(409, "Produk uji hanya untuk pratinjau retail dan tidak dapat dipesan.");
+  }
   const variant = row.variantId ? catalog.variants.get(row.variantId) : undefined;
   let quote = availability(product, variant, days);
   if (quote && !variant) {

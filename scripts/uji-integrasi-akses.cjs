@@ -226,6 +226,7 @@ async function main() {
     }
     console.log("PostgreSQL sementara siap");
     await suite();
+    await reviewSeedCheck();
     await restoreCheck();
   } finally {
     await db.$disconnect();
@@ -239,6 +240,35 @@ main().catch(e => {
   console.error(String(e.stderr || e.stack).replaceAll(secret,"***").replaceAll(pwd,"***").slice(-1000));
   process.exitCode = 1;
 });
+
+async function reviewSeedCheck() {
+  const { seed, remove, specs } = require("./retail-review-products.cjs");
+  const [manualBefore, guestBefore, posBefore, retailBefore] = await Promise.all([
+    request("produk?public=1"), request("produk?tamu=1", "GET", 3),
+    request("produk?pos=1", "GET", 1), request("katalog-retail"),
+  ]);
+  const first = await seed(db);
+  assert.equal(first.length, 2);
+  assert.deepEqual(await seed(db), first);
+  const retailAfter = await request("katalog-retail");
+  for (const row of specs) {
+    const product = retailAfter.find(item => item.slug === row.slug);
+    assert(product && product.name === row.name);
+    assert.equal(product.options.length, row.variants.length || 1);
+    assert(product.options.every(option => option.available && option.price > 0));
+  }
+  assert.deepEqual(await request("produk?public=1"), manualBefore);
+  assert.deepEqual(await request("produk?tamu=1", "GET", 3), guestBefore);
+  assert.deepEqual(await request("produk?pos=1", "GET", 1), posBefore);
+  await request("cart", "PUT", 3, { scope: "produk", items: [{ productId: first[0].id, quantity: 1 }] }, 409);
+  const { loadRetailQuoteSnapshot } = require("./uji-akses.cjs").load("@/lib/retailQuoteServer");
+  await assert.rejects(() => loadRetailQuoteSnapshot([{ productId: first[0].id, variantId: null, quantity: 1 }]),
+    error => error.status === 409 && /Produk uji/.test(error.message));
+  assert.deepEqual((await remove(db)).length, 2);
+  assert.deepEqual(await remove(db), []);
+  assert.deepEqual(await request("katalog-retail"), retailBefore);
+  console.log("Dua produk review: seed idempoten, retail siap, manual/Tamu/POS terpisah, cleanup OK");
+}
 
 // Pemulihan selalu ke DB kedua pada klaster sementara yang sudah dibuktikan di main.
 async function restoreCheck() {

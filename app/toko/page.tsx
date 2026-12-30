@@ -7,6 +7,7 @@ import { ArrowDown, ArrowRight, Flower2, Search, ShoppingBag, Truck } from "luci
 import { RetailHeader } from "@/components/RetailHeader";
 import { useRetailCatalog } from "@/lib/useRetailCatalog";
 import { useRetailCheckoutStatus } from "@/lib/useRetailCheckoutStatus";
+import { isRetailReviewProduct } from "@/lib/retailReviewProducts";
 import { useTampilBertahap } from "@/lib/tampilBertahap";
 import { filterRetailProducts, optionStatus, preferredOption, productionText, retailCriteriaKey, rupiah, startingPrice, type RetailAvailability, type RetailProduct, type RetailSort } from "@/lib/retailStorefront";
 
@@ -27,6 +28,7 @@ function CatalogResults({ products }: { products: RetailProduct[] }) {
             {image ? <Image src={image} alt={product.name} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="object-cover transition duration-500 group-hover:scale-105" /> : <div className="flex h-full items-center justify-center text-[#d9a8b7]"><Flower2 size={48} /></div>}
           </div>
           <div className="space-y-1.5 p-3 sm:p-4">
+            {isRetailReviewProduct(product.slug) && <p className="text-xs font-bold uppercase tracking-wide text-[#a02c47]">Produk uji · harga simulasi</p>}
             {product.category && <p className="text-xs font-bold uppercase tracking-wider text-[#9b315e]">{product.category.name}</p>}
             <h2 className="line-clamp-2 font-bold text-[#421527]">{product.name}</h2>
             <p className="text-sm font-bold text-[#421527]">{multiplePrices ? "Mulai dari " : ""}{rupiah(minPrice)} /pcs</p>

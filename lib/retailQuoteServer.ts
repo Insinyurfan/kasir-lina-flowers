@@ -1,6 +1,7 @@
 import { Prisma } from "./generated/prisma";
 import prisma from "./prisma";
 import { readiness } from "./katalogRetail";
+import { isRetailReviewProduct } from "./retailReviewProducts";
 import { shopDays } from "./mtoServer";
 import { planRetailPacking } from "./retailPackingRule";
 import { quoteRetailShipping } from "./retailShippingQuote";
@@ -21,6 +22,9 @@ export async function loadRetailQuoteSnapshot(rows: CheckoutChoice[], transactio
     const products = await tx.product.findMany({ where: { id: { in: productIds }, retailEnabled: true, isArchived: false },
       include: { category: true, variants: true, retailUnits: true } });
     if (products.length !== productIds.length) throw new RetailQuoteServerError(409, "Keranjang berubah. Tinjau produk kembali.");
+    if (products.some(product => isRetailReviewProduct(product.catalogSlug))) {
+      throw new RetailQuoteServerError(409, "Produk uji hanya untuk pratinjau dan tidak dapat dipesan.");
+    }
     const days = await shopDays(tx);
     const prices = await tx.productPrice.findMany({ where: { productId: { in: productIds }, channel: "RETAIL", unitCode: "pcs" } });
     const origin = await tx.retailShippingOrigin.findFirst({ where: { isDefault: true, active: true } });

@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 
 type Tx = Prisma.TransactionClient;
 type Reference = { productId: number; variantId?: number | null };
-type Product = MtoFields & { fulfillment: string; stok: number; id: number; nama_produk: string; isArchived: boolean; posEnabled:boolean };
+type Product = MtoFields & { fulfillment: string; stok: number; id: number; nama_produk: string; isArchived: boolean; posEnabled:boolean; catalogSlug:string | null };
 type Variant = MtoFields & { id: number; productId: number; name: string };
 
 export class ProductConflict extends Error {
@@ -42,7 +42,7 @@ export async function lockProducts(tx: Tx, refs: readonly Reference[], master = 
   const variants = new Map<number, Variant>();
   if (ids.length) {
     const rows = await tx.$queryRaw<Product[]>`
-      SELECT id, nama_produk, "isArchived", "posEnabled", stok, fulfillment, "mtoStatus", "mtoMin", "mtoMax" FROM "Product"
+      SELECT id, nama_produk, "catalogSlug", "isArchived", "posEnabled", stok, fulfillment, "mtoStatus", "mtoMin", "mtoMax" FROM "Product"
       WHERE id IN (${Prisma.join(ids)}) ORDER BY id FOR UPDATE`;
     if (rows.length !== ids.length) {
       throw new ProductConflict(master ? 404 : 409, "Produk tidak ditemukan. Muat ulang daftar produk.");

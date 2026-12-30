@@ -11,6 +11,7 @@ import { validRetailQuantity } from "@/lib/retailCart";
 import { optionStatus, preferredOption, productionText, retailGallery, rupiah, type RetailOption } from "@/lib/retailStorefront";
 import { useRetailCatalog } from "@/lib/useRetailCatalog";
 import { useRetailCheckoutStatus } from "@/lib/useRetailCheckoutStatus";
+import { isRetailReviewProduct } from "@/lib/retailReviewProducts";
 
 function ProductDetails({ product }: { product: NonNullable<ReturnType<typeof useRetailCatalog>["products"]>[number] }) {
   const { add, loaded } = useRetailCart();
@@ -23,6 +24,7 @@ function ProductDetails({ product }: { product: NonNullable<ReturnType<typeof us
   const selected = product.options.find(option => option.id === selectedId) ?? initial;
   const galleryProduct = retailGallery(product);
   const galleryOption = { name: selected.name, gambar: selected.photo };
+  const isReviewProduct = isRetailReviewProduct(product.slug);
   return <>
     <nav aria-label="Jejak halaman" className="mb-5 text-sm text-slate-600"><Link href="/toko" className="hover:text-pink-700">Etalase</Link> <span aria-hidden="true">/</span> {product.name}</nav>
     <div className="grid gap-7 lg:grid-cols-2 lg:gap-10">
@@ -30,13 +32,14 @@ function ProductDetails({ product }: { product: NonNullable<ReturnType<typeof us
         <GaleriProduk key={`${product.slug}-${selected.id ?? "base"}`} produk={galleryProduct} varian={galleryOption} />
       </div>
       <div>
+        {isReviewProduct && <div role="note" className="mb-5 rounded-2xl border border-rose-300 bg-rose-100 p-4 text-sm font-bold text-rose-950">PRODUK UJI — Foto, harga, berat dan ukuran hanya simulasi. Produk ini belum dijual.</div>}
         {product.category && <p className="mb-2 text-sm font-bold text-pink-700">{product.category.name}</p>}
         <h1 className="text-3xl font-black text-rose-950 sm:text-4xl">{product.name}</h1>
         <p className="mt-5 whitespace-pre-line text-slate-700">{product.description}</p>
         {product.options.length > 1 && <fieldset className="mt-7"><legend className="font-bold text-slate-900">Pilih variasi</legend><div className="mt-3 flex flex-wrap gap-2">{product.options.map((option: RetailOption) => <button key={option.id ?? "base"} type="button" aria-pressed={selected.id === option.id} onClick={() => setSelectedId(option.id)} className={`rounded-xl border px-4 py-2 text-left text-sm ${selected.id === option.id ? "border-pink-600 bg-pink-50 text-pink-900" : "border-slate-200 bg-white"}`}><span className="block font-bold">{option.name}</span>{!option.available && <span className="block text-xs text-slate-500">Sementara tidak tersedia</span>}</button>)}</div></fieldset>}
         <div className="mt-7 rounded-2xl border border-pink-100 bg-white p-5">
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Harga pilihan</p>
-          <p className="mt-1 text-2xl font-black text-rose-950">{rupiah(selected.price)} <span className="text-base font-semibold text-slate-500">/pcs</span></p>
+          <p className="mt-1 text-2xl font-black text-rose-950">{rupiah(selected.price)} <span className="text-base font-semibold text-slate-500">/pcs {isReviewProduct ? "· simulasi" : ""}</span></p>
           <p className={`mt-3 font-bold ${selected.available ? "text-emerald-700" : "text-slate-600"}`}>{optionStatus(selected)}</p>
           {productionText(selected) && <p className="mt-1 text-sm text-slate-700">{productionText(selected)}</p>}
           <p className="mt-3 text-xs text-slate-500">Estimasi di atas adalah waktu produksi dalam hari kalender, bukan waktu pengiriman.</p>

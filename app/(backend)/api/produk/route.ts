@@ -8,6 +8,7 @@ import { recordActivityLog } from "@/lib/activityLog";
 import { bacaFoto, bacaGaleri, bersihkanFoto, DataProdukError, semuaFoto } from "@/lib/fotoProdukServer";
 import { actorFromUser, requireRole, requireUser, singleMode, invalidMode } from "@/lib/apiAuth";
 import { normalisasiNamaProduk } from "@/lib/namaProduk";
+import { isRetailReviewProduct } from "@/lib/retailReviewProducts";
 
 export const dynamic = 'force-dynamic';
 
@@ -64,6 +65,7 @@ export async function GET(request: Request) {
         orderBy: { id: "desc" },
         select: {
           id: true,
+          catalogSlug: true,
           nama_produk: true,
           stok: true, fulfillment:true, mtoStatus:true, mtoMin:true, mtoMax:true,
           barcode: mode === "tamu",
@@ -88,6 +90,7 @@ export async function GET(request: Request) {
       // jadi menghapusnya di sini tidak memutus alur pemesanan.
       const days = await shopDays(prisma);
       return NextResponse.json(products.flatMap(p => {
+        if (isRetailReviewProduct(p.catalogSlug)) return [];
         const mto = availability(p, undefined, days);
         if (mto?.status === "HIDDEN") return [];
         const variants = p.variants.flatMap(v => {

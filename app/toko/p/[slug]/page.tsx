@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import { useState } from "react";
+import { useParams, useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { GaleriProduk } from "@/components/GaleriProduk";
 import { RetailHeader } from "@/components/RetailHeader";
@@ -13,11 +13,12 @@ import { useRetailCatalog } from "@/lib/useRetailCatalog";
 import { useRetailCheckoutStatus } from "@/lib/useRetailCheckoutStatus";
 import { isRetailReviewProduct } from "@/lib/retailReviewProducts";
 
-function ProductDetails({ product }: { product: NonNullable<ReturnType<typeof useRetailCatalog>["products"]>[number] }) {
+function ProductDetails({ product, variantId }: { product: NonNullable<ReturnType<typeof useRetailCatalog>["products"]>[number]; variantId: number }) {
   const { add, loaded } = useRetailCart();
   const checkoutEnabled = useRetailCheckoutStatus();
   const initial = preferredOption(product);
-  const [selectedId, setSelectedId] = useState<number | null>(initial.id);
+  const [selectedId, setSelectedId] = useState<number | null>(
+    variantId > 0 && product.options.some(option => option.id === variantId) ? variantId : initial.id);
   const [quantity, setQuantity] = useState("1");
   const [pending, setPending] = useState(false);
   const [feedback, setFeedback] = useState("");
@@ -64,14 +65,20 @@ function ProductDetails({ product }: { product: NonNullable<ReturnType<typeof us
   </>;
 }
 
-export default function RetailProductPage() {
+function RetailProductContent() {
   const { slug } = useParams<{ slug: string }>();
+  const searchParams = useSearchParams();
+  const variantId = Number(searchParams.get("varian"));
   const { products, state, reload } = useRetailCatalog();
   const product = products?.find(item => item.slug === slug);
   return <div className="min-h-screen bg-gradient-to-b from-pink-50 to-white text-slate-800"><RetailHeader /><main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
     {state === "loading" && <div role="status" className="rounded-2xl bg-white p-10 text-center">Memuat detail produk…</div>}
     {state === "error" && <div role="alert" className="rounded-2xl bg-white p-10 text-center"><p className="font-bold">Detail produk belum dapat dimuat.</p><button onClick={reload} className="mt-4 rounded-full bg-pink-600 px-5 py-2 font-bold text-white">Coba lagi</button><p className="mt-4"><Link href="/toko" className="text-pink-700 underline">Kembali ke etalase</Link></p></div>}
     {state === "ready" && !product && <div className="rounded-2xl bg-white p-10 text-center"><h1 className="text-xl font-bold">Produk tidak ditemukan atau tidak lagi ditampilkan.</h1><Link href="/toko" className="mt-5 inline-flex items-center gap-2 font-bold text-pink-700"><ArrowLeft size={17} /> Kembali ke etalase</Link></div>}
-    {state === "ready" && product && <ProductDetails key={product.slug} product={product} />}
+    {state === "ready" && product && <ProductDetails key={`${product.slug}-${variantId}`} product={product} variantId={variantId} />}
   </main></div>;
+}
+
+export default function RetailProductPage() {
+  return <Suspense fallback={<div className="min-h-screen bg-pink-50" />}><RetailProductContent /></Suspense>;
 }

@@ -33,6 +33,7 @@ async function lockedOrder(tx: Prisma.TransactionClient, code: string) {
   await tx.$queryRaw`SELECT id FROM "OnlineOrder" WHERE id = ${ref.id}::uuid FOR UPDATE`;
   const order = await tx.onlineOrder.findUniqueOrThrow({ where: { id: ref.id }, select: {
     id: true, code: true, status: true, paymentHold: true, parcels: true, shippingFee: true,
+    shippingBaseFee: true, shippingSurcharge: true, surchargePolicyVersion: true,
     discountShipping: true, shippingCostRevision: true,
     shippingCosts: { orderBy: { parcelIndex: "asc" } }, shippingCostApproval: true,
     shipments: { select: { id: true } },
@@ -103,6 +104,8 @@ export async function POST(request: Request) {
       const order = await lockedOrder(tx, data.code as string);
       if (order.shippingCostRevision !== data.expectedRevision) throw new CostError(409, "Biaya paket berubah. Muat ulang.");
       const summary = summarizeShippingCosts({ shippingFee: order.shippingFee,
+        shippingBaseFee: order.shippingBaseFee, shippingSurcharge: order.shippingSurcharge,
+        surchargePolicyVersion: order.surchargePolicyVersion,
         discountShipping: order.discountShipping, parcelCount: (order.parcels as unknown[]).length,
         revision: order.shippingCostRevision, costs: order.shippingCosts, approval: order.shippingCostApproval });
       if (!summary.complete || !summary.actualTotal || !summary.excess || summary.excess <= 0)

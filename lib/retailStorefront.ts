@@ -12,7 +12,7 @@ export type RetailProduct = {
   id: number;
   slug: string;
   name: string;
-  description: string;
+  description: string | null;
   category: { name: string; slug: string } | null;
   photo: string | null;
   photos: string[];
@@ -29,7 +29,7 @@ export function parseRetailCatalog(value: unknown): RetailProduct[] {
   const slugs = new Set<string>();
   return value.map((item): RetailProduct => {
     if (!record(item) || !positiveId(item.id) || !nonempty(item.slug) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug) ||
-      !nonempty(item.name) || !nonempty(item.description) || !photo(item.photo) || !Array.isArray(item.photos) ||
+      !nonempty(item.name) || !(item.description === null || typeof item.description === "string") || !photo(item.photo) || !Array.isArray(item.photos) ||
       !item.photos.every(nonempty) || !Array.isArray(item.options) || item.options.length === 0 ||
       !(item.category === null || (record(item.category) && nonempty(item.category.name) && nonempty(item.category.slug))) ||
       slugs.has(item.slug)) throw new Error("Data katalog retail tidak sesuai.");
@@ -75,7 +75,7 @@ export function retailGallery(product: RetailProduct) {
 export function filterRetailProducts(products: RetailProduct[], search: string, category: string, availability: RetailAvailability, sort: RetailSort) {
   const term = search.trim().toLocaleLowerCase("id");
   return products.filter(product =>
-    (!term || `${product.name} ${product.description}`.toLocaleLowerCase("id").includes(term)) &&
+    (!term || `${product.name} ${product.description ?? ""}`.toLocaleLowerCase("id").includes(term)) &&
     (!category || product.category?.slug === category) &&
     (availability === "all" || product.options.some(option => option.available) === (availability === "available"))
   ).sort((a, b) => {

@@ -29,6 +29,7 @@ import {
 import { useTampilBertahap } from "@/lib/tampilBertahap";
 import { GaleriProduk } from "@/components/GaleriProduk";
 import { fotoItem } from "@/lib/fotoProduk";
+import { fetchRetailCatalog } from "@/lib/retailStorefront";
 
 type Variant = {
   mto?: Mto;
@@ -132,6 +133,8 @@ const readStoredCart = (): CartItem[] => {
 export default function KatalogPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [storeInfo, setStoreInfo] = useState<StoreInfo>({ brand: "Lina Flowers", logo: null, whatsapp: null });
+  const [retailCutover, setRetailCutover] = useState<boolean | null>(null);
+  const [retailSlugById, setRetailSlugById] = useState<Record<number, string>>({});
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState<SortKey>("name-asc");
   const [isLoading, setIsLoading] = useState(true);
@@ -182,6 +185,24 @@ export default function KatalogPage() {
       })
       .catch(() => {})
       .finally(() => setIsLoading(false));
+  }, []);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/checkout-retail/status", { cache: "no-store", signal: controller.signal })
+      .then(async response => {
+        if (!response.ok) throw Error("Status pemesanan tidak tersedia.");
+        return response.json() as Promise<{ publicCutover?: boolean }>;
+      }).then(async status => {
+        if (controller.signal.aborted) return;
+        if (status.publicCutover) {
+          const catalog = await fetchRetailCatalog(controller.signal);
+          if (!controller.signal.aborted) {
+            setRetailSlugById(Object.fromEntries(catalog.map(product => [product.id, product.slug])));
+            setRetailCutover(true);
+          }
+        } else setRetailCutover(false);
+      }).catch(() => { if (!controller.signal.aborted) setRetailCutover(null); });
+    return () => controller.abort();
   }, []);
 
   // localStorage baru bisa dibaca di browser, jadi tidak boleh jadi nilai awal
@@ -299,7 +320,9 @@ export default function KatalogPage() {
   // Tanpa nomor WhatsApp tersimpan, katalog otomatis kembali jadi "lihat-lihat
   // saja": semua jalan menuju pemesanan disembunyikan, bukan dibiarkan
   // mengarah ke tautan wa.me yang rusak.
-  const canOrder = Boolean(storeInfo.whatsapp);
+  const canOrder = Boolean(storeInfo.whatsapp) && retailCutover === false;
+  const retailPath = (id: number, variantId = 0) => retailSlugById[id]
+    ? `/toko/p/${encodeURIComponent(retailSlugById[id])}${variantId > 0 ? `?varian=${variantId}` : ""}` : "/toko";
   // Dua syarat: tokonya memang menerima pesanan (nomor WhatsApp terisi) DAN
   // pengunjung sudah menyalakan mode pesan.
   const bisaPesan = canOrder && modeBelanja;
@@ -579,6 +602,8 @@ export default function KatalogPage() {
             </div>
 
             <div className="flex items-center gap-2 flex-shrink-0 ml-auto md:ml-0">
+              {retailCutover && <Link href="/toko" className="flex items-center gap-2 rounded-xl bg-pink-600 px-3 py-2.5 text-sm font-bold text-white shadow-md shadow-pink-200 hover:bg-pink-700">
+                <ShoppingCart size={16} /><span>Mau Pesan</span></Link>}
               {/* Sakelar mode pesan. Teksnya disembunyikan di layar sempit dan
                   menyisakan ikon saja, supaya header tetap muat bersama tombol
                   Lacak Pesanan dan Login tanpa berdesakan. Saat sedang menyunting
@@ -612,9 +637,9 @@ export default function KatalogPage() {
                   </button>
                 )
               )}
-              {canOrder && (
+              {(canOrder || retailCutover) && (
                 <Link
-                  href="/orderan"
+                  href="/lacak"
                   className="hidden sm:flex items-center gap-2 bg-white border border-pink-200 text-pink-600 hover:bg-pink-50 text-sm font-bold px-3.5 py-2.5 rounded-xl transition-colors shadow-sm"
                   title="Lacak orderan yang sudah kamu simpan"
                 >
@@ -664,9 +689,9 @@ export default function KatalogPage() {
                       role="menu"
                       className="absolute right-0 top-full mt-2 z-50 w-52 rounded-2xl border border-pink-100 bg-white p-1.5 shadow-xl shadow-pink-100"
                     >
-                      {canOrder && (
+                      {(canOrder || retailCutover) && (
                         <Link
-                          href="/orderan"
+                          href="/lacak"
                           role="menuitem"
                           onClick={() => setIsNavOpen(false)}
                           className="flex items-center gap-2.5 rounded-xl px-3 py-3 text-sm font-bold text-slate-600 transition-colors hover:bg-pink-50 hover:text-pink-600"
@@ -804,6 +829,8 @@ export default function KatalogPage() {
                         </span>
                       </div>
                     )}
+                    {retailCutover && product.tersedia && <Link href={retailPath(product.id)} aria-label={`Pesan ${product.nama_produk} di toko online`} onClick={event => event.stopPropagation()}
+                      className="absolute bottom-2 right-2 rounded-full bg-pink-600 p-2.5 text-white shadow-lg shadow-pink-300/60 hover:bg-pink-700"><ShoppingCart size={16} /></Link>}
                     {bisaPesan && product.tersedia && (
                       <button
                         type="button"
@@ -1007,6 +1034,9 @@ export default function KatalogPage() {
                       >
                         Tutup
                       </button>
+                      {retailCutover && selectedProduct.tersedia && <Link href={retailPath(selectedProduct.id, selectedVariantId)}
+                        className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-pink-600 px-3 py-2 text-sm font-bold text-white hover:bg-pink-700">
+                        <ShoppingCart size={16} /> Pesan di toko online</Link>}
                       {canOrder && selectedProduct.tersedia && (
                         <button
                           type="button"

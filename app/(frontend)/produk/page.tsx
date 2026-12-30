@@ -1,9 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
-import { HargaRetail } from "@/components/HargaRetail";
-import Link from "next/link";
-import { KatalogProduk } from "@/components/KatalogProduk";
 import { ProductionFields, ShopDays } from "@/components/ProduksiMto";
 import { mtoText, positive, type Mto, type MtoFields } from "@/lib/mto";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -92,8 +89,6 @@ export default function ManajemenProdukPage() {
     { type: "foto"; produk: Product; title: string; awal?: number } | { type: "barcode"; content: string; title: string }
   >();
 
-  const [retail,setRetail] = useState<Product | null>(null);
-  const [catalog,setCatalog] = useState<Product | null>(null);
   const [made,setMade] = useState(false);
   const [previousMto,setPreviousMto] = useState(false);
   const [config,setConfig] = useState<MtoFields>({});
@@ -534,9 +529,6 @@ export default function ManajemenProdukPage() {
         </div>
       )}
 
-      {!isAdmin && retail && <HargaRetail key={retail.id} product={retail} close={()=>setRetail(null)}/>}
-      {!isAdmin && catalog && <KatalogProduk key={catalog.id} product={catalog} close={()=>{setCatalog(null);fetchProduk();}}
-        editPhotos={()=>{setCatalog(null);handleOpenEdit(catalog);}}/>}
       {!isAdmin && <ShopDays onSave={fetchProduk}/>}
       {/* HEADER & PENCARIAN */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
@@ -545,10 +537,6 @@ export default function ManajemenProdukPage() {
           <p className="text-slate-500 text-sm mt-1">
             {isGuest ? `Halo ${user?.fullName || "Tamu"}, silakan lihat produk Lina Flowers.` : "Kelola barang, stok, foto, dan barcode."}
           </p>
-          {!isAdmin && <p className="mt-2 flex flex-wrap gap-3 text-sm font-semibold">
-            <Link href="/asal-pengiriman-retail" className="text-pink-700 underline">Asal pengiriman retail</Link>
-            <Link href="/aturan-kemasan-retail" className="text-pink-700 underline">Aturan kemasan retail</Link>
-          </p>}
         </div>
         <div className="flex items-center gap-3 w-full md:w-auto">
           <div className="relative min-w-0 flex-1 md:w-64">
@@ -850,8 +838,6 @@ export default function ManajemenProdukPage() {
                       </div>
 
                       <div className="mt-3 grid grid-cols-2 gap-2">
-                        {!isAdmin && <button onClick={()=>setRetail(p)} className="rounded-xl bg-pink-50 px-3 py-2.5 text-sm font-bold text-pink-700">Harga retail</button>}
-                        {!isAdmin && <button onClick={()=>setCatalog(p)} className="rounded-xl bg-rose-50 px-3 py-2.5 text-sm font-bold text-rose-700">Katalog retail</button>}
                         <button onClick={() => handleOpenEdit(p)} className="flex items-center justify-center gap-2 rounded-xl bg-blue-50 px-3 py-2.5 text-sm font-bold text-blue-600 transition-colors active:scale-[0.98]" title="Edit Data">
                           <Edit size={16} /> Edit
                         </button>
@@ -943,8 +929,6 @@ export default function ManajemenProdukPage() {
                           </td>
                           <td className="p-4 text-center">
                             <div className="flex items-center justify-center gap-2">
-                              {!isAdmin && <button onClick={()=>setRetail(p)} className="whitespace-nowrap rounded-lg bg-pink-50 px-2 py-2 text-xs font-bold text-pink-700 hover:bg-pink-100">Harga retail</button>}
-                              {!isAdmin && <button onClick={()=>setCatalog(p)} className="whitespace-nowrap rounded-lg bg-rose-50 px-2 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100">Katalog retail</button>}
                               <button onClick={() => handleOpenEdit(p)} className="p-2 text-blue-500 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors" title="Edit Data"><Edit size={16} /></button>
                               <button onClick={() => handleArsipkan(p.id)} className="p-2 text-amber-500 bg-amber-50 hover:bg-amber-100 rounded-lg transition-colors" title="Arsipkan Produk"><Archive size={16} /></button>
                               {!isAdmin && (

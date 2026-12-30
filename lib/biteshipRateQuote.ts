@@ -54,7 +54,10 @@ export function prepareBiteshipRateRequest(input: RateInput, mode: RateMode):
   if (!object(input?.origin) || input.origin.active !== true ||
     (mode === "INSTANT" ? !pointReady(input.origin) :
       !postalReady(input.origin) || (!pointReady(input.origin) && !pointAbsent(input.origin)))) reasons.push("Asal pengiriman belum siap.");
-  if (!pointReady(input?.destination)) reasons.push("Tujuan pengiriman belum lengkap.");
+  if (mode === "INSTANT" ? !pointReady(input?.destination) :
+    !postalReady(input?.destination) || (!pointReady(input.destination) && !pointAbsent(input.destination))) {
+    reasons.push(mode === "INSTANT" ? "Titik tujuan diperlukan untuk kurir instan." : "Tujuan pengiriman belum lengkap.");
+  }
   if (!integer(input?.declaredValue, 1, 2_147_483_647)) reasons.push("Nilai barang belum sah.");
   const estimate = input?.packages;
   if (!estimate || estimate.status !== "READY" || !Array.isArray(estimate.parcels) || estimate.parcels.length !== 1 ||

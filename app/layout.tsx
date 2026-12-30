@@ -130,7 +130,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const pathname = usePathname();
   const router = useRouter();
   const isStandaloneReceipt = pathname.startsWith("/struk");
-  const isPublicPage = PUBLIC_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`));
+  const isMarketplaceStaffPage = pathname === "/toko/dashboard" || pathname.startsWith("/toko/dashboard/");
+  const isAreaChooserPage = pathname === "/pilih-area";
+  const isPublicPage = !isMarketplaceStaffPage && PUBLIC_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`));
   const [logo, setLogo] = useState<string | null>(null);
   const [brand, setBrand] = useState("Lina Flowers");
   const [user, setUser] = useState<UserSession | null>(() => getStoredUser());
@@ -185,7 +187,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     let loadingTimer: number | null = null;
     let userTimer: number | null = null;
 
-    if (isPublicPage || isStandaloneReceipt) {
+    if (isPublicPage || isStandaloneReceipt || isMarketplaceStaffPage || isAreaChooserPage) {
       userTimer = window.setTimeout(() => setUser(null), 0);
       loadingTimer = window.setTimeout(() => setIsLoading(false), 0);
       return () => {
@@ -211,7 +213,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       if (userTimer) window.clearTimeout(userTimer);
       if (loadingTimer) window.clearTimeout(loadingTimer);
     };
-  }, [isPublicPage, isStandaloneReceipt, pathname, router]);
+  }, [isPublicPage, isStandaloneReceipt, isMarketplaceStaffPage, isAreaChooserPage, pathname, router]);
 
   useEffect(() => {
     if (!user?.role || user.role === "Tamu" || hasLoadedSettingsRef.current) return;
@@ -664,8 +666,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   );
   const allNotificationsSelected =
     notifications.length > 0 && notifications.every((notification) => selectedNotificationIds.includes(notification.id));
-  const shouldHoldAuthCheck = !isPublicPage && !isStandaloneReceipt && !user;
-  const shouldHoldGuestRedirect = isGuest && !isPublicPage && pathname !== "/produk" && pathname !== "/login" && !isStandaloneReceipt;
+  const shouldHoldAuthCheck = !isPublicPage && !isStandaloneReceipt && !isMarketplaceStaffPage && !isAreaChooserPage && !user;
+  const shouldHoldGuestRedirect = isGuest && !isPublicPage && pathname !== "/produk" && pathname !== "/login" && !isStandaloneReceipt && !isMarketplaceStaffPage && !isAreaChooserPage;
 
   // Isi menu akun sama persis di header desktop dan laci HP; hanya penempatannya
   // yang berbeda. Ditarik ke satu tempat supaya keduanya tidak menyimpang.
@@ -853,7 +855,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <p className="font-bold">Memuat Sistem...</p>
             </div>
           </div>
-        ) : isPublicPage || isStandaloneReceipt ? (
+        ) : isPublicPage || isStandaloneReceipt || isMarketplaceStaffPage || isAreaChooserPage ? (
           children
         ) : (
           // `flex-col` untuk kedua ukuran: sejak sidebar desktop diganti header,
@@ -1270,7 +1272,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <div className="flex h-full">
                   {/* Kasir/keranjang sudah pindah ke header atas. Riwayat Penjualan
                       tetap ada di sidebar. */}
-                  <BottomNavItem href="/dashboard" icon={<House size={20} />} label="Dashboard" pathname={pathname} />
+                  <BottomNavItem href="/kasir/dashboard" icon={<House size={20} />} label="Dashboard" pathname={pathname} />
                   <BottomNavItem href="/produk" icon={<Package size={20} />} label="Produk" pathname={pathname} />
                   <BottomNavItem href="/status-pesanan" icon={<ClipboardCheck size={20} />} label="Pesanan" pathname={pathname} />
                   <BottomNavItem href="/packing" icon={<PackageCheck size={20} />} label="Checklist" pathname={pathname} />

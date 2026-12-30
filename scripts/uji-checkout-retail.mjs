@@ -16,9 +16,14 @@ assert.throws(() => calculateCheckoutComponents(2147483647, 10000, 1));
 assert.throws(() => calculateCheckoutComponents(3000, 0, 1));
 assert.throws(() => calculateCheckoutComponents(3000, 2000, 1, 4000));
 assert.equal(sameCheckoutComponents(accepted, { ...accepted, shippingFee: 14000 }), false);
-const request = { rows: [choice], destination, buyerEmail: "UJI@EXAMPLE.COM", selection, accepted,
+const request = { rows: [choice], destination, buyerEmail: "UJI@EXAMPLE.COM",
+  buyerFirstName: "Pembeli", buyerLastName: "Uji", billing: { mode: "SAME" }, selection, accepted,
   idempotencyKey: randomUUID() };
 assert.equal(readCheckoutRequest(request).buyerEmail, "uji@example.com");
+assert.equal(readCheckoutRequest(request).billing.mode, "SAME");
+const different = { ...request, billing: { mode: "DIFFERENT", firstName: "Pemilik", lastName: "Tagihan",
+  address: { ...destination, recipientName: "Pemilik Tagihan", address: "Jalan Tagihan nomor 2" } } };
+assert.equal(readCheckoutRequest(different).billing.address.address, "Jalan Tagihan nomor 2");
 for (const invalid of [
   { ...request, rows: [{ ...choice, price: 1 }] },
   { ...request, rows: [choice, choice] },
@@ -27,6 +32,9 @@ for (const invalid of [
   { ...request, selection: { ...selection, arbitrary: 1 } },
   { ...request, idempotencyKey: "not-a-uuid" },
   { ...request, buyerEmail: "no-email" },
+  { ...request, buyerFirstName: "" },
+  { ...request, billing: { mode: "DIFFERENT", firstName: "Pemilik", lastName: "Tagihan",
+    address: { ...destination, recipientName: "Pemilik Tagihan", province: "Salah" } } },
 ]) assert.throws(() => readCheckoutRequest(invalid));
 assert.deepEqual(readCheckoutSelection(selection), selection);
 const quote = { status: "EVALUATED", packageVersion: "v1", parcelCount: 1, checkedAt: new Date().toISOString(),

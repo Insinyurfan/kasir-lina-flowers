@@ -23,5 +23,12 @@ const path = require("node:path");
   assert.equal(summarizeShippingCosts({ ...high, approval: { orderRevision: 2, actualTotal: 11000 } }).ready, true);
   assert.equal(summarizeShippingCosts({ ...high, revision: 3,
     approval: { orderRevision: 2, actualTotal: 11000 } }).ready, false);
+  const surcharge = summarizeShippingCosts({ ...high, shippingFee: 20000,
+    shippingBaseFee: 10000, shippingSurcharge: 10000, surchargePolicyVersion: 1,
+    discountShipping: 0 });
+  assert.equal(surcharge.customerNet, 20000);
+  assert.equal(surcharge.excess, 1000);
+  assert.equal(surcharge.ready, false);
+  assert.equal(surcharge.businessContribution, 9000);
   console.log("Kalkulasi ongkir, promo, selisih dan versi persetujuan OK");
 })().catch(error => { console.error(error); process.exitCode = 1; });

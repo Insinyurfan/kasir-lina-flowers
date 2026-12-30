@@ -1,20 +1,40 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { Flower2, ShoppingBag } from "lucide-react";
 import { useRetailCart } from "@/lib/RetailCartProvider";
 
 export function RetailHeader() {
   const { count, loaded } = useRetailCart();
-  return <header className="border-b border-[#ead9d4] bg-[#fffdfb]">
-    <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8 lg:px-12">
-      <Link href="/toko" className="flex items-center gap-2 font-serif text-xl font-bold text-[#421527]"><Flower2 className="text-[#a53e68]" /> Lina Flowers <span className="ml-1 rounded-full bg-[#f9e5eb] px-2 py-1 font-sans text-[10px] font-bold uppercase tracking-wide text-[#8d2853]">Retail</span></Link>
-      <nav aria-label="Navigasi retail" className="flex w-full flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-[#5b3a44] sm:w-auto sm:text-sm">
-        <Link href="/toko" className="hover:text-[#9b315e]">Etalase</Link>
-        <Link href="/toko/keranjang" className="inline-flex items-center gap-1 hover:text-[#9b315e]"><ShoppingBag size={17} /> Keranjang{loaded && count > 0 ? ` (${count})` : ""}</Link>
-        <Link href="/toko/lacak" className="hover:text-[#9b315e]">Lacak retail</Link>
-        <Link href="/lacak" className="hover:text-[#9b315e]">Lacak permintaan</Link>
-        <Link href="/" className="rounded-full border border-[#dbc1c9] px-3 py-2 text-[#7b2148] hover:bg-[#faeef1]">Katalog manual / grosir</Link>
+  const [brand, setBrand] = useState("Lina Flowers");
+  const [logo, setLogo] = useState<string | null>(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/pengaturan?tampilan=1", { cache: "no-store", signal: controller.signal })
+      .then(async response => response.ok ? response.json() : null)
+      .then(settings => {
+        if (controller.signal.aborted || !settings) return;
+        setBrand(typeof settings.brand === "string" && settings.brand.trim() ? settings.brand.trim() : "Lina Flowers");
+        setLogo(typeof settings.logo === "string" && settings.logo.trim() ? settings.logo : null);
+      }).catch(() => {});
+    return () => controller.abort();
+  }, []);
+  return <header className="sticky top-0 z-40 border-b border-pink-100 bg-white/90 shadow-sm shadow-pink-100 backdrop-blur-md">
+    <div className="mx-auto flex w-full max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-3 md:px-6 lg:px-8">
+      <Link href="/" className="flex min-w-0 items-center gap-3" aria-label={brand}>
+        <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-pink-200 bg-white shadow-sm">
+          {logo ? <Image src={logo} unoptimized width={40} height={40} alt="Logo" className="size-full object-contain p-0.5" /> : <Flower2 size={22} className="text-pink-500" />}
+        </span>
+        <span className="min-w-0"><strong className="block truncate text-base font-black leading-tight text-rose-950">{brand}</strong>
+          <small className="block text-[11px] font-semibold text-pink-500">Toko Online</small></span>
+      </Link>
+      <nav aria-label="Navigasi toko" className="flex w-full flex-wrap items-center gap-2 text-sm font-bold text-pink-700 sm:w-auto">
+        <Link href="/toko" className="rounded-xl px-3 py-2 hover:bg-pink-50">Etalase</Link>
+        <Link href="/lacak" className="rounded-xl px-3 py-2 hover:bg-pink-50">Lacak pesanan</Link>
+        <Link href="/" className="rounded-xl px-3 py-2 hover:bg-pink-50">Galeri foto</Link>
+        <Link href="/toko/keranjang" className="inline-flex items-center gap-1 rounded-xl bg-pink-600 px-3 py-2 text-white shadow-sm shadow-pink-200 hover:bg-pink-700"><ShoppingBag size={17} /> Keranjang{loaded && count > 0 ? ` (${count})` : ""}</Link>
       </nav>
     </div>
   </header>;

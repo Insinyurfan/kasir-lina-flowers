@@ -74,7 +74,7 @@ module.exports = async ({ db, get, post, patch, request, assert }) => {
     const quoted = await post("ongkir-retail",0,payload);
     assert.equal(calls,2);
     assert.equal(quoted.regular.status,"READY");
-    assert.equal(quoted.regular.options[0].price,30000);
+    assert.equal(quoted.regular.options[0].price,60000);
     assert.equal(quoted.requiresRecheckBeforeBilling,true);
     assert(!JSON.stringify(quoted).includes("biteship_test.fake"));
     await post("ongkir-retail",0,payload,429);

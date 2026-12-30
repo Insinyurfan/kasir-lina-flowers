@@ -6,7 +6,8 @@ import { getSavedUserSession } from "@/lib/userSession";
 type Shipment = { parcelIndex: number; courierName: string; trackingNumber: string; trackingUrl: string; version: number };
 type ShippingCost = { parcelIndex: number; actualFee: number; reference: string; version: number;
   events: { id: number; actualFee: number; reference: string; actorName: string; createdAt: string }[] };
-type ShippingSummary = { quotedGross: number; promoShipping: number; customerNet: number;
+type ShippingSummary = { quotedGross: number; baseQuote: number; surcharge: number; surchargePolicyVersion: number | null;
+  promoShipping: number; customerNet: number;
   actualTotal: number | null; differenceFromQuote: number | null; businessContribution: number | null;
   excess: number | null; complete: boolean; approved: boolean; ready: boolean };
 type Order = { code: string; status: string; paymentHold: boolean; parcelCount: number;
@@ -114,11 +115,14 @@ function CostSummary({ order, onSaved }: { order: Order; onSaved: () => Promise<
   };
   return <section className="rounded-xl bg-rose-50 p-4 text-sm">
     <h3 className="font-bold">Rekonsiliasi ongkir</h3>
-    <dl className="mt-2 grid grid-cols-2 gap-2"><dt>Kutipan ongkir</dt><dd className="text-right">{money(summary.quotedGross)}</dd>
+    <dl className="mt-2 grid grid-cols-2 gap-2"><dt>Tarif dasar kurir</dt><dd className="text-right">{money(summary.baseQuote)}</dd>
+      <dt>Tambahan ongkir</dt><dd className="text-right">{money(summary.surcharge)}</dd>
+      <dt>Ongkir yang ditagihkan</dt><dd className="text-right">{money(summary.quotedGross)}</dd>
+      {summary.surchargePolicyVersion !== null && <><dt>Versi kebijakan</dt><dd className="text-right">{summary.surchargePolicyVersion}</dd></>}
       <dt>Diskon ongkir/promo</dt><dd className="text-right">{money(summary.promoShipping)}</dd>
       <dt>Dibayar pembeli untuk ongkir</dt><dd className="text-right">{money(summary.customerNet)}</dd>
       <dt>Tagihan kurir aktual</dt><dd className="text-right">{summary.actualTotal === null ? "Belum lengkap" : money(summary.actualTotal)}</dd>
-      {summary.differenceFromQuote !== null && <><dt>Selisih dari kutipan</dt><dd className="text-right">{money(summary.differenceFromQuote)}</dd>
+      {summary.differenceFromQuote !== null && <><dt>Selisih dari tarif dasar</dt><dd className="text-right">{money(summary.differenceFromQuote)}</dd>
         <dt>Kontribusi ongkir setelah promo</dt><dd className="text-right">{money(summary.businessContribution ?? 0)}</dd></>}</dl>
     <p className="mt-3 font-semibold">{summary.ready ? "Siap untuk pencatatan resi" : summary.complete ?
       `Kelebihan ${money(summary.excess ?? 0)} menunggu persetujuan Owner` : "Biaya semua paket belum lengkap"}</p>

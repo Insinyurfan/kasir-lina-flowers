@@ -29,15 +29,23 @@ module.exports = async ({ db, request, assert, retailOrder }) => {
   assert.equal(mails.find(mail => mail.kind === "ACCESS_ROTATED").proofHash,
     (await db.onlineOrder.findUniqueOrThrow({ where: { id: order.id } })).guestAccessHash);
   assert(!JSON.stringify(mails).includes(rotated.guestToken));
-  const oldFlag = process.env.RETAIL_CHECKOUT_ENABLED;
+  const oldFlags = Object.fromEntries(["RETAIL_CHECKOUT_ENABLED", "RETAIL_PAYMENTS_ENABLED",
+    "MIDTRANS_ENVIRONMENT", "MIDTRANS_SERVER_KEY", "MIDTRANS_MERCHANT_ID"]
+    .map(key => [key, process.env[key]]));
   try {
     process.env.RETAIL_CHECKOUT_ENABLED = "true";
+    process.env.RETAIL_PAYMENTS_ENABLED = "true";
+    process.env.MIDTRANS_ENVIRONMENT = "sandbox";
+    process.env.MIDTRANS_SERVER_KEY = "SB-Mid-test-secret-only";
+    process.env.MIDTRANS_MERCHANT_ID = "merchant_uji";
     const retry = await request("checkout-retail/pesanan", "POST", 0, checkoutBody);
     assert.equal(retry.code, code);
     assert.equal(retry.guestToken, undefined);
   } finally {
-    if (oldFlag === undefined) delete process.env.RETAIL_CHECKOUT_ENABLED;
-    else process.env.RETAIL_CHECKOUT_ENABLED = oldFlag;
+    for (const [key, value] of Object.entries(oldFlags)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
   }
   await request(lacak, "POST", 0, { code, guestToken }, 404);
   assert.equal((await request(lacak, "POST", 0, { code, guestToken: rotated.guestToken })).total, order.total);
@@ -49,7 +57,7 @@ module.exports = async ({ db, request, assert, retailOrder }) => {
   await request(kirim, "PUT", 1, { ...shipment, parcelIndex: 20 }, 400);
   await request(kirim, "PUT", 1, shipment, 409);
   const biaya = "pesanan-online/rekonsiliasi";
-  const cost = { code, parcelIndex: 0, actualFee: order.shippingFee + 100,
+  const cost = { code, parcelIndex: 0, actualFee: order.shippingBaseFee + 100,
     reference: "tagihan-kurir-uji", expectedVersion: null };
   const recorded = await request(biaya, "PUT", 1, cost);
   assert.equal(recorded.version, 0);
@@ -59,7 +67,7 @@ module.exports = async ({ db, request, assert, retailOrder }) => {
       reference: `tagihan-kurir-uji-${parcelIndex}`, expectedVersion: null });
   await request(biaya, "PUT", 1, cost, 409);
   const corrected = await request(biaya, "PUT", 1, { ...cost,
-    actualFee: order.shippingFee + 150, expectedVersion: 0 });
+    actualFee: order.shippingBaseFee + 150, expectedVersion: 0 });
   assert.equal(corrected.version, 1);
   assert.equal(await db.retailShippingCostEvent.count({ where: { costId: recorded.id } }), 2);
   await request(biaya, "PUT", 1, { ...cost, actualFee: 1, expectedVersion: 0 }, 409);

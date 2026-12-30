@@ -11,6 +11,7 @@ import { fotoItem } from "@/lib/fotoProduk";
 import { getActorFromPayload, recordActivityLog } from "@/lib/activityLog";
 import { requireStaff } from "@/lib/apiAuth";
 import { checkRateLimit, getClientIp, recordHit, tooManyRequests, type RateLimitRule } from "@/lib/rateLimit";
+import { retailPublicCutoverEnabled } from "@/lib/retailCheckoutServer";
 
 export const dynamic = "force-dynamic";
 
@@ -465,6 +466,8 @@ export async function POST(request: Request) {
     if ((payload.action !== undefined && payload.action !== "create") ||
       Object.keys(payload).some(k => !["action", "phone", "customerName", "items"].includes(k)) ||
       !Array.isArray(payload.items) || typeof payload.customerName !== "string") return invalid();
+    if (retailPublicCutoverEnabled()) return NextResponse.json(
+      { error: "Permintaan baru melalui galeri telah ditutup. Silakan pesan melalui toko online." }, { status: 410 });
 
     const orderKey = `pesanan:ip:${getClientIp(request)}`;
     const orderLimit = checkRateLimit(orderKey, ORDER_IP_RULE);

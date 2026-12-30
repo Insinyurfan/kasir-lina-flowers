@@ -35,6 +35,7 @@ model Product {
   catalogVersion    Int                @default(0)
   retailUnits       ProductUnit[]
   packingRules      RetailPackingRule[]
+  packageProfiles   RetailPackageProfile[]
   fulfillment       String   @default("LEGACY")
   mtoStockUnknown   Boolean  @default(false)
   mtoStatus         String?
@@ -67,6 +68,7 @@ model ProductVariant {
   heightMm        Int?
   retailPrices ProductPrice[]
   packingRules RetailPackingRule[]
+  packageProfiles RetailPackageProfile[]
   @@unique([productId, id]) // retail
   mtoStatus String?
   mtoMin    Int?
@@ -92,6 +94,7 @@ model CatalogCategory {
   active   Boolean   @default(true)
   version  Int       @default(0)
   products Product[]
+  packageProfiles RetailPackageProfile[]
 }
 
 model RetailShippingOrigin {
@@ -153,6 +156,57 @@ model RetailPackingFeePolicy {
   updatedAt   DateTime @updatedAt
 }
 
+// Profil paket adalah ukuran kemasan luar yang disetujui Owner, bukan ukuran produk.
+model RetailPackageProfile {
+  id            Int      @id @default(autoincrement())
+  name          String
+  scope         String   // STANDARD, CATEGORY, PRODUCT, VARIANT
+  categoryId    Int?
+  category      CatalogCategory? @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  productId     Int?
+  product       Product? @relation(fields: [productId], references: [id], onDelete: Restrict)
+  variantId     Int?
+  variant       ProductVariant? @relation(fields: [productId, variantId], references: [productId, id], onDelete: Restrict)
+  maxPieces     Int
+  weightGrams   Int
+  lengthMm      Int
+  widthMm       Int
+  heightMm      Int
+  active        Boolean  @default(false)
+  version       Int      @default(0)
+  approvedById  Int?
+  approvedAt    DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  events        RetailPackageProfileEvent[]
+
+  @@index([scope, active])
+  @@index([productId, variantId])
+}
+
+model RetailPackageProfileEvent {
+  id          Int                  @id @default(autoincrement())
+  profileId   Int
+  profile     RetailPackageProfile @relation(fields: [profileId], references: [id], onDelete: Restrict)
+  version     Int
+  snapshot    Json
+  actorId     Int
+  createdAt   DateTime             @default(now())
+
+  @@index([profileId, createdAt])
+}
+
+model RetailShippingSurchargePolicy {
+  id           Int      @id
+  version      Int      @default(0)
+  active       Boolean  @default(false)
+  percentage   Int      @default(100)
+  approvedById Int?
+  approvedAt   DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
 model OnlineOrder {
   id                      String   @id @db.Uuid
   code                    String   @unique
@@ -164,6 +218,9 @@ model OnlineOrder {
   paymentHold             Boolean  @default(false)
   shippingCostRevision    Int      @default(0)
   buyerEmail              String
+  buyerFirstName          String?
+  buyerLastName           String?
+  billingAddress          Json?
   destination             Json
   origin                  Json
   service                 Json
@@ -174,6 +231,9 @@ model OnlineOrder {
   discountGoods           Int      @default(0)
   packingFee              Int
   shippingFee             Int
+  shippingBaseFee         Int?
+  shippingSurcharge       Int?
+  surchargePolicyVersion  Int?
   discountShipping        Int      @default(0)
   total                   Int
   voucherCode             String?

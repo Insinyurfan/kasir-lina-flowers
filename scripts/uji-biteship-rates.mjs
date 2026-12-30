@@ -25,6 +25,9 @@ assert.ok(!("origin_postal_code" in instant.body));
 const originWithoutPin = { ...input, origin: { ...input.origin, latitude: null, longitude: null } };
 assert.equal(prepareBiteshipRateRequest(originWithoutPin, "REGULAR").status, "READY");
 assert.equal(prepareBiteshipRateRequest(originWithoutPin, "INSTANT").status, "NOT_READY");
+const destinationWithoutPin = { ...input, destination: { ...input.destination, latitude: null, longitude: null } };
+assert.equal(prepareBiteshipRateRequest(destinationWithoutPin, "REGULAR").status, "READY");
+assert.equal(prepareBiteshipRateRequest(destinationWithoutPin, "INSTANT").status, "NOT_READY");
 assert.equal(prepareBiteshipRateRequest({ ...input, origin: { ...input.origin, latitude: null } }, "REGULAR").status, "NOT_READY");
 
 let calls = 0;

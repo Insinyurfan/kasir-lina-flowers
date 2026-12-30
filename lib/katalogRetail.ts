@@ -28,7 +28,7 @@ export type CatalogProduct = Prisma.ProductGetPayload<{include:{category:true,va
 export type ReadyOption = {
   variantId:number | null; name:string; published:boolean; displayIssues:string[]; orderIssues:string[];
   publishable:boolean; visible:boolean; buyable:boolean; price:number | null; photo:string | null;
-  measurements:Measurements; mto:Mto | undefined;
+  measurements:Measurements; mto:Mto | undefined; catalogNotes:string[];
 };
 
 export function readiness(product: CatalogProduct, prices: ProductPrice[], days: {mtoMin:number;mtoMax:number}) {
@@ -39,14 +39,16 @@ export function readiness(product: CatalogProduct, prices: ProductPrice[], days:
     const variantId = variant?.id ?? null;
     const displayIssues:string[] = [];
     const orderIssues:string[] = [];
-    if (!product.categoryId || !product.category?.active) displayIssues.push("Kategori katalog aktif belum dipilih.");
+    const catalogNotes:string[] = [];
+    if (!product.nama_produk.trim()) displayIssues.push("Nama produk belum diisi.");
+    if (!product.categoryId || !product.category?.active) catalogNotes.push("Kategori katalog aktif belum dipilih.");
     if (!product.catalogSlug) displayIssues.push("Slug katalog belum diisi.");
-    if (!product.catalogDescription?.trim()) displayIssues.push("Deskripsi katalog belum diisi.");
+    if (!product.catalogDescription?.trim()) catalogNotes.push("Deskripsi katalog belum diisi.");
     const photo = variant?.gambar || product.gambar || product.gambarTambahan[0] || null;
     if (!photo) displayIssues.push("Foto produk atau varian belum tersedia.");
     const measurements = variant?.weightGrams == null ? Object.fromEntries(measureKeys.map(key=>[key,product[key]])) as Measurements
       : Object.fromEntries(measureKeys.map(key=>[key,variant[key]])) as Measurements;
-    if (measureKeys.some(key=>measurements[key] == null)) displayIssues.push("Berat atau dimensi per pcs belum diukur.");
+    if (measureKeys.some(key=>measurements[key] == null)) catalogNotes.push("Berat atau dimensi per pcs belum diukur; checkout memerlukan profil paket yang cocok.");
     if (unitIssue) displayIssues.push(unitIssue);
     const price = unitIssue ? null : retailAmount(rule(prices.find(row=>row.variantId===variantId)),rule(parent));
     if (price === null) displayIssues.push("Harga retail per pcs belum aktif.");
@@ -59,7 +61,7 @@ export function readiness(product: CatalogProduct, prices: ProductPrice[], days:
     const published = product.retailEnabled && (variant ? variant.retailPublished : true);
     const publishable = displayIssues.length === 0;
     const visible = published && publishable;
-    return {variantId,name:variant?.name ?? product.nama_produk,published,displayIssues,orderIssues,
+    return {variantId,name:variant?.name ?? product.nama_produk,published,displayIssues,orderIssues,catalogNotes,
       publishable,visible,buyable:visible && orderIssues.length===0,price,photo,measurements,mto};
   });
   return {productId:product.id,version:product.catalogVersion,retailEnabled:product.retailEnabled,

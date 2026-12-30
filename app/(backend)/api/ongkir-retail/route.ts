@@ -4,6 +4,7 @@ import { MAX_RETAIL_CART_LINES, MAX_RETAIL_PIECES } from "@/lib/retailPackingRul
 import { readRetailShippingDestination } from "@/lib/retailShippingDestination";
 import { reserveRetailQuoteBudget, RetailQuoteBudgetError } from "@/lib/retailQuoteBudget";
 import { evaluateRetailQuote, loadRetailQuoteSnapshot, planRetailQuote, RetailQuoteServerError } from "@/lib/retailQuoteServer";
+import { quoteWithBuyerShippingFee } from "@/lib/retailShippingSurcharge";
 
 const headers = { "Cache-Control": "no-store" };
 const rule = { limit: 6, windowMs: 60_000 };
@@ -57,11 +58,13 @@ export async function POST(request: Request) {
     if (!snapshot.origin) return NextResponse.json({ status: "NOT_READY", reasons: ["Asal pengiriman default belum diatur."] }, { headers });
     const plan = planRetailQuote(snapshot);
     if (plan.status === "NOT_READY") return NextResponse.json(plan, { headers });
+    if (!snapshot.surchargePolicy?.active) return NextResponse.json({ status: "NOT_READY",
+      reasons: ["Kebijakan biaya kirim belum disetujui Owner."] }, { headers });
     recordHit(key, rule);
     if (process.env.BITESHIP_API_KEY) await reserveRetailQuoteBudget(getClientIp(request));
     const result = await evaluateRetailQuote(snapshot, destination.value, process.env.BITESHIP_API_KEY);
     if (result.status === "NOT_READY") return NextResponse.json(result, { headers });
-    const quote = result.quote;
+    const quote = quoteWithBuyerShippingFee(result.quote, snapshot.surchargePolicy);
     return NextResponse.json({ ...quote, subtotal: snapshot.subtotal }, { headers });
   } catch (error) {
     if (error instanceof QuoteInputError) return NextResponse.json({ error: error.message }, { status: error.status, headers });

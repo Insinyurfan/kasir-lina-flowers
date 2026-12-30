@@ -3,7 +3,7 @@ import prisma from "./prisma";
 import { readiness } from "./katalogRetail";
 import { isRetailReviewProduct } from "./retailReviewProducts";
 import { shopDays } from "./mtoServer";
-import { planRetailPacking } from "./retailPackingRule";
+import { planRetailPackageProfiles } from "./retailPackageProfile";
 import { quoteRetailShipping } from "./retailShippingQuote";
 import { calculateRetailPackingFee } from "./retailPackingFee";
 import type { CheckoutChoice } from "./retailCheckout";
@@ -29,9 +29,12 @@ export async function loadRetailQuoteSnapshot(rows: CheckoutChoice[], transactio
     const prices = await tx.productPrice.findMany({ where: { productId: { in: productIds }, channel: "RETAIL", unitCode: "pcs" } });
     const origin = await tx.retailShippingOrigin.findFirst({ where: { isDefault: true, active: true } });
     const rules = await tx.retailPackingRule.findMany({ where: { productId: { in: productIds }, active: true } });
+    const profiles = await tx.retailPackageProfile.findMany({ where: { active: true } });
+    const surchargePolicy = await tx.retailShippingSurchargePolicy.findUnique({ where: { id: 1 } });
     const feePolicy = await tx.retailPackingFeePolicy.findUnique({ where: { id: 1 } });
     const selections: { line: MeasuredLine; price: number; name: string; variantName: string | null;
-      fulfillment: string; mtoStatus: string | null; mtoMin: number | null; mtoMax: number | null; catalogVersion: number }[] = [];
+      fulfillment: string; mtoStatus: string | null; mtoMin: number | null; mtoMax: number | null; catalogVersion: number;
+      categoryId: number | null }[] = [];
     let subtotal = 0;
     for (const row of rows) {
       const product = products.find(item => item.id === row.productId)!;
@@ -46,22 +49,25 @@ export async function loadRetailQuoteSnapshot(rows: CheckoutChoice[], transactio
         measurements: option.measurements }, price: option.price, name: product.nama_produk,
         variantName: row.variantId === null ? null : option.name, fulfillment: product.fulfillment,
         mtoStatus: option.mto?.status ?? null,
-        mtoMin: option.mto?.min ?? null, mtoMax: option.mto?.max ?? null, catalogVersion: product.catalogVersion });
+        mtoMin: option.mto?.min ?? null, mtoMax: option.mto?.max ?? null, catalogVersion: product.catalogVersion,
+        categoryId: product.categoryId });
     }
-    return { origin, rules, feePolicy, selections, subtotal };
+    return { origin, rules, profiles, surchargePolicy, feePolicy, selections, subtotal };
   };
   return transaction ? read(transaction) : prisma.$transaction(read,
     { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead });
 }
 
 export function retailQuoteSnapshotFingerprint(snapshot: Awaited<ReturnType<typeof loadRetailQuoteSnapshot>>) {
-  return JSON.stringify({ origin: snapshot.origin, rules: snapshot.rules, feePolicy: snapshot.feePolicy,
+  return JSON.stringify({ origin: snapshot.origin, rules: snapshot.rules, profiles: snapshot.profiles,
+    surchargePolicy: snapshot.surchargePolicy, feePolicy: snapshot.feePolicy,
     selections: snapshot.selections, subtotal: snapshot.subtotal });
 }
 
 export function planRetailQuote(snapshot: Awaited<ReturnType<typeof loadRetailQuoteSnapshot>>) {
   const lines = snapshot.selections.map(item => item.line);
-  const packing = planRetailPacking(lines, snapshot.rules);
+  const packing = planRetailPackageProfiles(snapshot.selections.map(item => ({ line: item.line,
+    name: item.name, categoryId: item.categoryId })), snapshot.profiles, snapshot.rules);
   if (packing.status === "NOT_READY") return packing;
   const declaredValues = packing.drafts.map(draft => draft.allocations.reduce((sum, allocation) => {
     const selected = snapshot.selections.find(item => item.line.productId === allocation.productId &&

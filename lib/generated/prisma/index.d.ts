@@ -54,6 +54,21 @@ export type RetailQuoteBudget = $Result.DefaultSelection<Prisma.$RetailQuoteBudg
  */
 export type RetailPackingFeePolicy = $Result.DefaultSelection<Prisma.$RetailPackingFeePolicyPayload>
 /**
+ * Model RetailPackageProfile
+ * 
+ */
+export type RetailPackageProfile = $Result.DefaultSelection<Prisma.$RetailPackageProfilePayload>
+/**
+ * Model RetailPackageProfileEvent
+ * 
+ */
+export type RetailPackageProfileEvent = $Result.DefaultSelection<Prisma.$RetailPackageProfileEventPayload>
+/**
+ * Model RetailShippingSurchargePolicy
+ * 
+ */
+export type RetailShippingSurchargePolicy = $Result.DefaultSelection<Prisma.$RetailShippingSurchargePolicyPayload>
+/**
  * Model OnlineOrder
  * 
  */
@@ -461,6 +476,36 @@ export class PrismaClient<
     * ```
     */
   get retailPackingFeePolicy(): Prisma.RetailPackingFeePolicyDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.retailPackageProfile`: Exposes CRUD operations for the **RetailPackageProfile** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RetailPackageProfiles
+    * const retailPackageProfiles = await prisma.retailPackageProfile.findMany()
+    * ```
+    */
+  get retailPackageProfile(): Prisma.RetailPackageProfileDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.retailPackageProfileEvent`: Exposes CRUD operations for the **RetailPackageProfileEvent** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RetailPackageProfileEvents
+    * const retailPackageProfileEvents = await prisma.retailPackageProfileEvent.findMany()
+    * ```
+    */
+  get retailPackageProfileEvent(): Prisma.RetailPackageProfileEventDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.retailShippingSurchargePolicy`: Exposes CRUD operations for the **RetailShippingSurchargePolicy** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RetailShippingSurchargePolicies
+    * const retailShippingSurchargePolicies = await prisma.retailShippingSurchargePolicy.findMany()
+    * ```
+    */
+  get retailShippingSurchargePolicy(): Prisma.RetailShippingSurchargePolicyDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.onlineOrder`: Exposes CRUD operations for the **OnlineOrder** model.
@@ -1330,6 +1375,9 @@ export namespace Prisma {
     RetailPackingRule: 'RetailPackingRule',
     RetailQuoteBudget: 'RetailQuoteBudget',
     RetailPackingFeePolicy: 'RetailPackingFeePolicy',
+    RetailPackageProfile: 'RetailPackageProfile',
+    RetailPackageProfileEvent: 'RetailPackageProfileEvent',
+    RetailShippingSurchargePolicy: 'RetailShippingSurchargePolicy',
     OnlineOrder: 'OnlineOrder',
     OnlineOrderItem: 'OnlineOrderItem',
     OnlineOrderStatusHistory: 'OnlineOrderStatusHistory',
@@ -1390,7 +1438,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "product" | "productVariant" | "catalogCategory" | "retailShippingOrigin" | "retailPackingRule" | "retailQuoteBudget" | "retailPackingFeePolicy" | "onlineOrder" | "onlineOrderItem" | "onlineOrderStatusHistory" | "onlineOrderShipment" | "retailShippingCost" | "retailShippingCostEvent" | "retailShippingCostApproval" | "retailItemWork" | "retailItemWorkEvent" | "retailParcelWork" | "retailParcelWorkEvent" | "retailVoucher" | "retailVoucherClaim" | "retailPaymentAttempt" | "retailPaymentEvent" | "retailPaymentAnomaly" | "retailRefundRequest" | "retailRefundEvent" | "retailEmailOutbox" | "transaction" | "payment" | "expense" | "transactionItem" | "kelompok" | "pengrajin" | "tarifPengrajin" | "penugasan" | "setoran" | "penarikan" | "storeSetting" | "customerPrice" | "customer" | "customerCode" | "notification" | "activityLog" | "userCart" | "userCartItem" | "orderRequest" | "orderStatusHistory" | "orderRequestItem" | "productUnit" | "productPrice"
+      modelProps: "user" | "product" | "productVariant" | "catalogCategory" | "retailShippingOrigin" | "retailPackingRule" | "retailQuoteBudget" | "retailPackingFeePolicy" | "retailPackageProfile" | "retailPackageProfileEvent" | "retailShippingSurchargePolicy" | "onlineOrder" | "onlineOrderItem" | "onlineOrderStatusHistory" | "onlineOrderShipment" | "retailShippingCost" | "retailShippingCostEvent" | "retailShippingCostApproval" | "retailItemWork" | "retailItemWorkEvent" | "retailParcelWork" | "retailParcelWorkEvent" | "retailVoucher" | "retailVoucherClaim" | "retailPaymentAttempt" | "retailPaymentEvent" | "retailPaymentAnomaly" | "retailRefundRequest" | "retailRefundEvent" | "retailEmailOutbox" | "transaction" | "payment" | "expense" | "transactionItem" | "kelompok" | "pengrajin" | "tarifPengrajin" | "penugasan" | "setoran" | "penarikan" | "storeSetting" | "customerPrice" | "customer" | "customerCode" | "notification" | "activityLog" | "userCart" | "userCartItem" | "orderRequest" | "orderStatusHistory" | "orderRequestItem" | "productUnit" | "productPrice"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1983,6 +2031,228 @@ export namespace Prisma {
           count: {
             args: Prisma.RetailPackingFeePolicyCountArgs<ExtArgs>
             result: $Utils.Optional<RetailPackingFeePolicyCountAggregateOutputType> | number
+          }
+        }
+      }
+      RetailPackageProfile: {
+        payload: Prisma.$RetailPackageProfilePayload<ExtArgs>
+        fields: Prisma.RetailPackageProfileFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RetailPackageProfileFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackageProfilePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RetailPackageProfileFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackageProfilePayload>
+          }
+          findFirst: {
+            args: Prisma.RetailPackageProfileFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackageProfilePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RetailPackageProfileFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackageProfilePayload>
+          }
+          findMany: {
+            args: Prisma.RetailPackageProfileFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackageProfilePayload>[]
+          }
+          create: {
+            args: Prisma.RetailPackageProfileCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackageProfilePayload>
+          }
+          createMany: {
+            args: Prisma.RetailPackageProfileCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RetailPackageProfileCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackageProfilePayload>[]
+          }
+          delete: {
+            args: Prisma.RetailPackageProfileDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackageProfilePayload>
+          }
+          update: {
+            args: Prisma.RetailPackageProfileUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackageProfilePayload>
+          }
+          deleteMany: {
+            args: Prisma.RetailPackageProfileDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RetailPackageProfileUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.RetailPackageProfileUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackageProfilePayload>[]
+          }
+          upsert: {
+            args: Prisma.RetailPackageProfileUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackageProfilePayload>
+          }
+          aggregate: {
+            args: Prisma.RetailPackageProfileAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRetailPackageProfile>
+          }
+          groupBy: {
+            args: Prisma.RetailPackageProfileGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RetailPackageProfileGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RetailPackageProfileCountArgs<ExtArgs>
+            result: $Utils.Optional<RetailPackageProfileCountAggregateOutputType> | number
+          }
+        }
+      }
+      RetailPackageProfileEvent: {
+        payload: Prisma.$RetailPackageProfileEventPayload<ExtArgs>
+        fields: Prisma.RetailPackageProfileEventFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RetailPackageProfileEventFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackageProfileEventPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RetailPackageProfileEventFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackageProfileEventPayload>
+          }
+          findFirst: {
+            args: Prisma.RetailPackageProfileEventFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackageProfileEventPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RetailPackageProfileEventFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackageProfileEventPayload>
+          }
+          findMany: {
+            args: Prisma.RetailPackageProfileEventFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackageProfileEventPayload>[]
+          }
+          create: {
+            args: Prisma.RetailPackageProfileEventCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackageProfileEventPayload>
+          }
+          createMany: {
+            args: Prisma.RetailPackageProfileEventCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RetailPackageProfileEventCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackageProfileEventPayload>[]
+          }
+          delete: {
+            args: Prisma.RetailPackageProfileEventDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackageProfileEventPayload>
+          }
+          update: {
+            args: Prisma.RetailPackageProfileEventUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackageProfileEventPayload>
+          }
+          deleteMany: {
+            args: Prisma.RetailPackageProfileEventDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RetailPackageProfileEventUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.RetailPackageProfileEventUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackageProfileEventPayload>[]
+          }
+          upsert: {
+            args: Prisma.RetailPackageProfileEventUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPackageProfileEventPayload>
+          }
+          aggregate: {
+            args: Prisma.RetailPackageProfileEventAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRetailPackageProfileEvent>
+          }
+          groupBy: {
+            args: Prisma.RetailPackageProfileEventGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RetailPackageProfileEventGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RetailPackageProfileEventCountArgs<ExtArgs>
+            result: $Utils.Optional<RetailPackageProfileEventCountAggregateOutputType> | number
+          }
+        }
+      }
+      RetailShippingSurchargePolicy: {
+        payload: Prisma.$RetailShippingSurchargePolicyPayload<ExtArgs>
+        fields: Prisma.RetailShippingSurchargePolicyFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RetailShippingSurchargePolicyFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailShippingSurchargePolicyPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RetailShippingSurchargePolicyFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailShippingSurchargePolicyPayload>
+          }
+          findFirst: {
+            args: Prisma.RetailShippingSurchargePolicyFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailShippingSurchargePolicyPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RetailShippingSurchargePolicyFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailShippingSurchargePolicyPayload>
+          }
+          findMany: {
+            args: Prisma.RetailShippingSurchargePolicyFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailShippingSurchargePolicyPayload>[]
+          }
+          create: {
+            args: Prisma.RetailShippingSurchargePolicyCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailShippingSurchargePolicyPayload>
+          }
+          createMany: {
+            args: Prisma.RetailShippingSurchargePolicyCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RetailShippingSurchargePolicyCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailShippingSurchargePolicyPayload>[]
+          }
+          delete: {
+            args: Prisma.RetailShippingSurchargePolicyDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailShippingSurchargePolicyPayload>
+          }
+          update: {
+            args: Prisma.RetailShippingSurchargePolicyUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailShippingSurchargePolicyPayload>
+          }
+          deleteMany: {
+            args: Prisma.RetailShippingSurchargePolicyDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RetailShippingSurchargePolicyUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.RetailShippingSurchargePolicyUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailShippingSurchargePolicyPayload>[]
+          }
+          upsert: {
+            args: Prisma.RetailShippingSurchargePolicyUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailShippingSurchargePolicyPayload>
+          }
+          aggregate: {
+            args: Prisma.RetailShippingSurchargePolicyAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRetailShippingSurchargePolicy>
+          }
+          groupBy: {
+            args: Prisma.RetailShippingSurchargePolicyGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RetailShippingSurchargePolicyGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RetailShippingSurchargePolicyCountArgs<ExtArgs>
+            result: $Utils.Optional<RetailShippingSurchargePolicyCountAggregateOutputType> | number
           }
         }
       }
@@ -5198,6 +5468,9 @@ export namespace Prisma {
     retailPackingRule?: RetailPackingRuleOmit
     retailQuoteBudget?: RetailQuoteBudgetOmit
     retailPackingFeePolicy?: RetailPackingFeePolicyOmit
+    retailPackageProfile?: RetailPackageProfileOmit
+    retailPackageProfileEvent?: RetailPackageProfileEventOmit
+    retailShippingSurchargePolicy?: RetailShippingSurchargePolicyOmit
     onlineOrder?: OnlineOrderOmit
     onlineOrderItem?: OnlineOrderItemOmit
     onlineOrderStatusHistory?: OnlineOrderStatusHistoryOmit
@@ -5353,6 +5626,7 @@ export namespace Prisma {
   export type ProductCountOutputType = {
     retailUnits: number
     packingRules: number
+    packageProfiles: number
     TransactionItems: number
     cartItems: number
     orderRequestItems: number
@@ -5364,6 +5638,7 @@ export namespace Prisma {
   export type ProductCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     retailUnits?: boolean | ProductCountOutputTypeCountRetailUnitsArgs
     packingRules?: boolean | ProductCountOutputTypeCountPackingRulesArgs
+    packageProfiles?: boolean | ProductCountOutputTypeCountPackageProfilesArgs
     TransactionItems?: boolean | ProductCountOutputTypeCountTransactionItemsArgs
     cartItems?: boolean | ProductCountOutputTypeCountCartItemsArgs
     orderRequestItems?: boolean | ProductCountOutputTypeCountOrderRequestItemsArgs
@@ -5395,6 +5670,13 @@ export namespace Prisma {
    */
   export type ProductCountOutputTypeCountPackingRulesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: RetailPackingRuleWhereInput
+  }
+
+  /**
+   * ProductCountOutputType without action
+   */
+  export type ProductCountOutputTypeCountPackageProfilesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailPackageProfileWhereInput
   }
 
   /**
@@ -5447,11 +5729,13 @@ export namespace Prisma {
   export type ProductVariantCountOutputType = {
     retailPrices: number
     packingRules: number
+    packageProfiles: number
   }
 
   export type ProductVariantCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     retailPrices?: boolean | ProductVariantCountOutputTypeCountRetailPricesArgs
     packingRules?: boolean | ProductVariantCountOutputTypeCountPackingRulesArgs
+    packageProfiles?: boolean | ProductVariantCountOutputTypeCountPackageProfilesArgs
   }
 
   // Custom InputTypes
@@ -5479,6 +5763,13 @@ export namespace Prisma {
     where?: RetailPackingRuleWhereInput
   }
 
+  /**
+   * ProductVariantCountOutputType without action
+   */
+  export type ProductVariantCountOutputTypeCountPackageProfilesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailPackageProfileWhereInput
+  }
+
 
   /**
    * Count Type CatalogCategoryCountOutputType
@@ -5486,10 +5777,12 @@ export namespace Prisma {
 
   export type CatalogCategoryCountOutputType = {
     products: number
+    packageProfiles: number
   }
 
   export type CatalogCategoryCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     products?: boolean | CatalogCategoryCountOutputTypeCountProductsArgs
+    packageProfiles?: boolean | CatalogCategoryCountOutputTypeCountPackageProfilesArgs
   }
 
   // Custom InputTypes
@@ -5508,6 +5801,44 @@ export namespace Prisma {
    */
   export type CatalogCategoryCountOutputTypeCountProductsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ProductWhereInput
+  }
+
+  /**
+   * CatalogCategoryCountOutputType without action
+   */
+  export type CatalogCategoryCountOutputTypeCountPackageProfilesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailPackageProfileWhereInput
+  }
+
+
+  /**
+   * Count Type RetailPackageProfileCountOutputType
+   */
+
+  export type RetailPackageProfileCountOutputType = {
+    events: number
+  }
+
+  export type RetailPackageProfileCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    events?: boolean | RetailPackageProfileCountOutputTypeCountEventsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * RetailPackageProfileCountOutputType without action
+   */
+  export type RetailPackageProfileCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfileCountOutputType
+     */
+    select?: RetailPackageProfileCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * RetailPackageProfileCountOutputType without action
+   */
+  export type RetailPackageProfileCountOutputTypeCountEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailPackageProfileEventWhereInput
   }
 
 
@@ -7684,6 +8015,7 @@ export namespace Prisma {
     category?: boolean | Product$categoryArgs<ExtArgs>
     retailUnits?: boolean | Product$retailUnitsArgs<ExtArgs>
     packingRules?: boolean | Product$packingRulesArgs<ExtArgs>
+    packageProfiles?: boolean | Product$packageProfilesArgs<ExtArgs>
     TransactionItems?: boolean | Product$TransactionItemsArgs<ExtArgs>
     cartItems?: boolean | Product$cartItemsArgs<ExtArgs>
     orderRequestItems?: boolean | Product$orderRequestItemsArgs<ExtArgs>
@@ -7790,6 +8122,7 @@ export namespace Prisma {
     category?: boolean | Product$categoryArgs<ExtArgs>
     retailUnits?: boolean | Product$retailUnitsArgs<ExtArgs>
     packingRules?: boolean | Product$packingRulesArgs<ExtArgs>
+    packageProfiles?: boolean | Product$packageProfilesArgs<ExtArgs>
     TransactionItems?: boolean | Product$TransactionItemsArgs<ExtArgs>
     cartItems?: boolean | Product$cartItemsArgs<ExtArgs>
     orderRequestItems?: boolean | Product$orderRequestItemsArgs<ExtArgs>
@@ -7811,6 +8144,7 @@ export namespace Prisma {
       category: Prisma.$CatalogCategoryPayload<ExtArgs> | null
       retailUnits: Prisma.$ProductUnitPayload<ExtArgs>[]
       packingRules: Prisma.$RetailPackingRulePayload<ExtArgs>[]
+      packageProfiles: Prisma.$RetailPackageProfilePayload<ExtArgs>[]
       TransactionItems: Prisma.$TransactionItemPayload<ExtArgs>[]
       cartItems: Prisma.$UserCartItemPayload<ExtArgs>[]
       orderRequestItems: Prisma.$OrderRequestItemPayload<ExtArgs>[]
@@ -8243,6 +8577,7 @@ export namespace Prisma {
     category<T extends Product$categoryArgs<ExtArgs> = {}>(args?: Subset<T, Product$categoryArgs<ExtArgs>>): Prisma__CatalogCategoryClient<$Result.GetResult<Prisma.$CatalogCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     retailUnits<T extends Product$retailUnitsArgs<ExtArgs> = {}>(args?: Subset<T, Product$retailUnitsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductUnitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     packingRules<T extends Product$packingRulesArgs<ExtArgs> = {}>(args?: Subset<T, Product$packingRulesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPackingRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    packageProfiles<T extends Product$packageProfilesArgs<ExtArgs> = {}>(args?: Subset<T, Product$packageProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPackageProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     TransactionItems<T extends Product$TransactionItemsArgs<ExtArgs> = {}>(args?: Subset<T, Product$TransactionItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransactionItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     cartItems<T extends Product$cartItemsArgs<ExtArgs> = {}>(args?: Subset<T, Product$cartItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserCartItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     orderRequestItems<T extends Product$orderRequestItemsArgs<ExtArgs> = {}>(args?: Subset<T, Product$orderRequestItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderRequestItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -8768,6 +9103,30 @@ export namespace Prisma {
   }
 
   /**
+   * Product.packageProfiles
+   */
+  export type Product$packageProfilesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfile
+     */
+    select?: RetailPackageProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfile
+     */
+    omit?: RetailPackageProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileInclude<ExtArgs> | null
+    where?: RetailPackageProfileWhereInput
+    orderBy?: RetailPackageProfileOrderByWithRelationInput | RetailPackageProfileOrderByWithRelationInput[]
+    cursor?: RetailPackageProfileWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RetailPackageProfileScalarFieldEnum | RetailPackageProfileScalarFieldEnum[]
+  }
+
+  /**
    * Product.TransactionItems
    */
   export type Product$TransactionItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9254,6 +9613,7 @@ export namespace Prisma {
     updatedAt?: boolean
     retailPrices?: boolean | ProductVariant$retailPricesArgs<ExtArgs>
     packingRules?: boolean | ProductVariant$packingRulesArgs<ExtArgs>
+    packageProfiles?: boolean | ProductVariant$packageProfilesArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
     _count?: boolean | ProductVariantCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["productVariant"]>
@@ -9321,6 +9681,7 @@ export namespace Prisma {
   export type ProductVariantInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     retailPrices?: boolean | ProductVariant$retailPricesArgs<ExtArgs>
     packingRules?: boolean | ProductVariant$packingRulesArgs<ExtArgs>
+    packageProfiles?: boolean | ProductVariant$packageProfilesArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
     _count?: boolean | ProductVariantCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -9336,6 +9697,7 @@ export namespace Prisma {
     objects: {
       retailPrices: Prisma.$ProductPricePayload<ExtArgs>[]
       packingRules: Prisma.$RetailPackingRulePayload<ExtArgs>[]
+      packageProfiles: Prisma.$RetailPackageProfilePayload<ExtArgs>[]
       product: Prisma.$ProductPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -9751,6 +10113,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     retailPrices<T extends ProductVariant$retailPricesArgs<ExtArgs> = {}>(args?: Subset<T, ProductVariant$retailPricesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPricePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     packingRules<T extends ProductVariant$packingRulesArgs<ExtArgs> = {}>(args?: Subset<T, ProductVariant$packingRulesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPackingRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    packageProfiles<T extends ProductVariant$packageProfilesArgs<ExtArgs> = {}>(args?: Subset<T, ProductVariant$packageProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPackageProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     product<T extends ProductDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductDefaultArgs<ExtArgs>>): Prisma__ProductClient<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -10241,6 +10604,30 @@ export namespace Prisma {
   }
 
   /**
+   * ProductVariant.packageProfiles
+   */
+  export type ProductVariant$packageProfilesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfile
+     */
+    select?: RetailPackageProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfile
+     */
+    omit?: RetailPackageProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileInclude<ExtArgs> | null
+    where?: RetailPackageProfileWhereInput
+    orderBy?: RetailPackageProfileOrderByWithRelationInput | RetailPackageProfileOrderByWithRelationInput[]
+    cursor?: RetailPackageProfileWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RetailPackageProfileScalarFieldEnum | RetailPackageProfileScalarFieldEnum[]
+  }
+
+  /**
    * ProductVariant without action
    */
   export type ProductVariantDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -10462,6 +10849,7 @@ export namespace Prisma {
     active?: boolean
     version?: boolean
     products?: boolean | CatalogCategory$productsArgs<ExtArgs>
+    packageProfiles?: boolean | CatalogCategory$packageProfilesArgs<ExtArgs>
     _count?: boolean | CatalogCategoryCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["catalogCategory"]>
 
@@ -10492,6 +10880,7 @@ export namespace Prisma {
   export type CatalogCategoryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "slug" | "active" | "version", ExtArgs["result"]["catalogCategory"]>
   export type CatalogCategoryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     products?: boolean | CatalogCategory$productsArgs<ExtArgs>
+    packageProfiles?: boolean | CatalogCategory$packageProfilesArgs<ExtArgs>
     _count?: boolean | CatalogCategoryCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type CatalogCategoryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -10501,6 +10890,7 @@ export namespace Prisma {
     name: "CatalogCategory"
     objects: {
       products: Prisma.$ProductPayload<ExtArgs>[]
+      packageProfiles: Prisma.$RetailPackageProfilePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -10903,6 +11293,7 @@ export namespace Prisma {
   export interface Prisma__CatalogCategoryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     products<T extends CatalogCategory$productsArgs<ExtArgs> = {}>(args?: Subset<T, CatalogCategory$productsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    packageProfiles<T extends CatalogCategory$packageProfilesArgs<ExtArgs> = {}>(args?: Subset<T, CatalogCategory$packageProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPackageProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -11346,6 +11737,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ProductScalarFieldEnum | ProductScalarFieldEnum[]
+  }
+
+  /**
+   * CatalogCategory.packageProfiles
+   */
+  export type CatalogCategory$packageProfilesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfile
+     */
+    select?: RetailPackageProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfile
+     */
+    omit?: RetailPackageProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileInclude<ExtArgs> | null
+    where?: RetailPackageProfileWhereInput
+    orderBy?: RetailPackageProfileOrderByWithRelationInput | RetailPackageProfileOrderByWithRelationInput[]
+    cursor?: RetailPackageProfileWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RetailPackageProfileScalarFieldEnum | RetailPackageProfileScalarFieldEnum[]
   }
 
   /**
@@ -15882,6 +16297,3590 @@ export namespace Prisma {
 
 
   /**
+   * Model RetailPackageProfile
+   */
+
+  export type AggregateRetailPackageProfile = {
+    _count: RetailPackageProfileCountAggregateOutputType | null
+    _avg: RetailPackageProfileAvgAggregateOutputType | null
+    _sum: RetailPackageProfileSumAggregateOutputType | null
+    _min: RetailPackageProfileMinAggregateOutputType | null
+    _max: RetailPackageProfileMaxAggregateOutputType | null
+  }
+
+  export type RetailPackageProfileAvgAggregateOutputType = {
+    id: number | null
+    categoryId: number | null
+    productId: number | null
+    variantId: number | null
+    maxPieces: number | null
+    weightGrams: number | null
+    lengthMm: number | null
+    widthMm: number | null
+    heightMm: number | null
+    version: number | null
+    approvedById: number | null
+  }
+
+  export type RetailPackageProfileSumAggregateOutputType = {
+    id: number | null
+    categoryId: number | null
+    productId: number | null
+    variantId: number | null
+    maxPieces: number | null
+    weightGrams: number | null
+    lengthMm: number | null
+    widthMm: number | null
+    heightMm: number | null
+    version: number | null
+    approvedById: number | null
+  }
+
+  export type RetailPackageProfileMinAggregateOutputType = {
+    id: number | null
+    name: string | null
+    scope: string | null
+    categoryId: number | null
+    productId: number | null
+    variantId: number | null
+    maxPieces: number | null
+    weightGrams: number | null
+    lengthMm: number | null
+    widthMm: number | null
+    heightMm: number | null
+    active: boolean | null
+    version: number | null
+    approvedById: number | null
+    approvedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RetailPackageProfileMaxAggregateOutputType = {
+    id: number | null
+    name: string | null
+    scope: string | null
+    categoryId: number | null
+    productId: number | null
+    variantId: number | null
+    maxPieces: number | null
+    weightGrams: number | null
+    lengthMm: number | null
+    widthMm: number | null
+    heightMm: number | null
+    active: boolean | null
+    version: number | null
+    approvedById: number | null
+    approvedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RetailPackageProfileCountAggregateOutputType = {
+    id: number
+    name: number
+    scope: number
+    categoryId: number
+    productId: number
+    variantId: number
+    maxPieces: number
+    weightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    active: number
+    version: number
+    approvedById: number
+    approvedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type RetailPackageProfileAvgAggregateInputType = {
+    id?: true
+    categoryId?: true
+    productId?: true
+    variantId?: true
+    maxPieces?: true
+    weightGrams?: true
+    lengthMm?: true
+    widthMm?: true
+    heightMm?: true
+    version?: true
+    approvedById?: true
+  }
+
+  export type RetailPackageProfileSumAggregateInputType = {
+    id?: true
+    categoryId?: true
+    productId?: true
+    variantId?: true
+    maxPieces?: true
+    weightGrams?: true
+    lengthMm?: true
+    widthMm?: true
+    heightMm?: true
+    version?: true
+    approvedById?: true
+  }
+
+  export type RetailPackageProfileMinAggregateInputType = {
+    id?: true
+    name?: true
+    scope?: true
+    categoryId?: true
+    productId?: true
+    variantId?: true
+    maxPieces?: true
+    weightGrams?: true
+    lengthMm?: true
+    widthMm?: true
+    heightMm?: true
+    active?: true
+    version?: true
+    approvedById?: true
+    approvedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RetailPackageProfileMaxAggregateInputType = {
+    id?: true
+    name?: true
+    scope?: true
+    categoryId?: true
+    productId?: true
+    variantId?: true
+    maxPieces?: true
+    weightGrams?: true
+    lengthMm?: true
+    widthMm?: true
+    heightMm?: true
+    active?: true
+    version?: true
+    approvedById?: true
+    approvedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RetailPackageProfileCountAggregateInputType = {
+    id?: true
+    name?: true
+    scope?: true
+    categoryId?: true
+    productId?: true
+    variantId?: true
+    maxPieces?: true
+    weightGrams?: true
+    lengthMm?: true
+    widthMm?: true
+    heightMm?: true
+    active?: true
+    version?: true
+    approvedById?: true
+    approvedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type RetailPackageProfileAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailPackageProfile to aggregate.
+     */
+    where?: RetailPackageProfileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPackageProfiles to fetch.
+     */
+    orderBy?: RetailPackageProfileOrderByWithRelationInput | RetailPackageProfileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RetailPackageProfileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPackageProfiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPackageProfiles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RetailPackageProfiles
+    **/
+    _count?: true | RetailPackageProfileCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RetailPackageProfileAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RetailPackageProfileSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RetailPackageProfileMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RetailPackageProfileMaxAggregateInputType
+  }
+
+  export type GetRetailPackageProfileAggregateType<T extends RetailPackageProfileAggregateArgs> = {
+        [P in keyof T & keyof AggregateRetailPackageProfile]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRetailPackageProfile[P]>
+      : GetScalarType<T[P], AggregateRetailPackageProfile[P]>
+  }
+
+
+
+
+  export type RetailPackageProfileGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailPackageProfileWhereInput
+    orderBy?: RetailPackageProfileOrderByWithAggregationInput | RetailPackageProfileOrderByWithAggregationInput[]
+    by: RetailPackageProfileScalarFieldEnum[] | RetailPackageProfileScalarFieldEnum
+    having?: RetailPackageProfileScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RetailPackageProfileCountAggregateInputType | true
+    _avg?: RetailPackageProfileAvgAggregateInputType
+    _sum?: RetailPackageProfileSumAggregateInputType
+    _min?: RetailPackageProfileMinAggregateInputType
+    _max?: RetailPackageProfileMaxAggregateInputType
+  }
+
+  export type RetailPackageProfileGroupByOutputType = {
+    id: number
+    name: string
+    scope: string
+    categoryId: number | null
+    productId: number | null
+    variantId: number | null
+    maxPieces: number
+    weightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    active: boolean
+    version: number
+    approvedById: number | null
+    approvedAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: RetailPackageProfileCountAggregateOutputType | null
+    _avg: RetailPackageProfileAvgAggregateOutputType | null
+    _sum: RetailPackageProfileSumAggregateOutputType | null
+    _min: RetailPackageProfileMinAggregateOutputType | null
+    _max: RetailPackageProfileMaxAggregateOutputType | null
+  }
+
+  type GetRetailPackageProfileGroupByPayload<T extends RetailPackageProfileGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RetailPackageProfileGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RetailPackageProfileGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RetailPackageProfileGroupByOutputType[P]>
+            : GetScalarType<T[P], RetailPackageProfileGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RetailPackageProfileSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    scope?: boolean
+    categoryId?: boolean
+    productId?: boolean
+    variantId?: boolean
+    maxPieces?: boolean
+    weightGrams?: boolean
+    lengthMm?: boolean
+    widthMm?: boolean
+    heightMm?: boolean
+    active?: boolean
+    version?: boolean
+    approvedById?: boolean
+    approvedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    category?: boolean | RetailPackageProfile$categoryArgs<ExtArgs>
+    product?: boolean | RetailPackageProfile$productArgs<ExtArgs>
+    variant?: boolean | RetailPackageProfile$variantArgs<ExtArgs>
+    events?: boolean | RetailPackageProfile$eventsArgs<ExtArgs>
+    _count?: boolean | RetailPackageProfileCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailPackageProfile"]>
+
+  export type RetailPackageProfileSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    scope?: boolean
+    categoryId?: boolean
+    productId?: boolean
+    variantId?: boolean
+    maxPieces?: boolean
+    weightGrams?: boolean
+    lengthMm?: boolean
+    widthMm?: boolean
+    heightMm?: boolean
+    active?: boolean
+    version?: boolean
+    approvedById?: boolean
+    approvedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    category?: boolean | RetailPackageProfile$categoryArgs<ExtArgs>
+    product?: boolean | RetailPackageProfile$productArgs<ExtArgs>
+    variant?: boolean | RetailPackageProfile$variantArgs<ExtArgs>
+  }, ExtArgs["result"]["retailPackageProfile"]>
+
+  export type RetailPackageProfileSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    scope?: boolean
+    categoryId?: boolean
+    productId?: boolean
+    variantId?: boolean
+    maxPieces?: boolean
+    weightGrams?: boolean
+    lengthMm?: boolean
+    widthMm?: boolean
+    heightMm?: boolean
+    active?: boolean
+    version?: boolean
+    approvedById?: boolean
+    approvedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    category?: boolean | RetailPackageProfile$categoryArgs<ExtArgs>
+    product?: boolean | RetailPackageProfile$productArgs<ExtArgs>
+    variant?: boolean | RetailPackageProfile$variantArgs<ExtArgs>
+  }, ExtArgs["result"]["retailPackageProfile"]>
+
+  export type RetailPackageProfileSelectScalar = {
+    id?: boolean
+    name?: boolean
+    scope?: boolean
+    categoryId?: boolean
+    productId?: boolean
+    variantId?: boolean
+    maxPieces?: boolean
+    weightGrams?: boolean
+    lengthMm?: boolean
+    widthMm?: boolean
+    heightMm?: boolean
+    active?: boolean
+    version?: boolean
+    approvedById?: boolean
+    approvedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type RetailPackageProfileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "scope" | "categoryId" | "productId" | "variantId" | "maxPieces" | "weightGrams" | "lengthMm" | "widthMm" | "heightMm" | "active" | "version" | "approvedById" | "approvedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["retailPackageProfile"]>
+  export type RetailPackageProfileInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    category?: boolean | RetailPackageProfile$categoryArgs<ExtArgs>
+    product?: boolean | RetailPackageProfile$productArgs<ExtArgs>
+    variant?: boolean | RetailPackageProfile$variantArgs<ExtArgs>
+    events?: boolean | RetailPackageProfile$eventsArgs<ExtArgs>
+    _count?: boolean | RetailPackageProfileCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type RetailPackageProfileIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    category?: boolean | RetailPackageProfile$categoryArgs<ExtArgs>
+    product?: boolean | RetailPackageProfile$productArgs<ExtArgs>
+    variant?: boolean | RetailPackageProfile$variantArgs<ExtArgs>
+  }
+  export type RetailPackageProfileIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    category?: boolean | RetailPackageProfile$categoryArgs<ExtArgs>
+    product?: boolean | RetailPackageProfile$productArgs<ExtArgs>
+    variant?: boolean | RetailPackageProfile$variantArgs<ExtArgs>
+  }
+
+  export type $RetailPackageProfilePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RetailPackageProfile"
+    objects: {
+      category: Prisma.$CatalogCategoryPayload<ExtArgs> | null
+      product: Prisma.$ProductPayload<ExtArgs> | null
+      variant: Prisma.$ProductVariantPayload<ExtArgs> | null
+      events: Prisma.$RetailPackageProfileEventPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      name: string
+      scope: string
+      categoryId: number | null
+      productId: number | null
+      variantId: number | null
+      maxPieces: number
+      weightGrams: number
+      lengthMm: number
+      widthMm: number
+      heightMm: number
+      active: boolean
+      version: number
+      approvedById: number | null
+      approvedAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["retailPackageProfile"]>
+    composites: {}
+  }
+
+  type RetailPackageProfileGetPayload<S extends boolean | null | undefined | RetailPackageProfileDefaultArgs> = $Result.GetResult<Prisma.$RetailPackageProfilePayload, S>
+
+  type RetailPackageProfileCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RetailPackageProfileFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RetailPackageProfileCountAggregateInputType | true
+    }
+
+  export interface RetailPackageProfileDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RetailPackageProfile'], meta: { name: 'RetailPackageProfile' } }
+    /**
+     * Find zero or one RetailPackageProfile that matches the filter.
+     * @param {RetailPackageProfileFindUniqueArgs} args - Arguments to find a RetailPackageProfile
+     * @example
+     * // Get one RetailPackageProfile
+     * const retailPackageProfile = await prisma.retailPackageProfile.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RetailPackageProfileFindUniqueArgs>(args: SelectSubset<T, RetailPackageProfileFindUniqueArgs<ExtArgs>>): Prisma__RetailPackageProfileClient<$Result.GetResult<Prisma.$RetailPackageProfilePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one RetailPackageProfile that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RetailPackageProfileFindUniqueOrThrowArgs} args - Arguments to find a RetailPackageProfile
+     * @example
+     * // Get one RetailPackageProfile
+     * const retailPackageProfile = await prisma.retailPackageProfile.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RetailPackageProfileFindUniqueOrThrowArgs>(args: SelectSubset<T, RetailPackageProfileFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RetailPackageProfileClient<$Result.GetResult<Prisma.$RetailPackageProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailPackageProfile that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPackageProfileFindFirstArgs} args - Arguments to find a RetailPackageProfile
+     * @example
+     * // Get one RetailPackageProfile
+     * const retailPackageProfile = await prisma.retailPackageProfile.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RetailPackageProfileFindFirstArgs>(args?: SelectSubset<T, RetailPackageProfileFindFirstArgs<ExtArgs>>): Prisma__RetailPackageProfileClient<$Result.GetResult<Prisma.$RetailPackageProfilePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailPackageProfile that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPackageProfileFindFirstOrThrowArgs} args - Arguments to find a RetailPackageProfile
+     * @example
+     * // Get one RetailPackageProfile
+     * const retailPackageProfile = await prisma.retailPackageProfile.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RetailPackageProfileFindFirstOrThrowArgs>(args?: SelectSubset<T, RetailPackageProfileFindFirstOrThrowArgs<ExtArgs>>): Prisma__RetailPackageProfileClient<$Result.GetResult<Prisma.$RetailPackageProfilePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more RetailPackageProfiles that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPackageProfileFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RetailPackageProfiles
+     * const retailPackageProfiles = await prisma.retailPackageProfile.findMany()
+     * 
+     * // Get first 10 RetailPackageProfiles
+     * const retailPackageProfiles = await prisma.retailPackageProfile.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const retailPackageProfileWithIdOnly = await prisma.retailPackageProfile.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RetailPackageProfileFindManyArgs>(args?: SelectSubset<T, RetailPackageProfileFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPackageProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a RetailPackageProfile.
+     * @param {RetailPackageProfileCreateArgs} args - Arguments to create a RetailPackageProfile.
+     * @example
+     * // Create one RetailPackageProfile
+     * const RetailPackageProfile = await prisma.retailPackageProfile.create({
+     *   data: {
+     *     // ... data to create a RetailPackageProfile
+     *   }
+     * })
+     * 
+     */
+    create<T extends RetailPackageProfileCreateArgs>(args: SelectSubset<T, RetailPackageProfileCreateArgs<ExtArgs>>): Prisma__RetailPackageProfileClient<$Result.GetResult<Prisma.$RetailPackageProfilePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many RetailPackageProfiles.
+     * @param {RetailPackageProfileCreateManyArgs} args - Arguments to create many RetailPackageProfiles.
+     * @example
+     * // Create many RetailPackageProfiles
+     * const retailPackageProfile = await prisma.retailPackageProfile.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RetailPackageProfileCreateManyArgs>(args?: SelectSubset<T, RetailPackageProfileCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many RetailPackageProfiles and returns the data saved in the database.
+     * @param {RetailPackageProfileCreateManyAndReturnArgs} args - Arguments to create many RetailPackageProfiles.
+     * @example
+     * // Create many RetailPackageProfiles
+     * const retailPackageProfile = await prisma.retailPackageProfile.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many RetailPackageProfiles and only return the `id`
+     * const retailPackageProfileWithIdOnly = await prisma.retailPackageProfile.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RetailPackageProfileCreateManyAndReturnArgs>(args?: SelectSubset<T, RetailPackageProfileCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPackageProfilePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a RetailPackageProfile.
+     * @param {RetailPackageProfileDeleteArgs} args - Arguments to delete one RetailPackageProfile.
+     * @example
+     * // Delete one RetailPackageProfile
+     * const RetailPackageProfile = await prisma.retailPackageProfile.delete({
+     *   where: {
+     *     // ... filter to delete one RetailPackageProfile
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RetailPackageProfileDeleteArgs>(args: SelectSubset<T, RetailPackageProfileDeleteArgs<ExtArgs>>): Prisma__RetailPackageProfileClient<$Result.GetResult<Prisma.$RetailPackageProfilePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one RetailPackageProfile.
+     * @param {RetailPackageProfileUpdateArgs} args - Arguments to update one RetailPackageProfile.
+     * @example
+     * // Update one RetailPackageProfile
+     * const retailPackageProfile = await prisma.retailPackageProfile.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RetailPackageProfileUpdateArgs>(args: SelectSubset<T, RetailPackageProfileUpdateArgs<ExtArgs>>): Prisma__RetailPackageProfileClient<$Result.GetResult<Prisma.$RetailPackageProfilePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more RetailPackageProfiles.
+     * @param {RetailPackageProfileDeleteManyArgs} args - Arguments to filter RetailPackageProfiles to delete.
+     * @example
+     * // Delete a few RetailPackageProfiles
+     * const { count } = await prisma.retailPackageProfile.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RetailPackageProfileDeleteManyArgs>(args?: SelectSubset<T, RetailPackageProfileDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailPackageProfiles.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPackageProfileUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RetailPackageProfiles
+     * const retailPackageProfile = await prisma.retailPackageProfile.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RetailPackageProfileUpdateManyArgs>(args: SelectSubset<T, RetailPackageProfileUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailPackageProfiles and returns the data updated in the database.
+     * @param {RetailPackageProfileUpdateManyAndReturnArgs} args - Arguments to update many RetailPackageProfiles.
+     * @example
+     * // Update many RetailPackageProfiles
+     * const retailPackageProfile = await prisma.retailPackageProfile.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more RetailPackageProfiles and only return the `id`
+     * const retailPackageProfileWithIdOnly = await prisma.retailPackageProfile.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends RetailPackageProfileUpdateManyAndReturnArgs>(args: SelectSubset<T, RetailPackageProfileUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPackageProfilePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one RetailPackageProfile.
+     * @param {RetailPackageProfileUpsertArgs} args - Arguments to update or create a RetailPackageProfile.
+     * @example
+     * // Update or create a RetailPackageProfile
+     * const retailPackageProfile = await prisma.retailPackageProfile.upsert({
+     *   create: {
+     *     // ... data to create a RetailPackageProfile
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RetailPackageProfile we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RetailPackageProfileUpsertArgs>(args: SelectSubset<T, RetailPackageProfileUpsertArgs<ExtArgs>>): Prisma__RetailPackageProfileClient<$Result.GetResult<Prisma.$RetailPackageProfilePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of RetailPackageProfiles.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPackageProfileCountArgs} args - Arguments to filter RetailPackageProfiles to count.
+     * @example
+     * // Count the number of RetailPackageProfiles
+     * const count = await prisma.retailPackageProfile.count({
+     *   where: {
+     *     // ... the filter for the RetailPackageProfiles we want to count
+     *   }
+     * })
+    **/
+    count<T extends RetailPackageProfileCountArgs>(
+      args?: Subset<T, RetailPackageProfileCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RetailPackageProfileCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RetailPackageProfile.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPackageProfileAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RetailPackageProfileAggregateArgs>(args: Subset<T, RetailPackageProfileAggregateArgs>): Prisma.PrismaPromise<GetRetailPackageProfileAggregateType<T>>
+
+    /**
+     * Group by RetailPackageProfile.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPackageProfileGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RetailPackageProfileGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RetailPackageProfileGroupByArgs['orderBy'] }
+        : { orderBy?: RetailPackageProfileGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RetailPackageProfileGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRetailPackageProfileGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RetailPackageProfile model
+   */
+  readonly fields: RetailPackageProfileFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RetailPackageProfile.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RetailPackageProfileClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    category<T extends RetailPackageProfile$categoryArgs<ExtArgs> = {}>(args?: Subset<T, RetailPackageProfile$categoryArgs<ExtArgs>>): Prisma__CatalogCategoryClient<$Result.GetResult<Prisma.$CatalogCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    product<T extends RetailPackageProfile$productArgs<ExtArgs> = {}>(args?: Subset<T, RetailPackageProfile$productArgs<ExtArgs>>): Prisma__ProductClient<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    variant<T extends RetailPackageProfile$variantArgs<ExtArgs> = {}>(args?: Subset<T, RetailPackageProfile$variantArgs<ExtArgs>>): Prisma__ProductVariantClient<$Result.GetResult<Prisma.$ProductVariantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    events<T extends RetailPackageProfile$eventsArgs<ExtArgs> = {}>(args?: Subset<T, RetailPackageProfile$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPackageProfileEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RetailPackageProfile model
+   */
+  interface RetailPackageProfileFieldRefs {
+    readonly id: FieldRef<"RetailPackageProfile", 'Int'>
+    readonly name: FieldRef<"RetailPackageProfile", 'String'>
+    readonly scope: FieldRef<"RetailPackageProfile", 'String'>
+    readonly categoryId: FieldRef<"RetailPackageProfile", 'Int'>
+    readonly productId: FieldRef<"RetailPackageProfile", 'Int'>
+    readonly variantId: FieldRef<"RetailPackageProfile", 'Int'>
+    readonly maxPieces: FieldRef<"RetailPackageProfile", 'Int'>
+    readonly weightGrams: FieldRef<"RetailPackageProfile", 'Int'>
+    readonly lengthMm: FieldRef<"RetailPackageProfile", 'Int'>
+    readonly widthMm: FieldRef<"RetailPackageProfile", 'Int'>
+    readonly heightMm: FieldRef<"RetailPackageProfile", 'Int'>
+    readonly active: FieldRef<"RetailPackageProfile", 'Boolean'>
+    readonly version: FieldRef<"RetailPackageProfile", 'Int'>
+    readonly approvedById: FieldRef<"RetailPackageProfile", 'Int'>
+    readonly approvedAt: FieldRef<"RetailPackageProfile", 'DateTime'>
+    readonly createdAt: FieldRef<"RetailPackageProfile", 'DateTime'>
+    readonly updatedAt: FieldRef<"RetailPackageProfile", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RetailPackageProfile findUnique
+   */
+  export type RetailPackageProfileFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfile
+     */
+    select?: RetailPackageProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfile
+     */
+    omit?: RetailPackageProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailPackageProfile to fetch.
+     */
+    where: RetailPackageProfileWhereUniqueInput
+  }
+
+  /**
+   * RetailPackageProfile findUniqueOrThrow
+   */
+  export type RetailPackageProfileFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfile
+     */
+    select?: RetailPackageProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfile
+     */
+    omit?: RetailPackageProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailPackageProfile to fetch.
+     */
+    where: RetailPackageProfileWhereUniqueInput
+  }
+
+  /**
+   * RetailPackageProfile findFirst
+   */
+  export type RetailPackageProfileFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfile
+     */
+    select?: RetailPackageProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfile
+     */
+    omit?: RetailPackageProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailPackageProfile to fetch.
+     */
+    where?: RetailPackageProfileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPackageProfiles to fetch.
+     */
+    orderBy?: RetailPackageProfileOrderByWithRelationInput | RetailPackageProfileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailPackageProfiles.
+     */
+    cursor?: RetailPackageProfileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPackageProfiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPackageProfiles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailPackageProfiles.
+     */
+    distinct?: RetailPackageProfileScalarFieldEnum | RetailPackageProfileScalarFieldEnum[]
+  }
+
+  /**
+   * RetailPackageProfile findFirstOrThrow
+   */
+  export type RetailPackageProfileFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfile
+     */
+    select?: RetailPackageProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfile
+     */
+    omit?: RetailPackageProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailPackageProfile to fetch.
+     */
+    where?: RetailPackageProfileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPackageProfiles to fetch.
+     */
+    orderBy?: RetailPackageProfileOrderByWithRelationInput | RetailPackageProfileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailPackageProfiles.
+     */
+    cursor?: RetailPackageProfileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPackageProfiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPackageProfiles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailPackageProfiles.
+     */
+    distinct?: RetailPackageProfileScalarFieldEnum | RetailPackageProfileScalarFieldEnum[]
+  }
+
+  /**
+   * RetailPackageProfile findMany
+   */
+  export type RetailPackageProfileFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfile
+     */
+    select?: RetailPackageProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfile
+     */
+    omit?: RetailPackageProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailPackageProfiles to fetch.
+     */
+    where?: RetailPackageProfileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPackageProfiles to fetch.
+     */
+    orderBy?: RetailPackageProfileOrderByWithRelationInput | RetailPackageProfileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RetailPackageProfiles.
+     */
+    cursor?: RetailPackageProfileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPackageProfiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPackageProfiles.
+     */
+    skip?: number
+    distinct?: RetailPackageProfileScalarFieldEnum | RetailPackageProfileScalarFieldEnum[]
+  }
+
+  /**
+   * RetailPackageProfile create
+   */
+  export type RetailPackageProfileCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfile
+     */
+    select?: RetailPackageProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfile
+     */
+    omit?: RetailPackageProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileInclude<ExtArgs> | null
+    /**
+     * The data needed to create a RetailPackageProfile.
+     */
+    data: XOR<RetailPackageProfileCreateInput, RetailPackageProfileUncheckedCreateInput>
+  }
+
+  /**
+   * RetailPackageProfile createMany
+   */
+  export type RetailPackageProfileCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RetailPackageProfiles.
+     */
+    data: RetailPackageProfileCreateManyInput | RetailPackageProfileCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RetailPackageProfile createManyAndReturn
+   */
+  export type RetailPackageProfileCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfile
+     */
+    select?: RetailPackageProfileSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfile
+     */
+    omit?: RetailPackageProfileOmit<ExtArgs> | null
+    /**
+     * The data used to create many RetailPackageProfiles.
+     */
+    data: RetailPackageProfileCreateManyInput | RetailPackageProfileCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailPackageProfile update
+   */
+  export type RetailPackageProfileUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfile
+     */
+    select?: RetailPackageProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfile
+     */
+    omit?: RetailPackageProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileInclude<ExtArgs> | null
+    /**
+     * The data needed to update a RetailPackageProfile.
+     */
+    data: XOR<RetailPackageProfileUpdateInput, RetailPackageProfileUncheckedUpdateInput>
+    /**
+     * Choose, which RetailPackageProfile to update.
+     */
+    where: RetailPackageProfileWhereUniqueInput
+  }
+
+  /**
+   * RetailPackageProfile updateMany
+   */
+  export type RetailPackageProfileUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RetailPackageProfiles.
+     */
+    data: XOR<RetailPackageProfileUpdateManyMutationInput, RetailPackageProfileUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailPackageProfiles to update
+     */
+    where?: RetailPackageProfileWhereInput
+    /**
+     * Limit how many RetailPackageProfiles to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailPackageProfile updateManyAndReturn
+   */
+  export type RetailPackageProfileUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfile
+     */
+    select?: RetailPackageProfileSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfile
+     */
+    omit?: RetailPackageProfileOmit<ExtArgs> | null
+    /**
+     * The data used to update RetailPackageProfiles.
+     */
+    data: XOR<RetailPackageProfileUpdateManyMutationInput, RetailPackageProfileUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailPackageProfiles to update
+     */
+    where?: RetailPackageProfileWhereInput
+    /**
+     * Limit how many RetailPackageProfiles to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailPackageProfile upsert
+   */
+  export type RetailPackageProfileUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfile
+     */
+    select?: RetailPackageProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfile
+     */
+    omit?: RetailPackageProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileInclude<ExtArgs> | null
+    /**
+     * The filter to search for the RetailPackageProfile to update in case it exists.
+     */
+    where: RetailPackageProfileWhereUniqueInput
+    /**
+     * In case the RetailPackageProfile found by the `where` argument doesn't exist, create a new RetailPackageProfile with this data.
+     */
+    create: XOR<RetailPackageProfileCreateInput, RetailPackageProfileUncheckedCreateInput>
+    /**
+     * In case the RetailPackageProfile was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RetailPackageProfileUpdateInput, RetailPackageProfileUncheckedUpdateInput>
+  }
+
+  /**
+   * RetailPackageProfile delete
+   */
+  export type RetailPackageProfileDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfile
+     */
+    select?: RetailPackageProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfile
+     */
+    omit?: RetailPackageProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileInclude<ExtArgs> | null
+    /**
+     * Filter which RetailPackageProfile to delete.
+     */
+    where: RetailPackageProfileWhereUniqueInput
+  }
+
+  /**
+   * RetailPackageProfile deleteMany
+   */
+  export type RetailPackageProfileDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailPackageProfiles to delete
+     */
+    where?: RetailPackageProfileWhereInput
+    /**
+     * Limit how many RetailPackageProfiles to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailPackageProfile.category
+   */
+  export type RetailPackageProfile$categoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CatalogCategory
+     */
+    select?: CatalogCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CatalogCategory
+     */
+    omit?: CatalogCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CatalogCategoryInclude<ExtArgs> | null
+    where?: CatalogCategoryWhereInput
+  }
+
+  /**
+   * RetailPackageProfile.product
+   */
+  export type RetailPackageProfile$productArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Product
+     */
+    select?: ProductSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Product
+     */
+    omit?: ProductOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductInclude<ExtArgs> | null
+    where?: ProductWhereInput
+  }
+
+  /**
+   * RetailPackageProfile.variant
+   */
+  export type RetailPackageProfile$variantArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVariant
+     */
+    select?: ProductVariantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVariant
+     */
+    omit?: ProductVariantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVariantInclude<ExtArgs> | null
+    where?: ProductVariantWhereInput
+  }
+
+  /**
+   * RetailPackageProfile.events
+   */
+  export type RetailPackageProfile$eventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfileEvent
+     */
+    select?: RetailPackageProfileEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfileEvent
+     */
+    omit?: RetailPackageProfileEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileEventInclude<ExtArgs> | null
+    where?: RetailPackageProfileEventWhereInput
+    orderBy?: RetailPackageProfileEventOrderByWithRelationInput | RetailPackageProfileEventOrderByWithRelationInput[]
+    cursor?: RetailPackageProfileEventWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RetailPackageProfileEventScalarFieldEnum | RetailPackageProfileEventScalarFieldEnum[]
+  }
+
+  /**
+   * RetailPackageProfile without action
+   */
+  export type RetailPackageProfileDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfile
+     */
+    select?: RetailPackageProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfile
+     */
+    omit?: RetailPackageProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model RetailPackageProfileEvent
+   */
+
+  export type AggregateRetailPackageProfileEvent = {
+    _count: RetailPackageProfileEventCountAggregateOutputType | null
+    _avg: RetailPackageProfileEventAvgAggregateOutputType | null
+    _sum: RetailPackageProfileEventSumAggregateOutputType | null
+    _min: RetailPackageProfileEventMinAggregateOutputType | null
+    _max: RetailPackageProfileEventMaxAggregateOutputType | null
+  }
+
+  export type RetailPackageProfileEventAvgAggregateOutputType = {
+    id: number | null
+    profileId: number | null
+    version: number | null
+    actorId: number | null
+  }
+
+  export type RetailPackageProfileEventSumAggregateOutputType = {
+    id: number | null
+    profileId: number | null
+    version: number | null
+    actorId: number | null
+  }
+
+  export type RetailPackageProfileEventMinAggregateOutputType = {
+    id: number | null
+    profileId: number | null
+    version: number | null
+    actorId: number | null
+    createdAt: Date | null
+  }
+
+  export type RetailPackageProfileEventMaxAggregateOutputType = {
+    id: number | null
+    profileId: number | null
+    version: number | null
+    actorId: number | null
+    createdAt: Date | null
+  }
+
+  export type RetailPackageProfileEventCountAggregateOutputType = {
+    id: number
+    profileId: number
+    version: number
+    snapshot: number
+    actorId: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type RetailPackageProfileEventAvgAggregateInputType = {
+    id?: true
+    profileId?: true
+    version?: true
+    actorId?: true
+  }
+
+  export type RetailPackageProfileEventSumAggregateInputType = {
+    id?: true
+    profileId?: true
+    version?: true
+    actorId?: true
+  }
+
+  export type RetailPackageProfileEventMinAggregateInputType = {
+    id?: true
+    profileId?: true
+    version?: true
+    actorId?: true
+    createdAt?: true
+  }
+
+  export type RetailPackageProfileEventMaxAggregateInputType = {
+    id?: true
+    profileId?: true
+    version?: true
+    actorId?: true
+    createdAt?: true
+  }
+
+  export type RetailPackageProfileEventCountAggregateInputType = {
+    id?: true
+    profileId?: true
+    version?: true
+    snapshot?: true
+    actorId?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type RetailPackageProfileEventAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailPackageProfileEvent to aggregate.
+     */
+    where?: RetailPackageProfileEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPackageProfileEvents to fetch.
+     */
+    orderBy?: RetailPackageProfileEventOrderByWithRelationInput | RetailPackageProfileEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RetailPackageProfileEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPackageProfileEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPackageProfileEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RetailPackageProfileEvents
+    **/
+    _count?: true | RetailPackageProfileEventCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RetailPackageProfileEventAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RetailPackageProfileEventSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RetailPackageProfileEventMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RetailPackageProfileEventMaxAggregateInputType
+  }
+
+  export type GetRetailPackageProfileEventAggregateType<T extends RetailPackageProfileEventAggregateArgs> = {
+        [P in keyof T & keyof AggregateRetailPackageProfileEvent]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRetailPackageProfileEvent[P]>
+      : GetScalarType<T[P], AggregateRetailPackageProfileEvent[P]>
+  }
+
+
+
+
+  export type RetailPackageProfileEventGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailPackageProfileEventWhereInput
+    orderBy?: RetailPackageProfileEventOrderByWithAggregationInput | RetailPackageProfileEventOrderByWithAggregationInput[]
+    by: RetailPackageProfileEventScalarFieldEnum[] | RetailPackageProfileEventScalarFieldEnum
+    having?: RetailPackageProfileEventScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RetailPackageProfileEventCountAggregateInputType | true
+    _avg?: RetailPackageProfileEventAvgAggregateInputType
+    _sum?: RetailPackageProfileEventSumAggregateInputType
+    _min?: RetailPackageProfileEventMinAggregateInputType
+    _max?: RetailPackageProfileEventMaxAggregateInputType
+  }
+
+  export type RetailPackageProfileEventGroupByOutputType = {
+    id: number
+    profileId: number
+    version: number
+    snapshot: JsonValue
+    actorId: number
+    createdAt: Date
+    _count: RetailPackageProfileEventCountAggregateOutputType | null
+    _avg: RetailPackageProfileEventAvgAggregateOutputType | null
+    _sum: RetailPackageProfileEventSumAggregateOutputType | null
+    _min: RetailPackageProfileEventMinAggregateOutputType | null
+    _max: RetailPackageProfileEventMaxAggregateOutputType | null
+  }
+
+  type GetRetailPackageProfileEventGroupByPayload<T extends RetailPackageProfileEventGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RetailPackageProfileEventGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RetailPackageProfileEventGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RetailPackageProfileEventGroupByOutputType[P]>
+            : GetScalarType<T[P], RetailPackageProfileEventGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RetailPackageProfileEventSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    profileId?: boolean
+    version?: boolean
+    snapshot?: boolean
+    actorId?: boolean
+    createdAt?: boolean
+    profile?: boolean | RetailPackageProfileDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailPackageProfileEvent"]>
+
+  export type RetailPackageProfileEventSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    profileId?: boolean
+    version?: boolean
+    snapshot?: boolean
+    actorId?: boolean
+    createdAt?: boolean
+    profile?: boolean | RetailPackageProfileDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailPackageProfileEvent"]>
+
+  export type RetailPackageProfileEventSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    profileId?: boolean
+    version?: boolean
+    snapshot?: boolean
+    actorId?: boolean
+    createdAt?: boolean
+    profile?: boolean | RetailPackageProfileDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailPackageProfileEvent"]>
+
+  export type RetailPackageProfileEventSelectScalar = {
+    id?: boolean
+    profileId?: boolean
+    version?: boolean
+    snapshot?: boolean
+    actorId?: boolean
+    createdAt?: boolean
+  }
+
+  export type RetailPackageProfileEventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "profileId" | "version" | "snapshot" | "actorId" | "createdAt", ExtArgs["result"]["retailPackageProfileEvent"]>
+  export type RetailPackageProfileEventInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    profile?: boolean | RetailPackageProfileDefaultArgs<ExtArgs>
+  }
+  export type RetailPackageProfileEventIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    profile?: boolean | RetailPackageProfileDefaultArgs<ExtArgs>
+  }
+  export type RetailPackageProfileEventIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    profile?: boolean | RetailPackageProfileDefaultArgs<ExtArgs>
+  }
+
+  export type $RetailPackageProfileEventPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RetailPackageProfileEvent"
+    objects: {
+      profile: Prisma.$RetailPackageProfilePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      profileId: number
+      version: number
+      snapshot: Prisma.JsonValue
+      actorId: number
+      createdAt: Date
+    }, ExtArgs["result"]["retailPackageProfileEvent"]>
+    composites: {}
+  }
+
+  type RetailPackageProfileEventGetPayload<S extends boolean | null | undefined | RetailPackageProfileEventDefaultArgs> = $Result.GetResult<Prisma.$RetailPackageProfileEventPayload, S>
+
+  type RetailPackageProfileEventCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RetailPackageProfileEventFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RetailPackageProfileEventCountAggregateInputType | true
+    }
+
+  export interface RetailPackageProfileEventDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RetailPackageProfileEvent'], meta: { name: 'RetailPackageProfileEvent' } }
+    /**
+     * Find zero or one RetailPackageProfileEvent that matches the filter.
+     * @param {RetailPackageProfileEventFindUniqueArgs} args - Arguments to find a RetailPackageProfileEvent
+     * @example
+     * // Get one RetailPackageProfileEvent
+     * const retailPackageProfileEvent = await prisma.retailPackageProfileEvent.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RetailPackageProfileEventFindUniqueArgs>(args: SelectSubset<T, RetailPackageProfileEventFindUniqueArgs<ExtArgs>>): Prisma__RetailPackageProfileEventClient<$Result.GetResult<Prisma.$RetailPackageProfileEventPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one RetailPackageProfileEvent that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RetailPackageProfileEventFindUniqueOrThrowArgs} args - Arguments to find a RetailPackageProfileEvent
+     * @example
+     * // Get one RetailPackageProfileEvent
+     * const retailPackageProfileEvent = await prisma.retailPackageProfileEvent.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RetailPackageProfileEventFindUniqueOrThrowArgs>(args: SelectSubset<T, RetailPackageProfileEventFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RetailPackageProfileEventClient<$Result.GetResult<Prisma.$RetailPackageProfileEventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailPackageProfileEvent that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPackageProfileEventFindFirstArgs} args - Arguments to find a RetailPackageProfileEvent
+     * @example
+     * // Get one RetailPackageProfileEvent
+     * const retailPackageProfileEvent = await prisma.retailPackageProfileEvent.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RetailPackageProfileEventFindFirstArgs>(args?: SelectSubset<T, RetailPackageProfileEventFindFirstArgs<ExtArgs>>): Prisma__RetailPackageProfileEventClient<$Result.GetResult<Prisma.$RetailPackageProfileEventPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailPackageProfileEvent that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPackageProfileEventFindFirstOrThrowArgs} args - Arguments to find a RetailPackageProfileEvent
+     * @example
+     * // Get one RetailPackageProfileEvent
+     * const retailPackageProfileEvent = await prisma.retailPackageProfileEvent.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RetailPackageProfileEventFindFirstOrThrowArgs>(args?: SelectSubset<T, RetailPackageProfileEventFindFirstOrThrowArgs<ExtArgs>>): Prisma__RetailPackageProfileEventClient<$Result.GetResult<Prisma.$RetailPackageProfileEventPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more RetailPackageProfileEvents that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPackageProfileEventFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RetailPackageProfileEvents
+     * const retailPackageProfileEvents = await prisma.retailPackageProfileEvent.findMany()
+     * 
+     * // Get first 10 RetailPackageProfileEvents
+     * const retailPackageProfileEvents = await prisma.retailPackageProfileEvent.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const retailPackageProfileEventWithIdOnly = await prisma.retailPackageProfileEvent.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RetailPackageProfileEventFindManyArgs>(args?: SelectSubset<T, RetailPackageProfileEventFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPackageProfileEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a RetailPackageProfileEvent.
+     * @param {RetailPackageProfileEventCreateArgs} args - Arguments to create a RetailPackageProfileEvent.
+     * @example
+     * // Create one RetailPackageProfileEvent
+     * const RetailPackageProfileEvent = await prisma.retailPackageProfileEvent.create({
+     *   data: {
+     *     // ... data to create a RetailPackageProfileEvent
+     *   }
+     * })
+     * 
+     */
+    create<T extends RetailPackageProfileEventCreateArgs>(args: SelectSubset<T, RetailPackageProfileEventCreateArgs<ExtArgs>>): Prisma__RetailPackageProfileEventClient<$Result.GetResult<Prisma.$RetailPackageProfileEventPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many RetailPackageProfileEvents.
+     * @param {RetailPackageProfileEventCreateManyArgs} args - Arguments to create many RetailPackageProfileEvents.
+     * @example
+     * // Create many RetailPackageProfileEvents
+     * const retailPackageProfileEvent = await prisma.retailPackageProfileEvent.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RetailPackageProfileEventCreateManyArgs>(args?: SelectSubset<T, RetailPackageProfileEventCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many RetailPackageProfileEvents and returns the data saved in the database.
+     * @param {RetailPackageProfileEventCreateManyAndReturnArgs} args - Arguments to create many RetailPackageProfileEvents.
+     * @example
+     * // Create many RetailPackageProfileEvents
+     * const retailPackageProfileEvent = await prisma.retailPackageProfileEvent.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many RetailPackageProfileEvents and only return the `id`
+     * const retailPackageProfileEventWithIdOnly = await prisma.retailPackageProfileEvent.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RetailPackageProfileEventCreateManyAndReturnArgs>(args?: SelectSubset<T, RetailPackageProfileEventCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPackageProfileEventPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a RetailPackageProfileEvent.
+     * @param {RetailPackageProfileEventDeleteArgs} args - Arguments to delete one RetailPackageProfileEvent.
+     * @example
+     * // Delete one RetailPackageProfileEvent
+     * const RetailPackageProfileEvent = await prisma.retailPackageProfileEvent.delete({
+     *   where: {
+     *     // ... filter to delete one RetailPackageProfileEvent
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RetailPackageProfileEventDeleteArgs>(args: SelectSubset<T, RetailPackageProfileEventDeleteArgs<ExtArgs>>): Prisma__RetailPackageProfileEventClient<$Result.GetResult<Prisma.$RetailPackageProfileEventPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one RetailPackageProfileEvent.
+     * @param {RetailPackageProfileEventUpdateArgs} args - Arguments to update one RetailPackageProfileEvent.
+     * @example
+     * // Update one RetailPackageProfileEvent
+     * const retailPackageProfileEvent = await prisma.retailPackageProfileEvent.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RetailPackageProfileEventUpdateArgs>(args: SelectSubset<T, RetailPackageProfileEventUpdateArgs<ExtArgs>>): Prisma__RetailPackageProfileEventClient<$Result.GetResult<Prisma.$RetailPackageProfileEventPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more RetailPackageProfileEvents.
+     * @param {RetailPackageProfileEventDeleteManyArgs} args - Arguments to filter RetailPackageProfileEvents to delete.
+     * @example
+     * // Delete a few RetailPackageProfileEvents
+     * const { count } = await prisma.retailPackageProfileEvent.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RetailPackageProfileEventDeleteManyArgs>(args?: SelectSubset<T, RetailPackageProfileEventDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailPackageProfileEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPackageProfileEventUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RetailPackageProfileEvents
+     * const retailPackageProfileEvent = await prisma.retailPackageProfileEvent.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RetailPackageProfileEventUpdateManyArgs>(args: SelectSubset<T, RetailPackageProfileEventUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailPackageProfileEvents and returns the data updated in the database.
+     * @param {RetailPackageProfileEventUpdateManyAndReturnArgs} args - Arguments to update many RetailPackageProfileEvents.
+     * @example
+     * // Update many RetailPackageProfileEvents
+     * const retailPackageProfileEvent = await prisma.retailPackageProfileEvent.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more RetailPackageProfileEvents and only return the `id`
+     * const retailPackageProfileEventWithIdOnly = await prisma.retailPackageProfileEvent.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends RetailPackageProfileEventUpdateManyAndReturnArgs>(args: SelectSubset<T, RetailPackageProfileEventUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPackageProfileEventPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one RetailPackageProfileEvent.
+     * @param {RetailPackageProfileEventUpsertArgs} args - Arguments to update or create a RetailPackageProfileEvent.
+     * @example
+     * // Update or create a RetailPackageProfileEvent
+     * const retailPackageProfileEvent = await prisma.retailPackageProfileEvent.upsert({
+     *   create: {
+     *     // ... data to create a RetailPackageProfileEvent
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RetailPackageProfileEvent we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RetailPackageProfileEventUpsertArgs>(args: SelectSubset<T, RetailPackageProfileEventUpsertArgs<ExtArgs>>): Prisma__RetailPackageProfileEventClient<$Result.GetResult<Prisma.$RetailPackageProfileEventPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of RetailPackageProfileEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPackageProfileEventCountArgs} args - Arguments to filter RetailPackageProfileEvents to count.
+     * @example
+     * // Count the number of RetailPackageProfileEvents
+     * const count = await prisma.retailPackageProfileEvent.count({
+     *   where: {
+     *     // ... the filter for the RetailPackageProfileEvents we want to count
+     *   }
+     * })
+    **/
+    count<T extends RetailPackageProfileEventCountArgs>(
+      args?: Subset<T, RetailPackageProfileEventCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RetailPackageProfileEventCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RetailPackageProfileEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPackageProfileEventAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RetailPackageProfileEventAggregateArgs>(args: Subset<T, RetailPackageProfileEventAggregateArgs>): Prisma.PrismaPromise<GetRetailPackageProfileEventAggregateType<T>>
+
+    /**
+     * Group by RetailPackageProfileEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPackageProfileEventGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RetailPackageProfileEventGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RetailPackageProfileEventGroupByArgs['orderBy'] }
+        : { orderBy?: RetailPackageProfileEventGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RetailPackageProfileEventGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRetailPackageProfileEventGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RetailPackageProfileEvent model
+   */
+  readonly fields: RetailPackageProfileEventFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RetailPackageProfileEvent.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RetailPackageProfileEventClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    profile<T extends RetailPackageProfileDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RetailPackageProfileDefaultArgs<ExtArgs>>): Prisma__RetailPackageProfileClient<$Result.GetResult<Prisma.$RetailPackageProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RetailPackageProfileEvent model
+   */
+  interface RetailPackageProfileEventFieldRefs {
+    readonly id: FieldRef<"RetailPackageProfileEvent", 'Int'>
+    readonly profileId: FieldRef<"RetailPackageProfileEvent", 'Int'>
+    readonly version: FieldRef<"RetailPackageProfileEvent", 'Int'>
+    readonly snapshot: FieldRef<"RetailPackageProfileEvent", 'Json'>
+    readonly actorId: FieldRef<"RetailPackageProfileEvent", 'Int'>
+    readonly createdAt: FieldRef<"RetailPackageProfileEvent", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RetailPackageProfileEvent findUnique
+   */
+  export type RetailPackageProfileEventFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfileEvent
+     */
+    select?: RetailPackageProfileEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfileEvent
+     */
+    omit?: RetailPackageProfileEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileEventInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailPackageProfileEvent to fetch.
+     */
+    where: RetailPackageProfileEventWhereUniqueInput
+  }
+
+  /**
+   * RetailPackageProfileEvent findUniqueOrThrow
+   */
+  export type RetailPackageProfileEventFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfileEvent
+     */
+    select?: RetailPackageProfileEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfileEvent
+     */
+    omit?: RetailPackageProfileEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileEventInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailPackageProfileEvent to fetch.
+     */
+    where: RetailPackageProfileEventWhereUniqueInput
+  }
+
+  /**
+   * RetailPackageProfileEvent findFirst
+   */
+  export type RetailPackageProfileEventFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfileEvent
+     */
+    select?: RetailPackageProfileEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfileEvent
+     */
+    omit?: RetailPackageProfileEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileEventInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailPackageProfileEvent to fetch.
+     */
+    where?: RetailPackageProfileEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPackageProfileEvents to fetch.
+     */
+    orderBy?: RetailPackageProfileEventOrderByWithRelationInput | RetailPackageProfileEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailPackageProfileEvents.
+     */
+    cursor?: RetailPackageProfileEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPackageProfileEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPackageProfileEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailPackageProfileEvents.
+     */
+    distinct?: RetailPackageProfileEventScalarFieldEnum | RetailPackageProfileEventScalarFieldEnum[]
+  }
+
+  /**
+   * RetailPackageProfileEvent findFirstOrThrow
+   */
+  export type RetailPackageProfileEventFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfileEvent
+     */
+    select?: RetailPackageProfileEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfileEvent
+     */
+    omit?: RetailPackageProfileEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileEventInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailPackageProfileEvent to fetch.
+     */
+    where?: RetailPackageProfileEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPackageProfileEvents to fetch.
+     */
+    orderBy?: RetailPackageProfileEventOrderByWithRelationInput | RetailPackageProfileEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailPackageProfileEvents.
+     */
+    cursor?: RetailPackageProfileEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPackageProfileEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPackageProfileEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailPackageProfileEvents.
+     */
+    distinct?: RetailPackageProfileEventScalarFieldEnum | RetailPackageProfileEventScalarFieldEnum[]
+  }
+
+  /**
+   * RetailPackageProfileEvent findMany
+   */
+  export type RetailPackageProfileEventFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfileEvent
+     */
+    select?: RetailPackageProfileEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfileEvent
+     */
+    omit?: RetailPackageProfileEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileEventInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailPackageProfileEvents to fetch.
+     */
+    where?: RetailPackageProfileEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPackageProfileEvents to fetch.
+     */
+    orderBy?: RetailPackageProfileEventOrderByWithRelationInput | RetailPackageProfileEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RetailPackageProfileEvents.
+     */
+    cursor?: RetailPackageProfileEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPackageProfileEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPackageProfileEvents.
+     */
+    skip?: number
+    distinct?: RetailPackageProfileEventScalarFieldEnum | RetailPackageProfileEventScalarFieldEnum[]
+  }
+
+  /**
+   * RetailPackageProfileEvent create
+   */
+  export type RetailPackageProfileEventCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfileEvent
+     */
+    select?: RetailPackageProfileEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfileEvent
+     */
+    omit?: RetailPackageProfileEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileEventInclude<ExtArgs> | null
+    /**
+     * The data needed to create a RetailPackageProfileEvent.
+     */
+    data: XOR<RetailPackageProfileEventCreateInput, RetailPackageProfileEventUncheckedCreateInput>
+  }
+
+  /**
+   * RetailPackageProfileEvent createMany
+   */
+  export type RetailPackageProfileEventCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RetailPackageProfileEvents.
+     */
+    data: RetailPackageProfileEventCreateManyInput | RetailPackageProfileEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RetailPackageProfileEvent createManyAndReturn
+   */
+  export type RetailPackageProfileEventCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfileEvent
+     */
+    select?: RetailPackageProfileEventSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfileEvent
+     */
+    omit?: RetailPackageProfileEventOmit<ExtArgs> | null
+    /**
+     * The data used to create many RetailPackageProfileEvents.
+     */
+    data: RetailPackageProfileEventCreateManyInput | RetailPackageProfileEventCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileEventIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailPackageProfileEvent update
+   */
+  export type RetailPackageProfileEventUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfileEvent
+     */
+    select?: RetailPackageProfileEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfileEvent
+     */
+    omit?: RetailPackageProfileEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileEventInclude<ExtArgs> | null
+    /**
+     * The data needed to update a RetailPackageProfileEvent.
+     */
+    data: XOR<RetailPackageProfileEventUpdateInput, RetailPackageProfileEventUncheckedUpdateInput>
+    /**
+     * Choose, which RetailPackageProfileEvent to update.
+     */
+    where: RetailPackageProfileEventWhereUniqueInput
+  }
+
+  /**
+   * RetailPackageProfileEvent updateMany
+   */
+  export type RetailPackageProfileEventUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RetailPackageProfileEvents.
+     */
+    data: XOR<RetailPackageProfileEventUpdateManyMutationInput, RetailPackageProfileEventUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailPackageProfileEvents to update
+     */
+    where?: RetailPackageProfileEventWhereInput
+    /**
+     * Limit how many RetailPackageProfileEvents to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailPackageProfileEvent updateManyAndReturn
+   */
+  export type RetailPackageProfileEventUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfileEvent
+     */
+    select?: RetailPackageProfileEventSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfileEvent
+     */
+    omit?: RetailPackageProfileEventOmit<ExtArgs> | null
+    /**
+     * The data used to update RetailPackageProfileEvents.
+     */
+    data: XOR<RetailPackageProfileEventUpdateManyMutationInput, RetailPackageProfileEventUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailPackageProfileEvents to update
+     */
+    where?: RetailPackageProfileEventWhereInput
+    /**
+     * Limit how many RetailPackageProfileEvents to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileEventIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailPackageProfileEvent upsert
+   */
+  export type RetailPackageProfileEventUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfileEvent
+     */
+    select?: RetailPackageProfileEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfileEvent
+     */
+    omit?: RetailPackageProfileEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileEventInclude<ExtArgs> | null
+    /**
+     * The filter to search for the RetailPackageProfileEvent to update in case it exists.
+     */
+    where: RetailPackageProfileEventWhereUniqueInput
+    /**
+     * In case the RetailPackageProfileEvent found by the `where` argument doesn't exist, create a new RetailPackageProfileEvent with this data.
+     */
+    create: XOR<RetailPackageProfileEventCreateInput, RetailPackageProfileEventUncheckedCreateInput>
+    /**
+     * In case the RetailPackageProfileEvent was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RetailPackageProfileEventUpdateInput, RetailPackageProfileEventUncheckedUpdateInput>
+  }
+
+  /**
+   * RetailPackageProfileEvent delete
+   */
+  export type RetailPackageProfileEventDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfileEvent
+     */
+    select?: RetailPackageProfileEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfileEvent
+     */
+    omit?: RetailPackageProfileEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileEventInclude<ExtArgs> | null
+    /**
+     * Filter which RetailPackageProfileEvent to delete.
+     */
+    where: RetailPackageProfileEventWhereUniqueInput
+  }
+
+  /**
+   * RetailPackageProfileEvent deleteMany
+   */
+  export type RetailPackageProfileEventDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailPackageProfileEvents to delete
+     */
+    where?: RetailPackageProfileEventWhereInput
+    /**
+     * Limit how many RetailPackageProfileEvents to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailPackageProfileEvent without action
+   */
+  export type RetailPackageProfileEventDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPackageProfileEvent
+     */
+    select?: RetailPackageProfileEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPackageProfileEvent
+     */
+    omit?: RetailPackageProfileEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailPackageProfileEventInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model RetailShippingSurchargePolicy
+   */
+
+  export type AggregateRetailShippingSurchargePolicy = {
+    _count: RetailShippingSurchargePolicyCountAggregateOutputType | null
+    _avg: RetailShippingSurchargePolicyAvgAggregateOutputType | null
+    _sum: RetailShippingSurchargePolicySumAggregateOutputType | null
+    _min: RetailShippingSurchargePolicyMinAggregateOutputType | null
+    _max: RetailShippingSurchargePolicyMaxAggregateOutputType | null
+  }
+
+  export type RetailShippingSurchargePolicyAvgAggregateOutputType = {
+    id: number | null
+    version: number | null
+    percentage: number | null
+    approvedById: number | null
+  }
+
+  export type RetailShippingSurchargePolicySumAggregateOutputType = {
+    id: number | null
+    version: number | null
+    percentage: number | null
+    approvedById: number | null
+  }
+
+  export type RetailShippingSurchargePolicyMinAggregateOutputType = {
+    id: number | null
+    version: number | null
+    active: boolean | null
+    percentage: number | null
+    approvedById: number | null
+    approvedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RetailShippingSurchargePolicyMaxAggregateOutputType = {
+    id: number | null
+    version: number | null
+    active: boolean | null
+    percentage: number | null
+    approvedById: number | null
+    approvedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RetailShippingSurchargePolicyCountAggregateOutputType = {
+    id: number
+    version: number
+    active: number
+    percentage: number
+    approvedById: number
+    approvedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type RetailShippingSurchargePolicyAvgAggregateInputType = {
+    id?: true
+    version?: true
+    percentage?: true
+    approvedById?: true
+  }
+
+  export type RetailShippingSurchargePolicySumAggregateInputType = {
+    id?: true
+    version?: true
+    percentage?: true
+    approvedById?: true
+  }
+
+  export type RetailShippingSurchargePolicyMinAggregateInputType = {
+    id?: true
+    version?: true
+    active?: true
+    percentage?: true
+    approvedById?: true
+    approvedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RetailShippingSurchargePolicyMaxAggregateInputType = {
+    id?: true
+    version?: true
+    active?: true
+    percentage?: true
+    approvedById?: true
+    approvedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RetailShippingSurchargePolicyCountAggregateInputType = {
+    id?: true
+    version?: true
+    active?: true
+    percentage?: true
+    approvedById?: true
+    approvedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type RetailShippingSurchargePolicyAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailShippingSurchargePolicy to aggregate.
+     */
+    where?: RetailShippingSurchargePolicyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailShippingSurchargePolicies to fetch.
+     */
+    orderBy?: RetailShippingSurchargePolicyOrderByWithRelationInput | RetailShippingSurchargePolicyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RetailShippingSurchargePolicyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailShippingSurchargePolicies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailShippingSurchargePolicies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RetailShippingSurchargePolicies
+    **/
+    _count?: true | RetailShippingSurchargePolicyCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RetailShippingSurchargePolicyAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RetailShippingSurchargePolicySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RetailShippingSurchargePolicyMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RetailShippingSurchargePolicyMaxAggregateInputType
+  }
+
+  export type GetRetailShippingSurchargePolicyAggregateType<T extends RetailShippingSurchargePolicyAggregateArgs> = {
+        [P in keyof T & keyof AggregateRetailShippingSurchargePolicy]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRetailShippingSurchargePolicy[P]>
+      : GetScalarType<T[P], AggregateRetailShippingSurchargePolicy[P]>
+  }
+
+
+
+
+  export type RetailShippingSurchargePolicyGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailShippingSurchargePolicyWhereInput
+    orderBy?: RetailShippingSurchargePolicyOrderByWithAggregationInput | RetailShippingSurchargePolicyOrderByWithAggregationInput[]
+    by: RetailShippingSurchargePolicyScalarFieldEnum[] | RetailShippingSurchargePolicyScalarFieldEnum
+    having?: RetailShippingSurchargePolicyScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RetailShippingSurchargePolicyCountAggregateInputType | true
+    _avg?: RetailShippingSurchargePolicyAvgAggregateInputType
+    _sum?: RetailShippingSurchargePolicySumAggregateInputType
+    _min?: RetailShippingSurchargePolicyMinAggregateInputType
+    _max?: RetailShippingSurchargePolicyMaxAggregateInputType
+  }
+
+  export type RetailShippingSurchargePolicyGroupByOutputType = {
+    id: number
+    version: number
+    active: boolean
+    percentage: number
+    approvedById: number | null
+    approvedAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: RetailShippingSurchargePolicyCountAggregateOutputType | null
+    _avg: RetailShippingSurchargePolicyAvgAggregateOutputType | null
+    _sum: RetailShippingSurchargePolicySumAggregateOutputType | null
+    _min: RetailShippingSurchargePolicyMinAggregateOutputType | null
+    _max: RetailShippingSurchargePolicyMaxAggregateOutputType | null
+  }
+
+  type GetRetailShippingSurchargePolicyGroupByPayload<T extends RetailShippingSurchargePolicyGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RetailShippingSurchargePolicyGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RetailShippingSurchargePolicyGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RetailShippingSurchargePolicyGroupByOutputType[P]>
+            : GetScalarType<T[P], RetailShippingSurchargePolicyGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RetailShippingSurchargePolicySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    version?: boolean
+    active?: boolean
+    percentage?: boolean
+    approvedById?: boolean
+    approvedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["retailShippingSurchargePolicy"]>
+
+  export type RetailShippingSurchargePolicySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    version?: boolean
+    active?: boolean
+    percentage?: boolean
+    approvedById?: boolean
+    approvedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["retailShippingSurchargePolicy"]>
+
+  export type RetailShippingSurchargePolicySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    version?: boolean
+    active?: boolean
+    percentage?: boolean
+    approvedById?: boolean
+    approvedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["retailShippingSurchargePolicy"]>
+
+  export type RetailShippingSurchargePolicySelectScalar = {
+    id?: boolean
+    version?: boolean
+    active?: boolean
+    percentage?: boolean
+    approvedById?: boolean
+    approvedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type RetailShippingSurchargePolicyOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "version" | "active" | "percentage" | "approvedById" | "approvedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["retailShippingSurchargePolicy"]>
+
+  export type $RetailShippingSurchargePolicyPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RetailShippingSurchargePolicy"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      version: number
+      active: boolean
+      percentage: number
+      approvedById: number | null
+      approvedAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["retailShippingSurchargePolicy"]>
+    composites: {}
+  }
+
+  type RetailShippingSurchargePolicyGetPayload<S extends boolean | null | undefined | RetailShippingSurchargePolicyDefaultArgs> = $Result.GetResult<Prisma.$RetailShippingSurchargePolicyPayload, S>
+
+  type RetailShippingSurchargePolicyCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RetailShippingSurchargePolicyFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RetailShippingSurchargePolicyCountAggregateInputType | true
+    }
+
+  export interface RetailShippingSurchargePolicyDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RetailShippingSurchargePolicy'], meta: { name: 'RetailShippingSurchargePolicy' } }
+    /**
+     * Find zero or one RetailShippingSurchargePolicy that matches the filter.
+     * @param {RetailShippingSurchargePolicyFindUniqueArgs} args - Arguments to find a RetailShippingSurchargePolicy
+     * @example
+     * // Get one RetailShippingSurchargePolicy
+     * const retailShippingSurchargePolicy = await prisma.retailShippingSurchargePolicy.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RetailShippingSurchargePolicyFindUniqueArgs>(args: SelectSubset<T, RetailShippingSurchargePolicyFindUniqueArgs<ExtArgs>>): Prisma__RetailShippingSurchargePolicyClient<$Result.GetResult<Prisma.$RetailShippingSurchargePolicyPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one RetailShippingSurchargePolicy that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RetailShippingSurchargePolicyFindUniqueOrThrowArgs} args - Arguments to find a RetailShippingSurchargePolicy
+     * @example
+     * // Get one RetailShippingSurchargePolicy
+     * const retailShippingSurchargePolicy = await prisma.retailShippingSurchargePolicy.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RetailShippingSurchargePolicyFindUniqueOrThrowArgs>(args: SelectSubset<T, RetailShippingSurchargePolicyFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RetailShippingSurchargePolicyClient<$Result.GetResult<Prisma.$RetailShippingSurchargePolicyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailShippingSurchargePolicy that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailShippingSurchargePolicyFindFirstArgs} args - Arguments to find a RetailShippingSurchargePolicy
+     * @example
+     * // Get one RetailShippingSurchargePolicy
+     * const retailShippingSurchargePolicy = await prisma.retailShippingSurchargePolicy.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RetailShippingSurchargePolicyFindFirstArgs>(args?: SelectSubset<T, RetailShippingSurchargePolicyFindFirstArgs<ExtArgs>>): Prisma__RetailShippingSurchargePolicyClient<$Result.GetResult<Prisma.$RetailShippingSurchargePolicyPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailShippingSurchargePolicy that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailShippingSurchargePolicyFindFirstOrThrowArgs} args - Arguments to find a RetailShippingSurchargePolicy
+     * @example
+     * // Get one RetailShippingSurchargePolicy
+     * const retailShippingSurchargePolicy = await prisma.retailShippingSurchargePolicy.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RetailShippingSurchargePolicyFindFirstOrThrowArgs>(args?: SelectSubset<T, RetailShippingSurchargePolicyFindFirstOrThrowArgs<ExtArgs>>): Prisma__RetailShippingSurchargePolicyClient<$Result.GetResult<Prisma.$RetailShippingSurchargePolicyPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more RetailShippingSurchargePolicies that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailShippingSurchargePolicyFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RetailShippingSurchargePolicies
+     * const retailShippingSurchargePolicies = await prisma.retailShippingSurchargePolicy.findMany()
+     * 
+     * // Get first 10 RetailShippingSurchargePolicies
+     * const retailShippingSurchargePolicies = await prisma.retailShippingSurchargePolicy.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const retailShippingSurchargePolicyWithIdOnly = await prisma.retailShippingSurchargePolicy.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RetailShippingSurchargePolicyFindManyArgs>(args?: SelectSubset<T, RetailShippingSurchargePolicyFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailShippingSurchargePolicyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a RetailShippingSurchargePolicy.
+     * @param {RetailShippingSurchargePolicyCreateArgs} args - Arguments to create a RetailShippingSurchargePolicy.
+     * @example
+     * // Create one RetailShippingSurchargePolicy
+     * const RetailShippingSurchargePolicy = await prisma.retailShippingSurchargePolicy.create({
+     *   data: {
+     *     // ... data to create a RetailShippingSurchargePolicy
+     *   }
+     * })
+     * 
+     */
+    create<T extends RetailShippingSurchargePolicyCreateArgs>(args: SelectSubset<T, RetailShippingSurchargePolicyCreateArgs<ExtArgs>>): Prisma__RetailShippingSurchargePolicyClient<$Result.GetResult<Prisma.$RetailShippingSurchargePolicyPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many RetailShippingSurchargePolicies.
+     * @param {RetailShippingSurchargePolicyCreateManyArgs} args - Arguments to create many RetailShippingSurchargePolicies.
+     * @example
+     * // Create many RetailShippingSurchargePolicies
+     * const retailShippingSurchargePolicy = await prisma.retailShippingSurchargePolicy.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RetailShippingSurchargePolicyCreateManyArgs>(args?: SelectSubset<T, RetailShippingSurchargePolicyCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many RetailShippingSurchargePolicies and returns the data saved in the database.
+     * @param {RetailShippingSurchargePolicyCreateManyAndReturnArgs} args - Arguments to create many RetailShippingSurchargePolicies.
+     * @example
+     * // Create many RetailShippingSurchargePolicies
+     * const retailShippingSurchargePolicy = await prisma.retailShippingSurchargePolicy.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many RetailShippingSurchargePolicies and only return the `id`
+     * const retailShippingSurchargePolicyWithIdOnly = await prisma.retailShippingSurchargePolicy.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RetailShippingSurchargePolicyCreateManyAndReturnArgs>(args?: SelectSubset<T, RetailShippingSurchargePolicyCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailShippingSurchargePolicyPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a RetailShippingSurchargePolicy.
+     * @param {RetailShippingSurchargePolicyDeleteArgs} args - Arguments to delete one RetailShippingSurchargePolicy.
+     * @example
+     * // Delete one RetailShippingSurchargePolicy
+     * const RetailShippingSurchargePolicy = await prisma.retailShippingSurchargePolicy.delete({
+     *   where: {
+     *     // ... filter to delete one RetailShippingSurchargePolicy
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RetailShippingSurchargePolicyDeleteArgs>(args: SelectSubset<T, RetailShippingSurchargePolicyDeleteArgs<ExtArgs>>): Prisma__RetailShippingSurchargePolicyClient<$Result.GetResult<Prisma.$RetailShippingSurchargePolicyPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one RetailShippingSurchargePolicy.
+     * @param {RetailShippingSurchargePolicyUpdateArgs} args - Arguments to update one RetailShippingSurchargePolicy.
+     * @example
+     * // Update one RetailShippingSurchargePolicy
+     * const retailShippingSurchargePolicy = await prisma.retailShippingSurchargePolicy.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RetailShippingSurchargePolicyUpdateArgs>(args: SelectSubset<T, RetailShippingSurchargePolicyUpdateArgs<ExtArgs>>): Prisma__RetailShippingSurchargePolicyClient<$Result.GetResult<Prisma.$RetailShippingSurchargePolicyPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more RetailShippingSurchargePolicies.
+     * @param {RetailShippingSurchargePolicyDeleteManyArgs} args - Arguments to filter RetailShippingSurchargePolicies to delete.
+     * @example
+     * // Delete a few RetailShippingSurchargePolicies
+     * const { count } = await prisma.retailShippingSurchargePolicy.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RetailShippingSurchargePolicyDeleteManyArgs>(args?: SelectSubset<T, RetailShippingSurchargePolicyDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailShippingSurchargePolicies.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailShippingSurchargePolicyUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RetailShippingSurchargePolicies
+     * const retailShippingSurchargePolicy = await prisma.retailShippingSurchargePolicy.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RetailShippingSurchargePolicyUpdateManyArgs>(args: SelectSubset<T, RetailShippingSurchargePolicyUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailShippingSurchargePolicies and returns the data updated in the database.
+     * @param {RetailShippingSurchargePolicyUpdateManyAndReturnArgs} args - Arguments to update many RetailShippingSurchargePolicies.
+     * @example
+     * // Update many RetailShippingSurchargePolicies
+     * const retailShippingSurchargePolicy = await prisma.retailShippingSurchargePolicy.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more RetailShippingSurchargePolicies and only return the `id`
+     * const retailShippingSurchargePolicyWithIdOnly = await prisma.retailShippingSurchargePolicy.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends RetailShippingSurchargePolicyUpdateManyAndReturnArgs>(args: SelectSubset<T, RetailShippingSurchargePolicyUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailShippingSurchargePolicyPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one RetailShippingSurchargePolicy.
+     * @param {RetailShippingSurchargePolicyUpsertArgs} args - Arguments to update or create a RetailShippingSurchargePolicy.
+     * @example
+     * // Update or create a RetailShippingSurchargePolicy
+     * const retailShippingSurchargePolicy = await prisma.retailShippingSurchargePolicy.upsert({
+     *   create: {
+     *     // ... data to create a RetailShippingSurchargePolicy
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RetailShippingSurchargePolicy we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RetailShippingSurchargePolicyUpsertArgs>(args: SelectSubset<T, RetailShippingSurchargePolicyUpsertArgs<ExtArgs>>): Prisma__RetailShippingSurchargePolicyClient<$Result.GetResult<Prisma.$RetailShippingSurchargePolicyPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of RetailShippingSurchargePolicies.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailShippingSurchargePolicyCountArgs} args - Arguments to filter RetailShippingSurchargePolicies to count.
+     * @example
+     * // Count the number of RetailShippingSurchargePolicies
+     * const count = await prisma.retailShippingSurchargePolicy.count({
+     *   where: {
+     *     // ... the filter for the RetailShippingSurchargePolicies we want to count
+     *   }
+     * })
+    **/
+    count<T extends RetailShippingSurchargePolicyCountArgs>(
+      args?: Subset<T, RetailShippingSurchargePolicyCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RetailShippingSurchargePolicyCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RetailShippingSurchargePolicy.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailShippingSurchargePolicyAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RetailShippingSurchargePolicyAggregateArgs>(args: Subset<T, RetailShippingSurchargePolicyAggregateArgs>): Prisma.PrismaPromise<GetRetailShippingSurchargePolicyAggregateType<T>>
+
+    /**
+     * Group by RetailShippingSurchargePolicy.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailShippingSurchargePolicyGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RetailShippingSurchargePolicyGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RetailShippingSurchargePolicyGroupByArgs['orderBy'] }
+        : { orderBy?: RetailShippingSurchargePolicyGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RetailShippingSurchargePolicyGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRetailShippingSurchargePolicyGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RetailShippingSurchargePolicy model
+   */
+  readonly fields: RetailShippingSurchargePolicyFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RetailShippingSurchargePolicy.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RetailShippingSurchargePolicyClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RetailShippingSurchargePolicy model
+   */
+  interface RetailShippingSurchargePolicyFieldRefs {
+    readonly id: FieldRef<"RetailShippingSurchargePolicy", 'Int'>
+    readonly version: FieldRef<"RetailShippingSurchargePolicy", 'Int'>
+    readonly active: FieldRef<"RetailShippingSurchargePolicy", 'Boolean'>
+    readonly percentage: FieldRef<"RetailShippingSurchargePolicy", 'Int'>
+    readonly approvedById: FieldRef<"RetailShippingSurchargePolicy", 'Int'>
+    readonly approvedAt: FieldRef<"RetailShippingSurchargePolicy", 'DateTime'>
+    readonly createdAt: FieldRef<"RetailShippingSurchargePolicy", 'DateTime'>
+    readonly updatedAt: FieldRef<"RetailShippingSurchargePolicy", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RetailShippingSurchargePolicy findUnique
+   */
+  export type RetailShippingSurchargePolicyFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailShippingSurchargePolicy
+     */
+    select?: RetailShippingSurchargePolicySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailShippingSurchargePolicy
+     */
+    omit?: RetailShippingSurchargePolicyOmit<ExtArgs> | null
+    /**
+     * Filter, which RetailShippingSurchargePolicy to fetch.
+     */
+    where: RetailShippingSurchargePolicyWhereUniqueInput
+  }
+
+  /**
+   * RetailShippingSurchargePolicy findUniqueOrThrow
+   */
+  export type RetailShippingSurchargePolicyFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailShippingSurchargePolicy
+     */
+    select?: RetailShippingSurchargePolicySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailShippingSurchargePolicy
+     */
+    omit?: RetailShippingSurchargePolicyOmit<ExtArgs> | null
+    /**
+     * Filter, which RetailShippingSurchargePolicy to fetch.
+     */
+    where: RetailShippingSurchargePolicyWhereUniqueInput
+  }
+
+  /**
+   * RetailShippingSurchargePolicy findFirst
+   */
+  export type RetailShippingSurchargePolicyFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailShippingSurchargePolicy
+     */
+    select?: RetailShippingSurchargePolicySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailShippingSurchargePolicy
+     */
+    omit?: RetailShippingSurchargePolicyOmit<ExtArgs> | null
+    /**
+     * Filter, which RetailShippingSurchargePolicy to fetch.
+     */
+    where?: RetailShippingSurchargePolicyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailShippingSurchargePolicies to fetch.
+     */
+    orderBy?: RetailShippingSurchargePolicyOrderByWithRelationInput | RetailShippingSurchargePolicyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailShippingSurchargePolicies.
+     */
+    cursor?: RetailShippingSurchargePolicyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailShippingSurchargePolicies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailShippingSurchargePolicies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailShippingSurchargePolicies.
+     */
+    distinct?: RetailShippingSurchargePolicyScalarFieldEnum | RetailShippingSurchargePolicyScalarFieldEnum[]
+  }
+
+  /**
+   * RetailShippingSurchargePolicy findFirstOrThrow
+   */
+  export type RetailShippingSurchargePolicyFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailShippingSurchargePolicy
+     */
+    select?: RetailShippingSurchargePolicySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailShippingSurchargePolicy
+     */
+    omit?: RetailShippingSurchargePolicyOmit<ExtArgs> | null
+    /**
+     * Filter, which RetailShippingSurchargePolicy to fetch.
+     */
+    where?: RetailShippingSurchargePolicyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailShippingSurchargePolicies to fetch.
+     */
+    orderBy?: RetailShippingSurchargePolicyOrderByWithRelationInput | RetailShippingSurchargePolicyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailShippingSurchargePolicies.
+     */
+    cursor?: RetailShippingSurchargePolicyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailShippingSurchargePolicies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailShippingSurchargePolicies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailShippingSurchargePolicies.
+     */
+    distinct?: RetailShippingSurchargePolicyScalarFieldEnum | RetailShippingSurchargePolicyScalarFieldEnum[]
+  }
+
+  /**
+   * RetailShippingSurchargePolicy findMany
+   */
+  export type RetailShippingSurchargePolicyFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailShippingSurchargePolicy
+     */
+    select?: RetailShippingSurchargePolicySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailShippingSurchargePolicy
+     */
+    omit?: RetailShippingSurchargePolicyOmit<ExtArgs> | null
+    /**
+     * Filter, which RetailShippingSurchargePolicies to fetch.
+     */
+    where?: RetailShippingSurchargePolicyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailShippingSurchargePolicies to fetch.
+     */
+    orderBy?: RetailShippingSurchargePolicyOrderByWithRelationInput | RetailShippingSurchargePolicyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RetailShippingSurchargePolicies.
+     */
+    cursor?: RetailShippingSurchargePolicyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailShippingSurchargePolicies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailShippingSurchargePolicies.
+     */
+    skip?: number
+    distinct?: RetailShippingSurchargePolicyScalarFieldEnum | RetailShippingSurchargePolicyScalarFieldEnum[]
+  }
+
+  /**
+   * RetailShippingSurchargePolicy create
+   */
+  export type RetailShippingSurchargePolicyCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailShippingSurchargePolicy
+     */
+    select?: RetailShippingSurchargePolicySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailShippingSurchargePolicy
+     */
+    omit?: RetailShippingSurchargePolicyOmit<ExtArgs> | null
+    /**
+     * The data needed to create a RetailShippingSurchargePolicy.
+     */
+    data: XOR<RetailShippingSurchargePolicyCreateInput, RetailShippingSurchargePolicyUncheckedCreateInput>
+  }
+
+  /**
+   * RetailShippingSurchargePolicy createMany
+   */
+  export type RetailShippingSurchargePolicyCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RetailShippingSurchargePolicies.
+     */
+    data: RetailShippingSurchargePolicyCreateManyInput | RetailShippingSurchargePolicyCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RetailShippingSurchargePolicy createManyAndReturn
+   */
+  export type RetailShippingSurchargePolicyCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailShippingSurchargePolicy
+     */
+    select?: RetailShippingSurchargePolicySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailShippingSurchargePolicy
+     */
+    omit?: RetailShippingSurchargePolicyOmit<ExtArgs> | null
+    /**
+     * The data used to create many RetailShippingSurchargePolicies.
+     */
+    data: RetailShippingSurchargePolicyCreateManyInput | RetailShippingSurchargePolicyCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RetailShippingSurchargePolicy update
+   */
+  export type RetailShippingSurchargePolicyUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailShippingSurchargePolicy
+     */
+    select?: RetailShippingSurchargePolicySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailShippingSurchargePolicy
+     */
+    omit?: RetailShippingSurchargePolicyOmit<ExtArgs> | null
+    /**
+     * The data needed to update a RetailShippingSurchargePolicy.
+     */
+    data: XOR<RetailShippingSurchargePolicyUpdateInput, RetailShippingSurchargePolicyUncheckedUpdateInput>
+    /**
+     * Choose, which RetailShippingSurchargePolicy to update.
+     */
+    where: RetailShippingSurchargePolicyWhereUniqueInput
+  }
+
+  /**
+   * RetailShippingSurchargePolicy updateMany
+   */
+  export type RetailShippingSurchargePolicyUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RetailShippingSurchargePolicies.
+     */
+    data: XOR<RetailShippingSurchargePolicyUpdateManyMutationInput, RetailShippingSurchargePolicyUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailShippingSurchargePolicies to update
+     */
+    where?: RetailShippingSurchargePolicyWhereInput
+    /**
+     * Limit how many RetailShippingSurchargePolicies to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailShippingSurchargePolicy updateManyAndReturn
+   */
+  export type RetailShippingSurchargePolicyUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailShippingSurchargePolicy
+     */
+    select?: RetailShippingSurchargePolicySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailShippingSurchargePolicy
+     */
+    omit?: RetailShippingSurchargePolicyOmit<ExtArgs> | null
+    /**
+     * The data used to update RetailShippingSurchargePolicies.
+     */
+    data: XOR<RetailShippingSurchargePolicyUpdateManyMutationInput, RetailShippingSurchargePolicyUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailShippingSurchargePolicies to update
+     */
+    where?: RetailShippingSurchargePolicyWhereInput
+    /**
+     * Limit how many RetailShippingSurchargePolicies to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailShippingSurchargePolicy upsert
+   */
+  export type RetailShippingSurchargePolicyUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailShippingSurchargePolicy
+     */
+    select?: RetailShippingSurchargePolicySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailShippingSurchargePolicy
+     */
+    omit?: RetailShippingSurchargePolicyOmit<ExtArgs> | null
+    /**
+     * The filter to search for the RetailShippingSurchargePolicy to update in case it exists.
+     */
+    where: RetailShippingSurchargePolicyWhereUniqueInput
+    /**
+     * In case the RetailShippingSurchargePolicy found by the `where` argument doesn't exist, create a new RetailShippingSurchargePolicy with this data.
+     */
+    create: XOR<RetailShippingSurchargePolicyCreateInput, RetailShippingSurchargePolicyUncheckedCreateInput>
+    /**
+     * In case the RetailShippingSurchargePolicy was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RetailShippingSurchargePolicyUpdateInput, RetailShippingSurchargePolicyUncheckedUpdateInput>
+  }
+
+  /**
+   * RetailShippingSurchargePolicy delete
+   */
+  export type RetailShippingSurchargePolicyDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailShippingSurchargePolicy
+     */
+    select?: RetailShippingSurchargePolicySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailShippingSurchargePolicy
+     */
+    omit?: RetailShippingSurchargePolicyOmit<ExtArgs> | null
+    /**
+     * Filter which RetailShippingSurchargePolicy to delete.
+     */
+    where: RetailShippingSurchargePolicyWhereUniqueInput
+  }
+
+  /**
+   * RetailShippingSurchargePolicy deleteMany
+   */
+  export type RetailShippingSurchargePolicyDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailShippingSurchargePolicies to delete
+     */
+    where?: RetailShippingSurchargePolicyWhereInput
+    /**
+     * Limit how many RetailShippingSurchargePolicies to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailShippingSurchargePolicy without action
+   */
+  export type RetailShippingSurchargePolicyDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailShippingSurchargePolicy
+     */
+    select?: RetailShippingSurchargePolicySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailShippingSurchargePolicy
+     */
+    omit?: RetailShippingSurchargePolicyOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Model OnlineOrder
    */
 
@@ -15900,6 +19899,9 @@ export namespace Prisma {
     discountGoods: number | null
     packingFee: number | null
     shippingFee: number | null
+    shippingBaseFee: number | null
+    shippingSurcharge: number | null
+    surchargePolicyVersion: number | null
     discountShipping: number | null
     total: number | null
     voucherAmount: number | null
@@ -15913,6 +19915,9 @@ export namespace Prisma {
     discountGoods: number | null
     packingFee: number | null
     shippingFee: number | null
+    shippingBaseFee: number | null
+    shippingSurcharge: number | null
+    surchargePolicyVersion: number | null
     discountShipping: number | null
     total: number | null
     voucherAmount: number | null
@@ -15930,12 +19935,17 @@ export namespace Prisma {
     paymentHold: boolean | null
     shippingCostRevision: number | null
     buyerEmail: string | null
+    buyerFirstName: string | null
+    buyerLastName: string | null
     packageVersion: string | null
     packingFeePolicyVersion: number | null
     itemSubtotal: number | null
     discountGoods: number | null
     packingFee: number | null
     shippingFee: number | null
+    shippingBaseFee: number | null
+    shippingSurcharge: number | null
+    surchargePolicyVersion: number | null
     discountShipping: number | null
     total: number | null
     voucherCode: string | null
@@ -15957,12 +19967,17 @@ export namespace Prisma {
     paymentHold: boolean | null
     shippingCostRevision: number | null
     buyerEmail: string | null
+    buyerFirstName: string | null
+    buyerLastName: string | null
     packageVersion: string | null
     packingFeePolicyVersion: number | null
     itemSubtotal: number | null
     discountGoods: number | null
     packingFee: number | null
     shippingFee: number | null
+    shippingBaseFee: number | null
+    shippingSurcharge: number | null
+    surchargePolicyVersion: number | null
     discountShipping: number | null
     total: number | null
     voucherCode: string | null
@@ -15984,6 +19999,9 @@ export namespace Prisma {
     paymentHold: number
     shippingCostRevision: number
     buyerEmail: number
+    buyerFirstName: number
+    buyerLastName: number
+    billingAddress: number
     destination: number
     origin: number
     service: number
@@ -15994,6 +20012,9 @@ export namespace Prisma {
     discountGoods: number
     packingFee: number
     shippingFee: number
+    shippingBaseFee: number
+    shippingSurcharge: number
+    surchargePolicyVersion: number
     discountShipping: number
     total: number
     voucherCode: number
@@ -16013,6 +20034,9 @@ export namespace Prisma {
     discountGoods?: true
     packingFee?: true
     shippingFee?: true
+    shippingBaseFee?: true
+    shippingSurcharge?: true
+    surchargePolicyVersion?: true
     discountShipping?: true
     total?: true
     voucherAmount?: true
@@ -16026,6 +20050,9 @@ export namespace Prisma {
     discountGoods?: true
     packingFee?: true
     shippingFee?: true
+    shippingBaseFee?: true
+    shippingSurcharge?: true
+    surchargePolicyVersion?: true
     discountShipping?: true
     total?: true
     voucherAmount?: true
@@ -16043,12 +20070,17 @@ export namespace Prisma {
     paymentHold?: true
     shippingCostRevision?: true
     buyerEmail?: true
+    buyerFirstName?: true
+    buyerLastName?: true
     packageVersion?: true
     packingFeePolicyVersion?: true
     itemSubtotal?: true
     discountGoods?: true
     packingFee?: true
     shippingFee?: true
+    shippingBaseFee?: true
+    shippingSurcharge?: true
+    surchargePolicyVersion?: true
     discountShipping?: true
     total?: true
     voucherCode?: true
@@ -16070,12 +20102,17 @@ export namespace Prisma {
     paymentHold?: true
     shippingCostRevision?: true
     buyerEmail?: true
+    buyerFirstName?: true
+    buyerLastName?: true
     packageVersion?: true
     packingFeePolicyVersion?: true
     itemSubtotal?: true
     discountGoods?: true
     packingFee?: true
     shippingFee?: true
+    shippingBaseFee?: true
+    shippingSurcharge?: true
+    surchargePolicyVersion?: true
     discountShipping?: true
     total?: true
     voucherCode?: true
@@ -16097,6 +20134,9 @@ export namespace Prisma {
     paymentHold?: true
     shippingCostRevision?: true
     buyerEmail?: true
+    buyerFirstName?: true
+    buyerLastName?: true
+    billingAddress?: true
     destination?: true
     origin?: true
     service?: true
@@ -16107,6 +20147,9 @@ export namespace Prisma {
     discountGoods?: true
     packingFee?: true
     shippingFee?: true
+    shippingBaseFee?: true
+    shippingSurcharge?: true
+    surchargePolicyVersion?: true
     discountShipping?: true
     total?: true
     voucherCode?: true
@@ -16215,6 +20258,9 @@ export namespace Prisma {
     paymentHold: boolean
     shippingCostRevision: number
     buyerEmail: string
+    buyerFirstName: string | null
+    buyerLastName: string | null
+    billingAddress: JsonValue | null
     destination: JsonValue
     origin: JsonValue
     service: JsonValue
@@ -16225,6 +20271,9 @@ export namespace Prisma {
     discountGoods: number
     packingFee: number
     shippingFee: number
+    shippingBaseFee: number | null
+    shippingSurcharge: number | null
+    surchargePolicyVersion: number | null
     discountShipping: number
     total: number
     voucherCode: string | null
@@ -16265,6 +20314,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: boolean
     buyerEmail?: boolean
+    buyerFirstName?: boolean
+    buyerLastName?: boolean
+    billingAddress?: boolean
     destination?: boolean
     origin?: boolean
     service?: boolean
@@ -16275,6 +20327,9 @@ export namespace Prisma {
     discountGoods?: boolean
     packingFee?: boolean
     shippingFee?: boolean
+    shippingBaseFee?: boolean
+    shippingSurcharge?: boolean
+    surchargePolicyVersion?: boolean
     discountShipping?: boolean
     total?: boolean
     voucherCode?: boolean
@@ -16307,6 +20362,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: boolean
     buyerEmail?: boolean
+    buyerFirstName?: boolean
+    buyerLastName?: boolean
+    billingAddress?: boolean
     destination?: boolean
     origin?: boolean
     service?: boolean
@@ -16317,6 +20375,9 @@ export namespace Prisma {
     discountGoods?: boolean
     packingFee?: boolean
     shippingFee?: boolean
+    shippingBaseFee?: boolean
+    shippingSurcharge?: boolean
+    surchargePolicyVersion?: boolean
     discountShipping?: boolean
     total?: boolean
     voucherCode?: boolean
@@ -16338,6 +20399,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: boolean
     buyerEmail?: boolean
+    buyerFirstName?: boolean
+    buyerLastName?: boolean
+    billingAddress?: boolean
     destination?: boolean
     origin?: boolean
     service?: boolean
@@ -16348,6 +20412,9 @@ export namespace Prisma {
     discountGoods?: boolean
     packingFee?: boolean
     shippingFee?: boolean
+    shippingBaseFee?: boolean
+    shippingSurcharge?: boolean
+    surchargePolicyVersion?: boolean
     discountShipping?: boolean
     total?: boolean
     voucherCode?: boolean
@@ -16369,6 +20436,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: boolean
     buyerEmail?: boolean
+    buyerFirstName?: boolean
+    buyerLastName?: boolean
+    billingAddress?: boolean
     destination?: boolean
     origin?: boolean
     service?: boolean
@@ -16379,6 +20449,9 @@ export namespace Prisma {
     discountGoods?: boolean
     packingFee?: boolean
     shippingFee?: boolean
+    shippingBaseFee?: boolean
+    shippingSurcharge?: boolean
+    surchargePolicyVersion?: boolean
     discountShipping?: boolean
     total?: boolean
     voucherCode?: boolean
@@ -16389,7 +20462,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type OnlineOrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "idempotencyHash" | "requestHash" | "guestAccessHash" | "guestAccessExpiresAt" | "status" | "paymentHold" | "shippingCostRevision" | "buyerEmail" | "destination" | "origin" | "service" | "parcels" | "packageVersion" | "packingFeePolicyVersion" | "itemSubtotal" | "discountGoods" | "packingFee" | "shippingFee" | "discountShipping" | "total" | "voucherCode" | "voucherKind" | "voucherAmount" | "voucherVersion" | "createdAt" | "updatedAt", ExtArgs["result"]["onlineOrder"]>
+  export type OnlineOrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "idempotencyHash" | "requestHash" | "guestAccessHash" | "guestAccessExpiresAt" | "status" | "paymentHold" | "shippingCostRevision" | "buyerEmail" | "buyerFirstName" | "buyerLastName" | "billingAddress" | "destination" | "origin" | "service" | "parcels" | "packageVersion" | "packingFeePolicyVersion" | "itemSubtotal" | "discountGoods" | "packingFee" | "shippingFee" | "shippingBaseFee" | "shippingSurcharge" | "surchargePolicyVersion" | "discountShipping" | "total" | "voucherCode" | "voucherKind" | "voucherAmount" | "voucherVersion" | "createdAt" | "updatedAt", ExtArgs["result"]["onlineOrder"]>
   export type OnlineOrderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     items?: boolean | OnlineOrder$itemsArgs<ExtArgs>
     history?: boolean | OnlineOrder$historyArgs<ExtArgs>
@@ -16431,6 +20504,9 @@ export namespace Prisma {
       paymentHold: boolean
       shippingCostRevision: number
       buyerEmail: string
+      buyerFirstName: string | null
+      buyerLastName: string | null
+      billingAddress: Prisma.JsonValue | null
       destination: Prisma.JsonValue
       origin: Prisma.JsonValue
       service: Prisma.JsonValue
@@ -16441,6 +20517,9 @@ export namespace Prisma {
       discountGoods: number
       packingFee: number
       shippingFee: number
+      shippingBaseFee: number | null
+      shippingSurcharge: number | null
+      surchargePolicyVersion: number | null
       discountShipping: number
       total: number
       voucherCode: string | null
@@ -16892,6 +20971,9 @@ export namespace Prisma {
     readonly paymentHold: FieldRef<"OnlineOrder", 'Boolean'>
     readonly shippingCostRevision: FieldRef<"OnlineOrder", 'Int'>
     readonly buyerEmail: FieldRef<"OnlineOrder", 'String'>
+    readonly buyerFirstName: FieldRef<"OnlineOrder", 'String'>
+    readonly buyerLastName: FieldRef<"OnlineOrder", 'String'>
+    readonly billingAddress: FieldRef<"OnlineOrder", 'Json'>
     readonly destination: FieldRef<"OnlineOrder", 'Json'>
     readonly origin: FieldRef<"OnlineOrder", 'Json'>
     readonly service: FieldRef<"OnlineOrder", 'Json'>
@@ -16902,6 +20984,9 @@ export namespace Prisma {
     readonly discountGoods: FieldRef<"OnlineOrder", 'Int'>
     readonly packingFee: FieldRef<"OnlineOrder", 'Int'>
     readonly shippingFee: FieldRef<"OnlineOrder", 'Int'>
+    readonly shippingBaseFee: FieldRef<"OnlineOrder", 'Int'>
+    readonly shippingSurcharge: FieldRef<"OnlineOrder", 'Int'>
+    readonly surchargePolicyVersion: FieldRef<"OnlineOrder", 'Int'>
     readonly discountShipping: FieldRef<"OnlineOrder", 'Int'>
     readonly total: FieldRef<"OnlineOrder", 'Int'>
     readonly voucherCode: FieldRef<"OnlineOrder", 'String'>
@@ -66370,6 +70455,55 @@ export namespace Prisma {
   export type RetailPackingFeePolicyScalarFieldEnum = (typeof RetailPackingFeePolicyScalarFieldEnum)[keyof typeof RetailPackingFeePolicyScalarFieldEnum]
 
 
+  export const RetailPackageProfileScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    scope: 'scope',
+    categoryId: 'categoryId',
+    productId: 'productId',
+    variantId: 'variantId',
+    maxPieces: 'maxPieces',
+    weightGrams: 'weightGrams',
+    lengthMm: 'lengthMm',
+    widthMm: 'widthMm',
+    heightMm: 'heightMm',
+    active: 'active',
+    version: 'version',
+    approvedById: 'approvedById',
+    approvedAt: 'approvedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type RetailPackageProfileScalarFieldEnum = (typeof RetailPackageProfileScalarFieldEnum)[keyof typeof RetailPackageProfileScalarFieldEnum]
+
+
+  export const RetailPackageProfileEventScalarFieldEnum: {
+    id: 'id',
+    profileId: 'profileId',
+    version: 'version',
+    snapshot: 'snapshot',
+    actorId: 'actorId',
+    createdAt: 'createdAt'
+  };
+
+  export type RetailPackageProfileEventScalarFieldEnum = (typeof RetailPackageProfileEventScalarFieldEnum)[keyof typeof RetailPackageProfileEventScalarFieldEnum]
+
+
+  export const RetailShippingSurchargePolicyScalarFieldEnum: {
+    id: 'id',
+    version: 'version',
+    active: 'active',
+    percentage: 'percentage',
+    approvedById: 'approvedById',
+    approvedAt: 'approvedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type RetailShippingSurchargePolicyScalarFieldEnum = (typeof RetailShippingSurchargePolicyScalarFieldEnum)[keyof typeof RetailShippingSurchargePolicyScalarFieldEnum]
+
+
   export const OnlineOrderScalarFieldEnum: {
     id: 'id',
     code: 'code',
@@ -66381,6 +70515,9 @@ export namespace Prisma {
     paymentHold: 'paymentHold',
     shippingCostRevision: 'shippingCostRevision',
     buyerEmail: 'buyerEmail',
+    buyerFirstName: 'buyerFirstName',
+    buyerLastName: 'buyerLastName',
+    billingAddress: 'billingAddress',
     destination: 'destination',
     origin: 'origin',
     service: 'service',
@@ -66391,6 +70528,9 @@ export namespace Prisma {
     discountGoods: 'discountGoods',
     packingFee: 'packingFee',
     shippingFee: 'shippingFee',
+    shippingBaseFee: 'shippingBaseFee',
+    shippingSurcharge: 'shippingSurcharge',
+    surchargePolicyVersion: 'surchargePolicyVersion',
     discountShipping: 'discountShipping',
     total: 'total',
     voucherCode: 'voucherCode',
@@ -67291,6 +71431,7 @@ export namespace Prisma {
     category?: XOR<CatalogCategoryNullableScalarRelationFilter, CatalogCategoryWhereInput> | null
     retailUnits?: ProductUnitListRelationFilter
     packingRules?: RetailPackingRuleListRelationFilter
+    packageProfiles?: RetailPackageProfileListRelationFilter
     TransactionItems?: TransactionItemListRelationFilter
     cartItems?: UserCartItemListRelationFilter
     orderRequestItems?: OrderRequestItemListRelationFilter
@@ -67330,6 +71471,7 @@ export namespace Prisma {
     category?: CatalogCategoryOrderByWithRelationInput
     retailUnits?: ProductUnitOrderByRelationAggregateInput
     packingRules?: RetailPackingRuleOrderByRelationAggregateInput
+    packageProfiles?: RetailPackageProfileOrderByRelationAggregateInput
     TransactionItems?: TransactionItemOrderByRelationAggregateInput
     cartItems?: UserCartItemOrderByRelationAggregateInput
     orderRequestItems?: OrderRequestItemOrderByRelationAggregateInput
@@ -67372,6 +71514,7 @@ export namespace Prisma {
     category?: XOR<CatalogCategoryNullableScalarRelationFilter, CatalogCategoryWhereInput> | null
     retailUnits?: ProductUnitListRelationFilter
     packingRules?: RetailPackingRuleListRelationFilter
+    packageProfiles?: RetailPackageProfileListRelationFilter
     TransactionItems?: TransactionItemListRelationFilter
     cartItems?: UserCartItemListRelationFilter
     orderRequestItems?: OrderRequestItemListRelationFilter
@@ -67470,6 +71613,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"ProductVariant"> | Date | string
     retailPrices?: ProductPriceListRelationFilter
     packingRules?: RetailPackingRuleListRelationFilter
+    packageProfiles?: RetailPackageProfileListRelationFilter
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
   }
 
@@ -67492,6 +71636,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     retailPrices?: ProductPriceOrderByRelationAggregateInput
     packingRules?: RetailPackingRuleOrderByRelationAggregateInput
+    packageProfiles?: RetailPackageProfileOrderByRelationAggregateInput
     product?: ProductOrderByWithRelationInput
   }
 
@@ -67519,6 +71664,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"ProductVariant"> | Date | string
     retailPrices?: ProductPriceListRelationFilter
     packingRules?: RetailPackingRuleListRelationFilter
+    packageProfiles?: RetailPackageProfileListRelationFilter
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
   }, "id" | "productId_id" | "productId_name">
 
@@ -67578,6 +71724,7 @@ export namespace Prisma {
     active?: BoolFilter<"CatalogCategory"> | boolean
     version?: IntFilter<"CatalogCategory"> | number
     products?: ProductListRelationFilter
+    packageProfiles?: RetailPackageProfileListRelationFilter
   }
 
   export type CatalogCategoryOrderByWithRelationInput = {
@@ -67587,6 +71734,7 @@ export namespace Prisma {
     active?: SortOrder
     version?: SortOrder
     products?: ProductOrderByRelationAggregateInput
+    packageProfiles?: RetailPackageProfileOrderByRelationAggregateInput
   }
 
   export type CatalogCategoryWhereUniqueInput = Prisma.AtLeast<{
@@ -67599,6 +71747,7 @@ export namespace Prisma {
     active?: BoolFilter<"CatalogCategory"> | boolean
     version?: IntFilter<"CatalogCategory"> | number
     products?: ProductListRelationFilter
+    packageProfiles?: RetailPackageProfileListRelationFilter
   }, "id" | "name" | "slug">
 
   export type CatalogCategoryOrderByWithAggregationInput = {
@@ -67948,6 +72097,263 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"RetailPackingFeePolicy"> | Date | string
   }
 
+  export type RetailPackageProfileWhereInput = {
+    AND?: RetailPackageProfileWhereInput | RetailPackageProfileWhereInput[]
+    OR?: RetailPackageProfileWhereInput[]
+    NOT?: RetailPackageProfileWhereInput | RetailPackageProfileWhereInput[]
+    id?: IntFilter<"RetailPackageProfile"> | number
+    name?: StringFilter<"RetailPackageProfile"> | string
+    scope?: StringFilter<"RetailPackageProfile"> | string
+    categoryId?: IntNullableFilter<"RetailPackageProfile"> | number | null
+    productId?: IntNullableFilter<"RetailPackageProfile"> | number | null
+    variantId?: IntNullableFilter<"RetailPackageProfile"> | number | null
+    maxPieces?: IntFilter<"RetailPackageProfile"> | number
+    weightGrams?: IntFilter<"RetailPackageProfile"> | number
+    lengthMm?: IntFilter<"RetailPackageProfile"> | number
+    widthMm?: IntFilter<"RetailPackageProfile"> | number
+    heightMm?: IntFilter<"RetailPackageProfile"> | number
+    active?: BoolFilter<"RetailPackageProfile"> | boolean
+    version?: IntFilter<"RetailPackageProfile"> | number
+    approvedById?: IntNullableFilter<"RetailPackageProfile"> | number | null
+    approvedAt?: DateTimeNullableFilter<"RetailPackageProfile"> | Date | string | null
+    createdAt?: DateTimeFilter<"RetailPackageProfile"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailPackageProfile"> | Date | string
+    category?: XOR<CatalogCategoryNullableScalarRelationFilter, CatalogCategoryWhereInput> | null
+    product?: XOR<ProductNullableScalarRelationFilter, ProductWhereInput> | null
+    variant?: XOR<ProductVariantNullableScalarRelationFilter, ProductVariantWhereInput> | null
+    events?: RetailPackageProfileEventListRelationFilter
+  }
+
+  export type RetailPackageProfileOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    scope?: SortOrder
+    categoryId?: SortOrderInput | SortOrder
+    productId?: SortOrderInput | SortOrder
+    variantId?: SortOrderInput | SortOrder
+    maxPieces?: SortOrder
+    weightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    active?: SortOrder
+    version?: SortOrder
+    approvedById?: SortOrderInput | SortOrder
+    approvedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    category?: CatalogCategoryOrderByWithRelationInput
+    product?: ProductOrderByWithRelationInput
+    variant?: ProductVariantOrderByWithRelationInput
+    events?: RetailPackageProfileEventOrderByRelationAggregateInput
+  }
+
+  export type RetailPackageProfileWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: RetailPackageProfileWhereInput | RetailPackageProfileWhereInput[]
+    OR?: RetailPackageProfileWhereInput[]
+    NOT?: RetailPackageProfileWhereInput | RetailPackageProfileWhereInput[]
+    name?: StringFilter<"RetailPackageProfile"> | string
+    scope?: StringFilter<"RetailPackageProfile"> | string
+    categoryId?: IntNullableFilter<"RetailPackageProfile"> | number | null
+    productId?: IntNullableFilter<"RetailPackageProfile"> | number | null
+    variantId?: IntNullableFilter<"RetailPackageProfile"> | number | null
+    maxPieces?: IntFilter<"RetailPackageProfile"> | number
+    weightGrams?: IntFilter<"RetailPackageProfile"> | number
+    lengthMm?: IntFilter<"RetailPackageProfile"> | number
+    widthMm?: IntFilter<"RetailPackageProfile"> | number
+    heightMm?: IntFilter<"RetailPackageProfile"> | number
+    active?: BoolFilter<"RetailPackageProfile"> | boolean
+    version?: IntFilter<"RetailPackageProfile"> | number
+    approvedById?: IntNullableFilter<"RetailPackageProfile"> | number | null
+    approvedAt?: DateTimeNullableFilter<"RetailPackageProfile"> | Date | string | null
+    createdAt?: DateTimeFilter<"RetailPackageProfile"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailPackageProfile"> | Date | string
+    category?: XOR<CatalogCategoryNullableScalarRelationFilter, CatalogCategoryWhereInput> | null
+    product?: XOR<ProductNullableScalarRelationFilter, ProductWhereInput> | null
+    variant?: XOR<ProductVariantNullableScalarRelationFilter, ProductVariantWhereInput> | null
+    events?: RetailPackageProfileEventListRelationFilter
+  }, "id">
+
+  export type RetailPackageProfileOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    scope?: SortOrder
+    categoryId?: SortOrderInput | SortOrder
+    productId?: SortOrderInput | SortOrder
+    variantId?: SortOrderInput | SortOrder
+    maxPieces?: SortOrder
+    weightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    active?: SortOrder
+    version?: SortOrder
+    approvedById?: SortOrderInput | SortOrder
+    approvedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: RetailPackageProfileCountOrderByAggregateInput
+    _avg?: RetailPackageProfileAvgOrderByAggregateInput
+    _max?: RetailPackageProfileMaxOrderByAggregateInput
+    _min?: RetailPackageProfileMinOrderByAggregateInput
+    _sum?: RetailPackageProfileSumOrderByAggregateInput
+  }
+
+  export type RetailPackageProfileScalarWhereWithAggregatesInput = {
+    AND?: RetailPackageProfileScalarWhereWithAggregatesInput | RetailPackageProfileScalarWhereWithAggregatesInput[]
+    OR?: RetailPackageProfileScalarWhereWithAggregatesInput[]
+    NOT?: RetailPackageProfileScalarWhereWithAggregatesInput | RetailPackageProfileScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"RetailPackageProfile"> | number
+    name?: StringWithAggregatesFilter<"RetailPackageProfile"> | string
+    scope?: StringWithAggregatesFilter<"RetailPackageProfile"> | string
+    categoryId?: IntNullableWithAggregatesFilter<"RetailPackageProfile"> | number | null
+    productId?: IntNullableWithAggregatesFilter<"RetailPackageProfile"> | number | null
+    variantId?: IntNullableWithAggregatesFilter<"RetailPackageProfile"> | number | null
+    maxPieces?: IntWithAggregatesFilter<"RetailPackageProfile"> | number
+    weightGrams?: IntWithAggregatesFilter<"RetailPackageProfile"> | number
+    lengthMm?: IntWithAggregatesFilter<"RetailPackageProfile"> | number
+    widthMm?: IntWithAggregatesFilter<"RetailPackageProfile"> | number
+    heightMm?: IntWithAggregatesFilter<"RetailPackageProfile"> | number
+    active?: BoolWithAggregatesFilter<"RetailPackageProfile"> | boolean
+    version?: IntWithAggregatesFilter<"RetailPackageProfile"> | number
+    approvedById?: IntNullableWithAggregatesFilter<"RetailPackageProfile"> | number | null
+    approvedAt?: DateTimeNullableWithAggregatesFilter<"RetailPackageProfile"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"RetailPackageProfile"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"RetailPackageProfile"> | Date | string
+  }
+
+  export type RetailPackageProfileEventWhereInput = {
+    AND?: RetailPackageProfileEventWhereInput | RetailPackageProfileEventWhereInput[]
+    OR?: RetailPackageProfileEventWhereInput[]
+    NOT?: RetailPackageProfileEventWhereInput | RetailPackageProfileEventWhereInput[]
+    id?: IntFilter<"RetailPackageProfileEvent"> | number
+    profileId?: IntFilter<"RetailPackageProfileEvent"> | number
+    version?: IntFilter<"RetailPackageProfileEvent"> | number
+    snapshot?: JsonFilter<"RetailPackageProfileEvent">
+    actorId?: IntFilter<"RetailPackageProfileEvent"> | number
+    createdAt?: DateTimeFilter<"RetailPackageProfileEvent"> | Date | string
+    profile?: XOR<RetailPackageProfileScalarRelationFilter, RetailPackageProfileWhereInput>
+  }
+
+  export type RetailPackageProfileEventOrderByWithRelationInput = {
+    id?: SortOrder
+    profileId?: SortOrder
+    version?: SortOrder
+    snapshot?: SortOrder
+    actorId?: SortOrder
+    createdAt?: SortOrder
+    profile?: RetailPackageProfileOrderByWithRelationInput
+  }
+
+  export type RetailPackageProfileEventWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: RetailPackageProfileEventWhereInput | RetailPackageProfileEventWhereInput[]
+    OR?: RetailPackageProfileEventWhereInput[]
+    NOT?: RetailPackageProfileEventWhereInput | RetailPackageProfileEventWhereInput[]
+    profileId?: IntFilter<"RetailPackageProfileEvent"> | number
+    version?: IntFilter<"RetailPackageProfileEvent"> | number
+    snapshot?: JsonFilter<"RetailPackageProfileEvent">
+    actorId?: IntFilter<"RetailPackageProfileEvent"> | number
+    createdAt?: DateTimeFilter<"RetailPackageProfileEvent"> | Date | string
+    profile?: XOR<RetailPackageProfileScalarRelationFilter, RetailPackageProfileWhereInput>
+  }, "id">
+
+  export type RetailPackageProfileEventOrderByWithAggregationInput = {
+    id?: SortOrder
+    profileId?: SortOrder
+    version?: SortOrder
+    snapshot?: SortOrder
+    actorId?: SortOrder
+    createdAt?: SortOrder
+    _count?: RetailPackageProfileEventCountOrderByAggregateInput
+    _avg?: RetailPackageProfileEventAvgOrderByAggregateInput
+    _max?: RetailPackageProfileEventMaxOrderByAggregateInput
+    _min?: RetailPackageProfileEventMinOrderByAggregateInput
+    _sum?: RetailPackageProfileEventSumOrderByAggregateInput
+  }
+
+  export type RetailPackageProfileEventScalarWhereWithAggregatesInput = {
+    AND?: RetailPackageProfileEventScalarWhereWithAggregatesInput | RetailPackageProfileEventScalarWhereWithAggregatesInput[]
+    OR?: RetailPackageProfileEventScalarWhereWithAggregatesInput[]
+    NOT?: RetailPackageProfileEventScalarWhereWithAggregatesInput | RetailPackageProfileEventScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"RetailPackageProfileEvent"> | number
+    profileId?: IntWithAggregatesFilter<"RetailPackageProfileEvent"> | number
+    version?: IntWithAggregatesFilter<"RetailPackageProfileEvent"> | number
+    snapshot?: JsonWithAggregatesFilter<"RetailPackageProfileEvent">
+    actorId?: IntWithAggregatesFilter<"RetailPackageProfileEvent"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"RetailPackageProfileEvent"> | Date | string
+  }
+
+  export type RetailShippingSurchargePolicyWhereInput = {
+    AND?: RetailShippingSurchargePolicyWhereInput | RetailShippingSurchargePolicyWhereInput[]
+    OR?: RetailShippingSurchargePolicyWhereInput[]
+    NOT?: RetailShippingSurchargePolicyWhereInput | RetailShippingSurchargePolicyWhereInput[]
+    id?: IntFilter<"RetailShippingSurchargePolicy"> | number
+    version?: IntFilter<"RetailShippingSurchargePolicy"> | number
+    active?: BoolFilter<"RetailShippingSurchargePolicy"> | boolean
+    percentage?: IntFilter<"RetailShippingSurchargePolicy"> | number
+    approvedById?: IntNullableFilter<"RetailShippingSurchargePolicy"> | number | null
+    approvedAt?: DateTimeNullableFilter<"RetailShippingSurchargePolicy"> | Date | string | null
+    createdAt?: DateTimeFilter<"RetailShippingSurchargePolicy"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailShippingSurchargePolicy"> | Date | string
+  }
+
+  export type RetailShippingSurchargePolicyOrderByWithRelationInput = {
+    id?: SortOrder
+    version?: SortOrder
+    active?: SortOrder
+    percentage?: SortOrder
+    approvedById?: SortOrderInput | SortOrder
+    approvedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailShippingSurchargePolicyWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: RetailShippingSurchargePolicyWhereInput | RetailShippingSurchargePolicyWhereInput[]
+    OR?: RetailShippingSurchargePolicyWhereInput[]
+    NOT?: RetailShippingSurchargePolicyWhereInput | RetailShippingSurchargePolicyWhereInput[]
+    version?: IntFilter<"RetailShippingSurchargePolicy"> | number
+    active?: BoolFilter<"RetailShippingSurchargePolicy"> | boolean
+    percentage?: IntFilter<"RetailShippingSurchargePolicy"> | number
+    approvedById?: IntNullableFilter<"RetailShippingSurchargePolicy"> | number | null
+    approvedAt?: DateTimeNullableFilter<"RetailShippingSurchargePolicy"> | Date | string | null
+    createdAt?: DateTimeFilter<"RetailShippingSurchargePolicy"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailShippingSurchargePolicy"> | Date | string
+  }, "id">
+
+  export type RetailShippingSurchargePolicyOrderByWithAggregationInput = {
+    id?: SortOrder
+    version?: SortOrder
+    active?: SortOrder
+    percentage?: SortOrder
+    approvedById?: SortOrderInput | SortOrder
+    approvedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: RetailShippingSurchargePolicyCountOrderByAggregateInput
+    _avg?: RetailShippingSurchargePolicyAvgOrderByAggregateInput
+    _max?: RetailShippingSurchargePolicyMaxOrderByAggregateInput
+    _min?: RetailShippingSurchargePolicyMinOrderByAggregateInput
+    _sum?: RetailShippingSurchargePolicySumOrderByAggregateInput
+  }
+
+  export type RetailShippingSurchargePolicyScalarWhereWithAggregatesInput = {
+    AND?: RetailShippingSurchargePolicyScalarWhereWithAggregatesInput | RetailShippingSurchargePolicyScalarWhereWithAggregatesInput[]
+    OR?: RetailShippingSurchargePolicyScalarWhereWithAggregatesInput[]
+    NOT?: RetailShippingSurchargePolicyScalarWhereWithAggregatesInput | RetailShippingSurchargePolicyScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"RetailShippingSurchargePolicy"> | number
+    version?: IntWithAggregatesFilter<"RetailShippingSurchargePolicy"> | number
+    active?: BoolWithAggregatesFilter<"RetailShippingSurchargePolicy"> | boolean
+    percentage?: IntWithAggregatesFilter<"RetailShippingSurchargePolicy"> | number
+    approvedById?: IntNullableWithAggregatesFilter<"RetailShippingSurchargePolicy"> | number | null
+    approvedAt?: DateTimeNullableWithAggregatesFilter<"RetailShippingSurchargePolicy"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"RetailShippingSurchargePolicy"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"RetailShippingSurchargePolicy"> | Date | string
+  }
+
   export type OnlineOrderWhereInput = {
     AND?: OnlineOrderWhereInput | OnlineOrderWhereInput[]
     OR?: OnlineOrderWhereInput[]
@@ -67962,6 +72368,9 @@ export namespace Prisma {
     paymentHold?: BoolFilter<"OnlineOrder"> | boolean
     shippingCostRevision?: IntFilter<"OnlineOrder"> | number
     buyerEmail?: StringFilter<"OnlineOrder"> | string
+    buyerFirstName?: StringNullableFilter<"OnlineOrder"> | string | null
+    buyerLastName?: StringNullableFilter<"OnlineOrder"> | string | null
+    billingAddress?: JsonNullableFilter<"OnlineOrder">
     destination?: JsonFilter<"OnlineOrder">
     origin?: JsonFilter<"OnlineOrder">
     service?: JsonFilter<"OnlineOrder">
@@ -67972,6 +72381,9 @@ export namespace Prisma {
     discountGoods?: IntFilter<"OnlineOrder"> | number
     packingFee?: IntFilter<"OnlineOrder"> | number
     shippingFee?: IntFilter<"OnlineOrder"> | number
+    shippingBaseFee?: IntNullableFilter<"OnlineOrder"> | number | null
+    shippingSurcharge?: IntNullableFilter<"OnlineOrder"> | number | null
+    surchargePolicyVersion?: IntNullableFilter<"OnlineOrder"> | number | null
     discountShipping?: IntFilter<"OnlineOrder"> | number
     total?: IntFilter<"OnlineOrder"> | number
     voucherCode?: StringNullableFilter<"OnlineOrder"> | string | null
@@ -68003,6 +72415,9 @@ export namespace Prisma {
     paymentHold?: SortOrder
     shippingCostRevision?: SortOrder
     buyerEmail?: SortOrder
+    buyerFirstName?: SortOrderInput | SortOrder
+    buyerLastName?: SortOrderInput | SortOrder
+    billingAddress?: SortOrderInput | SortOrder
     destination?: SortOrder
     origin?: SortOrder
     service?: SortOrder
@@ -68013,6 +72428,9 @@ export namespace Prisma {
     discountGoods?: SortOrder
     packingFee?: SortOrder
     shippingFee?: SortOrder
+    shippingBaseFee?: SortOrderInput | SortOrder
+    shippingSurcharge?: SortOrderInput | SortOrder
+    surchargePolicyVersion?: SortOrderInput | SortOrder
     discountShipping?: SortOrder
     total?: SortOrder
     voucherCode?: SortOrderInput | SortOrder
@@ -68047,6 +72465,9 @@ export namespace Prisma {
     paymentHold?: BoolFilter<"OnlineOrder"> | boolean
     shippingCostRevision?: IntFilter<"OnlineOrder"> | number
     buyerEmail?: StringFilter<"OnlineOrder"> | string
+    buyerFirstName?: StringNullableFilter<"OnlineOrder"> | string | null
+    buyerLastName?: StringNullableFilter<"OnlineOrder"> | string | null
+    billingAddress?: JsonNullableFilter<"OnlineOrder">
     destination?: JsonFilter<"OnlineOrder">
     origin?: JsonFilter<"OnlineOrder">
     service?: JsonFilter<"OnlineOrder">
@@ -68057,6 +72478,9 @@ export namespace Prisma {
     discountGoods?: IntFilter<"OnlineOrder"> | number
     packingFee?: IntFilter<"OnlineOrder"> | number
     shippingFee?: IntFilter<"OnlineOrder"> | number
+    shippingBaseFee?: IntNullableFilter<"OnlineOrder"> | number | null
+    shippingSurcharge?: IntNullableFilter<"OnlineOrder"> | number | null
+    surchargePolicyVersion?: IntNullableFilter<"OnlineOrder"> | number | null
     discountShipping?: IntFilter<"OnlineOrder"> | number
     total?: IntFilter<"OnlineOrder"> | number
     voucherCode?: StringNullableFilter<"OnlineOrder"> | string | null
@@ -68088,6 +72512,9 @@ export namespace Prisma {
     paymentHold?: SortOrder
     shippingCostRevision?: SortOrder
     buyerEmail?: SortOrder
+    buyerFirstName?: SortOrderInput | SortOrder
+    buyerLastName?: SortOrderInput | SortOrder
+    billingAddress?: SortOrderInput | SortOrder
     destination?: SortOrder
     origin?: SortOrder
     service?: SortOrder
@@ -68098,6 +72525,9 @@ export namespace Prisma {
     discountGoods?: SortOrder
     packingFee?: SortOrder
     shippingFee?: SortOrder
+    shippingBaseFee?: SortOrderInput | SortOrder
+    shippingSurcharge?: SortOrderInput | SortOrder
+    surchargePolicyVersion?: SortOrderInput | SortOrder
     discountShipping?: SortOrder
     total?: SortOrder
     voucherCode?: SortOrderInput | SortOrder
@@ -68127,6 +72557,9 @@ export namespace Prisma {
     paymentHold?: BoolWithAggregatesFilter<"OnlineOrder"> | boolean
     shippingCostRevision?: IntWithAggregatesFilter<"OnlineOrder"> | number
     buyerEmail?: StringWithAggregatesFilter<"OnlineOrder"> | string
+    buyerFirstName?: StringNullableWithAggregatesFilter<"OnlineOrder"> | string | null
+    buyerLastName?: StringNullableWithAggregatesFilter<"OnlineOrder"> | string | null
+    billingAddress?: JsonNullableWithAggregatesFilter<"OnlineOrder">
     destination?: JsonWithAggregatesFilter<"OnlineOrder">
     origin?: JsonWithAggregatesFilter<"OnlineOrder">
     service?: JsonWithAggregatesFilter<"OnlineOrder">
@@ -68137,6 +72570,9 @@ export namespace Prisma {
     discountGoods?: IntWithAggregatesFilter<"OnlineOrder"> | number
     packingFee?: IntWithAggregatesFilter<"OnlineOrder"> | number
     shippingFee?: IntWithAggregatesFilter<"OnlineOrder"> | number
+    shippingBaseFee?: IntNullableWithAggregatesFilter<"OnlineOrder"> | number | null
+    shippingSurcharge?: IntNullableWithAggregatesFilter<"OnlineOrder"> | number | null
+    surchargePolicyVersion?: IntNullableWithAggregatesFilter<"OnlineOrder"> | number | null
     discountShipping?: IntWithAggregatesFilter<"OnlineOrder"> | number
     total?: IntWithAggregatesFilter<"OnlineOrder"> | number
     voucherCode?: StringNullableWithAggregatesFilter<"OnlineOrder"> | string | null
@@ -71719,6 +76155,7 @@ export namespace Prisma {
     category?: CatalogCategoryCreateNestedOneWithoutProductsInput
     retailUnits?: ProductUnitCreateNestedManyWithoutProductInput
     packingRules?: RetailPackingRuleCreateNestedManyWithoutProductInput
+    packageProfiles?: RetailPackageProfileCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
@@ -71757,6 +76194,7 @@ export namespace Prisma {
     isArchived?: boolean
     retailUnits?: ProductUnitUncheckedCreateNestedManyWithoutProductInput
     packingRules?: RetailPackingRuleUncheckedCreateNestedManyWithoutProductInput
+    packageProfiles?: RetailPackageProfileUncheckedCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemUncheckedCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
@@ -71794,6 +76232,7 @@ export namespace Prisma {
     category?: CatalogCategoryUpdateOneWithoutProductsNestedInput
     retailUnits?: ProductUnitUpdateManyWithoutProductNestedInput
     packingRules?: RetailPackingRuleUpdateManyWithoutProductNestedInput
+    packageProfiles?: RetailPackageProfileUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
@@ -71832,6 +76271,7 @@ export namespace Prisma {
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     retailUnits?: ProductUnitUncheckedUpdateManyWithoutProductNestedInput
     packingRules?: RetailPackingRuleUncheckedUpdateManyWithoutProductNestedInput
+    packageProfiles?: RetailPackageProfileUncheckedUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUncheckedUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
@@ -71945,6 +76385,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     retailPrices?: ProductPriceCreateNestedManyWithoutVariantInput
     packingRules?: RetailPackingRuleCreateNestedManyWithoutVariantInput
+    packageProfiles?: RetailPackageProfileCreateNestedManyWithoutVariantInput
     product: ProductCreateNestedOneWithoutVariantsInput
   }
 
@@ -71967,6 +76408,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     retailPrices?: ProductPriceUncheckedCreateNestedManyWithoutVariantInput
     packingRules?: RetailPackingRuleUncheckedCreateNestedManyWithoutVariantInput
+    packageProfiles?: RetailPackageProfileUncheckedCreateNestedManyWithoutVariantInput
   }
 
   export type ProductVariantUpdateInput = {
@@ -71986,6 +76428,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     retailPrices?: ProductPriceUpdateManyWithoutVariantNestedInput
     packingRules?: RetailPackingRuleUpdateManyWithoutVariantNestedInput
+    packageProfiles?: RetailPackageProfileUpdateManyWithoutVariantNestedInput
     product?: ProductUpdateOneRequiredWithoutVariantsNestedInput
   }
 
@@ -72008,6 +76451,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     retailPrices?: ProductPriceUncheckedUpdateManyWithoutVariantNestedInput
     packingRules?: RetailPackingRuleUncheckedUpdateManyWithoutVariantNestedInput
+    packageProfiles?: RetailPackageProfileUncheckedUpdateManyWithoutVariantNestedInput
   }
 
   export type ProductVariantCreateManyInput = {
@@ -72071,6 +76515,7 @@ export namespace Prisma {
     active?: boolean
     version?: number
     products?: ProductCreateNestedManyWithoutCategoryInput
+    packageProfiles?: RetailPackageProfileCreateNestedManyWithoutCategoryInput
   }
 
   export type CatalogCategoryUncheckedCreateInput = {
@@ -72080,6 +76525,7 @@ export namespace Prisma {
     active?: boolean
     version?: number
     products?: ProductUncheckedCreateNestedManyWithoutCategoryInput
+    packageProfiles?: RetailPackageProfileUncheckedCreateNestedManyWithoutCategoryInput
   }
 
   export type CatalogCategoryUpdateInput = {
@@ -72088,6 +76534,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     version?: IntFieldUpdateOperationsInput | number
     products?: ProductUpdateManyWithoutCategoryNestedInput
+    packageProfiles?: RetailPackageProfileUpdateManyWithoutCategoryNestedInput
   }
 
   export type CatalogCategoryUncheckedUpdateInput = {
@@ -72097,6 +76544,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     version?: IntFieldUpdateOperationsInput | number
     products?: ProductUncheckedUpdateManyWithoutCategoryNestedInput
+    packageProfiles?: RetailPackageProfileUncheckedUpdateManyWithoutCategoryNestedInput
   }
 
   export type CatalogCategoryCreateManyInput = {
@@ -72478,6 +76926,280 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type RetailPackageProfileCreateInput = {
+    name: string
+    scope: string
+    maxPieces: number
+    weightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    active?: boolean
+    version?: number
+    approvedById?: number | null
+    approvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    category?: CatalogCategoryCreateNestedOneWithoutPackageProfilesInput
+    product?: ProductCreateNestedOneWithoutPackageProfilesInput
+    variant?: ProductVariantCreateNestedOneWithoutPackageProfilesInput
+    events?: RetailPackageProfileEventCreateNestedManyWithoutProfileInput
+  }
+
+  export type RetailPackageProfileUncheckedCreateInput = {
+    id?: number
+    name: string
+    scope: string
+    categoryId?: number | null
+    productId?: number | null
+    variantId?: number | null
+    maxPieces: number
+    weightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    active?: boolean
+    version?: number
+    approvedById?: number | null
+    approvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: RetailPackageProfileEventUncheckedCreateNestedManyWithoutProfileInput
+  }
+
+  export type RetailPackageProfileUpdateInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    maxPieces?: IntFieldUpdateOperationsInput | number
+    weightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    approvedById?: NullableIntFieldUpdateOperationsInput | number | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    category?: CatalogCategoryUpdateOneWithoutPackageProfilesNestedInput
+    product?: ProductUpdateOneWithoutPackageProfilesNestedInput
+    variant?: ProductVariantUpdateOneWithoutPackageProfilesNestedInput
+    events?: RetailPackageProfileEventUpdateManyWithoutProfileNestedInput
+  }
+
+  export type RetailPackageProfileUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    categoryId?: NullableIntFieldUpdateOperationsInput | number | null
+    productId?: NullableIntFieldUpdateOperationsInput | number | null
+    variantId?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPieces?: IntFieldUpdateOperationsInput | number
+    weightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    approvedById?: NullableIntFieldUpdateOperationsInput | number | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: RetailPackageProfileEventUncheckedUpdateManyWithoutProfileNestedInput
+  }
+
+  export type RetailPackageProfileCreateManyInput = {
+    id?: number
+    name: string
+    scope: string
+    categoryId?: number | null
+    productId?: number | null
+    variantId?: number | null
+    maxPieces: number
+    weightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    active?: boolean
+    version?: number
+    approvedById?: number | null
+    approvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailPackageProfileUpdateManyMutationInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    maxPieces?: IntFieldUpdateOperationsInput | number
+    weightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    approvedById?: NullableIntFieldUpdateOperationsInput | number | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPackageProfileUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    categoryId?: NullableIntFieldUpdateOperationsInput | number | null
+    productId?: NullableIntFieldUpdateOperationsInput | number | null
+    variantId?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPieces?: IntFieldUpdateOperationsInput | number
+    weightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    approvedById?: NullableIntFieldUpdateOperationsInput | number | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPackageProfileEventCreateInput = {
+    version: number
+    snapshot: JsonNullValueInput | InputJsonValue
+    actorId: number
+    createdAt?: Date | string
+    profile: RetailPackageProfileCreateNestedOneWithoutEventsInput
+  }
+
+  export type RetailPackageProfileEventUncheckedCreateInput = {
+    id?: number
+    profileId: number
+    version: number
+    snapshot: JsonNullValueInput | InputJsonValue
+    actorId: number
+    createdAt?: Date | string
+  }
+
+  export type RetailPackageProfileEventUpdateInput = {
+    version?: IntFieldUpdateOperationsInput | number
+    snapshot?: JsonNullValueInput | InputJsonValue
+    actorId?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: RetailPackageProfileUpdateOneRequiredWithoutEventsNestedInput
+  }
+
+  export type RetailPackageProfileEventUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    profileId?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    snapshot?: JsonNullValueInput | InputJsonValue
+    actorId?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPackageProfileEventCreateManyInput = {
+    id?: number
+    profileId: number
+    version: number
+    snapshot: JsonNullValueInput | InputJsonValue
+    actorId: number
+    createdAt?: Date | string
+  }
+
+  export type RetailPackageProfileEventUpdateManyMutationInput = {
+    version?: IntFieldUpdateOperationsInput | number
+    snapshot?: JsonNullValueInput | InputJsonValue
+    actorId?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPackageProfileEventUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    profileId?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    snapshot?: JsonNullValueInput | InputJsonValue
+    actorId?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailShippingSurchargePolicyCreateInput = {
+    id: number
+    version?: number
+    active?: boolean
+    percentage?: number
+    approvedById?: number | null
+    approvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailShippingSurchargePolicyUncheckedCreateInput = {
+    id: number
+    version?: number
+    active?: boolean
+    percentage?: number
+    approvedById?: number | null
+    approvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailShippingSurchargePolicyUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    percentage?: IntFieldUpdateOperationsInput | number
+    approvedById?: NullableIntFieldUpdateOperationsInput | number | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailShippingSurchargePolicyUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    percentage?: IntFieldUpdateOperationsInput | number
+    approvedById?: NullableIntFieldUpdateOperationsInput | number | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailShippingSurchargePolicyCreateManyInput = {
+    id: number
+    version?: number
+    active?: boolean
+    percentage?: number
+    approvedById?: number | null
+    approvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailShippingSurchargePolicyUpdateManyMutationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    percentage?: IntFieldUpdateOperationsInput | number
+    approvedById?: NullableIntFieldUpdateOperationsInput | number | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailShippingSurchargePolicyUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    percentage?: IntFieldUpdateOperationsInput | number
+    approvedById?: NullableIntFieldUpdateOperationsInput | number | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type OnlineOrderCreateInput = {
     id: string
     code: string
@@ -72489,6 +77211,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: number
     buyerEmail: string
+    buyerFirstName?: string | null
+    buyerLastName?: string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
     service: JsonNullValueInput | InputJsonValue
@@ -72499,6 +77224,9 @@ export namespace Prisma {
     discountGoods?: number
     packingFee: number
     shippingFee: number
+    shippingBaseFee?: number | null
+    shippingSurcharge?: number | null
+    surchargePolicyVersion?: number | null
     discountShipping?: number
     total: number
     voucherCode?: string | null
@@ -72530,6 +77258,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: number
     buyerEmail: string
+    buyerFirstName?: string | null
+    buyerLastName?: string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
     service: JsonNullValueInput | InputJsonValue
@@ -72540,6 +77271,9 @@ export namespace Prisma {
     discountGoods?: number
     packingFee: number
     shippingFee: number
+    shippingBaseFee?: number | null
+    shippingSurcharge?: number | null
+    surchargePolicyVersion?: number | null
     discountShipping?: number
     total: number
     voucherCode?: string | null
@@ -72571,6 +77305,9 @@ export namespace Prisma {
     paymentHold?: BoolFieldUpdateOperationsInput | boolean
     shippingCostRevision?: IntFieldUpdateOperationsInput | number
     buyerEmail?: StringFieldUpdateOperationsInput | string
+    buyerFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    buyerLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
     service?: JsonNullValueInput | InputJsonValue
@@ -72581,6 +77318,9 @@ export namespace Prisma {
     discountGoods?: IntFieldUpdateOperationsInput | number
     packingFee?: IntFieldUpdateOperationsInput | number
     shippingFee?: IntFieldUpdateOperationsInput | number
+    shippingBaseFee?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingSurcharge?: NullableIntFieldUpdateOperationsInput | number | null
+    surchargePolicyVersion?: NullableIntFieldUpdateOperationsInput | number | null
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
     voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -72612,6 +77352,9 @@ export namespace Prisma {
     paymentHold?: BoolFieldUpdateOperationsInput | boolean
     shippingCostRevision?: IntFieldUpdateOperationsInput | number
     buyerEmail?: StringFieldUpdateOperationsInput | string
+    buyerFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    buyerLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
     service?: JsonNullValueInput | InputJsonValue
@@ -72622,6 +77365,9 @@ export namespace Prisma {
     discountGoods?: IntFieldUpdateOperationsInput | number
     packingFee?: IntFieldUpdateOperationsInput | number
     shippingFee?: IntFieldUpdateOperationsInput | number
+    shippingBaseFee?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingSurcharge?: NullableIntFieldUpdateOperationsInput | number | null
+    surchargePolicyVersion?: NullableIntFieldUpdateOperationsInput | number | null
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
     voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -72653,6 +77399,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: number
     buyerEmail: string
+    buyerFirstName?: string | null
+    buyerLastName?: string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
     service: JsonNullValueInput | InputJsonValue
@@ -72663,6 +77412,9 @@ export namespace Prisma {
     discountGoods?: number
     packingFee: number
     shippingFee: number
+    shippingBaseFee?: number | null
+    shippingSurcharge?: number | null
+    surchargePolicyVersion?: number | null
     discountShipping?: number
     total: number
     voucherCode?: string | null
@@ -72684,6 +77436,9 @@ export namespace Prisma {
     paymentHold?: BoolFieldUpdateOperationsInput | boolean
     shippingCostRevision?: IntFieldUpdateOperationsInput | number
     buyerEmail?: StringFieldUpdateOperationsInput | string
+    buyerFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    buyerLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
     service?: JsonNullValueInput | InputJsonValue
@@ -72694,6 +77449,9 @@ export namespace Prisma {
     discountGoods?: IntFieldUpdateOperationsInput | number
     packingFee?: IntFieldUpdateOperationsInput | number
     shippingFee?: IntFieldUpdateOperationsInput | number
+    shippingBaseFee?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingSurcharge?: NullableIntFieldUpdateOperationsInput | number | null
+    surchargePolicyVersion?: NullableIntFieldUpdateOperationsInput | number | null
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
     voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -72715,6 +77473,9 @@ export namespace Prisma {
     paymentHold?: BoolFieldUpdateOperationsInput | boolean
     shippingCostRevision?: IntFieldUpdateOperationsInput | number
     buyerEmail?: StringFieldUpdateOperationsInput | string
+    buyerFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    buyerLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
     service?: JsonNullValueInput | InputJsonValue
@@ -72725,6 +77486,9 @@ export namespace Prisma {
     discountGoods?: IntFieldUpdateOperationsInput | number
     packingFee?: IntFieldUpdateOperationsInput | number
     shippingFee?: IntFieldUpdateOperationsInput | number
+    shippingBaseFee?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingSurcharge?: NullableIntFieldUpdateOperationsInput | number | null
+    surchargePolicyVersion?: NullableIntFieldUpdateOperationsInput | number | null
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
     voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -76625,6 +81389,12 @@ export namespace Prisma {
     none?: RetailPackingRuleWhereInput
   }
 
+  export type RetailPackageProfileListRelationFilter = {
+    every?: RetailPackageProfileWhereInput
+    some?: RetailPackageProfileWhereInput
+    none?: RetailPackageProfileWhereInput
+  }
+
   export type TransactionItemListRelationFilter = {
     every?: TransactionItemWhereInput
     some?: TransactionItemWhereInput
@@ -76666,6 +81436,10 @@ export namespace Prisma {
   }
 
   export type RetailPackingRuleOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type RetailPackageProfileOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -77312,6 +82086,225 @@ export namespace Prisma {
     _max?: NestedJsonFilter<$PrismaModel>
   }
 
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type ProductNullableScalarRelationFilter = {
+    is?: ProductWhereInput | null
+    isNot?: ProductWhereInput | null
+  }
+
+  export type RetailPackageProfileEventListRelationFilter = {
+    every?: RetailPackageProfileEventWhereInput
+    some?: RetailPackageProfileEventWhereInput
+    none?: RetailPackageProfileEventWhereInput
+  }
+
+  export type RetailPackageProfileEventOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type RetailPackageProfileCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    scope?: SortOrder
+    categoryId?: SortOrder
+    productId?: SortOrder
+    variantId?: SortOrder
+    maxPieces?: SortOrder
+    weightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    active?: SortOrder
+    version?: SortOrder
+    approvedById?: SortOrder
+    approvedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailPackageProfileAvgOrderByAggregateInput = {
+    id?: SortOrder
+    categoryId?: SortOrder
+    productId?: SortOrder
+    variantId?: SortOrder
+    maxPieces?: SortOrder
+    weightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    version?: SortOrder
+    approvedById?: SortOrder
+  }
+
+  export type RetailPackageProfileMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    scope?: SortOrder
+    categoryId?: SortOrder
+    productId?: SortOrder
+    variantId?: SortOrder
+    maxPieces?: SortOrder
+    weightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    active?: SortOrder
+    version?: SortOrder
+    approvedById?: SortOrder
+    approvedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailPackageProfileMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    scope?: SortOrder
+    categoryId?: SortOrder
+    productId?: SortOrder
+    variantId?: SortOrder
+    maxPieces?: SortOrder
+    weightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    active?: SortOrder
+    version?: SortOrder
+    approvedById?: SortOrder
+    approvedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailPackageProfileSumOrderByAggregateInput = {
+    id?: SortOrder
+    categoryId?: SortOrder
+    productId?: SortOrder
+    variantId?: SortOrder
+    maxPieces?: SortOrder
+    weightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    version?: SortOrder
+    approvedById?: SortOrder
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type RetailPackageProfileScalarRelationFilter = {
+    is?: RetailPackageProfileWhereInput
+    isNot?: RetailPackageProfileWhereInput
+  }
+
+  export type RetailPackageProfileEventCountOrderByAggregateInput = {
+    id?: SortOrder
+    profileId?: SortOrder
+    version?: SortOrder
+    snapshot?: SortOrder
+    actorId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type RetailPackageProfileEventAvgOrderByAggregateInput = {
+    id?: SortOrder
+    profileId?: SortOrder
+    version?: SortOrder
+    actorId?: SortOrder
+  }
+
+  export type RetailPackageProfileEventMaxOrderByAggregateInput = {
+    id?: SortOrder
+    profileId?: SortOrder
+    version?: SortOrder
+    actorId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type RetailPackageProfileEventMinOrderByAggregateInput = {
+    id?: SortOrder
+    profileId?: SortOrder
+    version?: SortOrder
+    actorId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type RetailPackageProfileEventSumOrderByAggregateInput = {
+    id?: SortOrder
+    profileId?: SortOrder
+    version?: SortOrder
+    actorId?: SortOrder
+  }
+
+  export type RetailShippingSurchargePolicyCountOrderByAggregateInput = {
+    id?: SortOrder
+    version?: SortOrder
+    active?: SortOrder
+    percentage?: SortOrder
+    approvedById?: SortOrder
+    approvedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailShippingSurchargePolicyAvgOrderByAggregateInput = {
+    id?: SortOrder
+    version?: SortOrder
+    percentage?: SortOrder
+    approvedById?: SortOrder
+  }
+
+  export type RetailShippingSurchargePolicyMaxOrderByAggregateInput = {
+    id?: SortOrder
+    version?: SortOrder
+    active?: SortOrder
+    percentage?: SortOrder
+    approvedById?: SortOrder
+    approvedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailShippingSurchargePolicyMinOrderByAggregateInput = {
+    id?: SortOrder
+    version?: SortOrder
+    active?: SortOrder
+    percentage?: SortOrder
+    approvedById?: SortOrder
+    approvedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailShippingSurchargePolicySumOrderByAggregateInput = {
+    id?: SortOrder
+    version?: SortOrder
+    percentage?: SortOrder
+    approvedById?: SortOrder
+  }
+
   export type UuidFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -77322,6 +82315,29 @@ export namespace Prisma {
     gte?: string | StringFieldRefInput<$PrismaModel>
     mode?: QueryMode
     not?: NestedUuidFilter<$PrismaModel> | string
+  }
+  export type JsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
   export type OnlineOrderStatusHistoryListRelationFilter = {
@@ -77405,6 +82421,9 @@ export namespace Prisma {
     paymentHold?: SortOrder
     shippingCostRevision?: SortOrder
     buyerEmail?: SortOrder
+    buyerFirstName?: SortOrder
+    buyerLastName?: SortOrder
+    billingAddress?: SortOrder
     destination?: SortOrder
     origin?: SortOrder
     service?: SortOrder
@@ -77415,6 +82434,9 @@ export namespace Prisma {
     discountGoods?: SortOrder
     packingFee?: SortOrder
     shippingFee?: SortOrder
+    shippingBaseFee?: SortOrder
+    shippingSurcharge?: SortOrder
+    surchargePolicyVersion?: SortOrder
     discountShipping?: SortOrder
     total?: SortOrder
     voucherCode?: SortOrder
@@ -77432,6 +82454,9 @@ export namespace Prisma {
     discountGoods?: SortOrder
     packingFee?: SortOrder
     shippingFee?: SortOrder
+    shippingBaseFee?: SortOrder
+    shippingSurcharge?: SortOrder
+    surchargePolicyVersion?: SortOrder
     discountShipping?: SortOrder
     total?: SortOrder
     voucherAmount?: SortOrder
@@ -77449,12 +82474,17 @@ export namespace Prisma {
     paymentHold?: SortOrder
     shippingCostRevision?: SortOrder
     buyerEmail?: SortOrder
+    buyerFirstName?: SortOrder
+    buyerLastName?: SortOrder
     packageVersion?: SortOrder
     packingFeePolicyVersion?: SortOrder
     itemSubtotal?: SortOrder
     discountGoods?: SortOrder
     packingFee?: SortOrder
     shippingFee?: SortOrder
+    shippingBaseFee?: SortOrder
+    shippingSurcharge?: SortOrder
+    surchargePolicyVersion?: SortOrder
     discountShipping?: SortOrder
     total?: SortOrder
     voucherCode?: SortOrder
@@ -77476,12 +82506,17 @@ export namespace Prisma {
     paymentHold?: SortOrder
     shippingCostRevision?: SortOrder
     buyerEmail?: SortOrder
+    buyerFirstName?: SortOrder
+    buyerLastName?: SortOrder
     packageVersion?: SortOrder
     packingFeePolicyVersion?: SortOrder
     itemSubtotal?: SortOrder
     discountGoods?: SortOrder
     packingFee?: SortOrder
     shippingFee?: SortOrder
+    shippingBaseFee?: SortOrder
+    shippingSurcharge?: SortOrder
+    surchargePolicyVersion?: SortOrder
     discountShipping?: SortOrder
     total?: SortOrder
     voucherCode?: SortOrder
@@ -77499,6 +82534,9 @@ export namespace Prisma {
     discountGoods?: SortOrder
     packingFee?: SortOrder
     shippingFee?: SortOrder
+    shippingBaseFee?: SortOrder
+    shippingSurcharge?: SortOrder
+    surchargePolicyVersion?: SortOrder
     discountShipping?: SortOrder
     total?: SortOrder
     voucherAmount?: SortOrder
@@ -77518,6 +82556,32 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedStringFilter<$PrismaModel>
     _max?: NestedStringFilter<$PrismaModel>
+  }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
   }
 
   export type OnlineOrderScalarRelationFilter = {
@@ -77997,17 +83061,6 @@ export namespace Prisma {
     actorId?: SortOrder
   }
 
-  export type DateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
   export type RetailParcelWorkEventListRelationFilter = {
     every?: RetailParcelWorkEventWhereInput
     some?: RetailParcelWorkEventWhereInput
@@ -78100,20 +83153,6 @@ export namespace Prisma {
     heightMm?: SortOrder
     version?: SortOrder
     updatedById?: SortOrder
-  }
-
-  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type RetailParcelWorkScalarRelationFilter = {
@@ -78720,29 +83759,6 @@ export namespace Prisma {
     mode?: QueryMode
     not?: NestedUuidNullableFilter<$PrismaModel> | string | null
   }
-  export type JsonNullableFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
 
   export type CustomerNullableScalarRelationFilter = {
     is?: CustomerWhereInput | null
@@ -78858,32 +83874,6 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
     _max?: NestedStringNullableFilter<$PrismaModel>
-  }
-  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedJsonNullableFilter<$PrismaModel>
-    _max?: NestedJsonNullableFilter<$PrismaModel>
   }
 
   export type TransactionScalarRelationFilter = {
@@ -80191,6 +85181,13 @@ export namespace Prisma {
     connect?: RetailPackingRuleWhereUniqueInput | RetailPackingRuleWhereUniqueInput[]
   }
 
+  export type RetailPackageProfileCreateNestedManyWithoutProductInput = {
+    create?: XOR<RetailPackageProfileCreateWithoutProductInput, RetailPackageProfileUncheckedCreateWithoutProductInput> | RetailPackageProfileCreateWithoutProductInput[] | RetailPackageProfileUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: RetailPackageProfileCreateOrConnectWithoutProductInput | RetailPackageProfileCreateOrConnectWithoutProductInput[]
+    createMany?: RetailPackageProfileCreateManyProductInputEnvelope
+    connect?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+  }
+
   export type TransactionItemCreateNestedManyWithoutProductInput = {
     create?: XOR<TransactionItemCreateWithoutProductInput, TransactionItemUncheckedCreateWithoutProductInput> | TransactionItemCreateWithoutProductInput[] | TransactionItemUncheckedCreateWithoutProductInput[]
     connectOrCreate?: TransactionItemCreateOrConnectWithoutProductInput | TransactionItemCreateOrConnectWithoutProductInput[]
@@ -80245,6 +85242,13 @@ export namespace Prisma {
     connectOrCreate?: RetailPackingRuleCreateOrConnectWithoutProductInput | RetailPackingRuleCreateOrConnectWithoutProductInput[]
     createMany?: RetailPackingRuleCreateManyProductInputEnvelope
     connect?: RetailPackingRuleWhereUniqueInput | RetailPackingRuleWhereUniqueInput[]
+  }
+
+  export type RetailPackageProfileUncheckedCreateNestedManyWithoutProductInput = {
+    create?: XOR<RetailPackageProfileCreateWithoutProductInput, RetailPackageProfileUncheckedCreateWithoutProductInput> | RetailPackageProfileCreateWithoutProductInput[] | RetailPackageProfileUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: RetailPackageProfileCreateOrConnectWithoutProductInput | RetailPackageProfileCreateOrConnectWithoutProductInput[]
+    createMany?: RetailPackageProfileCreateManyProductInputEnvelope
+    connect?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
   }
 
   export type TransactionItemUncheckedCreateNestedManyWithoutProductInput = {
@@ -80342,6 +85346,20 @@ export namespace Prisma {
     update?: RetailPackingRuleUpdateWithWhereUniqueWithoutProductInput | RetailPackingRuleUpdateWithWhereUniqueWithoutProductInput[]
     updateMany?: RetailPackingRuleUpdateManyWithWhereWithoutProductInput | RetailPackingRuleUpdateManyWithWhereWithoutProductInput[]
     deleteMany?: RetailPackingRuleScalarWhereInput | RetailPackingRuleScalarWhereInput[]
+  }
+
+  export type RetailPackageProfileUpdateManyWithoutProductNestedInput = {
+    create?: XOR<RetailPackageProfileCreateWithoutProductInput, RetailPackageProfileUncheckedCreateWithoutProductInput> | RetailPackageProfileCreateWithoutProductInput[] | RetailPackageProfileUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: RetailPackageProfileCreateOrConnectWithoutProductInput | RetailPackageProfileCreateOrConnectWithoutProductInput[]
+    upsert?: RetailPackageProfileUpsertWithWhereUniqueWithoutProductInput | RetailPackageProfileUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: RetailPackageProfileCreateManyProductInputEnvelope
+    set?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+    disconnect?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+    delete?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+    connect?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+    update?: RetailPackageProfileUpdateWithWhereUniqueWithoutProductInput | RetailPackageProfileUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: RetailPackageProfileUpdateManyWithWhereWithoutProductInput | RetailPackageProfileUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: RetailPackageProfileScalarWhereInput | RetailPackageProfileScalarWhereInput[]
   }
 
   export type TransactionItemUpdateManyWithoutProductNestedInput = {
@@ -80456,6 +85474,20 @@ export namespace Prisma {
     deleteMany?: RetailPackingRuleScalarWhereInput | RetailPackingRuleScalarWhereInput[]
   }
 
+  export type RetailPackageProfileUncheckedUpdateManyWithoutProductNestedInput = {
+    create?: XOR<RetailPackageProfileCreateWithoutProductInput, RetailPackageProfileUncheckedCreateWithoutProductInput> | RetailPackageProfileCreateWithoutProductInput[] | RetailPackageProfileUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: RetailPackageProfileCreateOrConnectWithoutProductInput | RetailPackageProfileCreateOrConnectWithoutProductInput[]
+    upsert?: RetailPackageProfileUpsertWithWhereUniqueWithoutProductInput | RetailPackageProfileUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: RetailPackageProfileCreateManyProductInputEnvelope
+    set?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+    disconnect?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+    delete?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+    connect?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+    update?: RetailPackageProfileUpdateWithWhereUniqueWithoutProductInput | RetailPackageProfileUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: RetailPackageProfileUpdateManyWithWhereWithoutProductInput | RetailPackageProfileUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: RetailPackageProfileScalarWhereInput | RetailPackageProfileScalarWhereInput[]
+  }
+
   export type TransactionItemUncheckedUpdateManyWithoutProductNestedInput = {
     create?: XOR<TransactionItemCreateWithoutProductInput, TransactionItemUncheckedCreateWithoutProductInput> | TransactionItemCreateWithoutProductInput[] | TransactionItemUncheckedCreateWithoutProductInput[]
     connectOrCreate?: TransactionItemCreateOrConnectWithoutProductInput | TransactionItemCreateOrConnectWithoutProductInput[]
@@ -80554,6 +85586,13 @@ export namespace Prisma {
     connect?: RetailPackingRuleWhereUniqueInput | RetailPackingRuleWhereUniqueInput[]
   }
 
+  export type RetailPackageProfileCreateNestedManyWithoutVariantInput = {
+    create?: XOR<RetailPackageProfileCreateWithoutVariantInput, RetailPackageProfileUncheckedCreateWithoutVariantInput> | RetailPackageProfileCreateWithoutVariantInput[] | RetailPackageProfileUncheckedCreateWithoutVariantInput[]
+    connectOrCreate?: RetailPackageProfileCreateOrConnectWithoutVariantInput | RetailPackageProfileCreateOrConnectWithoutVariantInput[]
+    createMany?: RetailPackageProfileCreateManyVariantInputEnvelope
+    connect?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+  }
+
   export type ProductCreateNestedOneWithoutVariantsInput = {
     create?: XOR<ProductCreateWithoutVariantsInput, ProductUncheckedCreateWithoutVariantsInput>
     connectOrCreate?: ProductCreateOrConnectWithoutVariantsInput
@@ -80572,6 +85611,13 @@ export namespace Prisma {
     connectOrCreate?: RetailPackingRuleCreateOrConnectWithoutVariantInput | RetailPackingRuleCreateOrConnectWithoutVariantInput[]
     createMany?: RetailPackingRuleCreateManyVariantInputEnvelope
     connect?: RetailPackingRuleWhereUniqueInput | RetailPackingRuleWhereUniqueInput[]
+  }
+
+  export type RetailPackageProfileUncheckedCreateNestedManyWithoutVariantInput = {
+    create?: XOR<RetailPackageProfileCreateWithoutVariantInput, RetailPackageProfileUncheckedCreateWithoutVariantInput> | RetailPackageProfileCreateWithoutVariantInput[] | RetailPackageProfileUncheckedCreateWithoutVariantInput[]
+    connectOrCreate?: RetailPackageProfileCreateOrConnectWithoutVariantInput | RetailPackageProfileCreateOrConnectWithoutVariantInput[]
+    createMany?: RetailPackageProfileCreateManyVariantInputEnvelope
+    connect?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
   }
 
   export type DateTimeFieldUpdateOperationsInput = {
@@ -80604,6 +85650,20 @@ export namespace Prisma {
     update?: RetailPackingRuleUpdateWithWhereUniqueWithoutVariantInput | RetailPackingRuleUpdateWithWhereUniqueWithoutVariantInput[]
     updateMany?: RetailPackingRuleUpdateManyWithWhereWithoutVariantInput | RetailPackingRuleUpdateManyWithWhereWithoutVariantInput[]
     deleteMany?: RetailPackingRuleScalarWhereInput | RetailPackingRuleScalarWhereInput[]
+  }
+
+  export type RetailPackageProfileUpdateManyWithoutVariantNestedInput = {
+    create?: XOR<RetailPackageProfileCreateWithoutVariantInput, RetailPackageProfileUncheckedCreateWithoutVariantInput> | RetailPackageProfileCreateWithoutVariantInput[] | RetailPackageProfileUncheckedCreateWithoutVariantInput[]
+    connectOrCreate?: RetailPackageProfileCreateOrConnectWithoutVariantInput | RetailPackageProfileCreateOrConnectWithoutVariantInput[]
+    upsert?: RetailPackageProfileUpsertWithWhereUniqueWithoutVariantInput | RetailPackageProfileUpsertWithWhereUniqueWithoutVariantInput[]
+    createMany?: RetailPackageProfileCreateManyVariantInputEnvelope
+    set?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+    disconnect?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+    delete?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+    connect?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+    update?: RetailPackageProfileUpdateWithWhereUniqueWithoutVariantInput | RetailPackageProfileUpdateWithWhereUniqueWithoutVariantInput[]
+    updateMany?: RetailPackageProfileUpdateManyWithWhereWithoutVariantInput | RetailPackageProfileUpdateManyWithWhereWithoutVariantInput[]
+    deleteMany?: RetailPackageProfileScalarWhereInput | RetailPackageProfileScalarWhereInput[]
   }
 
   export type ProductUpdateOneRequiredWithoutVariantsNestedInput = {
@@ -80642,6 +85702,20 @@ export namespace Prisma {
     deleteMany?: RetailPackingRuleScalarWhereInput | RetailPackingRuleScalarWhereInput[]
   }
 
+  export type RetailPackageProfileUncheckedUpdateManyWithoutVariantNestedInput = {
+    create?: XOR<RetailPackageProfileCreateWithoutVariantInput, RetailPackageProfileUncheckedCreateWithoutVariantInput> | RetailPackageProfileCreateWithoutVariantInput[] | RetailPackageProfileUncheckedCreateWithoutVariantInput[]
+    connectOrCreate?: RetailPackageProfileCreateOrConnectWithoutVariantInput | RetailPackageProfileCreateOrConnectWithoutVariantInput[]
+    upsert?: RetailPackageProfileUpsertWithWhereUniqueWithoutVariantInput | RetailPackageProfileUpsertWithWhereUniqueWithoutVariantInput[]
+    createMany?: RetailPackageProfileCreateManyVariantInputEnvelope
+    set?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+    disconnect?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+    delete?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+    connect?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+    update?: RetailPackageProfileUpdateWithWhereUniqueWithoutVariantInput | RetailPackageProfileUpdateWithWhereUniqueWithoutVariantInput[]
+    updateMany?: RetailPackageProfileUpdateManyWithWhereWithoutVariantInput | RetailPackageProfileUpdateManyWithWhereWithoutVariantInput[]
+    deleteMany?: RetailPackageProfileScalarWhereInput | RetailPackageProfileScalarWhereInput[]
+  }
+
   export type ProductCreateNestedManyWithoutCategoryInput = {
     create?: XOR<ProductCreateWithoutCategoryInput, ProductUncheckedCreateWithoutCategoryInput> | ProductCreateWithoutCategoryInput[] | ProductUncheckedCreateWithoutCategoryInput[]
     connectOrCreate?: ProductCreateOrConnectWithoutCategoryInput | ProductCreateOrConnectWithoutCategoryInput[]
@@ -80649,11 +85723,25 @@ export namespace Prisma {
     connect?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
   }
 
+  export type RetailPackageProfileCreateNestedManyWithoutCategoryInput = {
+    create?: XOR<RetailPackageProfileCreateWithoutCategoryInput, RetailPackageProfileUncheckedCreateWithoutCategoryInput> | RetailPackageProfileCreateWithoutCategoryInput[] | RetailPackageProfileUncheckedCreateWithoutCategoryInput[]
+    connectOrCreate?: RetailPackageProfileCreateOrConnectWithoutCategoryInput | RetailPackageProfileCreateOrConnectWithoutCategoryInput[]
+    createMany?: RetailPackageProfileCreateManyCategoryInputEnvelope
+    connect?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+  }
+
   export type ProductUncheckedCreateNestedManyWithoutCategoryInput = {
     create?: XOR<ProductCreateWithoutCategoryInput, ProductUncheckedCreateWithoutCategoryInput> | ProductCreateWithoutCategoryInput[] | ProductUncheckedCreateWithoutCategoryInput[]
     connectOrCreate?: ProductCreateOrConnectWithoutCategoryInput | ProductCreateOrConnectWithoutCategoryInput[]
     createMany?: ProductCreateManyCategoryInputEnvelope
     connect?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+  }
+
+  export type RetailPackageProfileUncheckedCreateNestedManyWithoutCategoryInput = {
+    create?: XOR<RetailPackageProfileCreateWithoutCategoryInput, RetailPackageProfileUncheckedCreateWithoutCategoryInput> | RetailPackageProfileCreateWithoutCategoryInput[] | RetailPackageProfileUncheckedCreateWithoutCategoryInput[]
+    connectOrCreate?: RetailPackageProfileCreateOrConnectWithoutCategoryInput | RetailPackageProfileCreateOrConnectWithoutCategoryInput[]
+    createMany?: RetailPackageProfileCreateManyCategoryInputEnvelope
+    connect?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
   }
 
   export type ProductUpdateManyWithoutCategoryNestedInput = {
@@ -80670,6 +85758,20 @@ export namespace Prisma {
     deleteMany?: ProductScalarWhereInput | ProductScalarWhereInput[]
   }
 
+  export type RetailPackageProfileUpdateManyWithoutCategoryNestedInput = {
+    create?: XOR<RetailPackageProfileCreateWithoutCategoryInput, RetailPackageProfileUncheckedCreateWithoutCategoryInput> | RetailPackageProfileCreateWithoutCategoryInput[] | RetailPackageProfileUncheckedCreateWithoutCategoryInput[]
+    connectOrCreate?: RetailPackageProfileCreateOrConnectWithoutCategoryInput | RetailPackageProfileCreateOrConnectWithoutCategoryInput[]
+    upsert?: RetailPackageProfileUpsertWithWhereUniqueWithoutCategoryInput | RetailPackageProfileUpsertWithWhereUniqueWithoutCategoryInput[]
+    createMany?: RetailPackageProfileCreateManyCategoryInputEnvelope
+    set?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+    disconnect?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+    delete?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+    connect?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+    update?: RetailPackageProfileUpdateWithWhereUniqueWithoutCategoryInput | RetailPackageProfileUpdateWithWhereUniqueWithoutCategoryInput[]
+    updateMany?: RetailPackageProfileUpdateManyWithWhereWithoutCategoryInput | RetailPackageProfileUpdateManyWithWhereWithoutCategoryInput[]
+    deleteMany?: RetailPackageProfileScalarWhereInput | RetailPackageProfileScalarWhereInput[]
+  }
+
   export type ProductUncheckedUpdateManyWithoutCategoryNestedInput = {
     create?: XOR<ProductCreateWithoutCategoryInput, ProductUncheckedCreateWithoutCategoryInput> | ProductCreateWithoutCategoryInput[] | ProductUncheckedCreateWithoutCategoryInput[]
     connectOrCreate?: ProductCreateOrConnectWithoutCategoryInput | ProductCreateOrConnectWithoutCategoryInput[]
@@ -80682,6 +85784,20 @@ export namespace Prisma {
     update?: ProductUpdateWithWhereUniqueWithoutCategoryInput | ProductUpdateWithWhereUniqueWithoutCategoryInput[]
     updateMany?: ProductUpdateManyWithWhereWithoutCategoryInput | ProductUpdateManyWithWhereWithoutCategoryInput[]
     deleteMany?: ProductScalarWhereInput | ProductScalarWhereInput[]
+  }
+
+  export type RetailPackageProfileUncheckedUpdateManyWithoutCategoryNestedInput = {
+    create?: XOR<RetailPackageProfileCreateWithoutCategoryInput, RetailPackageProfileUncheckedCreateWithoutCategoryInput> | RetailPackageProfileCreateWithoutCategoryInput[] | RetailPackageProfileUncheckedCreateWithoutCategoryInput[]
+    connectOrCreate?: RetailPackageProfileCreateOrConnectWithoutCategoryInput | RetailPackageProfileCreateOrConnectWithoutCategoryInput[]
+    upsert?: RetailPackageProfileUpsertWithWhereUniqueWithoutCategoryInput | RetailPackageProfileUpsertWithWhereUniqueWithoutCategoryInput[]
+    createMany?: RetailPackageProfileCreateManyCategoryInputEnvelope
+    set?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+    disconnect?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+    delete?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+    connect?: RetailPackageProfileWhereUniqueInput | RetailPackageProfileWhereUniqueInput[]
+    update?: RetailPackageProfileUpdateWithWhereUniqueWithoutCategoryInput | RetailPackageProfileUpdateWithWhereUniqueWithoutCategoryInput[]
+    updateMany?: RetailPackageProfileUpdateManyWithWhereWithoutCategoryInput | RetailPackageProfileUpdateManyWithWhereWithoutCategoryInput[]
+    deleteMany?: RetailPackageProfileScalarWhereInput | RetailPackageProfileScalarWhereInput[]
   }
 
   export type NullableFloatFieldUpdateOperationsInput = {
@@ -80720,6 +85836,114 @@ export namespace Prisma {
     delete?: ProductVariantWhereInput | boolean
     connect?: ProductVariantWhereUniqueInput
     update?: XOR<XOR<ProductVariantUpdateToOneWithWhereWithoutPackingRulesInput, ProductVariantUpdateWithoutPackingRulesInput>, ProductVariantUncheckedUpdateWithoutPackingRulesInput>
+  }
+
+  export type CatalogCategoryCreateNestedOneWithoutPackageProfilesInput = {
+    create?: XOR<CatalogCategoryCreateWithoutPackageProfilesInput, CatalogCategoryUncheckedCreateWithoutPackageProfilesInput>
+    connectOrCreate?: CatalogCategoryCreateOrConnectWithoutPackageProfilesInput
+    connect?: CatalogCategoryWhereUniqueInput
+  }
+
+  export type ProductCreateNestedOneWithoutPackageProfilesInput = {
+    create?: XOR<ProductCreateWithoutPackageProfilesInput, ProductUncheckedCreateWithoutPackageProfilesInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutPackageProfilesInput
+    connect?: ProductWhereUniqueInput
+  }
+
+  export type ProductVariantCreateNestedOneWithoutPackageProfilesInput = {
+    create?: XOR<ProductVariantCreateWithoutPackageProfilesInput, ProductVariantUncheckedCreateWithoutPackageProfilesInput>
+    connectOrCreate?: ProductVariantCreateOrConnectWithoutPackageProfilesInput
+    connect?: ProductVariantWhereUniqueInput
+  }
+
+  export type RetailPackageProfileEventCreateNestedManyWithoutProfileInput = {
+    create?: XOR<RetailPackageProfileEventCreateWithoutProfileInput, RetailPackageProfileEventUncheckedCreateWithoutProfileInput> | RetailPackageProfileEventCreateWithoutProfileInput[] | RetailPackageProfileEventUncheckedCreateWithoutProfileInput[]
+    connectOrCreate?: RetailPackageProfileEventCreateOrConnectWithoutProfileInput | RetailPackageProfileEventCreateOrConnectWithoutProfileInput[]
+    createMany?: RetailPackageProfileEventCreateManyProfileInputEnvelope
+    connect?: RetailPackageProfileEventWhereUniqueInput | RetailPackageProfileEventWhereUniqueInput[]
+  }
+
+  export type RetailPackageProfileEventUncheckedCreateNestedManyWithoutProfileInput = {
+    create?: XOR<RetailPackageProfileEventCreateWithoutProfileInput, RetailPackageProfileEventUncheckedCreateWithoutProfileInput> | RetailPackageProfileEventCreateWithoutProfileInput[] | RetailPackageProfileEventUncheckedCreateWithoutProfileInput[]
+    connectOrCreate?: RetailPackageProfileEventCreateOrConnectWithoutProfileInput | RetailPackageProfileEventCreateOrConnectWithoutProfileInput[]
+    createMany?: RetailPackageProfileEventCreateManyProfileInputEnvelope
+    connect?: RetailPackageProfileEventWhereUniqueInput | RetailPackageProfileEventWhereUniqueInput[]
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
+  }
+
+  export type CatalogCategoryUpdateOneWithoutPackageProfilesNestedInput = {
+    create?: XOR<CatalogCategoryCreateWithoutPackageProfilesInput, CatalogCategoryUncheckedCreateWithoutPackageProfilesInput>
+    connectOrCreate?: CatalogCategoryCreateOrConnectWithoutPackageProfilesInput
+    upsert?: CatalogCategoryUpsertWithoutPackageProfilesInput
+    disconnect?: CatalogCategoryWhereInput | boolean
+    delete?: CatalogCategoryWhereInput | boolean
+    connect?: CatalogCategoryWhereUniqueInput
+    update?: XOR<XOR<CatalogCategoryUpdateToOneWithWhereWithoutPackageProfilesInput, CatalogCategoryUpdateWithoutPackageProfilesInput>, CatalogCategoryUncheckedUpdateWithoutPackageProfilesInput>
+  }
+
+  export type ProductUpdateOneWithoutPackageProfilesNestedInput = {
+    create?: XOR<ProductCreateWithoutPackageProfilesInput, ProductUncheckedCreateWithoutPackageProfilesInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutPackageProfilesInput
+    upsert?: ProductUpsertWithoutPackageProfilesInput
+    disconnect?: ProductWhereInput | boolean
+    delete?: ProductWhereInput | boolean
+    connect?: ProductWhereUniqueInput
+    update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutPackageProfilesInput, ProductUpdateWithoutPackageProfilesInput>, ProductUncheckedUpdateWithoutPackageProfilesInput>
+  }
+
+  export type ProductVariantUpdateOneWithoutPackageProfilesNestedInput = {
+    create?: XOR<ProductVariantCreateWithoutPackageProfilesInput, ProductVariantUncheckedCreateWithoutPackageProfilesInput>
+    connectOrCreate?: ProductVariantCreateOrConnectWithoutPackageProfilesInput
+    upsert?: ProductVariantUpsertWithoutPackageProfilesInput
+    disconnect?: ProductVariantWhereInput | boolean
+    delete?: ProductVariantWhereInput | boolean
+    connect?: ProductVariantWhereUniqueInput
+    update?: XOR<XOR<ProductVariantUpdateToOneWithWhereWithoutPackageProfilesInput, ProductVariantUpdateWithoutPackageProfilesInput>, ProductVariantUncheckedUpdateWithoutPackageProfilesInput>
+  }
+
+  export type RetailPackageProfileEventUpdateManyWithoutProfileNestedInput = {
+    create?: XOR<RetailPackageProfileEventCreateWithoutProfileInput, RetailPackageProfileEventUncheckedCreateWithoutProfileInput> | RetailPackageProfileEventCreateWithoutProfileInput[] | RetailPackageProfileEventUncheckedCreateWithoutProfileInput[]
+    connectOrCreate?: RetailPackageProfileEventCreateOrConnectWithoutProfileInput | RetailPackageProfileEventCreateOrConnectWithoutProfileInput[]
+    upsert?: RetailPackageProfileEventUpsertWithWhereUniqueWithoutProfileInput | RetailPackageProfileEventUpsertWithWhereUniqueWithoutProfileInput[]
+    createMany?: RetailPackageProfileEventCreateManyProfileInputEnvelope
+    set?: RetailPackageProfileEventWhereUniqueInput | RetailPackageProfileEventWhereUniqueInput[]
+    disconnect?: RetailPackageProfileEventWhereUniqueInput | RetailPackageProfileEventWhereUniqueInput[]
+    delete?: RetailPackageProfileEventWhereUniqueInput | RetailPackageProfileEventWhereUniqueInput[]
+    connect?: RetailPackageProfileEventWhereUniqueInput | RetailPackageProfileEventWhereUniqueInput[]
+    update?: RetailPackageProfileEventUpdateWithWhereUniqueWithoutProfileInput | RetailPackageProfileEventUpdateWithWhereUniqueWithoutProfileInput[]
+    updateMany?: RetailPackageProfileEventUpdateManyWithWhereWithoutProfileInput | RetailPackageProfileEventUpdateManyWithWhereWithoutProfileInput[]
+    deleteMany?: RetailPackageProfileEventScalarWhereInput | RetailPackageProfileEventScalarWhereInput[]
+  }
+
+  export type RetailPackageProfileEventUncheckedUpdateManyWithoutProfileNestedInput = {
+    create?: XOR<RetailPackageProfileEventCreateWithoutProfileInput, RetailPackageProfileEventUncheckedCreateWithoutProfileInput> | RetailPackageProfileEventCreateWithoutProfileInput[] | RetailPackageProfileEventUncheckedCreateWithoutProfileInput[]
+    connectOrCreate?: RetailPackageProfileEventCreateOrConnectWithoutProfileInput | RetailPackageProfileEventCreateOrConnectWithoutProfileInput[]
+    upsert?: RetailPackageProfileEventUpsertWithWhereUniqueWithoutProfileInput | RetailPackageProfileEventUpsertWithWhereUniqueWithoutProfileInput[]
+    createMany?: RetailPackageProfileEventCreateManyProfileInputEnvelope
+    set?: RetailPackageProfileEventWhereUniqueInput | RetailPackageProfileEventWhereUniqueInput[]
+    disconnect?: RetailPackageProfileEventWhereUniqueInput | RetailPackageProfileEventWhereUniqueInput[]
+    delete?: RetailPackageProfileEventWhereUniqueInput | RetailPackageProfileEventWhereUniqueInput[]
+    connect?: RetailPackageProfileEventWhereUniqueInput | RetailPackageProfileEventWhereUniqueInput[]
+    update?: RetailPackageProfileEventUpdateWithWhereUniqueWithoutProfileInput | RetailPackageProfileEventUpdateWithWhereUniqueWithoutProfileInput[]
+    updateMany?: RetailPackageProfileEventUpdateManyWithWhereWithoutProfileInput | RetailPackageProfileEventUpdateManyWithWhereWithoutProfileInput[]
+    deleteMany?: RetailPackageProfileEventScalarWhereInput | RetailPackageProfileEventScalarWhereInput[]
+  }
+
+  export type RetailPackageProfileCreateNestedOneWithoutEventsInput = {
+    create?: XOR<RetailPackageProfileCreateWithoutEventsInput, RetailPackageProfileUncheckedCreateWithoutEventsInput>
+    connectOrCreate?: RetailPackageProfileCreateOrConnectWithoutEventsInput
+    connect?: RetailPackageProfileWhereUniqueInput
+  }
+
+  export type RetailPackageProfileUpdateOneRequiredWithoutEventsNestedInput = {
+    create?: XOR<RetailPackageProfileCreateWithoutEventsInput, RetailPackageProfileUncheckedCreateWithoutEventsInput>
+    connectOrCreate?: RetailPackageProfileCreateOrConnectWithoutEventsInput
+    upsert?: RetailPackageProfileUpsertWithoutEventsInput
+    connect?: RetailPackageProfileWhereUniqueInput
+    update?: XOR<XOR<RetailPackageProfileUpdateToOneWithWhereWithoutEventsInput, RetailPackageProfileUpdateWithoutEventsInput>, RetailPackageProfileUncheckedUpdateWithoutEventsInput>
   }
 
   export type OnlineOrderItemCreateNestedManyWithoutOrderInput = {
@@ -81362,10 +86586,6 @@ export namespace Prisma {
     connectOrCreate?: RetailParcelWorkEventCreateOrConnectWithoutWorkInput | RetailParcelWorkEventCreateOrConnectWithoutWorkInput[]
     createMany?: RetailParcelWorkEventCreateManyWorkInputEnvelope
     connect?: RetailParcelWorkEventWhereUniqueInput | RetailParcelWorkEventWhereUniqueInput[]
-  }
-
-  export type NullableDateTimeFieldUpdateOperationsInput = {
-    set?: Date | string | null
   }
 
   export type OnlineOrderUpdateOneRequiredWithoutParcelWorksNestedInput = {
@@ -83127,31 +88347,6 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
-  export type NestedUuidFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedUuidFilter<$PrismaModel> | string
-  }
-
-  export type NestedUuidWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedUuidWithAggregatesFilter<$PrismaModel> | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedStringFilter<$PrismaModel>
-    _max?: NestedStringFilter<$PrismaModel>
-  }
-
   export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -83177,29 +88372,29 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
-  export type NestedUuidNullableFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+  export type NestedUuidFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
     gte?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedUuidNullableFilter<$PrismaModel> | string | null
+    not?: NestedUuidFilter<$PrismaModel> | string
   }
 
-  export type NestedUuidNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+  export type NestedUuidWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
     gte?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedUuidNullableWithAggregatesFilter<$PrismaModel> | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
+    not?: NestedUuidWithAggregatesFilter<$PrismaModel> | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
   }
   export type NestedJsonNullableFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -83223,6 +88418,31 @@ export namespace Prisma {
     gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NestedUuidNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedUuidNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type NestedUuidNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedUuidNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
   export type UserCartCreateWithoutUserInput = {
@@ -83291,6 +88511,7 @@ export namespace Prisma {
     slug: string
     active?: boolean
     version?: number
+    packageProfiles?: RetailPackageProfileCreateNestedManyWithoutCategoryInput
   }
 
   export type CatalogCategoryUncheckedCreateWithoutProductsInput = {
@@ -83299,6 +88520,7 @@ export namespace Prisma {
     slug: string
     active?: boolean
     version?: number
+    packageProfiles?: RetailPackageProfileUncheckedCreateNestedManyWithoutCategoryInput
   }
 
   export type CatalogCategoryCreateOrConnectWithoutProductsInput = {
@@ -83366,6 +88588,55 @@ export namespace Prisma {
 
   export type RetailPackingRuleCreateManyProductInputEnvelope = {
     data: RetailPackingRuleCreateManyProductInput | RetailPackingRuleCreateManyProductInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type RetailPackageProfileCreateWithoutProductInput = {
+    name: string
+    scope: string
+    maxPieces: number
+    weightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    active?: boolean
+    version?: number
+    approvedById?: number | null
+    approvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    category?: CatalogCategoryCreateNestedOneWithoutPackageProfilesInput
+    variant?: ProductVariantCreateNestedOneWithoutPackageProfilesInput
+    events?: RetailPackageProfileEventCreateNestedManyWithoutProfileInput
+  }
+
+  export type RetailPackageProfileUncheckedCreateWithoutProductInput = {
+    id?: number
+    name: string
+    scope: string
+    categoryId?: number | null
+    variantId?: number | null
+    maxPieces: number
+    weightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    active?: boolean
+    version?: number
+    approvedById?: number | null
+    approvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: RetailPackageProfileEventUncheckedCreateNestedManyWithoutProfileInput
+  }
+
+  export type RetailPackageProfileCreateOrConnectWithoutProductInput = {
+    where: RetailPackageProfileWhereUniqueInput
+    create: XOR<RetailPackageProfileCreateWithoutProductInput, RetailPackageProfileUncheckedCreateWithoutProductInput>
+  }
+
+  export type RetailPackageProfileCreateManyProductInputEnvelope = {
+    data: RetailPackageProfileCreateManyProductInput | RetailPackageProfileCreateManyProductInput[]
     skipDuplicates?: boolean
   }
 
@@ -83507,6 +88778,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     retailPrices?: ProductPriceCreateNestedManyWithoutVariantInput
     packingRules?: RetailPackingRuleCreateNestedManyWithoutVariantInput
+    packageProfiles?: RetailPackageProfileCreateNestedManyWithoutVariantInput
   }
 
   export type ProductVariantUncheckedCreateWithoutProductInput = {
@@ -83527,6 +88799,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     retailPrices?: ProductPriceUncheckedCreateNestedManyWithoutVariantInput
     packingRules?: RetailPackingRuleUncheckedCreateNestedManyWithoutVariantInput
+    packageProfiles?: RetailPackageProfileUncheckedCreateNestedManyWithoutVariantInput
   }
 
   export type ProductVariantCreateOrConnectWithoutProductInput = {
@@ -83623,6 +88896,7 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     active?: BoolFieldUpdateOperationsInput | boolean
     version?: IntFieldUpdateOperationsInput | number
+    packageProfiles?: RetailPackageProfileUpdateManyWithoutCategoryNestedInput
   }
 
   export type CatalogCategoryUncheckedUpdateWithoutProductsInput = {
@@ -83631,6 +88905,7 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     active?: BoolFieldUpdateOperationsInput | boolean
     version?: IntFieldUpdateOperationsInput | number
+    packageProfiles?: RetailPackageProfileUncheckedUpdateManyWithoutCategoryNestedInput
   }
 
   export type ProductUnitUpsertWithWhereUniqueWithoutProductInput = {
@@ -83692,6 +88967,45 @@ export namespace Prisma {
     version?: IntFilter<"RetailPackingRule"> | number
     createdAt?: DateTimeFilter<"RetailPackingRule"> | Date | string
     updatedAt?: DateTimeFilter<"RetailPackingRule"> | Date | string
+  }
+
+  export type RetailPackageProfileUpsertWithWhereUniqueWithoutProductInput = {
+    where: RetailPackageProfileWhereUniqueInput
+    update: XOR<RetailPackageProfileUpdateWithoutProductInput, RetailPackageProfileUncheckedUpdateWithoutProductInput>
+    create: XOR<RetailPackageProfileCreateWithoutProductInput, RetailPackageProfileUncheckedCreateWithoutProductInput>
+  }
+
+  export type RetailPackageProfileUpdateWithWhereUniqueWithoutProductInput = {
+    where: RetailPackageProfileWhereUniqueInput
+    data: XOR<RetailPackageProfileUpdateWithoutProductInput, RetailPackageProfileUncheckedUpdateWithoutProductInput>
+  }
+
+  export type RetailPackageProfileUpdateManyWithWhereWithoutProductInput = {
+    where: RetailPackageProfileScalarWhereInput
+    data: XOR<RetailPackageProfileUpdateManyMutationInput, RetailPackageProfileUncheckedUpdateManyWithoutProductInput>
+  }
+
+  export type RetailPackageProfileScalarWhereInput = {
+    AND?: RetailPackageProfileScalarWhereInput | RetailPackageProfileScalarWhereInput[]
+    OR?: RetailPackageProfileScalarWhereInput[]
+    NOT?: RetailPackageProfileScalarWhereInput | RetailPackageProfileScalarWhereInput[]
+    id?: IntFilter<"RetailPackageProfile"> | number
+    name?: StringFilter<"RetailPackageProfile"> | string
+    scope?: StringFilter<"RetailPackageProfile"> | string
+    categoryId?: IntNullableFilter<"RetailPackageProfile"> | number | null
+    productId?: IntNullableFilter<"RetailPackageProfile"> | number | null
+    variantId?: IntNullableFilter<"RetailPackageProfile"> | number | null
+    maxPieces?: IntFilter<"RetailPackageProfile"> | number
+    weightGrams?: IntFilter<"RetailPackageProfile"> | number
+    lengthMm?: IntFilter<"RetailPackageProfile"> | number
+    widthMm?: IntFilter<"RetailPackageProfile"> | number
+    heightMm?: IntFilter<"RetailPackageProfile"> | number
+    active?: BoolFilter<"RetailPackageProfile"> | boolean
+    version?: IntFilter<"RetailPackageProfile"> | number
+    approvedById?: IntNullableFilter<"RetailPackageProfile"> | number | null
+    approvedAt?: DateTimeNullableFilter<"RetailPackageProfile"> | Date | string | null
+    createdAt?: DateTimeFilter<"RetailPackageProfile"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailPackageProfile"> | Date | string
   }
 
   export type TransactionItemUpsertWithWhereUniqueWithoutProductInput = {
@@ -83965,6 +89279,54 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type RetailPackageProfileCreateWithoutVariantInput = {
+    name: string
+    scope: string
+    maxPieces: number
+    weightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    active?: boolean
+    version?: number
+    approvedById?: number | null
+    approvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    category?: CatalogCategoryCreateNestedOneWithoutPackageProfilesInput
+    product?: ProductCreateNestedOneWithoutPackageProfilesInput
+    events?: RetailPackageProfileEventCreateNestedManyWithoutProfileInput
+  }
+
+  export type RetailPackageProfileUncheckedCreateWithoutVariantInput = {
+    id?: number
+    name: string
+    scope: string
+    categoryId?: number | null
+    maxPieces: number
+    weightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    active?: boolean
+    version?: number
+    approvedById?: number | null
+    approvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: RetailPackageProfileEventUncheckedCreateNestedManyWithoutProfileInput
+  }
+
+  export type RetailPackageProfileCreateOrConnectWithoutVariantInput = {
+    where: RetailPackageProfileWhereUniqueInput
+    create: XOR<RetailPackageProfileCreateWithoutVariantInput, RetailPackageProfileUncheckedCreateWithoutVariantInput>
+  }
+
+  export type RetailPackageProfileCreateManyVariantInputEnvelope = {
+    data: RetailPackageProfileCreateManyVariantInput | RetailPackageProfileCreateManyVariantInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ProductCreateWithoutVariantsInput = {
     catalogSlug?: string | null
     catalogDescription?: string | null
@@ -83994,6 +89356,7 @@ export namespace Prisma {
     category?: CatalogCategoryCreateNestedOneWithoutProductsInput
     retailUnits?: ProductUnitCreateNestedManyWithoutProductInput
     packingRules?: RetailPackingRuleCreateNestedManyWithoutProductInput
+    packageProfiles?: RetailPackageProfileCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
@@ -84031,6 +89394,7 @@ export namespace Prisma {
     isArchived?: boolean
     retailUnits?: ProductUnitUncheckedCreateNestedManyWithoutProductInput
     packingRules?: RetailPackingRuleUncheckedCreateNestedManyWithoutProductInput
+    packageProfiles?: RetailPackageProfileUncheckedCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemUncheckedCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
@@ -84089,6 +89453,22 @@ export namespace Prisma {
     data: XOR<RetailPackingRuleUpdateManyMutationInput, RetailPackingRuleUncheckedUpdateManyWithoutVariantInput>
   }
 
+  export type RetailPackageProfileUpsertWithWhereUniqueWithoutVariantInput = {
+    where: RetailPackageProfileWhereUniqueInput
+    update: XOR<RetailPackageProfileUpdateWithoutVariantInput, RetailPackageProfileUncheckedUpdateWithoutVariantInput>
+    create: XOR<RetailPackageProfileCreateWithoutVariantInput, RetailPackageProfileUncheckedCreateWithoutVariantInput>
+  }
+
+  export type RetailPackageProfileUpdateWithWhereUniqueWithoutVariantInput = {
+    where: RetailPackageProfileWhereUniqueInput
+    data: XOR<RetailPackageProfileUpdateWithoutVariantInput, RetailPackageProfileUncheckedUpdateWithoutVariantInput>
+  }
+
+  export type RetailPackageProfileUpdateManyWithWhereWithoutVariantInput = {
+    where: RetailPackageProfileScalarWhereInput
+    data: XOR<RetailPackageProfileUpdateManyMutationInput, RetailPackageProfileUncheckedUpdateManyWithoutVariantInput>
+  }
+
   export type ProductUpsertWithoutVariantsInput = {
     update: XOR<ProductUpdateWithoutVariantsInput, ProductUncheckedUpdateWithoutVariantsInput>
     create: XOR<ProductCreateWithoutVariantsInput, ProductUncheckedCreateWithoutVariantsInput>
@@ -84129,6 +89509,7 @@ export namespace Prisma {
     category?: CatalogCategoryUpdateOneWithoutProductsNestedInput
     retailUnits?: ProductUnitUpdateManyWithoutProductNestedInput
     packingRules?: RetailPackingRuleUpdateManyWithoutProductNestedInput
+    packageProfiles?: RetailPackageProfileUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
@@ -84166,6 +89547,7 @@ export namespace Prisma {
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     retailUnits?: ProductUnitUncheckedUpdateManyWithoutProductNestedInput
     packingRules?: RetailPackingRuleUncheckedUpdateManyWithoutProductNestedInput
+    packageProfiles?: RetailPackageProfileUncheckedUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUncheckedUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
@@ -84201,6 +89583,7 @@ export namespace Prisma {
     isArchived?: boolean
     retailUnits?: ProductUnitCreateNestedManyWithoutProductInput
     packingRules?: RetailPackingRuleCreateNestedManyWithoutProductInput
+    packageProfiles?: RetailPackageProfileCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
@@ -84238,6 +89621,7 @@ export namespace Prisma {
     isArchived?: boolean
     retailUnits?: ProductUnitUncheckedCreateNestedManyWithoutProductInput
     packingRules?: RetailPackingRuleUncheckedCreateNestedManyWithoutProductInput
+    packageProfiles?: RetailPackageProfileUncheckedCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemUncheckedCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
@@ -84253,6 +89637,55 @@ export namespace Prisma {
 
   export type ProductCreateManyCategoryInputEnvelope = {
     data: ProductCreateManyCategoryInput | ProductCreateManyCategoryInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type RetailPackageProfileCreateWithoutCategoryInput = {
+    name: string
+    scope: string
+    maxPieces: number
+    weightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    active?: boolean
+    version?: number
+    approvedById?: number | null
+    approvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    product?: ProductCreateNestedOneWithoutPackageProfilesInput
+    variant?: ProductVariantCreateNestedOneWithoutPackageProfilesInput
+    events?: RetailPackageProfileEventCreateNestedManyWithoutProfileInput
+  }
+
+  export type RetailPackageProfileUncheckedCreateWithoutCategoryInput = {
+    id?: number
+    name: string
+    scope: string
+    productId?: number | null
+    variantId?: number | null
+    maxPieces: number
+    weightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    active?: boolean
+    version?: number
+    approvedById?: number | null
+    approvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: RetailPackageProfileEventUncheckedCreateNestedManyWithoutProfileInput
+  }
+
+  export type RetailPackageProfileCreateOrConnectWithoutCategoryInput = {
+    where: RetailPackageProfileWhereUniqueInput
+    create: XOR<RetailPackageProfileCreateWithoutCategoryInput, RetailPackageProfileUncheckedCreateWithoutCategoryInput>
+  }
+
+  export type RetailPackageProfileCreateManyCategoryInputEnvelope = {
+    data: RetailPackageProfileCreateManyCategoryInput | RetailPackageProfileCreateManyCategoryInput[]
     skipDuplicates?: boolean
   }
 
@@ -84305,6 +89738,22 @@ export namespace Prisma {
     isArchived?: BoolFilter<"Product"> | boolean
   }
 
+  export type RetailPackageProfileUpsertWithWhereUniqueWithoutCategoryInput = {
+    where: RetailPackageProfileWhereUniqueInput
+    update: XOR<RetailPackageProfileUpdateWithoutCategoryInput, RetailPackageProfileUncheckedUpdateWithoutCategoryInput>
+    create: XOR<RetailPackageProfileCreateWithoutCategoryInput, RetailPackageProfileUncheckedCreateWithoutCategoryInput>
+  }
+
+  export type RetailPackageProfileUpdateWithWhereUniqueWithoutCategoryInput = {
+    where: RetailPackageProfileWhereUniqueInput
+    data: XOR<RetailPackageProfileUpdateWithoutCategoryInput, RetailPackageProfileUncheckedUpdateWithoutCategoryInput>
+  }
+
+  export type RetailPackageProfileUpdateManyWithWhereWithoutCategoryInput = {
+    where: RetailPackageProfileScalarWhereInput
+    data: XOR<RetailPackageProfileUpdateManyMutationInput, RetailPackageProfileUncheckedUpdateManyWithoutCategoryInput>
+  }
+
   export type ProductCreateWithoutPackingRulesInput = {
     catalogSlug?: string | null
     catalogDescription?: string | null
@@ -84333,6 +89782,7 @@ export namespace Prisma {
     isArchived?: boolean
     category?: CatalogCategoryCreateNestedOneWithoutProductsInput
     retailUnits?: ProductUnitCreateNestedManyWithoutProductInput
+    packageProfiles?: RetailPackageProfileCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
@@ -84370,6 +89820,7 @@ export namespace Prisma {
     gambarPosY?: number
     isArchived?: boolean
     retailUnits?: ProductUnitUncheckedCreateNestedManyWithoutProductInput
+    packageProfiles?: RetailPackageProfileUncheckedCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemUncheckedCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
@@ -84399,6 +89850,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     retailPrices?: ProductPriceCreateNestedManyWithoutVariantInput
+    packageProfiles?: RetailPackageProfileCreateNestedManyWithoutVariantInput
     product: ProductCreateNestedOneWithoutVariantsInput
   }
 
@@ -84420,6 +89872,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     retailPrices?: ProductPriceUncheckedCreateNestedManyWithoutVariantInput
+    packageProfiles?: RetailPackageProfileUncheckedCreateNestedManyWithoutVariantInput
   }
 
   export type ProductVariantCreateOrConnectWithoutPackingRulesInput = {
@@ -84466,6 +89919,7 @@ export namespace Prisma {
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     category?: CatalogCategoryUpdateOneWithoutProductsNestedInput
     retailUnits?: ProductUnitUpdateManyWithoutProductNestedInput
+    packageProfiles?: RetailPackageProfileUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
@@ -84503,6 +89957,7 @@ export namespace Prisma {
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     retailUnits?: ProductUnitUncheckedUpdateManyWithoutProductNestedInput
+    packageProfiles?: RetailPackageProfileUncheckedUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUncheckedUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
@@ -84538,6 +89993,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     retailPrices?: ProductPriceUpdateManyWithoutVariantNestedInput
+    packageProfiles?: RetailPackageProfileUpdateManyWithoutVariantNestedInput
     product?: ProductUpdateOneRequiredWithoutVariantsNestedInput
   }
 
@@ -84559,6 +90015,468 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     retailPrices?: ProductPriceUncheckedUpdateManyWithoutVariantNestedInput
+    packageProfiles?: RetailPackageProfileUncheckedUpdateManyWithoutVariantNestedInput
+  }
+
+  export type CatalogCategoryCreateWithoutPackageProfilesInput = {
+    name: string
+    slug: string
+    active?: boolean
+    version?: number
+    products?: ProductCreateNestedManyWithoutCategoryInput
+  }
+
+  export type CatalogCategoryUncheckedCreateWithoutPackageProfilesInput = {
+    id?: number
+    name: string
+    slug: string
+    active?: boolean
+    version?: number
+    products?: ProductUncheckedCreateNestedManyWithoutCategoryInput
+  }
+
+  export type CatalogCategoryCreateOrConnectWithoutPackageProfilesInput = {
+    where: CatalogCategoryWhereUniqueInput
+    create: XOR<CatalogCategoryCreateWithoutPackageProfilesInput, CatalogCategoryUncheckedCreateWithoutPackageProfilesInput>
+  }
+
+  export type ProductCreateWithoutPackageProfilesInput = {
+    catalogSlug?: string | null
+    catalogDescription?: string | null
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: number
+    fulfillment?: string
+    mtoStockUnknown?: boolean
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
+    nama_produk: string
+    harga: number
+    satuanHarga?: string
+    stok: number
+    barcode?: string | null
+    gambar?: string | null
+    gambarTambahan?: ProductCreategambarTambahanInput | string[]
+    gambarPosX?: number
+    gambarPosY?: number
+    isArchived?: boolean
+    category?: CatalogCategoryCreateNestedOneWithoutProductsInput
+    retailUnits?: ProductUnitCreateNestedManyWithoutProductInput
+    packingRules?: RetailPackingRuleCreateNestedManyWithoutProductInput
+    TransactionItems?: TransactionItemCreateNestedManyWithoutProductInput
+    cartItems?: UserCartItemCreateNestedManyWithoutProductInput
+    orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
+    variants?: ProductVariantCreateNestedManyWithoutProductInput
+    tarifPengrajin?: TarifPengrajinCreateNestedManyWithoutProductInput
+    onlineOrderItems?: OnlineOrderItemCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductUncheckedCreateWithoutPackageProfilesInput = {
+    categoryId?: number | null
+    catalogSlug?: string | null
+    catalogDescription?: string | null
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
+    posEnabled?: boolean
+    retailEnabled?: boolean
+    catalogSlugLocked?: boolean
+    catalogVersion?: number
+    fulfillment?: string
+    mtoStockUnknown?: boolean
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
+    id?: number
+    nama_produk: string
+    harga: number
+    satuanHarga?: string
+    stok: number
+    barcode?: string | null
+    gambar?: string | null
+    gambarTambahan?: ProductCreategambarTambahanInput | string[]
+    gambarPosX?: number
+    gambarPosY?: number
+    isArchived?: boolean
+    retailUnits?: ProductUnitUncheckedCreateNestedManyWithoutProductInput
+    packingRules?: RetailPackingRuleUncheckedCreateNestedManyWithoutProductInput
+    TransactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
+    cartItems?: UserCartItemUncheckedCreateNestedManyWithoutProductInput
+    orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
+    variants?: ProductVariantUncheckedCreateNestedManyWithoutProductInput
+    tarifPengrajin?: TarifPengrajinUncheckedCreateNestedManyWithoutProductInput
+    onlineOrderItems?: OnlineOrderItemUncheckedCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductCreateOrConnectWithoutPackageProfilesInput = {
+    where: ProductWhereUniqueInput
+    create: XOR<ProductCreateWithoutPackageProfilesInput, ProductUncheckedCreateWithoutPackageProfilesInput>
+  }
+
+  export type ProductVariantCreateWithoutPackageProfilesInput = {
+    retailPublished?: boolean
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
+    name: string
+    gambar?: string | null
+    priceModifier?: number | null
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    retailPrices?: ProductPriceCreateNestedManyWithoutVariantInput
+    packingRules?: RetailPackingRuleCreateNestedManyWithoutVariantInput
+    product: ProductCreateNestedOneWithoutVariantsInput
+  }
+
+  export type ProductVariantUncheckedCreateWithoutPackageProfilesInput = {
+    retailPublished?: boolean
+    weightGrams?: number | null
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
+    id?: number
+    productId: number
+    name: string
+    gambar?: string | null
+    priceModifier?: number | null
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    retailPrices?: ProductPriceUncheckedCreateNestedManyWithoutVariantInput
+    packingRules?: RetailPackingRuleUncheckedCreateNestedManyWithoutVariantInput
+  }
+
+  export type ProductVariantCreateOrConnectWithoutPackageProfilesInput = {
+    where: ProductVariantWhereUniqueInput
+    create: XOR<ProductVariantCreateWithoutPackageProfilesInput, ProductVariantUncheckedCreateWithoutPackageProfilesInput>
+  }
+
+  export type RetailPackageProfileEventCreateWithoutProfileInput = {
+    version: number
+    snapshot: JsonNullValueInput | InputJsonValue
+    actorId: number
+    createdAt?: Date | string
+  }
+
+  export type RetailPackageProfileEventUncheckedCreateWithoutProfileInput = {
+    id?: number
+    version: number
+    snapshot: JsonNullValueInput | InputJsonValue
+    actorId: number
+    createdAt?: Date | string
+  }
+
+  export type RetailPackageProfileEventCreateOrConnectWithoutProfileInput = {
+    where: RetailPackageProfileEventWhereUniqueInput
+    create: XOR<RetailPackageProfileEventCreateWithoutProfileInput, RetailPackageProfileEventUncheckedCreateWithoutProfileInput>
+  }
+
+  export type RetailPackageProfileEventCreateManyProfileInputEnvelope = {
+    data: RetailPackageProfileEventCreateManyProfileInput | RetailPackageProfileEventCreateManyProfileInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CatalogCategoryUpsertWithoutPackageProfilesInput = {
+    update: XOR<CatalogCategoryUpdateWithoutPackageProfilesInput, CatalogCategoryUncheckedUpdateWithoutPackageProfilesInput>
+    create: XOR<CatalogCategoryCreateWithoutPackageProfilesInput, CatalogCategoryUncheckedCreateWithoutPackageProfilesInput>
+    where?: CatalogCategoryWhereInput
+  }
+
+  export type CatalogCategoryUpdateToOneWithWhereWithoutPackageProfilesInput = {
+    where?: CatalogCategoryWhereInput
+    data: XOR<CatalogCategoryUpdateWithoutPackageProfilesInput, CatalogCategoryUncheckedUpdateWithoutPackageProfilesInput>
+  }
+
+  export type CatalogCategoryUpdateWithoutPackageProfilesInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    products?: ProductUpdateManyWithoutCategoryNestedInput
+  }
+
+  export type CatalogCategoryUncheckedUpdateWithoutPackageProfilesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    products?: ProductUncheckedUpdateManyWithoutCategoryNestedInput
+  }
+
+  export type ProductUpsertWithoutPackageProfilesInput = {
+    update: XOR<ProductUpdateWithoutPackageProfilesInput, ProductUncheckedUpdateWithoutPackageProfilesInput>
+    create: XOR<ProductCreateWithoutPackageProfilesInput, ProductUncheckedCreateWithoutPackageProfilesInput>
+    where?: ProductWhereInput
+  }
+
+  export type ProductUpdateToOneWithWhereWithoutPackageProfilesInput = {
+    where?: ProductWhereInput
+    data: XOR<ProductUpdateWithoutPackageProfilesInput, ProductUncheckedUpdateWithoutPackageProfilesInput>
+  }
+
+  export type ProductUpdateWithoutPackageProfilesInput = {
+    catalogSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
+    posEnabled?: BoolFieldUpdateOperationsInput | boolean
+    retailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    catalogSlugLocked?: BoolFieldUpdateOperationsInput | boolean
+    catalogVersion?: IntFieldUpdateOperationsInput | number
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
+    nama_produk?: StringFieldUpdateOperationsInput | string
+    harga?: IntFieldUpdateOperationsInput | number
+    satuanHarga?: StringFieldUpdateOperationsInput | string
+    stok?: IntFieldUpdateOperationsInput | number
+    barcode?: NullableStringFieldUpdateOperationsInput | string | null
+    gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    gambarTambahan?: ProductUpdategambarTambahanInput | string[]
+    gambarPosX?: IntFieldUpdateOperationsInput | number
+    gambarPosY?: IntFieldUpdateOperationsInput | number
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    category?: CatalogCategoryUpdateOneWithoutProductsNestedInput
+    retailUnits?: ProductUnitUpdateManyWithoutProductNestedInput
+    packingRules?: RetailPackingRuleUpdateManyWithoutProductNestedInput
+    TransactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
+    cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
+    orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
+    variants?: ProductVariantUpdateManyWithoutProductNestedInput
+    tarifPengrajin?: TarifPengrajinUpdateManyWithoutProductNestedInput
+    onlineOrderItems?: OnlineOrderItemUpdateManyWithoutProductNestedInput
+  }
+
+  export type ProductUncheckedUpdateWithoutPackageProfilesInput = {
+    categoryId?: NullableIntFieldUpdateOperationsInput | number | null
+    catalogSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
+    posEnabled?: BoolFieldUpdateOperationsInput | boolean
+    retailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    catalogSlugLocked?: BoolFieldUpdateOperationsInput | boolean
+    catalogVersion?: IntFieldUpdateOperationsInput | number
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStockUnknown?: BoolFieldUpdateOperationsInput | boolean
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
+    id?: IntFieldUpdateOperationsInput | number
+    nama_produk?: StringFieldUpdateOperationsInput | string
+    harga?: IntFieldUpdateOperationsInput | number
+    satuanHarga?: StringFieldUpdateOperationsInput | string
+    stok?: IntFieldUpdateOperationsInput | number
+    barcode?: NullableStringFieldUpdateOperationsInput | string | null
+    gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    gambarTambahan?: ProductUpdategambarTambahanInput | string[]
+    gambarPosX?: IntFieldUpdateOperationsInput | number
+    gambarPosY?: IntFieldUpdateOperationsInput | number
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    retailUnits?: ProductUnitUncheckedUpdateManyWithoutProductNestedInput
+    packingRules?: RetailPackingRuleUncheckedUpdateManyWithoutProductNestedInput
+    TransactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
+    cartItems?: UserCartItemUncheckedUpdateManyWithoutProductNestedInput
+    orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
+    variants?: ProductVariantUncheckedUpdateManyWithoutProductNestedInput
+    tarifPengrajin?: TarifPengrajinUncheckedUpdateManyWithoutProductNestedInput
+    onlineOrderItems?: OnlineOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  }
+
+  export type ProductVariantUpsertWithoutPackageProfilesInput = {
+    update: XOR<ProductVariantUpdateWithoutPackageProfilesInput, ProductVariantUncheckedUpdateWithoutPackageProfilesInput>
+    create: XOR<ProductVariantCreateWithoutPackageProfilesInput, ProductVariantUncheckedCreateWithoutPackageProfilesInput>
+    where?: ProductVariantWhereInput
+  }
+
+  export type ProductVariantUpdateToOneWithWhereWithoutPackageProfilesInput = {
+    where?: ProductVariantWhereInput
+    data: XOR<ProductVariantUpdateWithoutPackageProfilesInput, ProductVariantUncheckedUpdateWithoutPackageProfilesInput>
+  }
+
+  export type ProductVariantUpdateWithoutPackageProfilesInput = {
+    retailPublished?: BoolFieldUpdateOperationsInput | boolean
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
+    name?: StringFieldUpdateOperationsInput | string
+    gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    priceModifier?: NullableIntFieldUpdateOperationsInput | number | null
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    retailPrices?: ProductPriceUpdateManyWithoutVariantNestedInput
+    packingRules?: RetailPackingRuleUpdateManyWithoutVariantNestedInput
+    product?: ProductUpdateOneRequiredWithoutVariantsNestedInput
+  }
+
+  export type ProductVariantUncheckedUpdateWithoutPackageProfilesInput = {
+    retailPublished?: BoolFieldUpdateOperationsInput | boolean
+    weightGrams?: NullableIntFieldUpdateOperationsInput | number | null
+    lengthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    widthMm?: NullableIntFieldUpdateOperationsInput | number | null
+    heightMm?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
+    id?: IntFieldUpdateOperationsInput | number
+    productId?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    gambar?: NullableStringFieldUpdateOperationsInput | string | null
+    priceModifier?: NullableIntFieldUpdateOperationsInput | number | null
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    retailPrices?: ProductPriceUncheckedUpdateManyWithoutVariantNestedInput
+    packingRules?: RetailPackingRuleUncheckedUpdateManyWithoutVariantNestedInput
+  }
+
+  export type RetailPackageProfileEventUpsertWithWhereUniqueWithoutProfileInput = {
+    where: RetailPackageProfileEventWhereUniqueInput
+    update: XOR<RetailPackageProfileEventUpdateWithoutProfileInput, RetailPackageProfileEventUncheckedUpdateWithoutProfileInput>
+    create: XOR<RetailPackageProfileEventCreateWithoutProfileInput, RetailPackageProfileEventUncheckedCreateWithoutProfileInput>
+  }
+
+  export type RetailPackageProfileEventUpdateWithWhereUniqueWithoutProfileInput = {
+    where: RetailPackageProfileEventWhereUniqueInput
+    data: XOR<RetailPackageProfileEventUpdateWithoutProfileInput, RetailPackageProfileEventUncheckedUpdateWithoutProfileInput>
+  }
+
+  export type RetailPackageProfileEventUpdateManyWithWhereWithoutProfileInput = {
+    where: RetailPackageProfileEventScalarWhereInput
+    data: XOR<RetailPackageProfileEventUpdateManyMutationInput, RetailPackageProfileEventUncheckedUpdateManyWithoutProfileInput>
+  }
+
+  export type RetailPackageProfileEventScalarWhereInput = {
+    AND?: RetailPackageProfileEventScalarWhereInput | RetailPackageProfileEventScalarWhereInput[]
+    OR?: RetailPackageProfileEventScalarWhereInput[]
+    NOT?: RetailPackageProfileEventScalarWhereInput | RetailPackageProfileEventScalarWhereInput[]
+    id?: IntFilter<"RetailPackageProfileEvent"> | number
+    profileId?: IntFilter<"RetailPackageProfileEvent"> | number
+    version?: IntFilter<"RetailPackageProfileEvent"> | number
+    snapshot?: JsonFilter<"RetailPackageProfileEvent">
+    actorId?: IntFilter<"RetailPackageProfileEvent"> | number
+    createdAt?: DateTimeFilter<"RetailPackageProfileEvent"> | Date | string
+  }
+
+  export type RetailPackageProfileCreateWithoutEventsInput = {
+    name: string
+    scope: string
+    maxPieces: number
+    weightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    active?: boolean
+    version?: number
+    approvedById?: number | null
+    approvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    category?: CatalogCategoryCreateNestedOneWithoutPackageProfilesInput
+    product?: ProductCreateNestedOneWithoutPackageProfilesInput
+    variant?: ProductVariantCreateNestedOneWithoutPackageProfilesInput
+  }
+
+  export type RetailPackageProfileUncheckedCreateWithoutEventsInput = {
+    id?: number
+    name: string
+    scope: string
+    categoryId?: number | null
+    productId?: number | null
+    variantId?: number | null
+    maxPieces: number
+    weightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    active?: boolean
+    version?: number
+    approvedById?: number | null
+    approvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailPackageProfileCreateOrConnectWithoutEventsInput = {
+    where: RetailPackageProfileWhereUniqueInput
+    create: XOR<RetailPackageProfileCreateWithoutEventsInput, RetailPackageProfileUncheckedCreateWithoutEventsInput>
+  }
+
+  export type RetailPackageProfileUpsertWithoutEventsInput = {
+    update: XOR<RetailPackageProfileUpdateWithoutEventsInput, RetailPackageProfileUncheckedUpdateWithoutEventsInput>
+    create: XOR<RetailPackageProfileCreateWithoutEventsInput, RetailPackageProfileUncheckedCreateWithoutEventsInput>
+    where?: RetailPackageProfileWhereInput
+  }
+
+  export type RetailPackageProfileUpdateToOneWithWhereWithoutEventsInput = {
+    where?: RetailPackageProfileWhereInput
+    data: XOR<RetailPackageProfileUpdateWithoutEventsInput, RetailPackageProfileUncheckedUpdateWithoutEventsInput>
+  }
+
+  export type RetailPackageProfileUpdateWithoutEventsInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    maxPieces?: IntFieldUpdateOperationsInput | number
+    weightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    approvedById?: NullableIntFieldUpdateOperationsInput | number | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    category?: CatalogCategoryUpdateOneWithoutPackageProfilesNestedInput
+    product?: ProductUpdateOneWithoutPackageProfilesNestedInput
+    variant?: ProductVariantUpdateOneWithoutPackageProfilesNestedInput
+  }
+
+  export type RetailPackageProfileUncheckedUpdateWithoutEventsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    categoryId?: NullableIntFieldUpdateOperationsInput | number | null
+    productId?: NullableIntFieldUpdateOperationsInput | number | null
+    variantId?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPieces?: IntFieldUpdateOperationsInput | number
+    weightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    approvedById?: NullableIntFieldUpdateOperationsInput | number | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type OnlineOrderItemCreateWithoutOrderInput = {
@@ -85308,6 +91226,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: number
     buyerEmail: string
+    buyerFirstName?: string | null
+    buyerLastName?: string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
     service: JsonNullValueInput | InputJsonValue
@@ -85318,6 +91239,9 @@ export namespace Prisma {
     discountGoods?: number
     packingFee: number
     shippingFee: number
+    shippingBaseFee?: number | null
+    shippingSurcharge?: number | null
+    surchargePolicyVersion?: number | null
     discountShipping?: number
     total: number
     voucherCode?: string | null
@@ -85348,6 +91272,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: number
     buyerEmail: string
+    buyerFirstName?: string | null
+    buyerLastName?: string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
     service: JsonNullValueInput | InputJsonValue
@@ -85358,6 +91285,9 @@ export namespace Prisma {
     discountGoods?: number
     packingFee: number
     shippingFee: number
+    shippingBaseFee?: number | null
+    shippingSurcharge?: number | null
+    surchargePolicyVersion?: number | null
     discountShipping?: number
     total: number
     voucherCode?: string | null
@@ -85411,6 +91341,7 @@ export namespace Prisma {
     category?: CatalogCategoryCreateNestedOneWithoutProductsInput
     retailUnits?: ProductUnitCreateNestedManyWithoutProductInput
     packingRules?: RetailPackingRuleCreateNestedManyWithoutProductInput
+    packageProfiles?: RetailPackageProfileCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
@@ -85448,6 +91379,7 @@ export namespace Prisma {
     isArchived?: boolean
     retailUnits?: ProductUnitUncheckedCreateNestedManyWithoutProductInput
     packingRules?: RetailPackingRuleUncheckedCreateNestedManyWithoutProductInput
+    packageProfiles?: RetailPackageProfileUncheckedCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemUncheckedCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
@@ -85511,6 +91443,9 @@ export namespace Prisma {
     paymentHold?: BoolFieldUpdateOperationsInput | boolean
     shippingCostRevision?: IntFieldUpdateOperationsInput | number
     buyerEmail?: StringFieldUpdateOperationsInput | string
+    buyerFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    buyerLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
     service?: JsonNullValueInput | InputJsonValue
@@ -85521,6 +91456,9 @@ export namespace Prisma {
     discountGoods?: IntFieldUpdateOperationsInput | number
     packingFee?: IntFieldUpdateOperationsInput | number
     shippingFee?: IntFieldUpdateOperationsInput | number
+    shippingBaseFee?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingSurcharge?: NullableIntFieldUpdateOperationsInput | number | null
+    surchargePolicyVersion?: NullableIntFieldUpdateOperationsInput | number | null
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
     voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -85551,6 +91489,9 @@ export namespace Prisma {
     paymentHold?: BoolFieldUpdateOperationsInput | boolean
     shippingCostRevision?: IntFieldUpdateOperationsInput | number
     buyerEmail?: StringFieldUpdateOperationsInput | string
+    buyerFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    buyerLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
     service?: JsonNullValueInput | InputJsonValue
@@ -85561,6 +91502,9 @@ export namespace Prisma {
     discountGoods?: IntFieldUpdateOperationsInput | number
     packingFee?: IntFieldUpdateOperationsInput | number
     shippingFee?: IntFieldUpdateOperationsInput | number
+    shippingBaseFee?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingSurcharge?: NullableIntFieldUpdateOperationsInput | number | null
+    surchargePolicyVersion?: NullableIntFieldUpdateOperationsInput | number | null
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
     voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -85620,6 +91564,7 @@ export namespace Prisma {
     category?: CatalogCategoryUpdateOneWithoutProductsNestedInput
     retailUnits?: ProductUnitUpdateManyWithoutProductNestedInput
     packingRules?: RetailPackingRuleUpdateManyWithoutProductNestedInput
+    packageProfiles?: RetailPackageProfileUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
@@ -85657,6 +91602,7 @@ export namespace Prisma {
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     retailUnits?: ProductUnitUncheckedUpdateManyWithoutProductNestedInput
     packingRules?: RetailPackingRuleUncheckedUpdateManyWithoutProductNestedInput
+    packageProfiles?: RetailPackageProfileUncheckedUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUncheckedUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
@@ -85710,6 +91656,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: number
     buyerEmail: string
+    buyerFirstName?: string | null
+    buyerLastName?: string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
     service: JsonNullValueInput | InputJsonValue
@@ -85720,6 +91669,9 @@ export namespace Prisma {
     discountGoods?: number
     packingFee: number
     shippingFee: number
+    shippingBaseFee?: number | null
+    shippingSurcharge?: number | null
+    surchargePolicyVersion?: number | null
     discountShipping?: number
     total: number
     voucherCode?: string | null
@@ -85750,6 +91702,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: number
     buyerEmail: string
+    buyerFirstName?: string | null
+    buyerLastName?: string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
     service: JsonNullValueInput | InputJsonValue
@@ -85760,6 +91715,9 @@ export namespace Prisma {
     discountGoods?: number
     packingFee: number
     shippingFee: number
+    shippingBaseFee?: number | null
+    shippingSurcharge?: number | null
+    surchargePolicyVersion?: number | null
     discountShipping?: number
     total: number
     voucherCode?: string | null
@@ -85806,6 +91764,9 @@ export namespace Prisma {
     paymentHold?: BoolFieldUpdateOperationsInput | boolean
     shippingCostRevision?: IntFieldUpdateOperationsInput | number
     buyerEmail?: StringFieldUpdateOperationsInput | string
+    buyerFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    buyerLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
     service?: JsonNullValueInput | InputJsonValue
@@ -85816,6 +91777,9 @@ export namespace Prisma {
     discountGoods?: IntFieldUpdateOperationsInput | number
     packingFee?: IntFieldUpdateOperationsInput | number
     shippingFee?: IntFieldUpdateOperationsInput | number
+    shippingBaseFee?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingSurcharge?: NullableIntFieldUpdateOperationsInput | number | null
+    surchargePolicyVersion?: NullableIntFieldUpdateOperationsInput | number | null
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
     voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -85846,6 +91810,9 @@ export namespace Prisma {
     paymentHold?: BoolFieldUpdateOperationsInput | boolean
     shippingCostRevision?: IntFieldUpdateOperationsInput | number
     buyerEmail?: StringFieldUpdateOperationsInput | string
+    buyerFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    buyerLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
     service?: JsonNullValueInput | InputJsonValue
@@ -85856,6 +91823,9 @@ export namespace Prisma {
     discountGoods?: IntFieldUpdateOperationsInput | number
     packingFee?: IntFieldUpdateOperationsInput | number
     shippingFee?: IntFieldUpdateOperationsInput | number
+    shippingBaseFee?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingSurcharge?: NullableIntFieldUpdateOperationsInput | number | null
+    surchargePolicyVersion?: NullableIntFieldUpdateOperationsInput | number | null
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
     voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -85886,6 +91856,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: number
     buyerEmail: string
+    buyerFirstName?: string | null
+    buyerLastName?: string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
     service: JsonNullValueInput | InputJsonValue
@@ -85896,6 +91869,9 @@ export namespace Prisma {
     discountGoods?: number
     packingFee: number
     shippingFee: number
+    shippingBaseFee?: number | null
+    shippingSurcharge?: number | null
+    surchargePolicyVersion?: number | null
     discountShipping?: number
     total: number
     voucherCode?: string | null
@@ -85926,6 +91902,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: number
     buyerEmail: string
+    buyerFirstName?: string | null
+    buyerLastName?: string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
     service: JsonNullValueInput | InputJsonValue
@@ -85936,6 +91915,9 @@ export namespace Prisma {
     discountGoods?: number
     packingFee: number
     shippingFee: number
+    shippingBaseFee?: number | null
+    shippingSurcharge?: number | null
+    surchargePolicyVersion?: number | null
     discountShipping?: number
     total: number
     voucherCode?: string | null
@@ -85982,6 +91964,9 @@ export namespace Prisma {
     paymentHold?: BoolFieldUpdateOperationsInput | boolean
     shippingCostRevision?: IntFieldUpdateOperationsInput | number
     buyerEmail?: StringFieldUpdateOperationsInput | string
+    buyerFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    buyerLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
     service?: JsonNullValueInput | InputJsonValue
@@ -85992,6 +91977,9 @@ export namespace Prisma {
     discountGoods?: IntFieldUpdateOperationsInput | number
     packingFee?: IntFieldUpdateOperationsInput | number
     shippingFee?: IntFieldUpdateOperationsInput | number
+    shippingBaseFee?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingSurcharge?: NullableIntFieldUpdateOperationsInput | number | null
+    surchargePolicyVersion?: NullableIntFieldUpdateOperationsInput | number | null
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
     voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86022,6 +92010,9 @@ export namespace Prisma {
     paymentHold?: BoolFieldUpdateOperationsInput | boolean
     shippingCostRevision?: IntFieldUpdateOperationsInput | number
     buyerEmail?: StringFieldUpdateOperationsInput | string
+    buyerFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    buyerLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
     service?: JsonNullValueInput | InputJsonValue
@@ -86032,6 +92023,9 @@ export namespace Prisma {
     discountGoods?: IntFieldUpdateOperationsInput | number
     packingFee?: IntFieldUpdateOperationsInput | number
     shippingFee?: IntFieldUpdateOperationsInput | number
+    shippingBaseFee?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingSurcharge?: NullableIntFieldUpdateOperationsInput | number | null
+    surchargePolicyVersion?: NullableIntFieldUpdateOperationsInput | number | null
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
     voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86062,6 +92056,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: number
     buyerEmail: string
+    buyerFirstName?: string | null
+    buyerLastName?: string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
     service: JsonNullValueInput | InputJsonValue
@@ -86072,6 +92069,9 @@ export namespace Prisma {
     discountGoods?: number
     packingFee: number
     shippingFee: number
+    shippingBaseFee?: number | null
+    shippingSurcharge?: number | null
+    surchargePolicyVersion?: number | null
     discountShipping?: number
     total: number
     voucherCode?: string | null
@@ -86102,6 +92102,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: number
     buyerEmail: string
+    buyerFirstName?: string | null
+    buyerLastName?: string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
     service: JsonNullValueInput | InputJsonValue
@@ -86112,6 +92115,9 @@ export namespace Prisma {
     discountGoods?: number
     packingFee: number
     shippingFee: number
+    shippingBaseFee?: number | null
+    shippingSurcharge?: number | null
+    surchargePolicyVersion?: number | null
     discountShipping?: number
     total: number
     voucherCode?: string | null
@@ -86187,6 +92193,9 @@ export namespace Prisma {
     paymentHold?: BoolFieldUpdateOperationsInput | boolean
     shippingCostRevision?: IntFieldUpdateOperationsInput | number
     buyerEmail?: StringFieldUpdateOperationsInput | string
+    buyerFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    buyerLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
     service?: JsonNullValueInput | InputJsonValue
@@ -86197,6 +92206,9 @@ export namespace Prisma {
     discountGoods?: IntFieldUpdateOperationsInput | number
     packingFee?: IntFieldUpdateOperationsInput | number
     shippingFee?: IntFieldUpdateOperationsInput | number
+    shippingBaseFee?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingSurcharge?: NullableIntFieldUpdateOperationsInput | number | null
+    surchargePolicyVersion?: NullableIntFieldUpdateOperationsInput | number | null
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
     voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86227,6 +92239,9 @@ export namespace Prisma {
     paymentHold?: BoolFieldUpdateOperationsInput | boolean
     shippingCostRevision?: IntFieldUpdateOperationsInput | number
     buyerEmail?: StringFieldUpdateOperationsInput | string
+    buyerFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    buyerLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
     service?: JsonNullValueInput | InputJsonValue
@@ -86237,6 +92252,9 @@ export namespace Prisma {
     discountGoods?: IntFieldUpdateOperationsInput | number
     packingFee?: IntFieldUpdateOperationsInput | number
     shippingFee?: IntFieldUpdateOperationsInput | number
+    shippingBaseFee?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingSurcharge?: NullableIntFieldUpdateOperationsInput | number | null
+    surchargePolicyVersion?: NullableIntFieldUpdateOperationsInput | number | null
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
     voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86363,6 +92381,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: number
     buyerEmail: string
+    buyerFirstName?: string | null
+    buyerLastName?: string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
     service: JsonNullValueInput | InputJsonValue
@@ -86373,6 +92394,9 @@ export namespace Prisma {
     discountGoods?: number
     packingFee: number
     shippingFee: number
+    shippingBaseFee?: number | null
+    shippingSurcharge?: number | null
+    surchargePolicyVersion?: number | null
     discountShipping?: number
     total: number
     voucherCode?: string | null
@@ -86403,6 +92427,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: number
     buyerEmail: string
+    buyerFirstName?: string | null
+    buyerLastName?: string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
     service: JsonNullValueInput | InputJsonValue
@@ -86413,6 +92440,9 @@ export namespace Prisma {
     discountGoods?: number
     packingFee: number
     shippingFee: number
+    shippingBaseFee?: number | null
+    shippingSurcharge?: number | null
+    surchargePolicyVersion?: number | null
     discountShipping?: number
     total: number
     voucherCode?: string | null
@@ -86459,6 +92489,9 @@ export namespace Prisma {
     paymentHold?: BoolFieldUpdateOperationsInput | boolean
     shippingCostRevision?: IntFieldUpdateOperationsInput | number
     buyerEmail?: StringFieldUpdateOperationsInput | string
+    buyerFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    buyerLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
     service?: JsonNullValueInput | InputJsonValue
@@ -86469,6 +92502,9 @@ export namespace Prisma {
     discountGoods?: IntFieldUpdateOperationsInput | number
     packingFee?: IntFieldUpdateOperationsInput | number
     shippingFee?: IntFieldUpdateOperationsInput | number
+    shippingBaseFee?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingSurcharge?: NullableIntFieldUpdateOperationsInput | number | null
+    surchargePolicyVersion?: NullableIntFieldUpdateOperationsInput | number | null
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
     voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86499,6 +92535,9 @@ export namespace Prisma {
     paymentHold?: BoolFieldUpdateOperationsInput | boolean
     shippingCostRevision?: IntFieldUpdateOperationsInput | number
     buyerEmail?: StringFieldUpdateOperationsInput | string
+    buyerFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    buyerLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
     service?: JsonNullValueInput | InputJsonValue
@@ -86509,6 +92548,9 @@ export namespace Prisma {
     discountGoods?: IntFieldUpdateOperationsInput | number
     packingFee?: IntFieldUpdateOperationsInput | number
     shippingFee?: IntFieldUpdateOperationsInput | number
+    shippingBaseFee?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingSurcharge?: NullableIntFieldUpdateOperationsInput | number | null
+    surchargePolicyVersion?: NullableIntFieldUpdateOperationsInput | number | null
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
     voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86747,6 +92789,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: number
     buyerEmail: string
+    buyerFirstName?: string | null
+    buyerLastName?: string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
     service: JsonNullValueInput | InputJsonValue
@@ -86757,6 +92802,9 @@ export namespace Prisma {
     discountGoods?: number
     packingFee: number
     shippingFee: number
+    shippingBaseFee?: number | null
+    shippingSurcharge?: number | null
+    surchargePolicyVersion?: number | null
     discountShipping?: number
     total: number
     voucherCode?: string | null
@@ -86787,6 +92835,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: number
     buyerEmail: string
+    buyerFirstName?: string | null
+    buyerLastName?: string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
     service: JsonNullValueInput | InputJsonValue
@@ -86797,6 +92848,9 @@ export namespace Prisma {
     discountGoods?: number
     packingFee: number
     shippingFee: number
+    shippingBaseFee?: number | null
+    shippingSurcharge?: number | null
+    surchargePolicyVersion?: number | null
     discountShipping?: number
     total: number
     voucherCode?: string | null
@@ -86884,6 +92938,9 @@ export namespace Prisma {
     paymentHold?: BoolFieldUpdateOperationsInput | boolean
     shippingCostRevision?: IntFieldUpdateOperationsInput | number
     buyerEmail?: StringFieldUpdateOperationsInput | string
+    buyerFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    buyerLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
     service?: JsonNullValueInput | InputJsonValue
@@ -86894,6 +92951,9 @@ export namespace Prisma {
     discountGoods?: IntFieldUpdateOperationsInput | number
     packingFee?: IntFieldUpdateOperationsInput | number
     shippingFee?: IntFieldUpdateOperationsInput | number
+    shippingBaseFee?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingSurcharge?: NullableIntFieldUpdateOperationsInput | number | null
+    surchargePolicyVersion?: NullableIntFieldUpdateOperationsInput | number | null
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
     voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86924,6 +92984,9 @@ export namespace Prisma {
     paymentHold?: BoolFieldUpdateOperationsInput | boolean
     shippingCostRevision?: IntFieldUpdateOperationsInput | number
     buyerEmail?: StringFieldUpdateOperationsInput | string
+    buyerFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    buyerLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
     service?: JsonNullValueInput | InputJsonValue
@@ -86934,6 +92997,9 @@ export namespace Prisma {
     discountGoods?: IntFieldUpdateOperationsInput | number
     packingFee?: IntFieldUpdateOperationsInput | number
     shippingFee?: IntFieldUpdateOperationsInput | number
+    shippingBaseFee?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingSurcharge?: NullableIntFieldUpdateOperationsInput | number | null
+    surchargePolicyVersion?: NullableIntFieldUpdateOperationsInput | number | null
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
     voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -87186,6 +93252,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: number
     buyerEmail: string
+    buyerFirstName?: string | null
+    buyerLastName?: string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
     service: JsonNullValueInput | InputJsonValue
@@ -87196,6 +93265,9 @@ export namespace Prisma {
     discountGoods?: number
     packingFee: number
     shippingFee: number
+    shippingBaseFee?: number | null
+    shippingSurcharge?: number | null
+    surchargePolicyVersion?: number | null
     discountShipping?: number
     total: number
     voucherCode?: string | null
@@ -87226,6 +93298,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: number
     buyerEmail: string
+    buyerFirstName?: string | null
+    buyerLastName?: string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
     service: JsonNullValueInput | InputJsonValue
@@ -87236,6 +93311,9 @@ export namespace Prisma {
     discountGoods?: number
     packingFee: number
     shippingFee: number
+    shippingBaseFee?: number | null
+    shippingSurcharge?: number | null
+    surchargePolicyVersion?: number | null
     discountShipping?: number
     total: number
     voucherCode?: string | null
@@ -87322,6 +93400,9 @@ export namespace Prisma {
     paymentHold?: BoolFieldUpdateOperationsInput | boolean
     shippingCostRevision?: IntFieldUpdateOperationsInput | number
     buyerEmail?: StringFieldUpdateOperationsInput | string
+    buyerFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    buyerLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
     service?: JsonNullValueInput | InputJsonValue
@@ -87332,6 +93413,9 @@ export namespace Prisma {
     discountGoods?: IntFieldUpdateOperationsInput | number
     packingFee?: IntFieldUpdateOperationsInput | number
     shippingFee?: IntFieldUpdateOperationsInput | number
+    shippingBaseFee?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingSurcharge?: NullableIntFieldUpdateOperationsInput | number | null
+    surchargePolicyVersion?: NullableIntFieldUpdateOperationsInput | number | null
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
     voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -87362,6 +93446,9 @@ export namespace Prisma {
     paymentHold?: BoolFieldUpdateOperationsInput | boolean
     shippingCostRevision?: IntFieldUpdateOperationsInput | number
     buyerEmail?: StringFieldUpdateOperationsInput | string
+    buyerFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    buyerLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
     service?: JsonNullValueInput | InputJsonValue
@@ -87372,6 +93459,9 @@ export namespace Prisma {
     discountGoods?: IntFieldUpdateOperationsInput | number
     packingFee?: IntFieldUpdateOperationsInput | number
     shippingFee?: IntFieldUpdateOperationsInput | number
+    shippingBaseFee?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingSurcharge?: NullableIntFieldUpdateOperationsInput | number | null
+    surchargePolicyVersion?: NullableIntFieldUpdateOperationsInput | number | null
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
     voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -87402,6 +93492,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: number
     buyerEmail: string
+    buyerFirstName?: string | null
+    buyerLastName?: string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
     service: JsonNullValueInput | InputJsonValue
@@ -87412,6 +93505,9 @@ export namespace Prisma {
     discountGoods?: number
     packingFee: number
     shippingFee: number
+    shippingBaseFee?: number | null
+    shippingSurcharge?: number | null
+    surchargePolicyVersion?: number | null
     discountShipping?: number
     total: number
     voucherCode?: string | null
@@ -87442,6 +93538,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: number
     buyerEmail: string
+    buyerFirstName?: string | null
+    buyerLastName?: string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
     service: JsonNullValueInput | InputJsonValue
@@ -87452,6 +93551,9 @@ export namespace Prisma {
     discountGoods?: number
     packingFee: number
     shippingFee: number
+    shippingBaseFee?: number | null
+    shippingSurcharge?: number | null
+    surchargePolicyVersion?: number | null
     discountShipping?: number
     total: number
     voucherCode?: string | null
@@ -87608,6 +93710,9 @@ export namespace Prisma {
     paymentHold?: BoolFieldUpdateOperationsInput | boolean
     shippingCostRevision?: IntFieldUpdateOperationsInput | number
     buyerEmail?: StringFieldUpdateOperationsInput | string
+    buyerFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    buyerLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
     service?: JsonNullValueInput | InputJsonValue
@@ -87618,6 +93723,9 @@ export namespace Prisma {
     discountGoods?: IntFieldUpdateOperationsInput | number
     packingFee?: IntFieldUpdateOperationsInput | number
     shippingFee?: IntFieldUpdateOperationsInput | number
+    shippingBaseFee?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingSurcharge?: NullableIntFieldUpdateOperationsInput | number | null
+    surchargePolicyVersion?: NullableIntFieldUpdateOperationsInput | number | null
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
     voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -87648,6 +93756,9 @@ export namespace Prisma {
     paymentHold?: BoolFieldUpdateOperationsInput | boolean
     shippingCostRevision?: IntFieldUpdateOperationsInput | number
     buyerEmail?: StringFieldUpdateOperationsInput | string
+    buyerFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    buyerLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
     service?: JsonNullValueInput | InputJsonValue
@@ -87658,6 +93769,9 @@ export namespace Prisma {
     discountGoods?: IntFieldUpdateOperationsInput | number
     packingFee?: IntFieldUpdateOperationsInput | number
     shippingFee?: IntFieldUpdateOperationsInput | number
+    shippingBaseFee?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingSurcharge?: NullableIntFieldUpdateOperationsInput | number | null
+    surchargePolicyVersion?: NullableIntFieldUpdateOperationsInput | number | null
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
     voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -88248,6 +94362,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: number
     buyerEmail: string
+    buyerFirstName?: string | null
+    buyerLastName?: string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
     service: JsonNullValueInput | InputJsonValue
@@ -88258,6 +94375,9 @@ export namespace Prisma {
     discountGoods?: number
     packingFee: number
     shippingFee: number
+    shippingBaseFee?: number | null
+    shippingSurcharge?: number | null
+    surchargePolicyVersion?: number | null
     discountShipping?: number
     total: number
     voucherCode?: string | null
@@ -88288,6 +94408,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: number
     buyerEmail: string
+    buyerFirstName?: string | null
+    buyerLastName?: string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
     service: JsonNullValueInput | InputJsonValue
@@ -88298,6 +94421,9 @@ export namespace Prisma {
     discountGoods?: number
     packingFee: number
     shippingFee: number
+    shippingBaseFee?: number | null
+    shippingSurcharge?: number | null
+    surchargePolicyVersion?: number | null
     discountShipping?: number
     total: number
     voucherCode?: string | null
@@ -88344,6 +94470,9 @@ export namespace Prisma {
     paymentHold?: BoolFieldUpdateOperationsInput | boolean
     shippingCostRevision?: IntFieldUpdateOperationsInput | number
     buyerEmail?: StringFieldUpdateOperationsInput | string
+    buyerFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    buyerLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
     service?: JsonNullValueInput | InputJsonValue
@@ -88354,6 +94483,9 @@ export namespace Prisma {
     discountGoods?: IntFieldUpdateOperationsInput | number
     packingFee?: IntFieldUpdateOperationsInput | number
     shippingFee?: IntFieldUpdateOperationsInput | number
+    shippingBaseFee?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingSurcharge?: NullableIntFieldUpdateOperationsInput | number | null
+    surchargePolicyVersion?: NullableIntFieldUpdateOperationsInput | number | null
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
     voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -88384,6 +94516,9 @@ export namespace Prisma {
     paymentHold?: BoolFieldUpdateOperationsInput | boolean
     shippingCostRevision?: IntFieldUpdateOperationsInput | number
     buyerEmail?: StringFieldUpdateOperationsInput | string
+    buyerFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    buyerLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
     service?: JsonNullValueInput | InputJsonValue
@@ -88394,6 +94529,9 @@ export namespace Prisma {
     discountGoods?: IntFieldUpdateOperationsInput | number
     packingFee?: IntFieldUpdateOperationsInput | number
     shippingFee?: IntFieldUpdateOperationsInput | number
+    shippingBaseFee?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingSurcharge?: NullableIntFieldUpdateOperationsInput | number | null
+    surchargePolicyVersion?: NullableIntFieldUpdateOperationsInput | number | null
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
     voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -88448,6 +94586,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: number
     buyerEmail: string
+    buyerFirstName?: string | null
+    buyerLastName?: string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
     service: JsonNullValueInput | InputJsonValue
@@ -88458,6 +94599,9 @@ export namespace Prisma {
     discountGoods?: number
     packingFee: number
     shippingFee: number
+    shippingBaseFee?: number | null
+    shippingSurcharge?: number | null
+    surchargePolicyVersion?: number | null
     discountShipping?: number
     total: number
     voucherCode?: string | null
@@ -88488,6 +94632,9 @@ export namespace Prisma {
     paymentHold?: boolean
     shippingCostRevision?: number
     buyerEmail: string
+    buyerFirstName?: string | null
+    buyerLastName?: string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination: JsonNullValueInput | InputJsonValue
     origin: JsonNullValueInput | InputJsonValue
     service: JsonNullValueInput | InputJsonValue
@@ -88498,6 +94645,9 @@ export namespace Prisma {
     discountGoods?: number
     packingFee: number
     shippingFee: number
+    shippingBaseFee?: number | null
+    shippingSurcharge?: number | null
+    surchargePolicyVersion?: number | null
     discountShipping?: number
     total: number
     voucherCode?: string | null
@@ -88721,6 +94871,9 @@ export namespace Prisma {
     paymentHold?: BoolFieldUpdateOperationsInput | boolean
     shippingCostRevision?: IntFieldUpdateOperationsInput | number
     buyerEmail?: StringFieldUpdateOperationsInput | string
+    buyerFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    buyerLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
     service?: JsonNullValueInput | InputJsonValue
@@ -88731,6 +94884,9 @@ export namespace Prisma {
     discountGoods?: IntFieldUpdateOperationsInput | number
     packingFee?: IntFieldUpdateOperationsInput | number
     shippingFee?: IntFieldUpdateOperationsInput | number
+    shippingBaseFee?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingSurcharge?: NullableIntFieldUpdateOperationsInput | number | null
+    surchargePolicyVersion?: NullableIntFieldUpdateOperationsInput | number | null
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
     voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -88761,6 +94917,9 @@ export namespace Prisma {
     paymentHold?: BoolFieldUpdateOperationsInput | boolean
     shippingCostRevision?: IntFieldUpdateOperationsInput | number
     buyerEmail?: StringFieldUpdateOperationsInput | string
+    buyerFirstName?: NullableStringFieldUpdateOperationsInput | string | null
+    buyerLastName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingAddress?: NullableJsonNullValueInput | InputJsonValue
     destination?: JsonNullValueInput | InputJsonValue
     origin?: JsonNullValueInput | InputJsonValue
     service?: JsonNullValueInput | InputJsonValue
@@ -88771,6 +94930,9 @@ export namespace Prisma {
     discountGoods?: IntFieldUpdateOperationsInput | number
     packingFee?: IntFieldUpdateOperationsInput | number
     shippingFee?: IntFieldUpdateOperationsInput | number
+    shippingBaseFee?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingSurcharge?: NullableIntFieldUpdateOperationsInput | number | null
+    surchargePolicyVersion?: NullableIntFieldUpdateOperationsInput | number | null
     discountShipping?: IntFieldUpdateOperationsInput | number
     total?: IntFieldUpdateOperationsInput | number
     voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -89080,6 +95242,7 @@ export namespace Prisma {
     category?: CatalogCategoryCreateNestedOneWithoutProductsInput
     retailUnits?: ProductUnitCreateNestedManyWithoutProductInput
     packingRules?: RetailPackingRuleCreateNestedManyWithoutProductInput
+    packageProfiles?: RetailPackageProfileCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
     variants?: ProductVariantCreateNestedManyWithoutProductInput
@@ -89117,6 +95280,7 @@ export namespace Prisma {
     isArchived?: boolean
     retailUnits?: ProductUnitUncheckedCreateNestedManyWithoutProductInput
     packingRules?: RetailPackingRuleUncheckedCreateNestedManyWithoutProductInput
+    packageProfiles?: RetailPackageProfileUncheckedCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemUncheckedCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
     variants?: ProductVariantUncheckedCreateNestedManyWithoutProductInput
@@ -89256,6 +95420,7 @@ export namespace Prisma {
     category?: CatalogCategoryUpdateOneWithoutProductsNestedInput
     retailUnits?: ProductUnitUpdateManyWithoutProductNestedInput
     packingRules?: RetailPackingRuleUpdateManyWithoutProductNestedInput
+    packageProfiles?: RetailPackageProfileUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUpdateManyWithoutProductNestedInput
@@ -89293,6 +95458,7 @@ export namespace Prisma {
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     retailUnits?: ProductUnitUncheckedUpdateManyWithoutProductNestedInput
     packingRules?: RetailPackingRuleUncheckedUpdateManyWithoutProductNestedInput
+    packageProfiles?: RetailPackageProfileUncheckedUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUncheckedUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUncheckedUpdateManyWithoutProductNestedInput
@@ -89930,6 +96096,7 @@ export namespace Prisma {
     category?: CatalogCategoryCreateNestedOneWithoutProductsInput
     retailUnits?: ProductUnitCreateNestedManyWithoutProductInput
     packingRules?: RetailPackingRuleCreateNestedManyWithoutProductInput
+    packageProfiles?: RetailPackageProfileCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
@@ -89967,6 +96134,7 @@ export namespace Prisma {
     isArchived?: boolean
     retailUnits?: ProductUnitUncheckedCreateNestedManyWithoutProductInput
     packingRules?: RetailPackingRuleUncheckedCreateNestedManyWithoutProductInput
+    packageProfiles?: RetailPackageProfileUncheckedCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemUncheckedCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
@@ -90063,6 +96231,7 @@ export namespace Prisma {
     category?: CatalogCategoryUpdateOneWithoutProductsNestedInput
     retailUnits?: ProductUnitUpdateManyWithoutProductNestedInput
     packingRules?: RetailPackingRuleUpdateManyWithoutProductNestedInput
+    packageProfiles?: RetailPackageProfileUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
@@ -90100,6 +96269,7 @@ export namespace Prisma {
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     retailUnits?: ProductUnitUncheckedUpdateManyWithoutProductNestedInput
     packingRules?: RetailPackingRuleUncheckedUpdateManyWithoutProductNestedInput
+    packageProfiles?: RetailPackageProfileUncheckedUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUncheckedUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
@@ -91109,6 +97279,7 @@ export namespace Prisma {
     category?: CatalogCategoryCreateNestedOneWithoutProductsInput
     retailUnits?: ProductUnitCreateNestedManyWithoutProductInput
     packingRules?: RetailPackingRuleCreateNestedManyWithoutProductInput
+    packageProfiles?: RetailPackageProfileCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
     variants?: ProductVariantCreateNestedManyWithoutProductInput
@@ -91146,6 +97317,7 @@ export namespace Prisma {
     isArchived?: boolean
     retailUnits?: ProductUnitUncheckedCreateNestedManyWithoutProductInput
     packingRules?: RetailPackingRuleUncheckedCreateNestedManyWithoutProductInput
+    packageProfiles?: RetailPackageProfileUncheckedCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
     variants?: ProductVariantUncheckedCreateNestedManyWithoutProductInput
@@ -91230,6 +97402,7 @@ export namespace Prisma {
     category?: CatalogCategoryUpdateOneWithoutProductsNestedInput
     retailUnits?: ProductUnitUpdateManyWithoutProductNestedInput
     packingRules?: RetailPackingRuleUpdateManyWithoutProductNestedInput
+    packageProfiles?: RetailPackageProfileUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUpdateManyWithoutProductNestedInput
@@ -91267,6 +97440,7 @@ export namespace Prisma {
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     retailUnits?: ProductUnitUncheckedUpdateManyWithoutProductNestedInput
     packingRules?: RetailPackingRuleUncheckedUpdateManyWithoutProductNestedInput
+    packageProfiles?: RetailPackageProfileUncheckedUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUncheckedUpdateManyWithoutProductNestedInput
@@ -91604,6 +97778,7 @@ export namespace Prisma {
     category?: CatalogCategoryCreateNestedOneWithoutProductsInput
     retailUnits?: ProductUnitCreateNestedManyWithoutProductInput
     packingRules?: RetailPackingRuleCreateNestedManyWithoutProductInput
+    packageProfiles?: RetailPackageProfileCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemCreateNestedManyWithoutProductInput
     variants?: ProductVariantCreateNestedManyWithoutProductInput
@@ -91641,6 +97816,7 @@ export namespace Prisma {
     isArchived?: boolean
     retailUnits?: ProductUnitUncheckedCreateNestedManyWithoutProductInput
     packingRules?: RetailPackingRuleUncheckedCreateNestedManyWithoutProductInput
+    packageProfiles?: RetailPackageProfileUncheckedCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemUncheckedCreateNestedManyWithoutProductInput
     variants?: ProductVariantUncheckedCreateNestedManyWithoutProductInput
@@ -91731,6 +97907,7 @@ export namespace Prisma {
     category?: CatalogCategoryUpdateOneWithoutProductsNestedInput
     retailUnits?: ProductUnitUpdateManyWithoutProductNestedInput
     packingRules?: RetailPackingRuleUpdateManyWithoutProductNestedInput
+    packageProfiles?: RetailPackageProfileUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUpdateManyWithoutProductNestedInput
@@ -91768,6 +97945,7 @@ export namespace Prisma {
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     retailUnits?: ProductUnitUncheckedUpdateManyWithoutProductNestedInput
     packingRules?: RetailPackingRuleUncheckedUpdateManyWithoutProductNestedInput
+    packageProfiles?: RetailPackageProfileUncheckedUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUncheckedUpdateManyWithoutProductNestedInput
     variants?: ProductVariantUncheckedUpdateManyWithoutProductNestedInput
@@ -91803,6 +97981,7 @@ export namespace Prisma {
     isArchived?: boolean
     category?: CatalogCategoryCreateNestedOneWithoutProductsInput
     packingRules?: RetailPackingRuleCreateNestedManyWithoutProductInput
+    packageProfiles?: RetailPackageProfileCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemCreateNestedManyWithoutProductInput
@@ -91840,6 +98019,7 @@ export namespace Prisma {
     gambarPosY?: number
     isArchived?: boolean
     packingRules?: RetailPackingRuleUncheckedCreateNestedManyWithoutProductInput
+    packageProfiles?: RetailPackageProfileUncheckedCreateNestedManyWithoutProductInput
     TransactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
     cartItems?: UserCartItemUncheckedCreateNestedManyWithoutProductInput
     orderRequestItems?: OrderRequestItemUncheckedCreateNestedManyWithoutProductInput
@@ -91919,6 +98099,7 @@ export namespace Prisma {
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     category?: CatalogCategoryUpdateOneWithoutProductsNestedInput
     packingRules?: RetailPackingRuleUpdateManyWithoutProductNestedInput
+    packageProfiles?: RetailPackageProfileUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
@@ -91956,6 +98137,7 @@ export namespace Prisma {
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     packingRules?: RetailPackingRuleUncheckedUpdateManyWithoutProductNestedInput
+    packageProfiles?: RetailPackageProfileUncheckedUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUncheckedUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
@@ -92017,6 +98199,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     packingRules?: RetailPackingRuleCreateNestedManyWithoutVariantInput
+    packageProfiles?: RetailPackageProfileCreateNestedManyWithoutVariantInput
     product: ProductCreateNestedOneWithoutVariantsInput
   }
 
@@ -92038,6 +98221,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     packingRules?: RetailPackingRuleUncheckedCreateNestedManyWithoutVariantInput
+    packageProfiles?: RetailPackageProfileUncheckedCreateNestedManyWithoutVariantInput
   }
 
   export type ProductVariantCreateOrConnectWithoutRetailPricesInput = {
@@ -92099,6 +98283,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     packingRules?: RetailPackingRuleUpdateManyWithoutVariantNestedInput
+    packageProfiles?: RetailPackageProfileUpdateManyWithoutVariantNestedInput
     product?: ProductUpdateOneRequiredWithoutVariantsNestedInput
   }
 
@@ -92120,6 +98305,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     packingRules?: RetailPackingRuleUncheckedUpdateManyWithoutVariantNestedInput
+    packageProfiles?: RetailPackageProfileUncheckedUpdateManyWithoutVariantNestedInput
   }
 
   export type UserCartCreateManyUserInput = {
@@ -92180,6 +98366,25 @@ export namespace Prisma {
     heightMm: number
     active?: boolean
     version?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailPackageProfileCreateManyProductInput = {
+    id?: number
+    name: string
+    scope: string
+    categoryId?: number | null
+    variantId?: number | null
+    maxPieces: number
+    weightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    active?: boolean
+    version?: number
+    approvedById?: number | null
+    approvedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -92332,6 +98537,64 @@ export namespace Prisma {
     heightMm?: IntFieldUpdateOperationsInput | number
     active?: BoolFieldUpdateOperationsInput | boolean
     version?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPackageProfileUpdateWithoutProductInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    maxPieces?: IntFieldUpdateOperationsInput | number
+    weightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    approvedById?: NullableIntFieldUpdateOperationsInput | number | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    category?: CatalogCategoryUpdateOneWithoutPackageProfilesNestedInput
+    variant?: ProductVariantUpdateOneWithoutPackageProfilesNestedInput
+    events?: RetailPackageProfileEventUpdateManyWithoutProfileNestedInput
+  }
+
+  export type RetailPackageProfileUncheckedUpdateWithoutProductInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    categoryId?: NullableIntFieldUpdateOperationsInput | number | null
+    variantId?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPieces?: IntFieldUpdateOperationsInput | number
+    weightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    approvedById?: NullableIntFieldUpdateOperationsInput | number | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: RetailPackageProfileEventUncheckedUpdateManyWithoutProfileNestedInput
+  }
+
+  export type RetailPackageProfileUncheckedUpdateManyWithoutProductInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    categoryId?: NullableIntFieldUpdateOperationsInput | number | null
+    variantId?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPieces?: IntFieldUpdateOperationsInput | number
+    weightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    approvedById?: NullableIntFieldUpdateOperationsInput | number | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -92490,6 +98753,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     retailPrices?: ProductPriceUpdateManyWithoutVariantNestedInput
     packingRules?: RetailPackingRuleUpdateManyWithoutVariantNestedInput
+    packageProfiles?: RetailPackageProfileUpdateManyWithoutVariantNestedInput
   }
 
   export type ProductVariantUncheckedUpdateWithoutProductInput = {
@@ -92510,6 +98774,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     retailPrices?: ProductPriceUncheckedUpdateManyWithoutVariantNestedInput
     packingRules?: RetailPackingRuleUncheckedUpdateManyWithoutVariantNestedInput
+    packageProfiles?: RetailPackageProfileUncheckedUpdateManyWithoutVariantNestedInput
   }
 
   export type ProductVariantUncheckedUpdateManyWithoutProductInput = {
@@ -92624,6 +98889,24 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type RetailPackageProfileCreateManyVariantInput = {
+    id?: number
+    name: string
+    scope: string
+    categoryId?: number | null
+    maxPieces: number
+    weightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    active?: boolean
+    version?: number
+    approvedById?: number | null
+    approvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type ProductPriceUpdateWithoutVariantInput = {
     channel?: StringFieldUpdateOperationsInput | string
     mode?: StringFieldUpdateOperationsInput | string
@@ -92689,6 +98972,62 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type RetailPackageProfileUpdateWithoutVariantInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    maxPieces?: IntFieldUpdateOperationsInput | number
+    weightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    approvedById?: NullableIntFieldUpdateOperationsInput | number | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    category?: CatalogCategoryUpdateOneWithoutPackageProfilesNestedInput
+    product?: ProductUpdateOneWithoutPackageProfilesNestedInput
+    events?: RetailPackageProfileEventUpdateManyWithoutProfileNestedInput
+  }
+
+  export type RetailPackageProfileUncheckedUpdateWithoutVariantInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    categoryId?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPieces?: IntFieldUpdateOperationsInput | number
+    weightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    approvedById?: NullableIntFieldUpdateOperationsInput | number | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: RetailPackageProfileEventUncheckedUpdateManyWithoutProfileNestedInput
+  }
+
+  export type RetailPackageProfileUncheckedUpdateManyWithoutVariantInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    categoryId?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPieces?: IntFieldUpdateOperationsInput | number
+    weightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    approvedById?: NullableIntFieldUpdateOperationsInput | number | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type ProductCreateManyCategoryInput = {
     catalogSlug?: string | null
     catalogDescription?: string | null
@@ -92716,6 +99055,25 @@ export namespace Prisma {
     gambarPosX?: number
     gambarPosY?: number
     isArchived?: boolean
+  }
+
+  export type RetailPackageProfileCreateManyCategoryInput = {
+    id?: number
+    name: string
+    scope: string
+    productId?: number | null
+    variantId?: number | null
+    maxPieces: number
+    weightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    active?: boolean
+    version?: number
+    approvedById?: number | null
+    approvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type ProductUpdateWithoutCategoryInput = {
@@ -92746,6 +99104,7 @@ export namespace Prisma {
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     retailUnits?: ProductUnitUpdateManyWithoutProductNestedInput
     packingRules?: RetailPackingRuleUpdateManyWithoutProductNestedInput
+    packageProfiles?: RetailPackageProfileUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUpdateManyWithoutProductNestedInput
@@ -92783,6 +99142,7 @@ export namespace Prisma {
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     retailUnits?: ProductUnitUncheckedUpdateManyWithoutProductNestedInput
     packingRules?: RetailPackingRuleUncheckedUpdateManyWithoutProductNestedInput
+    packageProfiles?: RetailPackageProfileUncheckedUpdateManyWithoutProductNestedInput
     TransactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
     cartItems?: UserCartItemUncheckedUpdateManyWithoutProductNestedInput
     orderRequestItems?: OrderRequestItemUncheckedUpdateManyWithoutProductNestedInput
@@ -92818,6 +99178,95 @@ export namespace Prisma {
     gambarPosX?: IntFieldUpdateOperationsInput | number
     gambarPosY?: IntFieldUpdateOperationsInput | number
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type RetailPackageProfileUpdateWithoutCategoryInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    maxPieces?: IntFieldUpdateOperationsInput | number
+    weightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    approvedById?: NullableIntFieldUpdateOperationsInput | number | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    product?: ProductUpdateOneWithoutPackageProfilesNestedInput
+    variant?: ProductVariantUpdateOneWithoutPackageProfilesNestedInput
+    events?: RetailPackageProfileEventUpdateManyWithoutProfileNestedInput
+  }
+
+  export type RetailPackageProfileUncheckedUpdateWithoutCategoryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    productId?: NullableIntFieldUpdateOperationsInput | number | null
+    variantId?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPieces?: IntFieldUpdateOperationsInput | number
+    weightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    approvedById?: NullableIntFieldUpdateOperationsInput | number | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: RetailPackageProfileEventUncheckedUpdateManyWithoutProfileNestedInput
+  }
+
+  export type RetailPackageProfileUncheckedUpdateManyWithoutCategoryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    productId?: NullableIntFieldUpdateOperationsInput | number | null
+    variantId?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPieces?: IntFieldUpdateOperationsInput | number
+    weightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    approvedById?: NullableIntFieldUpdateOperationsInput | number | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPackageProfileEventCreateManyProfileInput = {
+    id?: number
+    version: number
+    snapshot: JsonNullValueInput | InputJsonValue
+    actorId: number
+    createdAt?: Date | string
+  }
+
+  export type RetailPackageProfileEventUpdateWithoutProfileInput = {
+    version?: IntFieldUpdateOperationsInput | number
+    snapshot?: JsonNullValueInput | InputJsonValue
+    actorId?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPackageProfileEventUncheckedUpdateWithoutProfileInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    snapshot?: JsonNullValueInput | InputJsonValue
+    actorId?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailPackageProfileEventUncheckedUpdateManyWithoutProfileInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    snapshot?: JsonNullValueInput | InputJsonValue
+    actorId?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type OnlineOrderItemCreateManyOrderInput = {

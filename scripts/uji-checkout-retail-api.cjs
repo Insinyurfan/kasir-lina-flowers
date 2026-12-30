@@ -12,29 +12,49 @@ module.exports = async ({ db, request, call, assert }) => {
   const path = "checkout-retail/pratinjau";
   const orderPath = "checkout-retail/pesanan";
   const originalFlag = process.env.RETAIL_CHECKOUT_ENABLED;
+  const originalCutover = process.env.RETAIL_PUBLIC_CUTOVER_ENABLED;
+  const originalPayments = process.env.RETAIL_PAYMENTS_ENABLED;
+  const originalEnvironment = process.env.MIDTRANS_ENVIRONMENT;
+  const originalServerKey = process.env.MIDTRANS_SERVER_KEY;
+  const originalMerchantId = process.env.MIDTRANS_MERCHANT_ID;
   const originalKey = process.env.BITESHIP_API_KEY;
   const originalIpLimit = process.env.RETAIL_QUOTE_IP_PER_MINUTE;
   const originalFetch = global.fetch;
   const countBefore = await db.transaction.count();
+  const contact = { buyerEmail: "buyer@example.com", buyerFirstName: "Pembeli", buyerLastName: "Uji" };
+  const previewBody = { rows, destination, ...contact };
   try {
     delete process.env.RETAIL_CHECKOUT_ENABLED;
     assert.equal((await request("checkout-retail/status", "GET", 0)).enabled, false);
     await request(path, "POST", 0, { rows, destination }, 503);
     await request(orderPath, "POST", 0, {}, 503);
     assert.equal(await db.onlineOrder.count(), 0);
+    process.env.RETAIL_PAYMENTS_ENABLED = "true";
+    process.env.MIDTRANS_ENVIRONMENT = "sandbox";
+    process.env.MIDTRANS_SERVER_KEY = "SB-Mid-test-secret-only";
+    process.env.MIDTRANS_MERCHANT_ID = "merchant_uji";
     process.env.RETAIL_CHECKOUT_ENABLED = "true";
     assert.equal((await request("checkout-retail/status", "GET", 0)).enabled, true);
+    assert.equal((await request("checkout-retail/status", "GET", 0)).publicCutover, false);
+    process.env.RETAIL_PUBLIC_CUTOVER_ENABLED = "true";
+    assert.equal((await request("checkout-retail/status", "GET", 0)).publicCutover, true);
+    await request("request-pesanan", "POST", 0,
+      { action: "create", phone: "081234567890", customerName: "Cutover Uji", items: rows }, 410);
+    const oldManual = await db.orderRequest.findFirst({ select: { code: true, phone: true } });
+    if (oldManual) await request("request-pesanan", "POST", 0,
+      { action: "verify", code: oldManual.code, phone: oldManual.phone });
+    delete process.env.RETAIL_PUBLIC_CUTOVER_ENABLED;
     process.env.RETAIL_QUOTE_IP_PER_MINUTE = "100";
-    await request(path, "POST", 0, { rows, destination, price: 1 }, 400);
-    await request(path, "POST", 0, { rows, destination }, 200);
+    await request(path, "POST", 0, { ...previewBody, price: 1 }, 400);
+    await request(path, "POST", 0, previewBody, 200);
     await db.retailPackingRule.updateMany({ where: { productId: product.id }, data: { active: true } });
     await db.retailPackingFeePolicy.update({ where: { id: 1 }, data: { active: true } });
-    const noProvider = await request(path, "POST", 0, { rows, destination });
+    const noProvider = await request(path, "POST", 0, previewBody);
     assert.equal(noProvider.status, "NOT_READY");
     process.env.BITESHIP_API_KEY = "biteship_test.fake";
     let providerCalls = 0;
     global.fetch = async () => ({ ok: false });
-    assert.equal((await request(path, "POST", 0, { rows, destination })).status, "NOT_READY");
+    assert.equal((await request(path, "POST", 0, previewBody)).status, "NOT_READY");
     global.fetch = async (_url, init) => {
       providerCalls++;
       const body = JSON.parse(init.body);
@@ -44,19 +64,19 @@ module.exports = async ({ db, request, call, assert }) => {
         courier_service_name: "REG", available_collection_method: ["pickup"], currency: "IDR", price: 15000,
       }] }) };
     };
-    const preview = await request(path, "POST", 0, { rows, destination });
+    const preview = await request(path, "POST", 0, previewBody);
     assert.equal(preview.status, "READY");
     assert.equal(preview.parcelCount, 2);
     assert.equal(preview.packingFee, 2000);
-    assert.equal(preview.regular.options[0].price, 30000);
+    assert.equal(preview.regular.options[0].price, 60000);
     assert(!JSON.stringify(preview).includes("081234567890"));
     const accepted = { itemSubtotal: preview.itemSubtotal, discountGoods: 0, packingFee: preview.packingFee,
-      shippingFee: 30000, discountShipping: 0, total: preview.itemSubtotal + preview.packingFee + 30000 };
-    const body = { rows, destination, buyerEmail: "buyer@example.com",
+      shippingFee: 60000, discountShipping: 0, total: preview.itemSubtotal + preview.packingFee + 60000 };
+    const body = { ...previewBody, billing: { mode: "SAME" },
       selection: { mode: "REGULAR", courierCode: "sicepat", serviceCode: "reg" }, accepted,
       idempotencyKey: randomUUID() };
     await request(orderPath, "POST", 0, { ...body, accepted: { ...accepted, total: 1 } }, 400);
-    await request(orderPath, "POST", 0, { ...body, accepted: { ...accepted, shippingFee: 1, total: accepted.total - 29999 } }, 409);
+    await request(orderPath, "POST", 0, { ...body, accepted: { ...accepted, shippingFee: 1, total: accepted.total - 59999 } }, 409);
     assert.equal(await db.onlineOrder.count(), 0);
     const created = await request(orderPath, "POST", 0, body, 201);
     assert.match(created.code, /^LF-[0-9A-F]{12}$/);
@@ -71,6 +91,12 @@ module.exports = async ({ db, request, call, assert }) => {
     assert.equal(stored.items.length, 1);
     assert.equal(stored.items[0].quantity, 2);
     assert.equal(stored.total, accepted.total);
+    assert.equal(stored.shippingBaseFee, 30000);
+    assert.equal(stored.shippingSurcharge, 30000);
+    assert.equal(stored.surchargePolicyVersion, 0);
+    assert.equal(stored.buyerFirstName, "Pembeli");
+    assert.equal(stored.buyerLastName, "Uji");
+    assert.equal(stored.billingAddress.mode, "SAME");
     assert.equal(stored.history[0].toStatus, "WAITING_PAYMENT");
     assert.notEqual(stored.idempotencyHash, body.idempotencyKey);
     assert.notEqual(stored.guestAccessHash, created.guestToken);
@@ -81,14 +107,27 @@ module.exports = async ({ db, request, call, assert }) => {
     assert(!firstMail.ciphertext.includes(created.guestToken));
     assert.equal(await db.retailEmailOutbox.count({ where: { onlineOrderId: stored.id } }), 1);
     assert.equal(await db.transaction.count(), countBefore);
-    const duplicateBody = { ...body, idempotencyKey: randomUUID() };
+    const duplicateBody = { ...body, idempotencyKey: randomUUID(),
+      billing: { mode: "DIFFERENT", firstName: "Pemilik", lastName: "Tagihan",
+        address: { ...destination, recipientName: "Pemilik Tagihan",
+          address: "Jalan Tagihan nomor 2" } } };
     const parallel = await Promise.all([call(orderPath, "POST", 0, duplicateBody),
       call(orderPath, "POST", 0, duplicateBody)]);
     assert(parallel.every(response => [200, 201].includes(response.status)));
     const parallelOrders = await Promise.all(parallel.map(response => response.json()));
     assert.equal(parallelOrders[0].code, parallelOrders[1].code);
     assert.equal(await db.onlineOrder.count(), 2);
+    const differentStored = await db.onlineOrder.findUniqueOrThrow({ where: { code: parallelOrders[0].code } });
+    assert.equal(differentStored.billingAddress.mode, "DIFFERENT");
+    assert.equal(differentStored.billingAddress.address.address, "Jalan Tagihan nomor 2");
+    assert.equal(differentStored.destination.address, destination.address);
     assert.equal(await db.retailEmailOutbox.count({ where: { kind: "ORDER_CREATED" } }), 2);
+    await db.retailShippingSurchargePolicy.update({ where: { id: 1 }, data: { percentage: 150,
+      version: { increment: 1 } } });
+    await request(orderPath, "POST", 0, { ...body, idempotencyKey: randomUUID() }, 409);
+    assert.equal(await db.onlineOrder.count(), 2);
+    await db.retailShippingSurchargePolicy.update({ where: { id: 1 }, data: { percentage: 100,
+      version: { increment: 1 } } });
     const variantPrice = await db.productPrice.findFirstOrThrow({ where: { productId: product.id,
       channel: "RETAIL", variantId: option.id } });
     const price = variantPrice.mode === "INHERIT" ? await db.productPrice.findFirstOrThrow({ where: {
@@ -107,7 +146,7 @@ module.exports = async ({ db, request, call, assert }) => {
     assert.equal((await request(orderPath, "POST", 0, body)).code, created.code);
     await db.product.update({ where: { id: product.id }, data: { isArchived: false } });
     process.env.RETAIL_QUOTE_IP_PER_MINUTE = "1";
-    await request(path, "POST", 0, { rows, destination }, 429);
+    await request(path, "POST", 0, previewBody, 429);
     assert(providerCalls >= 4);
     console.log("Checkout retail: gate, pratinjau, tarif server, idempotensi, snapshot dan POS terpisah OK");
     return { code: created.code, guestToken: created.guestToken, checkoutBody: body,
@@ -116,6 +155,16 @@ module.exports = async ({ db, request, call, assert }) => {
     await db.retailPackingFeePolicy.update({ where: { id: 1 }, data: { active: false } });
     if (originalFlag === undefined) delete process.env.RETAIL_CHECKOUT_ENABLED;
     else process.env.RETAIL_CHECKOUT_ENABLED = originalFlag;
+    if (originalCutover === undefined) delete process.env.RETAIL_PUBLIC_CUTOVER_ENABLED;
+    else process.env.RETAIL_PUBLIC_CUTOVER_ENABLED = originalCutover;
+    if (originalPayments === undefined) delete process.env.RETAIL_PAYMENTS_ENABLED;
+    else process.env.RETAIL_PAYMENTS_ENABLED = originalPayments;
+    if (originalEnvironment === undefined) delete process.env.MIDTRANS_ENVIRONMENT;
+    else process.env.MIDTRANS_ENVIRONMENT = originalEnvironment;
+    if (originalServerKey === undefined) delete process.env.MIDTRANS_SERVER_KEY;
+    else process.env.MIDTRANS_SERVER_KEY = originalServerKey;
+    if (originalMerchantId === undefined) delete process.env.MIDTRANS_MERCHANT_ID;
+    else process.env.MIDTRANS_MERCHANT_ID = originalMerchantId;
     if (originalKey === undefined) delete process.env.BITESHIP_API_KEY;
     else process.env.BITESHIP_API_KEY = originalKey;
     if (originalIpLimit === undefined) delete process.env.RETAIL_QUOTE_IP_PER_MINUTE;

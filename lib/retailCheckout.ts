@@ -8,7 +8,9 @@ export type CheckoutChoice = { productId: number; variantId: number | null; quan
 export type CheckoutComponents = { itemSubtotal: number; discountGoods: number; packingFee: number;
   shippingFee: number; discountShipping: number; total: number };
 export type CheckoutSelection = { mode: "REGULAR" | "INSTANT"; courierCode: string; serviceCode: string };
+export type CheckoutBilling = { mode: "SAME" | "DIFFERENT"; firstName: string; lastName: string; address: RetailDestination };
 export type CheckoutRequest = { rows: CheckoutChoice[]; destination: RetailDestination; buyerEmail: string;
+  buyerFirstName: string; buyerLastName: string; billing: CheckoutBilling;
   selection: CheckoutSelection; accepted: CheckoutComponents; idempotencyKey: string; voucherCode: string | null };
 export class CheckoutInputError extends Error {}
 const record = (value: unknown): value is Record<string, unknown> =>
@@ -18,6 +20,31 @@ const int = (value: unknown, min: number, max: number): value is number =>
 const keys = (value: Record<string, unknown>, allowed: string[]) =>
   Object.keys(value).every(key => allowed.includes(key));
 const code = (value: unknown) => typeof value === "string" && /^[a-z0-9_-]{1,40}$/.test(value);
+const validName = (value: unknown): value is string => typeof value === "string" &&
+  value.trim().length >= 1 && value.trim().length <= 80 && !/[\x00-\x1f<>]/.test(value);
+function readContact(value: Record<string, unknown>, destination: RetailDestination) {
+  if (typeof value.buyerEmail !== "string" || value.buyerEmail.length > 254 ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.buyerEmail.trim())) throw new CheckoutInputError("Email pembeli tidak sah.");
+  if (!validName(value.buyerFirstName)) throw new CheckoutInputError("Nama depan wajib diisi, maksimal 80 karakter.");
+  if (!validName(value.buyerLastName)) throw new CheckoutInputError("Nama belakang wajib diisi, maksimal 80 karakter.");
+  const buyerFirstName = value.buyerFirstName.trim();
+  const buyerLastName = value.buyerLastName.trim();
+  if (destination.recipientName !== `${buyerFirstName} ${buyerLastName}`) throw new CheckoutInputError("Nama penerima harus sesuai kontak.");
+  return { buyerEmail: value.buyerEmail.trim().toLowerCase(), buyerFirstName, buyerLastName };
+}
+function readBilling(value: unknown, contact: ReturnType<typeof readContact>, destination: RetailDestination): CheckoutBilling {
+  if (!record(value)) throw new CheckoutInputError("Pilih alamat penagihan.");
+  if (value.mode === "SAME" && keys(value, ["mode"])) return { mode: "SAME", firstName: contact.buyerFirstName,
+    lastName: contact.buyerLastName, address: destination };
+  if (value.mode !== "DIFFERENT" || !keys(value, ["mode", "firstName", "lastName", "address"]) ||
+    !validName(value.firstName) || !validName(value.lastName)) throw new CheckoutInputError("Nama atau pilihan billing berbeda belum sah.");
+  const address = readRetailShippingDestination(value.address);
+  if (!address.ok) throw new CheckoutInputError(`Alamat billing: ${address.errors.join(" ")}`);
+  const firstName = value.firstName.trim();
+  const lastName = value.lastName.trim();
+  if (address.value.recipientName !== `${firstName} ${lastName}`) throw new CheckoutInputError("Nama billing harus sesuai alamat billing.");
+  return { mode: "DIFFERENT", firstName, lastName, address: address.value };
+}
 
 export function readCheckoutChoices(value: unknown): CheckoutChoice[] {
   if (!Array.isArray(value) || value.length < 1 || value.length > 24) throw new CheckoutInputError("Keranjang checkout tidak sah.");
@@ -45,10 +72,11 @@ function checkoutVoucherCode(value: unknown): string | null {
 }
 
 export function readCheckoutPreviewRequest(value: unknown): { rows: CheckoutChoice[]; destination: RetailDestination; voucherCode: string | null } {
-  if (!record(value) || !keys(value, ["rows", "destination", "voucherCode"])) throw new CheckoutInputError("Pratinjau checkout tidak sah.");
+  if (!record(value) || !keys(value, ["rows", "destination", "voucherCode", "buyerEmail", "buyerFirstName", "buyerLastName"])) throw new CheckoutInputError("Pratinjau checkout tidak sah.");
   const rows = readCheckoutChoices(value.rows);
   const destination = readRetailShippingDestination(value.destination);
   if (!destination.ok) throw new CheckoutInputError(destination.errors.join(" "));
+  readContact(value, destination.value);
   return { rows, destination: destination.value, voucherCode: checkoutVoucherCode(value.voucherCode) };
 }
 
@@ -98,19 +126,19 @@ export function sameCheckoutComponents(left: CheckoutComponents, right: Checkout
 }
 
 export function readCheckoutRequest(value: unknown): CheckoutRequest {
-  if (!record(value) || !keys(value, ["rows", "destination", "buyerEmail", "selection", "accepted", "idempotencyKey", "voucherCode"])) {
+  if (!record(value) || !keys(value, ["rows", "destination", "buyerEmail", "buyerFirstName", "buyerLastName", "billing", "selection", "accepted", "idempotencyKey", "voucherCode"])) {
     throw new CheckoutInputError("Permintaan checkout tidak sah.");
   }
   const rows = readCheckoutChoices(value.rows);
   const destination = readRetailShippingDestination(value.destination);
   if (!destination.ok) throw new CheckoutInputError(destination.errors.join(" "));
-  if (typeof value.buyerEmail !== "string" || value.buyerEmail.length > 254 ||
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.buyerEmail.trim())) throw new CheckoutInputError("Email pembeli tidak sah.");
+  const contact = readContact(value, destination.value);
+  const billing = readBilling(value.billing, contact, destination.value);
   if (typeof value.idempotencyKey !== "string" ||
     !/^[0-9a-f]{8}-[0-9a-f]{4}-[47][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value.idempotencyKey)) {
     throw new CheckoutInputError("Kunci pengiriman checkout tidak sah.");
   }
-  return { rows, destination: destination.value, buyerEmail: value.buyerEmail.trim().toLowerCase(),
+  return { rows, destination: destination.value, ...contact, billing,
     selection: readCheckoutSelection(value.selection), accepted: readCheckoutAcceptance(value.accepted),
     idempotencyKey: value.idempotencyKey.toLowerCase(), voucherCode: checkoutVoucherCode(value.voucherCode) };
 }

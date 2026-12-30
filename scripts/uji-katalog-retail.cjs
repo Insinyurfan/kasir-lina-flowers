@@ -106,7 +106,7 @@ module.exports=async function ujiKatalog({db,call,request,assert,concurrent}) {
   assert.equal((await read(p)).product.catalogVersion,2);
   await request(category,"DELETE",1,{id:first.id,version:first.version},409);
   await request(category,"PATCH",1,{id:first.id,version:first.version,active:false});
-  assert.deepEqual(await request("katalog-retail"),[]);
+  assert.equal((await request("katalog-retail")).length,1);
   await request(category,"PATCH",1,{id:first.id,version:first.version+1,active:true});
   assert.equal((await request("katalog-retail")).length,1);
   await request(price,"PUT",1,{basis:"gross",version:1,rules:[{variantId:blue,mode:"OFF",amount:null}]},200,param(p));
@@ -135,7 +135,7 @@ module.exports=async function ujiKatalog({db,call,request,assert,concurrent}) {
   await request("produk/[id]/variants","PATCH",1,{variantId:red,gambar:"https://uji.invalid/produk/uji/merah-baru.jpg"},200,param(p));
   assert.deepEqual((await request("katalog-retail"))[0].options.map(o=>o.name),["Biru","Merah"]);
   await save(p,{version:3,weightGrams:null,lengthMm:null,widthMm:null,heightMm:null});
-  assert.deepEqual((await request("katalog-retail"))[0].options.map(o=>o.name),["Biru"]);
+  assert.deepEqual((await request("katalog-retail"))[0].options.map(o=>o.name),["Biru","Merah"]);
   await save(p,{version:4,...m});
   assert.deepEqual((await request("katalog-retail"))[0].options.map(o=>o.name),["Biru","Merah"]);
   await request("produk/[id]/variants","PATCH",1,{variantId:red,mtoStatus:"HIDDEN"},200,param(p));

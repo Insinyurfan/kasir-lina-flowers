@@ -54,19 +54,19 @@ export default function TokoPage() {
   const filtered = useMemo(() => filterRetailProducts(products ?? [], search, category, availability, sort), [products, search, category, availability, sort]);
   const resultsKey = retailCriteriaKey(search, category, availability, sort);
 
-  return <div className="min-h-screen bg-[#fbf7f4] text-[#421527]">
+  return <div className="min-h-screen bg-pink-50 text-rose-950">
     <RetailHeader />
     <main>
-      <section className="relative isolate min-h-[410px] overflow-hidden bg-[#461125] text-white sm:min-h-[470px]">
+      <section className="relative isolate min-h-[410px] overflow-hidden bg-pink-100 text-rose-950 sm:min-h-[470px]">
         <Image src="/retail/hero-studio.webp" alt="" fill priority sizes="100vw" className="object-cover object-[64%_center]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#310916]/95 via-[#451326]/82 to-[#451326]/15 sm:from-[#310916]/94 sm:via-[#451326]/68 sm:to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-pink-50/90 to-pink-50/45 sm:from-white/95 sm:via-pink-50/80 sm:to-pink-50/20" />
         <div className="relative mx-auto flex min-h-[410px] max-w-7xl flex-col justify-center px-5 py-12 sm:min-h-[470px] sm:px-8 lg:px-12">
-          <p className="mb-5 w-fit border-b border-[#eebecb]/70 pb-2 text-xs font-bold uppercase tracking-[.27em] text-[#f7dbe4]">Lina Flowers · koleksi retail</p>
-          <h1 className="max-w-2xl font-serif text-4xl leading-[1.1] font-semibold sm:text-6xl">Pilihan istimewa untuk momen yang berarti.</h1>
-          <p className="mt-6 max-w-xl text-sm leading-7 text-[#fcecf0] sm:text-base">Jelajahi koleksi retail yang diterbitkan. Setiap pilihan menampilkan harga per pcs, ketersediaan, dan waktu produksi. Beberapa dibuat khusus setelah dipesan.</p>
+          <p className="mb-5 w-fit border-b border-pink-300 pb-2 text-xs font-bold uppercase tracking-[.27em] text-pink-600">Lina Flowers · koleksi retail</p>
+          <h1 className="max-w-2xl text-4xl font-black leading-[1.1] sm:text-6xl">Pilihan istimewa untuk momen yang berarti.</h1>
+          <p className="mt-6 max-w-xl text-sm leading-7 text-slate-700 sm:text-base">Jelajahi koleksi retail yang diterbitkan. Setiap pilihan menampilkan harga per pcs, ketersediaan, dan waktu produksi. Beberapa dibuat khusus setelah dipesan.</p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#koleksi" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#f7dce5] px-6 py-2.5 text-sm font-bold text-[#501029] transition hover:bg-white focus-visible:outline-2 focus-visible:outline-white">Lihat koleksi <ArrowDown size={17} /></a>
-            <Link href="/" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/70 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white">Katalog permintaan manual <ArrowRight size={17} /></Link>
+            <a href="#koleksi" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-pink-600 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-pink-700">Lihat koleksi <ArrowDown size={17} /></a>
+            <Link href="/" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-pink-200 bg-white px-6 py-2.5 text-sm font-bold text-pink-700 transition hover:bg-pink-50">Galeri foto <ArrowRight size={17} /></Link>
           </div>
         </div>
       </section>
@@ -81,7 +81,7 @@ export default function TokoPage() {
 
       <section id="koleksi" className="mx-auto max-w-7xl scroll-mt-6 px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
-          <div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#9b315e]">Etalase retail</p><h2 className="mt-2 font-serif text-3xl font-semibold sm:text-4xl">Koleksi yang tersedia</h2></div>
+          <div><p className="text-xs font-bold uppercase tracking-[.22em] text-pink-600">Etalase retail</p><h2 className="mt-2 text-3xl font-black sm:text-4xl">Koleksi yang tersedia</h2></div>
           <p className="max-w-md text-sm leading-6 text-stone-600">{checkoutEnabled ? "Pilih produk untuk keranjang. Ongkir dihitung setelah alamat dan layanan dipilih saat checkout." : "Pemesanan online belum dibuka. Katalog permintaan manual tetap dapat digunakan."}</p>
         </div>
         {state === "loading" && <div role="status" className="rounded-2xl border border-[#e8dad4] bg-white p-10 text-center text-stone-600">Memuat katalog retail…</div>}

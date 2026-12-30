@@ -34,7 +34,7 @@ export default function LoginPage() {
     let isMounted = true;
     const savedUser = getSavedUserSession<StoredUser>();
     if (savedUser?.role) {
-      router.replace(savedUser.role === "Tamu" ? "/produk" : "/dashboard");
+      router.replace(savedUser.role === "Tamu" ? "/produk" : "/pilih-area");
       return () => {
         isMounted = false;
       };
@@ -72,7 +72,7 @@ export default function LoginPage() {
       const displayName = firstName ? firstName.charAt(0).toUpperCase() + firstName.slice(1) : "";
       // Serahkan sapaan ke halaman dashboard (ditampilkan setelah pindah halaman).
       try { sessionStorage.setItem("welcomeToast", displayName); } catch {}
-      router.push("/dashboard");
+      router.push(data.role === "Tamu" ? "/produk" : "/pilih-area");
     } else {
       // Pesan bawaan tetap digeneralisasi supaya tidak membocorkan username
       // mana yang ada; hanya penolakan karena batas laju (429) yang perlu

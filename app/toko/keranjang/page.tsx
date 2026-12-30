@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Flower2, Trash2 } from "lucide-react";
 import { RetailHeader } from "@/components/RetailHeader";
-import RetailShippingDestinationForm from "@/components/RetailShippingDestinationForm";
 import { useRetailCart } from "@/lib/RetailCartProvider";
 import { findCartOption, optionChanged, retailCartTotal, type RetailCartRow } from "@/lib/retailCart";
 import { optionStatus, productionText, rupiah, type RetailProduct } from "@/lib/retailStorefront";
@@ -72,12 +71,7 @@ export default function RetailCartPage() {
   }, []);
   const total = products ? retailCartTotal(rows, products) : null;
   const availableCount = products ? rows.reduce((count, row) => count + (findCartOption(products, row)?.option.available ? row.quantity : 0), 0) : 0;
-  const quoteKey = products ? JSON.stringify(rows.map(row => {
-    const current = findCartOption(products, row);
-    return [row.productId, row.variantId, row.quantity, current?.option.price, current?.option.available,
-      current?.option.status, current?.option.estimate];
-  })) : "";
-  const checkoutReady = checkoutAvailable && products && total !== null && rows.every(row => {
+  const checkoutReady = products && total !== null && rows.every(row => {
     const option = findCartOption(products, row)?.option;
     return option?.available && !optionChanged(row.seen, option);
   });
@@ -97,11 +91,9 @@ export default function RetailCartPage() {
         <section className="mt-6 rounded-2xl border border-pink-100 bg-white p-5" aria-label="Ringkasan keranjang">
           <div className="flex justify-between gap-4"><span>Jumlah pcs tersedia</span><strong>{availableCount}</strong></div>
           <div className="mt-3 flex justify-between gap-4 text-lg"><span>Subtotal sementara</span><strong>{total === null ? "Periksa jumlah" : rupiah(total)}</strong></div>
-          <p className="mt-3 text-sm text-slate-600">Subtotal berasal dari harga retail per pcs saat ini. Ongkir dapat diperiksa setelah alamat dan pin diisi. {checkoutAvailable ? "Rincian akhir akan diperiksa ulang di checkout." : "Checkout dan pembayaran retail belum tersedia."}</p>
-          {checkoutReady && <Link href="/toko/checkout" className="mt-4 inline-block rounded-xl bg-pink-600 px-5 py-2.5 font-bold text-white">Lanjut ke checkout</Link>}
+          <p className="mt-3 text-sm text-slate-600">Estimasi ini belum termasuk diskon, biaya kemasan, dan ongkir. Rincian akhir dihitung saat checkout. {checkoutAvailable ? "Harga dan ketersediaan diperiksa ulang sebelum pembayaran." : "Checkout dan pembayaran retail belum tersedia."}</p>
+          {checkoutReady && <Link href="/toko/checkout" className="mt-4 inline-block rounded-xl bg-pink-600 px-5 py-2.5 font-bold text-white">{checkoutAvailable ? "Lanjut ke checkout" : "Lihat formulir checkout"}</Link>}
         </section>
-        <RetailShippingDestinationForm key={quoteKey}
-          rows={rows.map(row => ({ productId: row.productId, variantId: row.variantId, quantity: row.quantity }))} />
       </>}
     </main>
   </div>;

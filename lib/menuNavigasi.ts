@@ -26,7 +26,6 @@ import {
   House,
   Inbox,
   LineChart,
-  MapPin,
   Package,
   PackageCheck,
   Printer,
@@ -66,17 +65,11 @@ export type KelompokMenu = {
 // Yang berubah HANYA tulisannya. Tidak ada `href` yang ikut berpindah, jadi
 // tautan lama, riwayat peramban, dan pintasan yang sudah tersimpan tetap sah.
 
-const DASHBOARD: MenuNavigasi = { href: "/dashboard", label: "Dashboard", Ikon: House, syarat: "kecualiTamu" };
+const DASHBOARD: MenuNavigasi = { href: "/kasir/dashboard", label: "Dashboard", Ikon: House, syarat: "kecualiTamu" };
 const KASIR: MenuNavigasi = { href: "/pos", label: "Kasir (POS)", Ikon: ShoppingCart, syarat: "kecualiTamu" };
+const PILIH_AREA: MenuNavigasi = { href: "/pilih-area", label: "Pilih Area", Ikon: Store, syarat: "kecualiTamu" };
 
 const PRODUK: MenuNavigasi = { href: "/produk", label: "Produk", Ikon: Package, syarat: "semua" };
-const ASAL_RETAIL: MenuNavigasi = { href: "/asal-pengiriman-retail", label: "Asal Pengiriman Retail", Ikon: MapPin, syarat: "ownerSaja" };
-const PENGIRIMAN_RETAIL: MenuNavigasi = { href: "/pengiriman-retail", label: "Pengiriman Retail", Ikon: PackageCheck, syarat: "ownerSaja" };
-const PRODUKSI_RETAIL: MenuNavigasi = { href: "/produksi-retail", label: "Produksi Retail", Ikon: ClipboardCheck, syarat: "ownerAdmin" };
-const VOUCHER_RETAIL: MenuNavigasi = { href: "/voucher-retail", label: "Voucher Retail", Ikon: ReceiptHistoryIcon, syarat: "ownerAdmin" };
-const PEMBAYARAN_RETAIL: MenuNavigasi = { href: "/pembayaran-retail", label: "Pembayaran Retail", Ikon: HandCoins, syarat: "ownerAdmin" };
-const REFUND_RETAIL: MenuNavigasi = { href: "/refund-retail", label: "Refund Retail", Ikon: Wallet, syarat: "ownerAdmin" };
-const EMAIL_RETAIL: MenuNavigasi = { href: "/email-retail", label: "Email Retail", Ikon: Inbox, syarat: "ownerAdmin" };
 const PELANGGAN: MenuNavigasi = { href: "/pelanggan", label: "Pelanggan", Ikon: Contact, syarat: "kecualiTamu" };
 const PENGRAJIN: MenuNavigasi = { href: "/pengrajin", label: "Pengrajin", Ikon: Users, syarat: "ownerAdmin" };
 
@@ -124,7 +117,7 @@ export const KELOMPOK_MENU: KelompokMenu[] = [
   {
     id: "orderan",
     label: "Orderan",
-    menu: [REQUEST_PESANAN, STATUS_PESANAN, PRODUKSI_RETAIL, PENGIRIMAN_RETAIL, RIWAYAT_PENJUALAN, UNDUH_NOTA],
+    menu: [REQUEST_PESANAN, STATUS_PESANAN, RIWAYAT_PENJUALAN, UNDUH_NOTA],
   },
   {
     id: "tugas",
@@ -134,17 +127,17 @@ export const KELOMPOK_MENU: KelompokMenu[] = [
   {
     id: "keuangan",
     label: "Keuangan",
-    menu: [PIUTANG, PENGELUARAN, VOUCHER_RETAIL, PEMBAYARAN_RETAIL, REFUND_RETAIL, EMAIL_RETAIL, LABA_RUGI, LAPORAN, LAPORAN_KANAL],
+    menu: [PIUTANG, PENGELUARAN, LABA_RUGI, LAPORAN, LAPORAN_KANAL],
   },
   {
     id: "data",
     label: "Data",
-    menu: [PRODUK, ASAL_RETAIL, PELANGGAN, PENGRAJIN],
+    menu: [PRODUK, PELANGGAN, PENGRAJIN],
   },
   {
     id: "sistem",
     label: "Sistem",
-    menu: [LOG_AKTIVITAS, PRINTER, MANAJEMEN_AKUN],
+    menu: [PILIH_AREA, LOG_AKTIVITAS, PRINTER, MANAJEMEN_AKUN],
   },
 ];
 
@@ -154,14 +147,12 @@ export const KELOMPOK_MENU: KelompokMenu[] = [
 // dengan garis pemisah di atasnya, sama seperti sebelumnya.
 export const URUTAN_LACI_HP: MenuNavigasi[] = [
   DASHBOARD,
+  PILIH_AREA,
   KASIR,
   KATALOG,
   PRODUK,
-  ASAL_RETAIL,
   REQUEST_PESANAN,
   STATUS_PESANAN,
-  PRODUKSI_RETAIL,
-  PENGIRIMAN_RETAIL,
   CHECKLIST_PACKING,
   PELANGGAN,
   RIWAYAT_PENJUALAN,
@@ -174,10 +165,6 @@ export const URUTAN_LACI_HP: MenuNavigasi[] = [
   PENGRAJIN,
   PIUTANG,
   PENGELUARAN,
-  VOUCHER_RETAIL,
-  PEMBAYARAN_RETAIL,
-  REFUND_RETAIL,
-  EMAIL_RETAIL,
   LABA_RUGI,
 ];
 

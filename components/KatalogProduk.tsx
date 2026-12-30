@@ -10,7 +10,7 @@ type Saved = {id:number;name:string;categoryId:number|null;catalogSlug:string|nu
   photo:string|null;extraPhotos:string[];
   variants:{id:number;name:string;photo:string|null;retailPublished:boolean;measurements:Saved["measurements"]}[]};
 type Option = {variantId:number|null;name:string;published:boolean;displayIssues:string[];orderIssues:string[];
-  publishable:boolean;visible:boolean;buyable:boolean;price:number|null};
+  catalogNotes:string[];publishable:boolean;visible:boolean;buyable:boolean;price:number|null};
 type Result = {product:Saved;readiness:{options:Option[]}};
 type Category = {id:number;name:string;slug:string;active:boolean;version:number;_count:{products:number}};
 type VariantDraft = {id:number;name:string;retailPublished:boolean;measurements:MeasureDraft};
@@ -156,6 +156,7 @@ export function KatalogProduk({product,close,editPhotos}: {product:{id:number;na
           {result.readiness.options.map(option=><div key={option.variantId ?? 0} className="border-t border-amber-200 pt-2">
             <b>{option.name}</b> · {option.visible ? option.buyable ? "Tampil dan bisa dipesan" : "Tampil, sementara tidak tersedia" : "Belum tampil"}
             {[...option.displayIssues,...option.orderIssues].map(issue=><p key={issue} className="text-amber-900">• {issue}</p>)}
+            {option.catalogNotes.map(note=><p key={note} className="text-slate-600">{note}</p>)}
           </div>)}
         </section>
         <button type="button" onClick={save} className="w-full rounded-xl bg-pink-600 p-3 font-bold text-white">Simpan katalog</button>

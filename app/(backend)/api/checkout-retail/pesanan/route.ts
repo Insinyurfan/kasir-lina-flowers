@@ -81,7 +81,8 @@ export async function POST(request: Request) {
         }
         const created = await tx.onlineOrder.create({ data: {
           id, code, idempotencyHash, requestHash, guestAccessHash, guestAccessExpiresAt, status: "WAITING_PAYMENT",
-          buyerEmail: input.buyerEmail, destination: asJson(input.destination), origin: asJson({
+          buyerEmail: input.buyerEmail, buyerFirstName: input.buyerFirstName, buyerLastName: input.buyerLastName,
+          billingAddress: asJson(input.billing), destination: asJson(input.destination), origin: asJson({
             id: origin.id, name: origin.name, contactName: origin.contactName, phone: origin.phone,
             address: origin.address, province: origin.province, city: origin.city,
             district: origin.district, postalCode: origin.postalCode,
@@ -91,6 +92,9 @@ export async function POST(request: Request) {
           packageVersion: preview.quote.packageVersion,
           packingFeePolicyVersion: preview.plan.fee.policyVersion,
           ...selected.components,
+          shippingBaseFee: selected.shippingBaseFee,
+          shippingSurcharge: selected.shippingSurcharge,
+          surchargePolicyVersion: selected.surchargePolicyVersion,
           ...(voucher && { voucherCode: voucher.code, voucherKind: voucher.kind,
             voucherAmount: voucher.amount, voucherVersion: voucher.version,
             voucherClaim: { create: { voucherId: voucher.id, status: "RESERVED",

@@ -186,7 +186,7 @@ module.exports = async ({ db, request, call, assert, paymentOrder }) => {
         updatedById: 1, updatedByName: "Owner" } });
     for (let parcelIndex = 0; parcelIndex < shipped.parcels.length; parcelIndex++)
       await db.retailShippingCost.create({ data: { onlineOrderId: shipped.id, parcelIndex,
-        actualFee: parcelIndex === 0 ? shipped.shippingFee : 0, reference: "tagihan refund uji",
+        actualFee: parcelIndex === 0 ? (shipped.shippingBaseFee ?? shipped.shippingFee) : 0, reference: "tagihan refund uji",
         updatedById: 1, updatedByName: "Owner" } });
     for (let parcelIndex = 0; parcelIndex < shipped.parcels.length; parcelIndex++)
       await db.onlineOrderShipment.create({ data: { onlineOrderId: shipped.id, parcelIndex,

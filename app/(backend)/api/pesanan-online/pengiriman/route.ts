@@ -33,7 +33,8 @@ function readLink(value: unknown) {
   return link.toString();
 }
 const orderSelect = { id: true, code: true, status: true, paymentHold: true, parcels: true,
-  shippingFee: true, discountShipping: true, shippingCostRevision: true,
+  shippingFee: true, shippingBaseFee: true, shippingSurcharge: true, surchargePolicyVersion: true,
+  discountShipping: true, shippingCostRevision: true,
   items: { select: { id: true, productId: true, variantId: true, productName: true, variantName: true,
     quantity: true, fulfillment: true, work: true } },
   parcelWorks: { select: { parcelIndex: true, status: true, version: true } },
@@ -47,6 +48,8 @@ function present(order: Prisma.OnlineOrderGetPayload<{ select: typeof orderSelec
     fulfillmentSummary: summarizeRetailFulfillment({ status: order.status, paymentHold: order.paymentHold,
       items: order.items, parcelCount, parcelWorks: order.parcelWorks }),
     shippingSummary: summarizeShippingCosts({ shippingFee: order.shippingFee,
+      shippingBaseFee: order.shippingBaseFee, shippingSurcharge: order.shippingSurcharge,
+      surchargePolicyVersion: order.surchargePolicyVersion,
       discountShipping: order.discountShipping, parcelCount, revision: order.shippingCostRevision,
       costs: order.shippingCosts, approval: order.shippingCostApproval }) };
 }
@@ -99,7 +102,8 @@ export async function PUT(request: Request) {
       await tx.$queryRaw`SELECT id FROM "OnlineOrder" WHERE id = ${reference.id}::uuid FOR UPDATE`;
       const order = await tx.onlineOrder.findUnique({ where: { code }, select: {
         id: true, status: true, paymentHold: true, parcels: true, buyerEmail: true,
-        shippingFee: true, discountShipping: true, shippingCostRevision: true,
+        shippingFee: true, shippingBaseFee: true, shippingSurcharge: true,
+        surchargePolicyVersion: true, discountShipping: true, shippingCostRevision: true,
         shippingCosts: true, shippingCostApproval: true,
         items: { select: { id: true, productId: true, variantId: true, productName: true,
           variantName: true, quantity: true, fulfillment: true, work: true } },
@@ -113,6 +117,8 @@ export async function PUT(request: Request) {
       if (blocked) throw new ShipmentError(409, "Resi ditahan karena refund memerlukan keputusan operasional Owner.");
       if (!Array.isArray(order.parcels) || parcelIndex >= order.parcels.length) throw new ShipmentError(400, "Nomor paket di luar pesanan.");
       const summary = summarizeShippingCosts({ shippingFee: order.shippingFee,
+        shippingBaseFee: order.shippingBaseFee, shippingSurcharge: order.shippingSurcharge,
+        surchargePolicyVersion: order.surchargePolicyVersion,
         discountShipping: order.discountShipping, parcelCount: order.parcels.length,
         revision: order.shippingCostRevision, costs: order.shippingCosts,
         approval: order.shippingCostApproval });

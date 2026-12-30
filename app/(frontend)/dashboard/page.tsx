@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { LayoutDashboard, Calendar, FileText, TrendingUp, Clock, Trophy, ChevronRight, HandCoins, Wallet, Scale, Users } from "lucide-react";
 import Link from "next/link";
 import { getSavedUserSession } from "@/lib/userSession";
+import { tanggalWIBString } from "@/lib/waktu";
 
 type TransactionItem = {
   jumlah: number;
@@ -22,7 +23,7 @@ type Transaction = {
   items?: TransactionItem[];
 };
 
-const getTodayInputValue = () => new Date().toISOString().split("T")[0];
+const getTodayInputValue = () => tanggalWIBString(new Date());
 
 export default function DashboardPage() {
   const [selectedDate, setSelectedDate] = useState(() => getTodayInputValue());
@@ -67,9 +68,9 @@ export default function DashboardPage() {
       name = null;
     }
     if (!name) return;
-    setWelcome(name);
+    const showTimer = window.setTimeout(() => setWelcome(name), 0);
     const timer = window.setTimeout(() => setWelcome(null), 5000);
-    return () => window.clearTimeout(timer);
+    return () => { window.clearTimeout(showTimer); window.clearTimeout(timer); };
   }, []);
 
   // Ringkasan keuangan bulan berjalan: piutang berjalan, pengeluaran, dan laba.
@@ -228,6 +229,7 @@ export default function DashboardPage() {
             <LayoutDashboard className="text-pink-500" /> Ringkasan Bisnis
           </h2>
           <p className="text-slate-500 text-sm mt-1">Pantau performa harian Lina Flowers.</p>
+          {isOwner && <Link href="/laporan-kanal" className="mt-2 inline-block text-sm font-semibold text-rose-700 underline">Buka laporan kanal dan rekonsiliasi (WIB)</Link>}
         </div>
         <div className="flex items-center gap-3">
           <div className="lina-soft-field flex items-center gap-3 p-2 rounded-xl border">
@@ -254,7 +256,7 @@ export default function DashboardPage() {
         {isOwner && (
           <div className="bg-gradient-to-br from-pink-500 to-pink-600 rounded-2xl p-6 shadow-lg text-white flex items-center gap-4">
             <div className="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center"><TrendingUp size={28} /></div>
-            <div><p className="text-sm font-medium text-pink-100">Total Pendapatan</p><h3 className="text-2xl font-bold">Rp {pendapatan.toLocaleString("id-ID")}</h3></div>
+            <div><p className="text-sm font-medium text-pink-100">Nilai transaksi lunas</p><h3 className="text-2xl font-bold">Rp {pendapatan.toLocaleString("id-ID")}</h3></div>
           </div>
         )}
       </div>

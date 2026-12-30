@@ -602,6 +602,16 @@ async function suite() {
     if (method!=="GET" || ["cart","akun","email-retail/cron"].includes(name)) continue;
     for(const role of level==="owner"?[1]:[1,2]) await get(name+(queries[name]||""),role);
   }
+  const wibBoundary = await db.transaction.create({data:{tanggal:new Date("2026-12-29T17:30:00Z"),
+    total_harga:1234,metode_pembayaran:"Tunai",status:"Paid",channel:"POS"}});
+  const wibSales=await get("transaksi?startDate=2026-12-30&endDate=2026-12-30",1);
+  assert(wibSales.some(row=>row.id===wibBoundary.id));
+  assert(!(await get("transaksi?startDate=2026-12-29&endDate=2026-12-29",1)).some(row=>row.id===wibBoundary.id));
+  assert((await get("dashboard?date=2026-12-30",1)).totalTransaksi>=1);
+  await request("transaksi?startDate=2026-02-31&endDate=2026-02-31","GET",1,null,400);
+  await request("dashboard?date=2026-02-31","GET",1,null,400);
+  await request("laporan?date=2026-02-31","GET",1,null,400);
+  await db.transaction.delete({where:{id:wibBoundary.id}});
   await del("penarikan/[id]",2,{},param(withdrawal.penarikan.id));
   await del("setoran/[id]",2,{});
   await del("penugasan/[id]",2,{});
@@ -1075,6 +1085,7 @@ async function browserChecks({phone,code,trx,saleId}) {
     await ownerRetailRefundBrowserChecks(page);
     await ownerRetailEmailBrowserChecks(page);
     await ownerRetailSaleBrowserChecks(page);
+    await ownerRetailReportBrowserChecks(page);
     await retailBrowserChecks(browser,baseURL);
     assert.deepEqual(errors,[]);
     console.log("Browser: keluar, pergantian pengguna, cart Tamu, WhatsApp simulasi, gagal muat dan login ulang OK");
@@ -1133,6 +1144,25 @@ async function ownerRetailSaleBrowserChecks(page) {
   await page.getByText("Ongkir",{exact:true}).waitFor();
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   console.log("Browser histori retail, kode order, rincian dan proteksi edit responsif OK");
+}
+
+async function ownerRetailReportBrowserChecks(page) {
+  const sale=await db.transaction.findFirstOrThrow({where:{channel:"RETAIL"},orderBy:{id:"asc"}});
+  const day=new Date(sale.tanggal.getTime()+7*3600000).toISOString().slice(0,10);
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto("/laporan-kanal");
+  await page.getByRole("heading",{name:"Laporan kanal operasional"}).waitFor();
+  await page.getByLabel("Periode").selectOption("day");
+  await page.getByLabel("Tanggal hari").fill(day);
+  await page.getByLabel("Kanal").selectOption("RETAIL");
+  await page.getByText(sale.retailCode,{exact:true}).first().waitFor();
+  await page.getByText("Komponen retail").waitFor();
+  const download=page.waitForEvent("download");
+  await page.getByRole("button",{name:"Unduh CSV"}).click();
+  assert((await download).suggestedFilename().endsWith(".csv"));
+  await page.setViewportSize({width:390,height:844});
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  console.log("Browser laporan kanal, filter, sumber retail, CSV dan responsif OK");
 }
 
 async function ownerRetailEmailBrowserChecks(page) {

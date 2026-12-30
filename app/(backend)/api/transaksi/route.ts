@@ -15,12 +15,11 @@ import {
   STATUS_LUNAS,
   turunkanStatus,
 } from "@/lib/piutang";
+import { rentangDariQuery } from "@/lib/waktu";
 
 // Paksa Next.js agar TIDAK menyimpan cache untuk API ini
 export const dynamic = 'force-dynamic';
 
-const toLocalStartOfDay = (date: string) => new Date(`${date}T00:00:00`);
-const toLocalEndOfDay = (date: string) => new Date(`${date}T23:59:59.999`);
 const maskPhone = (value: string) => {
   if (value.length <= 6) return `${value.slice(0, 2)}****`;
   return `${value.slice(0, 4)}${"*".repeat(Math.max(4, value.length - 7))}${value.slice(-3)}`;
@@ -302,9 +301,11 @@ export async function GET(request: Request) {
   if (pengiriman && pengiriman !== "Semua") whereClause.status_pengiriman = pengiriman;
   
   if (startDate && endDate) {
+    const rentang = rentangDariQuery(startDate, endDate);
+    if (!rentang) return NextResponse.json({ error: "Rentang tanggal tidak sah." }, { status: 400 });
     whereClause.tanggal = {
-      gte: toLocalStartOfDay(startDate),
-      lte: toLocalEndOfDay(endDate)
+      gte: rentang.mulai,
+      lte: rentang.selesai
     };
   }
 

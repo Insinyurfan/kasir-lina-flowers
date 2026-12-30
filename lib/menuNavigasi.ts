@@ -92,6 +92,7 @@ const PIUTANG: MenuNavigasi = { href: "/piutang", label: "Piutang", Ikon: HandCo
 const PENGELUARAN: MenuNavigasi = { href: "/pengeluaran", label: "Pengeluaran", Ikon: Wallet, syarat: "ownerAdmin" };
 const LABA_RUGI: MenuNavigasi = { href: "/laba-rugi", label: "Laba Rugi", Ikon: Scale, syarat: "ownerSaja" };
 const LAPORAN: MenuNavigasi = { href: "/laporan", label: "Laporan", Ikon: LineChart, syarat: "ownerSaja" };
+const LAPORAN_KANAL: MenuNavigasi = { href: "/laporan-kanal", label: "Laporan Kanal", Ikon: LineChart, syarat: "ownerSaja" };
 
 const LOG_AKTIVITAS: MenuNavigasi = { href: "/log-aktivitas", label: "Log Aktivitas", Ikon: ClipboardList, syarat: "kecualiTamu" };
 const MANAJEMEN_AKUN: MenuNavigasi = { href: "/akun", label: "Manajemen Akun", Ikon: Users, syarat: "ownerSaja" };
@@ -133,7 +134,7 @@ export const KELOMPOK_MENU: KelompokMenu[] = [
   {
     id: "keuangan",
     label: "Keuangan",
-    menu: [PIUTANG, PENGELUARAN, VOUCHER_RETAIL, PEMBAYARAN_RETAIL, REFUND_RETAIL, EMAIL_RETAIL, LABA_RUGI, LAPORAN],
+    menu: [PIUTANG, PENGELUARAN, VOUCHER_RETAIL, PEMBAYARAN_RETAIL, REFUND_RETAIL, EMAIL_RETAIL, LABA_RUGI, LAPORAN, LAPORAN_KANAL],
   },
   {
     id: "data",
@@ -166,6 +167,7 @@ export const URUTAN_LACI_HP: MenuNavigasi[] = [
   RIWAYAT_PENJUALAN,
   UNDUH_NOTA,
   LAPORAN,
+  LAPORAN_KANAL,
   LOG_AKTIVITAS,
   PRINTER,
   PAPAN_TUGAS,

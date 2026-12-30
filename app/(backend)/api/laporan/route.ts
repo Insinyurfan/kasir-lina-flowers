@@ -2,6 +2,7 @@ import { namaHistoris, satuanHistoris, variasiHistoris } from "@/lib/historiPenj
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { requireRole } from "@/lib/apiAuth";
+import { awalHariWIB, akhirHariWIB, dariTanggalInputWIB } from "@/lib/waktu";
 
 export async function GET(request: Request) {
   try {
@@ -12,17 +13,10 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const dateParam = searchParams.get("date"); 
 
-    let startDate, endDate;
-    
-    if (dateParam) {
-      startDate = new Date(dateParam + "T00:00:00.000Z");
-      endDate = new Date(dateParam + "T23:59:59.999Z");
-    } else {
-      const today = new Date();
-      const dateString = today.toISOString().split('T')[0];
-      startDate = new Date(dateString + "T00:00:00.000Z");
-      endDate = new Date(dateString + "T23:59:59.999Z");
-    }
+    const selected = dateParam ? dariTanggalInputWIB(dateParam) : new Date();
+    if (!selected) return NextResponse.json({ error: "Tanggal tidak sah." }, { status: 400 });
+    const startDate = awalHariWIB(selected);
+    const endDate = akhirHariWIB(selected);
 
     // Ambil SEMUA barang yang terjual (Transaction Item) dari transaksi yang LUNAS pada tanggal tersebut
     const terjual = await prisma.transactionItem.findMany({

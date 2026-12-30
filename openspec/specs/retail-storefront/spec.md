@@ -1,6 +1,6 @@
 ## Purpose
 
-Menyediakan etalase dan detail produk retail publik agar pelanggan dapat menemukan pilihan yang diterbitkan serta memahami harga per pcs, ketersediaan, dan estimasi produksi sebelum alur pembelian tersedia.
+Menyediakan etalase dan detail produk retail publik agar pelanggan dapat menemukan pilihan yang diterbitkan serta memahami harga per pcs, ketersediaan, estimasi produksi dan kesiapan pembelian.
 
 ## Requirements
 
@@ -20,7 +20,7 @@ Sistem MUST menyediakan etalase retail di `/toko` dan detail berdasarkan identit
 
 ### Requirement: Penemuan produk retail
 
-Etalase MUST menampilkan hanya produk dan pilihan yang sah untuk publikasi retail. Setiap kartu MUST menampilkan identitas, foto, kategori bila ada, harga retail per pcs, serta ketersediaan dan estimasi produksi yang berlaku. Harga awal pada produk dengan beberapa pilihan MUST dinyatakan sebagai harga mulai dari pilihan termurah yang tampil.
+Etalase MUST menampilkan hanya produk dan pilihan yang sah untuk publikasi retail. Setiap kartu MUST menampilkan identitas, foto, kategori bila ada, harga retail per pcs, serta ketersediaan dan estimasi produksi yang berlaku. Harga awal pada produk dengan beberapa pilihan MUST dinyatakan sebagai harga mulai dari pilihan termurah yang tampil. Ketika katalog kosong, etalase MUST menyediakan jalan jelas ke katalog permintaan manual tanpa menampilkan produk atau harga contoh.
 
 #### Scenario: Produk dengan beberapa harga
 - **WHEN** satu produk terbit mempunyai pilihan yang tampil dengan harga retail berbeda
@@ -33,7 +33,8 @@ Etalase MUST menampilkan hanya produk dan pilihan yang sah untuk publikasi retai
 
 #### Scenario: Katalog belum berisi produk terbit
 - **WHEN** tidak ada produk retail yang memenuhi syarat tampil
-- **THEN** pengunjung mendapat keadaan kosong yang jelas, tanpa kartu produk contoh atau harga buatan
+- **THEN** pengunjung mendapat keadaan kosong yang jelas dan tautan ke katalog permintaan manual
+- **AND** tidak ada kartu produk contoh atau harga buatan
 
 ### Requirement: Pencarian, filter, urutan, dan pemuatan bertahap
 
@@ -72,12 +73,22 @@ Halaman detail MUST menampilkan deskripsi, galeri foto, pilihan varian yang tamp
 
 ### Requirement: Informasi tahap pembelian dan pemulihan
 
-Etalase MUST menyatakan dengan jelas bahwa checkout retail dan ongkir otomatis belum tersedia pada fase ini. Sistem MUST NOT menampilkan tindakan pembelian atau pembayaran yang seolah dapat diselesaikan ketika alurnya belum tersedia. Kegagalan membaca katalog MUST ditampilkan dengan cara yang dapat dicoba ulang tanpa mengganti data dengan harga atau ketersediaan tebakan.
+Etalase dan detail MUST menjelaskan kesiapan pembelian sesuai status checkout aktual. Ketika checkout belum aktif atau statusnya gagal dibaca, sistem MUST NOT menyatakan bahwa pembelian atau pembayaran dapat diselesaikan. Ketika checkout aktif, sistem MUST menjelaskan bahwa ongkir dihitung dari alamat dan layanan pada checkout, tanpa mengklaim ongkir final di kartu atau detail produk. Kegagalan membaca katalog MUST ditampilkan dengan cara yang dapat dicoba ulang tanpa mengganti data dengan harga atau ketersediaan tebakan.
 
 #### Scenario: Pelanggan mencari ongkir atau checkout
-- **WHEN** pelanggan membaca detail sebelum keranjang dan checkout retail tersedia
-- **THEN** halaman menjelaskan bahwa biaya pengiriman dihitung pada checkout mendatang dan tidak mengklaim ongkir final
-- **AND** tidak ada tombol beli atau bayar yang membawa ke alur retail yang belum selesai
+- **WHEN** pelanggan membaca detail produk dan mencari informasi ongkir atau checkout
+- **THEN** halaman menjelaskan apakah pemesanan online sudah dibuka sesuai status saat itu
+- **AND** biaya pengiriman dinyatakan akan dihitung berdasarkan alamat dan layanan saat checkout, tanpa mengklaim tarif final sebelum kutipan
+
+#### Scenario: Checkout belum aktif
+- **WHEN** pelanggan membaca etalase atau detail saat checkout retail tidak aktif atau statusnya gagal dibaca
+- **THEN** halaman menjelaskan bahwa pemesanan online belum dibuka dan menyediakan jalur katalog manual
+- **AND** tidak ada klaim ongkir final atau tombol bayar yang membawa ke alur yang belum aktif
+
+#### Scenario: Checkout aktif
+- **WHEN** pelanggan membaca etalase atau detail saat checkout retail aktif
+- **THEN** halaman menjelaskan bahwa ongkir dihitung saat checkout setelah alamat dan layanan dipilih
+- **AND** informasi produk tidak menyebut checkout sebagai pekerjaan fase mendatang
 
 #### Scenario: Katalog gagal dimuat
 - **WHEN** layanan katalog retail tidak dapat diakses atau membalas galat

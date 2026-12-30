@@ -7,4 +7,4 @@
 ## 2. Kesiapan dan verifikasi
 
 - [x] 2.1 Dokumentasikan syarat rilis dan keputusan yang masih memerlukan data atau layanan nyata.
-- [ ] 2.2 Jalankan validasi OpenSpec, TypeScript, lint terarah, build, regresi, browser desktop/ponsel dan pemeriksaan Preview.
+- [x] 2.2 Jalankan validasi OpenSpec, TypeScript, lint terarah, build, regresi, browser desktop/ponsel dan pemeriksaan Preview.

@@ -1,12 +1,13 @@
 # Kesiapan rilis retail Lina Flowers
 
-Status 30 Desember 2026: alur retail sudah dibuat pada cabang pengembangan dan Preview. Domain produksi masih melayani situs lama. Katalog retail belum memiliki produk yang diterbitkan; checkout, pembayaran, refund dan email transaksi belum diaktifkan untuk transaksi nyata. Jangan menafsirkan tampilan Preview sebagai toko yang sudah menerima pesanan.
+Status 30 Desember 2026: kode retail telah dirilis ke `https://linaflowers.my.id/toko` untuk review publik. Dua produk `[UJI]` dengan harga, ukuran dan foto simulasi tampil di etalase. Katalog permintaan manual di `/` tetap aktif. Checkout, pembayaran, refund dan email transaksi belum diaktifkan untuk transaksi nyata. Dua contoh ini tidak boleh diperlakukan sebagai produk atau harga resmi.
 
 ## Yang sudah dapat ditinjau
 
-- `/toko` menampilkan etalase dan keadaan kosong yang jujur. Katalog manual di `/` tetap menjadi jalur permintaan yang berlaku.
+- `/toko` menampilkan etalase, dua kartu contoh, detail dengan dan tanpa varian, pencarian, filter, serta keranjang lokal. Katalog manual di `/` tetap menjadi jalur permintaan yang berlaku.
 - Halaman detail, keranjang, checkout tamu, pelacakan, pembayaran, refund, email, produksi, pengiriman dan laporan kanal telah dibuat dengan sakelar rilis. Pengujian otomatis memakai data uji dan tiruan layanan untuk sebagian alur.
 - Status checkout publik dapat diperiksa di `/api/checkout-retail/status`. Nilai `false` berarti pesanan online belum dibuka.
+- Produk uji tidak dapat dipilih untuk penjualan POS atau permintaan manual. Saat review selesai, operator dapat menariknya dengan skrip `scripts/retail-review-products.cjs --remove` setelah memeriksa tidak ada rujukan. Lihat [hasil verifikasi rilis](../openspec/changes/archive/2026-12-30-prepare-retail-production-review/verifikasi.md).
 
 ## Yang perlu diisi Owner sebelum pilot
 
@@ -20,6 +21,6 @@ Status 30 Desember 2026: alur retail sudah dibuat pada cabang pengembangan dan P
 
 1. Cadangkan database dan periksa skema serta variabel lingkungan target. Gunakan sandbox provider dan satu produk nyata yang siap terbit untuk uji dari katalog hingga email, pembayaran, refund dan pelacakan. Periksa tampilan desktop dan ponsel.
 2. Verifikasi tarif aktual, pembayaran dan webhook dengan provider; uji kegagalan, callback ganda, ongkir berubah, email tertunda, refund parsial/penuh dan resi manual. Uji printer label fisik dan pickup kurir bila dipakai.
-3. Aktifkan sakelar layanan secara bertahap hanya setelah uji pilot lulus. Pantau pesanan dan anomali. Rilis domain produksi melalui keputusan rilis tersendiri, lalu periksa `/toko`, `/`, checkout, webhook dan pelacakan pada domain tersebut.
+3. Aktifkan sakelar layanan secara bertahap hanya setelah uji pilot lulus. Pantau pesanan dan anomali. Periksa `/toko`, `/`, checkout, webhook dan pelacakan pada domain produksi setelah setiap aktivasi.
 
 Tidak perlu membuat semua produk sekaligus untuk pilot. Semua produk yang akan diterbitkan tetap memerlukan data resmi masing-masing. Harga, ukuran atau ketersediaan tidak boleh diisi dengan nilai tebakan.

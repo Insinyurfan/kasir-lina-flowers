@@ -14,4 +14,4 @@
 ## 3. Verifikasi dan rilis terbatas
 
 - [x] 3.1 Jalankan regresi PostgreSQL dan browser, Prisma, TypeScript, lint, build dan OpenSpec; catat bukti.
-- [ ] 3.2 Cadangkan dan rehearse target, terapkan migrasi bila aman, sinkronkan spec, arsipkan, push cabang, dan periksa Preview dengan gate checkout tetap mati.
+- [x] 3.2 Cadangkan dan rehearse target, terapkan migrasi bila aman, sinkronkan spec, arsipkan, push cabang, dan periksa Preview dengan gate checkout tetap mati.

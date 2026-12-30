@@ -467,7 +467,7 @@ export async function POST(request: Request) {
       Object.keys(payload).some(k => !["action", "phone", "customerName", "items"].includes(k)) ||
       !Array.isArray(payload.items) || typeof payload.customerName !== "string") return invalid();
     if (retailPublicCutoverEnabled()) return NextResponse.json(
-      { error: "Permintaan baru melalui galeri telah ditutup. Silakan pesan melalui toko online." }, { status: 410 });
+      { error: "Pengajuan manual baru telah ditutup. Toko online dapat dijelajahi, tetapi pesanan baru belum tentu dapat diselesaikan saat ini." }, { status: 410 });
 
     const orderKey = `pesanan:ip:${getClientIp(request)}`;
     const orderLimit = checkRateLimit(orderKey, ORDER_IP_RULE);

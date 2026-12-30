@@ -1,17 +1,17 @@
 # Kesiapan rilis retail Lina Flowers
 
-Status 30 Desember 2026: kode retail telah dirilis ke `https://linaflowers.my.id/toko` untuk review publik. Dua produk `[UJI]` dengan harga, ukuran dan foto simulasi tampil di etalase. Katalog permintaan manual di `/` tetap aktif. Checkout, pembayaran, refund dan email transaksi belum diaktifkan untuk transaksi nyata. Dua contoh ini tidak boleh diperlakukan sebagai produk atau harga resmi.
+Status 31 Desember 2026: galeri `/` mengantar pembeli ke etalase retail di `https://linaflowers.my.id/toko`. Pengajuan manual publik **baru ditutup** melalui UI dan API, terpisah dari gerbang checkout. Checkout, pembayaran, refund dan email transaksi belum diaktifkan untuk transaksi nyata, sehingga pembeli belum dapat menyelesaikan pesanan baru. Permintaan manual lama tetap dapat dilacak dan ditangani. Dua produk contoh `[UJI]` telah ditarik pada rilis sebelumnya; etalase kini memuat produk nyata yang diinisialisasi, dengan harga awal yang masih perlu ditinjau Owner.
 
 ## Yang sudah dapat ditinjau
 
-- `/toko` menampilkan etalase, dua kartu contoh, detail dengan dan tanpa varian, pencarian, filter, serta keranjang lokal. Katalog manual di `/` tetap menjadi jalur permintaan yang berlaku.
+- `/toko` menampilkan etalase produk nyata, detail dengan dan tanpa varian, pencarian, filter, serta keranjang lokal. Galeri foto di `/` tetap tersedia tanpa formulir permintaan manual baru.
 - Halaman detail, keranjang, checkout tamu, pelacakan, pembayaran, refund, email, produksi, pengiriman dan laporan kanal telah dibuat dengan sakelar rilis. Pengujian otomatis memakai data uji dan tiruan layanan untuk sebagian alur.
-- Status checkout publik dapat diperiksa di `/api/checkout-retail/status`. Nilai `false` berarti pesanan online belum dibuka.
-- Produk uji tidak dapat dipilih untuk penjualan POS atau permintaan manual. Saat review selesai, operator dapat menariknya dengan skrip `scripts/retail-review-products.cjs --remove` setelah memeriksa tidak ada rujukan. Lihat [hasil verifikasi rilis](../openspec/changes/archive/2026-12-30-prepare-retail-production-review/verifikasi.md).
+- Status checkout dan penutupan manual publik dapat diperiksa di `/api/checkout-retail/status`. Kombinasi `enabled=false` dan `publicCutover=true` berarti produk dapat dilihat, tetapi pesanan baru belum dapat diselesaikan dan API pengajuan manual baru mengembalikan `410`.
+- Produk uji telah ditarik dengan pemeriksaan rujukan. Lihat [hasil verifikasi rilis sebelumnya](../openspec/changes/unify-storefront-checkout-and-staff-workspaces/verifikasi.md) dan [verifikasi cutover](../openspec/changes/refine-lina-navigation-and-close-manual-orders/verifikasi.md).
 
 ## Yang perlu diisi Owner sebelum pilot
 
-1. Pilih produk yang akan dijual retail. Lengkapi kategori, deskripsi publik, foto, harga retail per pcs tiap pilihan, ketersediaan/MTO, berat dan panjang × lebar × tinggi hasil ukur per pcs. Terbitkan hanya setelah pemeriksaan data. Produk lama tidak diterbitkan otomatis.
+1. Tinjau harga awal retail per pcs tiap pilihan yang sudah diinisialisasi, serta lengkapi kategori, deskripsi publik, foto, ketersediaan/MTO, dan data paket hasil ukur atau profil yang disetujui. Harga awal berasal dari konversi harga gross dan belum merupakan persetujuan harga jual resmi.
 2. Isi alamat asal dan aturan pengemasan berikut biayanya dengan angka operasional nyata. Lakukan uji kutipan pengiriman untuk alamat, titik pin, jumlah, berat dan ukuran yang berbeda.
 3. Pilih dan siapkan akun Biteship untuk tarif SiCepat serta opsi instan yang benar-benar tersedia di area layanan. Ketersediaan Grab/Gojek harus diuji pada alamat nyata; jangan menjanjikan layanan yang tidak muncul pada kutipan.
 4. Siapkan akun Midtrans dan kunci sandbox/produksi sesuai lingkungan. Siapkan domain pengirim Resend yang terverifikasi, alamat pengirim, kunci outbox, URL publik dan pengaturan cron. Simpan kredensial hanya di pengaturan lingkungan hosting.
@@ -21,6 +21,6 @@ Status 30 Desember 2026: kode retail telah dirilis ke `https://linaflowers.my.id
 
 1. Cadangkan database dan periksa skema serta variabel lingkungan target. Gunakan sandbox provider dan satu produk nyata yang siap terbit untuk uji dari katalog hingga email, pembayaran, refund dan pelacakan. Periksa tampilan desktop dan ponsel.
 2. Verifikasi tarif aktual, pembayaran dan webhook dengan provider; uji kegagalan, callback ganda, ongkir berubah, email tertunda, refund parsial/penuh dan resi manual. Uji printer label fisik dan pickup kurir bila dipakai.
-3. Aktifkan sakelar layanan secara bertahap hanya setelah uji pilot lulus. Pantau pesanan dan anomali. Periksa `/toko`, `/`, checkout, webhook dan pelacakan pada domain produksi setelah setiap aktivasi.
+3. Gerbang penutupan manual sudah aktif. Aktifkan sakelar checkout, pembayaran, refund, dan email yang relevan secara bertahap hanya setelah pilot lulus; jangan mengubah gerbang manual sebagai jalan pintas. Pantau pesanan dan anomali. Periksa `/toko`, `/`, checkout, webhook dan pelacakan pada domain produksi setelah setiap aktivasi.
 
 Tidak perlu membuat semua produk sekaligus untuk pilot. Semua produk yang akan diterbitkan tetap memerlukan data resmi masing-masing. Harga, ukuran atau ketersediaan tidak boleh diisi dengan nilai tebakan.

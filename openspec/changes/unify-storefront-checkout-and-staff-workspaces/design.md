@@ -1,5 +1,7 @@
 ## Context
 
+**Keputusan terbaru (30 Desember 2026):** change `refine-lina-navigation-and-close-manual-orders` mengganti urutan cutover pada bagian desain dan rencana migrasi di bawah. Pengajuan manual publik baru ditutup terpisah dari kesiapan checkout retail; CTA galeri menuju retail walaupun checkout belum aktif. Pernyataan lama yang menunggu provider/pilot sebelum menutup manual tidak lagi menjadi aturan rilis.
+
 Lihat `proposal.md`. Saat ini `/` mengambil produk dari `/api/produk?public=1`, memakai logo dari `/api/pengaturan?tampilan=1`, dan menyimpan keranjang permintaan manual tersendiri. `/toko` memakai katalog, header, warna dan keranjang retail terpisah. `/lacak` meminta nomor transaksi + telepon untuk alur lama, sedangkan `/toko/lacak` meminta kode + bukti rahasia retail. Halaman kasir dan pengaturan retail berbagi `app/layout.tsx` serta daftar menu yang sama.
 
 Pemeriksaan baca saja pada 30 Desember 2026 menemukan 61 produk aktif di galeri, 12 di antaranya bervarian (45 pilihan), semuanya berfoto. Seluruh harga dasarnya dalam satuan gross; empat induk bernilai Rp0 tetapi semua varian pada empat produk itu berharga positif. Belum ada kategori, deskripsi katalog, aturan satuan retail, atau ukuran per pcs untuk produk lama. Production masih menampilkan dua produk `[UJI]`; checkout publik mengembalikan `enabled=false` dan konfigurasi Production belum memuat kredensial tarif, Midtrans, maupun email. Ini adalah kondisi data saat perencanaan, bukan angka permanen untuk implementasi.

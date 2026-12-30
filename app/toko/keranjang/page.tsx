@@ -81,6 +81,7 @@ export default function RetailCartPage() {
       <Link href="/toko" className="inline-flex items-center gap-2 text-sm font-bold text-pink-700"><ArrowLeft size={17} /> Kembali ke etalase</Link>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3"><h1 className="text-3xl font-black text-rose-950">Keranjang retail</h1>{rows.length > 0 && <button type="button" onClick={() => { clear(); setMessage(""); }} className="text-sm font-semibold text-red-700 underline">Kosongkan keranjang</button>}</div>
       <p className="mt-2 text-sm text-slate-600">Pilihan di perangkat ini disimpan untuk Anda. Harga dan ketersediaan diperiksa ulang saat halaman dibuka.</p>
+      {!checkoutAvailable && <p role="status" className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">Keranjang dapat disiapkan, tetapi pesanan baru dan pembayaran belum dapat diselesaikan saat ini.</p>}
       {!loaded && <p role="status" className="mt-6 rounded-2xl bg-white p-6">Memuat keranjang…</p>}
       {loaded && rows.length === 0 && <div className="mt-6 rounded-2xl bg-white p-10 text-center"><Flower2 className="mx-auto text-pink-300" size={40} /><p className="mt-3 font-bold">Keranjang retail masih kosong.</p><Link href="/toko" className="mt-3 inline-block font-semibold text-pink-700 underline">Jelajahi etalase</Link></div>}
       {loaded && rows.length > 0 && state === "loading" && <p role="status" className="mt-6 rounded-2xl bg-white p-6">Memeriksa harga dan ketersediaan terbaru…</p>}
@@ -91,7 +92,7 @@ export default function RetailCartPage() {
         <section className="mt-6 rounded-2xl border border-pink-100 bg-white p-5" aria-label="Ringkasan keranjang">
           <div className="flex justify-between gap-4"><span>Jumlah pcs tersedia</span><strong>{availableCount}</strong></div>
           <div className="mt-3 flex justify-between gap-4 text-lg"><span>Subtotal sementara</span><strong>{total === null ? "Periksa jumlah" : rupiah(total)}</strong></div>
-          <p className="mt-3 text-sm text-slate-600">Estimasi ini belum termasuk diskon, biaya kemasan, dan ongkir. Rincian akhir dihitung saat checkout. {checkoutAvailable ? "Harga dan ketersediaan diperiksa ulang sebelum pembayaran." : "Checkout dan pembayaran retail belum tersedia."}</p>
+          <p className="mt-3 text-sm text-slate-600">Estimasi ini belum termasuk diskon, biaya kemasan, dan ongkir. Rincian akhir dihitung saat checkout. {checkoutAvailable ? "Harga dan ketersediaan diperiksa ulang sebelum pembayaran." : "Pesanan baru dan pembayaran belum dapat diselesaikan saat ini."}</p>
           {checkoutReady && <Link href="/toko/checkout" className="mt-4 inline-block rounded-xl bg-pink-600 px-5 py-2.5 font-bold text-white">{checkoutAvailable ? "Lanjut ke checkout" : "Lihat formulir checkout"}</Link>}
         </section>
       </>}

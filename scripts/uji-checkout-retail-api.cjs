@@ -26,6 +26,15 @@ module.exports = async ({ db, request, call, assert }) => {
   try {
     delete process.env.RETAIL_CHECKOUT_ENABLED;
     assert.equal((await request("checkout-retail/status", "GET", 0)).enabled, false);
+    process.env.RETAIL_PUBLIC_CUTOVER_ENABLED = "true";
+    assert.deepEqual(await request("checkout-retail/status", "GET", 0), { enabled: false, publicCutover: true });
+    const manualBefore = await db.orderRequest.count();
+    const notificationBefore = await db.notification.count();
+    await request("request-pesanan", "POST", 0,
+      { action: "create", phone: "081234567890", customerName: "Cutover Uji", items: rows }, 410);
+    assert.equal(await db.orderRequest.count(), manualBefore);
+    assert.equal(await db.notification.count(), notificationBefore);
+    delete process.env.RETAIL_PUBLIC_CUTOVER_ENABLED;
     await request(path, "POST", 0, { rows, destination }, 503);
     await request(orderPath, "POST", 0, {}, 503);
     assert.equal(await db.onlineOrder.count(), 0);

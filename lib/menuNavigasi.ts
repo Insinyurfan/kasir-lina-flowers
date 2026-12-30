@@ -67,6 +67,7 @@ export type KelompokMenu = {
 
 const DASHBOARD: MenuNavigasi = { href: "/kasir/dashboard", label: "Dashboard", Ikon: House, syarat: "kecualiTamu" };
 const KASIR: MenuNavigasi = { href: "/pos", label: "Kasir (POS)", Ikon: ShoppingCart, syarat: "kecualiTamu" };
+const MARKETPLACE: MenuNavigasi = { href: "/toko/dashboard", label: "Marketplace", Ikon: Store, syarat: "kecualiTamu" };
 const PILIH_AREA: MenuNavigasi = { href: "/pilih-area", label: "Pilih Area", Ikon: Store, syarat: "kecualiTamu" };
 
 const PRODUK: MenuNavigasi = { href: "/produk", label: "Produk", Ikon: Package, syarat: "semua" };
@@ -85,7 +86,6 @@ const PIUTANG: MenuNavigasi = { href: "/piutang", label: "Piutang", Ikon: HandCo
 const PENGELUARAN: MenuNavigasi = { href: "/pengeluaran", label: "Pengeluaran", Ikon: Wallet, syarat: "ownerAdmin" };
 const LABA_RUGI: MenuNavigasi = { href: "/laba-rugi", label: "Laba Rugi", Ikon: Scale, syarat: "ownerSaja" };
 const LAPORAN: MenuNavigasi = { href: "/laporan", label: "Laporan", Ikon: LineChart, syarat: "ownerSaja" };
-const LAPORAN_KANAL: MenuNavigasi = { href: "/laporan-kanal", label: "Laporan Kanal", Ikon: LineChart, syarat: "ownerSaja" };
 
 const LOG_AKTIVITAS: MenuNavigasi = { href: "/log-aktivitas", label: "Log Aktivitas", Ikon: ClipboardList, syarat: "kecualiTamu" };
 const MANAJEMEN_AKUN: MenuNavigasi = { href: "/akun", label: "Manajemen Akun", Ikon: Users, syarat: "ownerSaja" };
@@ -106,6 +106,7 @@ const KATALOG: MenuNavigasi = { href: "/", label: "Katalog", Ikon: Store, syarat
 // publik — ketiganya rugi kalau disembunyikan di dalam tarikan-bawah.
 export const MENU_DASHBOARD = DASHBOARD;
 export const MENU_KASIR = KASIR;
+export const MENU_MARKETPLACE = MARKETPLACE;
 export const MENU_KATALOG = KATALOG;
 
 // ── Susunan untuk header desktop ───────────────────────────────────────────
@@ -127,7 +128,7 @@ export const KELOMPOK_MENU: KelompokMenu[] = [
   {
     id: "keuangan",
     label: "Keuangan",
-    menu: [PIUTANG, PENGELUARAN, LABA_RUGI, LAPORAN, LAPORAN_KANAL],
+    menu: [PIUTANG, PENGELUARAN, LABA_RUGI, LAPORAN],
   },
   {
     id: "data",
@@ -149,6 +150,7 @@ export const URUTAN_LACI_HP: MenuNavigasi[] = [
   DASHBOARD,
   PILIH_AREA,
   KASIR,
+  MARKETPLACE,
   KATALOG,
   PRODUK,
   REQUEST_PESANAN,
@@ -158,7 +160,6 @@ export const URUTAN_LACI_HP: MenuNavigasi[] = [
   RIWAYAT_PENJUALAN,
   UNDUH_NOTA,
   LAPORAN,
-  LAPORAN_KANAL,
   LOG_AKTIVITAS,
   PRINTER,
   PAPAN_TUGAS,
@@ -184,7 +185,7 @@ export const LACI_HP_DIKELOMPOKKAN: boolean = true;
 // Dua menu yang berdiri di luar kelompok tetap muncul paling atas di laci HP
 // saat mode berkelompok menyala — Dashboard sebagai titik berangkat, Kasir
 // sebagai tindakan yang paling sering dipakai.
-export const MENU_LUAR_KELOMPOK: MenuNavigasi[] = [DASHBOARD, KASIR, KATALOG];
+export const MENU_LUAR_KELOMPOK: MenuNavigasi[] = [DASHBOARD, KASIR, MARKETPLACE, PILIH_AREA, KATALOG];
 
 // ── Penapisan peran ────────────────────────────────────────────────────────
 // Aturannya disalin apa adanya dari kondisi JSX yang lama; tidak ada satu pun

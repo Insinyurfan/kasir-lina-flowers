@@ -23,7 +23,7 @@ export async function loadCheckoutVoucher(code: string | null, db: typeof prisma
 
 export const checkoutEnabled = () => process.env.RETAIL_CHECKOUT_ENABLED === "true" && retailEmailCheckoutReady() &&
   canCreateMidtransPayments(midtransConfig());
-export const retailPublicCutoverEnabled = () => process.env.RETAIL_PUBLIC_CUTOVER_ENABLED === "true" && checkoutEnabled();
+export const retailPublicCutoverEnabled = () => process.env.RETAIL_PUBLIC_CUTOVER_ENABLED === "true";
 export type CheckoutPreviewResult = Awaited<ReturnType<typeof previewRetailCheckout>>;
 
 export async function previewRetailCheckout(rows: CheckoutChoice[], destination: RetailDestination, ip: string) {

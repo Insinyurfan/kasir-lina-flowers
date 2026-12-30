@@ -162,7 +162,6 @@ function CheckoutForm({ rows, products, checkoutOpen }: { rows: RetailCartRow[];
     <div className="min-w-0 space-y-5 rounded-2xl border border-pink-100 bg-white p-5">
     <div><h2 className="text-xl font-bold">Kontak dan alamat pengiriman</h2>
       <p className="mt-1 text-sm text-slate-600">Isi alamat Indonesia untuk melihat pilihan pengiriman.</p></div>
-    {!checkoutOpen && <p role="status" className="rounded-xl bg-amber-50 p-3 text-sm text-amber-950">Checkout dan pembayaran sedang disiapkan. Formulir dapat ditinjau, tetapi pesanan belum dapat dibuat.</p>}
     <label className="block text-sm font-semibold">Email pembeli
       <input className={fieldClass} type="email" maxLength={254} required value={email} onChange={event => { setEmail(event.target.value); invalidate(); }} />
     </label>
@@ -281,6 +280,7 @@ export default function RetailCheckoutClient({ checkoutOpen }: { checkoutOpen: b
   return <div className="min-h-screen bg-pink-50 text-slate-800"><RetailHeader />
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6"><Link href="/toko/keranjang" className="font-bold text-pink-700 underline">Kembali ke keranjang</Link>
       <h1 className="mt-4 text-3xl font-black text-rose-950">Checkout retail</h1>
+      {!checkoutOpen && <p role="status" className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">Keranjang dapat disiapkan, tetapi pesanan baru dan pembayaran belum dapat diselesaikan saat ini.</p>}
       {!ready && <p role="alert" className="mt-5 rounded-xl bg-white p-5">Keranjang belum siap. Tinjau kembali harga, jumlah, dan ketersediaan di keranjang.</p>}
       {ready && <><p className="mt-2 text-sm">{rows.reduce((sum, row) => sum + row.quantity, 0)} pcs · Subtotal barang sementara {rupiah(subtotal)}</p>
         <CheckoutForm key={key} rows={rows} products={products} checkoutOpen={checkoutOpen} /></>}

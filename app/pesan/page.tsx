@@ -4,5 +4,5 @@ import { redirect } from "next/navigation";
 // pemesanan hidup di katalog publik, jadi tautan lama diarahkan ke sana —
 // bukan ke halaman login yang justru menghalangi pembeli baru.
 export default function PesanPage() {
-  redirect("/");
+  redirect("/toko");
 }

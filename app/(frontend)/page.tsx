@@ -23,13 +23,14 @@ import {
   ArrowLeft,
   PackageSearch,
   ShoppingCart,
-  Eye,
   Menu,
 } from "lucide-react";
 import { useTampilBertahap } from "@/lib/tampilBertahap";
 import { GaleriProduk } from "@/components/GaleriProduk";
 import { fotoItem } from "@/lib/fotoProduk";
 import { fetchRetailCatalog } from "@/lib/retailStorefront";
+import { fetchStoreIdentity } from "@/lib/storeIdentity";
+import { StoreLogo } from "@/components/StoreBrand";
 
 type Variant = {
   mto?: Mto;
@@ -133,7 +134,6 @@ const readStoredCart = (): CartItem[] => {
 export default function KatalogPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [storeInfo, setStoreInfo] = useState<StoreInfo>({ brand: "Lina Flowers", logo: null, whatsapp: null });
-  const [retailCutover, setRetailCutover] = useState<boolean | null>(null);
   const [retailSlugById, setRetailSlugById] = useState<Record<number, string>>({});
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState<SortKey>("name-asc");
@@ -173,7 +173,7 @@ export default function KatalogPage() {
   useEffect(() => {
     Promise.all([
       fetch("/api/produk?public=1", { cache:"no-store" }).then((r) => r.json()),
-      fetch("/api/pengaturan?tampilan=1", { next: { revalidate: 300 } }).then((r) => r.json()),
+      fetchStoreIdentity(),
     ])
       .then(([prods, settings]) => {
         setProducts(Array.isArray(prods) ? prods : []);
@@ -188,20 +188,9 @@ export default function KatalogPage() {
   }, []);
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/api/checkout-retail/status", { cache: "no-store", signal: controller.signal })
-      .then(async response => {
-        if (!response.ok) throw Error("Status pemesanan tidak tersedia.");
-        return response.json() as Promise<{ publicCutover?: boolean }>;
-      }).then(async status => {
-        if (controller.signal.aborted) return;
-        if (status.publicCutover) {
-          const catalog = await fetchRetailCatalog(controller.signal);
-          if (!controller.signal.aborted) {
-            setRetailSlugById(Object.fromEntries(catalog.map(product => [product.id, product.slug])));
-            setRetailCutover(true);
-          }
-        } else setRetailCutover(false);
-      }).catch(() => { if (!controller.signal.aborted) setRetailCutover(null); });
+    fetchRetailCatalog(controller.signal)
+      .then(catalog => { if (!controller.signal.aborted) setRetailSlugById(Object.fromEntries(catalog.map(product => [product.id, product.slug]))); })
+      .catch(() => { if (!controller.signal.aborted) setRetailSlugById({}); });
     return () => controller.abort();
   }, []);
 
@@ -317,14 +306,10 @@ export default function KatalogPage() {
     return !row.valid || row.changed || !positive(item.quantity) || (!row.mto && item.quantity>MAX_QUANTITY_PER_ITEM);
   });
   const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
-  // Tanpa nomor WhatsApp tersimpan, katalog otomatis kembali jadi "lihat-lihat
-  // saja": semua jalan menuju pemesanan disembunyikan, bukan dibiarkan
-  // mengarah ke tautan wa.me yang rusak.
-  const canOrder = Boolean(storeInfo.whatsapp) && retailCutover === false;
+  const canOrder = Boolean(kodeEdit);
   const retailPath = (id: number, variantId = 0) => retailSlugById[id]
     ? `/toko/p/${encodeURIComponent(retailSlugById[id])}${variantId > 0 ? `?varian=${variantId}` : ""}` : "/toko";
-  // Dua syarat: tokonya memang menerima pesanan (nomor WhatsApp terisi) DAN
-  // pengunjung sudah menyalakan mode pesan.
+  // Mode pesan hanya tersedia untuk merevisi permintaan manual lama yang sah.
   const bisaPesan = canOrder && modeBelanja;
 
   const openProduct = (product: Product, awal = 0) => {
@@ -576,11 +561,7 @@ export default function KatalogPage() {
           <div className="flex items-center gap-3 lg:gap-4">
             <div className="flex items-center gap-3 min-w-0 shrink-0">
               <div className="w-10 h-10 flex-shrink-0 rounded-xl overflow-hidden border-2 border-pink-200 bg-white flex items-center justify-center shadow-sm">
-                {storeInfo.logo ? (
-                  <Image src={storeInfo.logo} unoptimized width={40} height={40} alt="Logo" className="w-full h-full object-contain p-0.5" />
-                ) : (
-                  <Flower2 size={22} className="text-pink-500" />
-                )}
+                <StoreLogo logo={storeInfo.logo} />
               </div>
               <div className="min-w-0">
                 <h1 className="font-black text-rose-950 leading-tight text-base truncate">{storeInfo.brand}</h1>
@@ -602,42 +583,9 @@ export default function KatalogPage() {
             </div>
 
             <div className="flex items-center gap-2 flex-shrink-0 ml-auto md:ml-0">
-              {retailCutover && <Link href="/toko" className="flex items-center gap-2 rounded-xl bg-pink-600 px-3 py-2.5 text-sm font-bold text-white shadow-md shadow-pink-200 hover:bg-pink-700">
-                <ShoppingCart size={16} /><span>Mau Pesan</span></Link>}
-              {/* Sakelar mode pesan. Teksnya disembunyikan di layar sempit dan
-                  menyisakan ikon saja, supaya header tetap muat bersama tombol
-                  Lacak Pesanan dan Login tanpa berdesakan. Saat sedang menyunting
-                  orderan tersimpan, sakelarnya disembunyikan — mode pesan wajib
-                  menyala di situ dan mematikannya hanya membingungkan. */}
-              {canOrder && !kodeEdit && (
-                bisaPesan ? (
-                  <button
-                    type="button"
-                    onClick={() => ubahModeBelanja(false)}
-                    title="Kembali ke mode lihat-lihat"
-                    className="flex items-center gap-2 rounded-xl border border-pink-200 bg-white px-3 sm:px-3.5 py-2.5 text-sm font-bold text-pink-600 shadow-sm transition-colors hover:bg-pink-50"
-                  >
-                    <Eye size={16} />
-                    <span className="hidden lg:inline">Lihat-lihat</span>
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => ubahModeBelanja(true)}
-                    title={totalItems > 0 ? "Lanjutkan pesananmu" : "Aktifkan mode pesan"}
-                    className="relative flex items-center gap-2 rounded-xl bg-pink-600 px-3 sm:px-3.5 py-2.5 text-sm font-bold text-white shadow-md shadow-pink-200 transition-colors hover:bg-pink-700"
-                  >
-                    <ShoppingCart size={16} />
-                    <span className="hidden lg:inline">{totalItems > 0 ? "Lanjutkan Pesanan" : "Mau Pesan"}</span>
-                    {totalItems > 0 && (
-                      <span className="absolute -right-1.5 -top-1.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-white bg-rose-500 px-1 text-[10px] font-black text-white">
-                        {totalItems}
-                      </span>
-                    )}
-                  </button>
-                )
-              )}
-              {(canOrder || retailCutover) && (
+              <Link href="/toko" className="flex items-center gap-2 rounded-xl bg-pink-600 px-3 py-2.5 text-sm font-bold text-white shadow-md shadow-pink-200 hover:bg-pink-700">
+                <ShoppingCart size={16} /><span>Mau Pesan</span></Link>
+              {(
                 <Link
                   href="/lacak"
                   className="hidden sm:flex items-center gap-2 bg-white border border-pink-200 text-pink-600 hover:bg-pink-50 text-sm font-bold px-3.5 py-2.5 rounded-xl transition-colors shadow-sm"
@@ -689,7 +637,7 @@ export default function KatalogPage() {
                       role="menu"
                       className="absolute right-0 top-full mt-2 z-50 w-52 rounded-2xl border border-pink-100 bg-white p-1.5 shadow-xl shadow-pink-100"
                     >
-                      {(canOrder || retailCutover) && (
+                      {(
                         <Link
                           href="/lacak"
                           role="menuitem"
@@ -771,8 +719,9 @@ export default function KatalogPage() {
           <p className="text-slate-500 text-sm">
             {bisaPesan
               ? "Ketuk + pada produk untuk memasukkannya ke keranjang"
-              : "Temukan produk pilihan kami di bawah ini"}
+              : "Lihat foto produk pilihan kami. Pesanan baru dibuka melalui toko online saat checkout siap."}
           </p>
+          <p className="mt-1 text-xs text-slate-500">Produk yang belum terbit di toko online diarahkan ke koleksi toko. Pengajuan manual baru telah ditutup.</p>
         </div>
 
         {/* Search & urutan sudah pindah ke header agar tetap terjangkau
@@ -829,7 +778,7 @@ export default function KatalogPage() {
                         </span>
                       </div>
                     )}
-                    {retailCutover && product.tersedia && <Link href={retailPath(product.id)} aria-label={`Pesan ${product.nama_produk} di toko online`} onClick={event => event.stopPropagation()}
+                    {product.tersedia && <Link href={retailPath(product.id)} aria-label={`Lihat ${product.nama_produk} di toko online`} onClick={event => event.stopPropagation()}
                       className="absolute bottom-2 right-2 rounded-full bg-pink-600 p-2.5 text-white shadow-lg shadow-pink-300/60 hover:bg-pink-700"><ShoppingCart size={16} /></Link>}
                     {bisaPesan && product.tersedia && (
                       <button
@@ -1034,9 +983,9 @@ export default function KatalogPage() {
                       >
                         Tutup
                       </button>
-                      {retailCutover && selectedProduct.tersedia && <Link href={retailPath(selectedProduct.id, selectedVariantId)}
+                      {selectedProduct.tersedia && <Link href={retailPath(selectedProduct.id, selectedVariantId)}
                         className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-pink-600 px-3 py-2 text-sm font-bold text-white hover:bg-pink-700">
-                        <ShoppingCart size={16} /> Pesan di toko online</Link>}
+                        <ShoppingCart size={16} /> {retailSlugById[selectedProduct.id] ? "Lihat di toko online" : "Lihat koleksi toko"}</Link>}
                       {canOrder && selectedProduct.tersedia && (
                         <button
                           type="button"

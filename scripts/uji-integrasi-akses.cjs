@@ -716,6 +716,7 @@ async function browserChecks({phone,code,trx,saleId}) {
     [require.resolve("next/dist/bin/next"),"start","-H",host,"-p",String(port-10000)],
     {cwd:path.join(__dirname,".."),stdio:"ignore",windowsHide:true,env:{...process.env,
       NEXT_TELEMETRY_DISABLED:"1",RETAIL_CHECKOUT_ENABLED:"true",RETAIL_PAYMENTS_ENABLED:"true",
+      RETAIL_PUBLIC_CUTOVER_ENABLED:"true",
       MIDTRANS_ENVIRONMENT:"sandbox",MIDTRANS_SERVER_KEY:"SB-Mid-test-secret-only",
       MIDTRANS_MERCHANT_ID:"merchant_uji"}});
   let browser;
@@ -748,54 +749,30 @@ async function browserChecks({phone,code,trx,saleId}) {
     };
     const visible = value => page.getByText(value).first().waitFor();
     const submit = () => page.locator('button[type=submit]').click();
-    const mobile=await context.newPage();
-    mobile.setDefaultTimeout(6000);
-    mobile.on("pageerror",e=>errors.push(e.name));
-    await mobile.setViewportSize({width:390,height:844});
-    await mobile.goto("/");
-    await mobile.getByTitle("Aktifkan mode pesan").click();
-    const openCart=()=>mobile.getByText("Lihat Pesanan",{exact:true}).click();
-    for(const n of [1,12,13,24,25,99,100,7200]){
-      await mobile.locator('input[placeholder="Cari produk..."]:visible').fill("BANDO MTO");
-      await mobile.locator("article").filter({hasText:"BANDO MTO"}).first().click();
-      await mobile.getByLabel("Jumlah pesanan").fill(String(n));
-      await mobile.getByText("Masukkan Keranjang",{exact:true}).click();
-      await openCart();
-      await mobile.reload();
-      await openCart();
-      await mobile.locator("li").filter({hasText:"BANDO MTO"}).getByText(String(n),{exact:true}).waitFor();
-      assert.equal(await mobile.getByText(/Setujui perubahan/).count(),0);
-      if(n!==7200) {
-        await mobile.evaluate(()=>localStorage.removeItem("lina_katalog_keranjang"));
-        await mobile.reload();
-      }
-    }
-    const bando=await db.product.findFirstOrThrow({where:{nama_produk:"BANDO MTO"}});
-    await db.product.update({where:{id:bando.id},data:{mtoMin:5,mtoMax:8}});
-    await mobile.reload();
-    await openCart();
-    await mobile.getByText(/Setujui perubahan.*5–8/).click();
-    await db.product.update({where:{id:bando.id},data:{mtoMin:null,mtoMax:null}});
-    await mobile.evaluate(()=>localStorage.clear());
-    await mobile.close();
-    console.log("Browser MTO ponsel, delapan jumlah, reload dan persetujuan waktu baru OK");
-    const fresh = await db.product.findFirst({where:{barcode:"K002"}});
-    const created = await context.request.post("/api/request-pesanan",{data:{
-      customerName:"Browser Uji",phone,action:"create",items:[{productId:fresh.id,quantity:1}]
-    }});
-    assert.equal(created.status(),201);
-    const editedCode = (await created.json()).code;
-    await page.goto("/orderan");
-    await page.getByPlaceholder("K7QMD4XP").fill(editedCode);
-    await submit();
-    await page.getByText("Ubah Orderan Ini").click();
-    await page.getByText("Lihat Pesanan").click();
-    await page.getByText("Lanjut Verifikasi").click();
-    await page.locator('input[type=tel]').fill(phone);
-    await page.getByText("Simpan Perubahan").click();
-    await visible("Perubahanmu tersimpan!");
-    assert(!await page.evaluate(p=>JSON.stringify([localStorage,sessionStorage]).includes(p),phone));
+    const cutoverMobile=await context.newPage();
+    await cutoverMobile.setViewportSize({width:390,height:844});
+    await cutoverMobile.goto("/");
+    assert.equal(await cutoverMobile.getByRole("link",{name:"Mau Pesan"}).getAttribute("href"),"/toko");
+    assert.equal(await cutoverMobile.getByTitle("Aktifkan mode pesan").count(),0);
+    await cutoverMobile.getByRole("link",{name:"Mau Pesan"}).click();
+    await cutoverMobile.waitForURL("**/toko");
+    await cutoverMobile.goto("/pesan");
+    await cutoverMobile.waitForURL("**/toko");
+    await cutoverMobile.route("**/api/checkout-retail/status", route=>route.fulfill({status:503,json:{error:"uji"}}));
+    await cutoverMobile.route("**/api/katalog-retail", route=>route.fulfill({status:503,json:{error:"uji"}}));
+    await cutoverMobile.goto("/");
+    assert.equal(await cutoverMobile.getByRole("link",{name:"Mau Pesan"}).getAttribute("href"),"/toko");
+    await cutoverMobile.locator("article").filter({hasText:"BANDO MTO"}).first().click();
+    assert.equal(await cutoverMobile.getByRole("link",{name:"Lihat koleksi toko"}).getAttribute("href"),"/toko");
+    await cutoverMobile.close();
     await login(2);
+    await page.goto("/toko/dashboard");
+    assert(await page.getByRole("navigation",{name:"Antar area kerja"}).getByRole("link",{name:"Kasir"}).isVisible());
+    assert.equal(await page.getByRole("link",{name:"Laporan Kanal"}).count(),0);
+    await page.goto("/toko/dashboard/laporan-kanal");
+    assert.equal((await page.locator("body").innerText()).includes("Nilai transaksi tercatat"),false);
+    await page.goto("/kasir/dashboard");
+    assert(await page.getByRole("link",{name:"Marketplace"}).first().isVisible());
     for(const type of ["struk","surat-jalan"]) {
       await page.goto("/struk/"+saleId+"?type="+type);
       await visible(/Merah.*ABC/i);
@@ -1507,12 +1484,12 @@ async function retailBrowserChecks(browser,baseURL) {
         catalog=[];
         await page.goto("/toko");
         await page.getByRole("heading",{name:"Belum ada produk retail yang diterbitkan."}).waitFor();
-        assert(await page.getByRole("link",{name:"Buka katalog permintaan manual"}).isVisible());
+        assert(await page.getByRole("link",{name:"Lihat galeri foto"}).isVisible());
         assert.equal(await page.locator('main a[href^="/toko/p/"]').count(),0);
-        assert(await page.getByText("Pemesanan online belum dibuka.",{exact:false}).first().isVisible());
+        assert(await page.getByText("Pesanan baru dan pembayaran belum dapat diselesaikan saat ini.",{exact:false}).first().isVisible());
         checkoutStatus={status:503,body:'{"error":"Unavailable"}'};
         await page.reload();
-        assert(await page.getByText("Pemesanan online belum dibuka.",{exact:false}).first().isVisible());
+        assert(await page.getByText("Pesanan baru dan pembayaran belum dapat diselesaikan saat ini.",{exact:false}).first().isVisible());
         checkoutStatus={status:200,body:'{"enabled":true}'};
         catalog=products;
         await page.goto("/toko");

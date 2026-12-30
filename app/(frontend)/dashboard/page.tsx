@@ -229,7 +229,6 @@ export default function DashboardPage() {
             <LayoutDashboard className="text-pink-500" /> Ringkasan Bisnis
           </h2>
           <p className="text-slate-500 text-sm mt-1">Pantau performa harian Lina Flowers.</p>
-          {isOwner && <Link href="/laporan-kanal" className="mt-2 inline-block text-sm font-semibold text-rose-700 underline">Buka laporan kanal dan rekonsiliasi (WIB)</Link>}
         </div>
         <div className="flex items-center gap-3">
           <div className="lina-soft-field flex items-center gap-3 p-2 rounded-xl border">

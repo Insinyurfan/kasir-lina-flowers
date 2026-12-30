@@ -59,7 +59,7 @@ function ProductDetails({ product, variantId }: { product: NonNullable<ReturnTyp
           {!selected.available && <p className="mt-2 text-sm text-slate-600">Pilihan ini sementara tidak dapat dimasukkan ke keranjang.</p>}
           {feedback && <p role="status" className="mt-2 text-sm text-slate-700">{feedback} {feedback.startsWith("Produk ditambahkan") && <Link href="/toko/keranjang" className="font-bold text-pink-700 underline">Lihat keranjang</Link>}</p>}
         </div>
-        <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950"><p className="font-bold">{checkoutEnabled ? "Pengiriman dihitung saat checkout" : "Pemesanan online belum dibuka"}</p><p className="mt-1">{checkoutEnabled ? "Biaya pengiriman dihitung setelah alamat dan layanan pengiriman dipilih di checkout. Harga produk di atas belum termasuk pengiriman." : "Anda dapat melihat pilihan dan menyiapkan keranjang. Checkout dan pembayaran belum dapat diselesaikan saat ini."}</p><p className="mt-2">Untuk permintaan manual atau grosir, gunakan <Link href="/" className="font-bold underline">katalog permintaan manual</Link>.</p></div>
+        <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950"><p className="font-bold">{checkoutEnabled ? "Pengiriman dihitung saat checkout" : "Pemesanan online belum dibuka"}</p><p className="mt-1">{checkoutEnabled ? "Biaya pengiriman dihitung setelah alamat dan layanan pengiriman dipilih di checkout. Harga produk di atas belum termasuk pengiriman." : "Anda dapat melihat pilihan dan menyiapkan keranjang. Pesanan baru dan pembayaran belum dapat diselesaikan saat ini."}</p></div>
       </div>
     </div>
   </>;

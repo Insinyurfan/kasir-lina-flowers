@@ -74,6 +74,8 @@ Variabel Production yang diperlukan untuk tarif, Midtrans, dan email retail belu
 
 ## Prasyarat Owner untuk membuka transaksi
 
+**Pembaruan keputusan cutover:** gerbang `RETAIL_PUBLIC_CUTOVER_ENABLED` pada change `refine-lina-navigation-and-close-manual-orders` kini menutup pembuatan manual baru sendiri, tanpa menunggu `RETAIL_CHECKOUT_ENABLED` atau provider. Langkah lama di bawah yang menyarankan mengaktifkan ketiganya bersamaan hanya mencatat keputusan historis dan tidak boleh dipakai untuk membuka kembali manual.
+
 1. Tinjau dan koreksi semua harga retail per pcs di `/toko/dashboard/produk`. Harga awal berasal dari harga gross ÷ 144 dan bukan keputusan harga jual resmi.
 2. Isi asal pengiriman nyata di Marketplace. Ukur profil paket standar dengan berat termasuk kemasan, panjang × lebar × tinggi luar, kapasitas pcs, dan cakupan. Buat pengecualian untuk produk yang tidak cocok, termasuk tulip. Aktifkan kebijakan biaya packing dan tambahan ongkir 100% setelah disetujui Owner.
 3. Siapkan akun dan kredensial tarif `BITESHIP_API_KEY` yang mendukung layanan yang akan ditawarkan. Pastikan tarif reguler dan instan diuji pada alamat dan titik tujuan nyata; tidak ada tarif fallback bila penyedia gagal.

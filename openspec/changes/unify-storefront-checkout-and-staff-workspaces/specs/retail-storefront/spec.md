@@ -2,7 +2,7 @@
 
 ### Requirement: Jalur publik retail yang terpisah
 
-Sistem MUST menyediakan etalase retail di `/toko` dan detail berdasarkan identitas URL stabil di `/toko/p/[slug]` tanpa mewajibkan login. Halaman `/` MUST tetap menjadi galeri produk tanpa harga; setelah cutover pembelian, tombol “Mau Pesan” MUST membuka etalase dan aksi pada produk MUST membuka detail retail yang cocok. Pengajuan manual publik baru MUST ditutup pada cutover yang sama setelah checkout dan pembayaran retail siap, bukan lebih awal. Riwayat permintaan manual, tautan lama untuk melihat pesanan, serta operasi POS MUST tetap dapat digunakan. Navigasi publik MUST mengarahkan pembelian ke retail tanpa menyajikan jalur manual baru.
+Sistem MUST menyediakan etalase retail di `/toko` dan detail berdasarkan identitas URL stabil di `/toko/p/[slug]` tanpa mewajibkan login. Halaman `/` MUST tetap menjadi galeri produk tanpa harga; tombol “Mau Pesan” MUST selalu membuka etalase dan aksi pada produk MUST membuka detail retail yang cocok. Pengajuan manual publik baru MUST ditutup terpisah dari kesiapan checkout dan pembayaran retail. Riwayat permintaan manual, tautan lama untuk melihat pesanan, serta operasi POS MUST tetap dapat digunakan. Navigasi publik MUST mengarahkan pembelian ke retail tanpa menyajikan jalur manual baru.
 
 #### Scenario: Pengunjung tanpa akun
 
@@ -18,7 +18,7 @@ Sistem MUST menyediakan etalase retail di `/toko` dan detail berdasarkan identit
 
 #### Scenario: Aksi dari galeri
 
-- **WHEN** pengunjung menekan “Mau Pesan” atau aksi produk pada galeri setelah cutover pembelian
+- **WHEN** pengunjung menekan “Mau Pesan” atau aksi produk pada galeri setelah pengajuan manual baru ditutup
 - **THEN** ia tiba di `/toko` atau detail slug produk yang sama tanpa kehilangan pilihan varian yang dapat dipetakan
 
 ### Requirement: Penemuan produk retail
@@ -44,7 +44,7 @@ Etalase MUST menampilkan produk dan pilihan yang sah untuk publikasi retail, ter
 
 ### Requirement: Informasi tahap pembelian dan pemulihan
 
-Etalase dan detail MUST menjelaskan kesiapan pembelian sesuai status checkout aktual. Ketika checkout belum aktif atau statusnya gagal dibaca, sistem MUST NOT menyatakan bahwa pembayaran dapat diselesaikan; produk tetap boleh dilihat dan disimpan di keranjang. Ketika checkout aktif, sistem MUST menjelaskan bahwa ongkir dihitung dari alamat dan layanan pada checkout, tanpa mengklaim ongkir final di kartu atau detail produk. Kegagalan membaca katalog MUST dapat dicoba ulang tanpa mengganti harga/ketersediaan dengan tebakan.
+Etalase dan detail MUST menjelaskan kesiapan pembelian sesuai status checkout aktual. Ketika checkout belum aktif atau statusnya gagal dibaca, sistem MUST NOT menyatakan bahwa pesanan baru atau pembayaran dapat diselesaikan dan MUST NOT menawarkan pengajuan manual sebagai pengganti; produk tetap boleh dilihat dan disimpan di keranjang. Ketika checkout aktif, sistem MUST menjelaskan bahwa ongkir dihitung dari alamat dan layanan pada checkout, tanpa mengklaim ongkir final di kartu atau detail produk. Kegagalan membaca katalog MUST dapat dicoba ulang tanpa mengganti harga/ketersediaan dengan tebakan.
 
 #### Scenario: Pelanggan mencari ongkir atau checkout
 
@@ -55,7 +55,7 @@ Etalase dan detail MUST menjelaskan kesiapan pembelian sesuai status checkout ak
 #### Scenario: Checkout belum aktif
 
 - **WHEN** pelanggan membaca etalase atau detail saat checkout retail tidak aktif atau statusnya gagal dibaca
-- **THEN** halaman menjelaskan bahwa pembayaran online belum dibuka tanpa mengarahkan ke pengajuan manual baru
+- **THEN** halaman menjelaskan bahwa pesanan baru dan pembayaran belum dapat diselesaikan tanpa mengarahkan ke pengajuan manual baru
 - **AND** tidak ada klaim ongkir final atau tombol bayar yang membawa ke alur yang belum aktif
 
 #### Scenario: Checkout aktif

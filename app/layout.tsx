@@ -10,11 +10,14 @@ import { JEDA_POLLING, useIntervalSaatTerlihat } from "@/lib/pollingHemat";
 import SessionExpiryHandler from "@/components/SessionExpiryHandler";
 import ToastHost from "@/components/ToastHost";
 import PendaftarServiceWorker from "@/components/PendaftarServiceWorker";
+import { StoreLogo } from "@/components/StoreBrand";
+import { fetchStoreIdentity } from "@/lib/storeIdentity";
 import {
   LACI_HP_DIKELOMPOKKAN,
   MENU_AKUN_LACI_HP,
   MENU_DASHBOARD,
   MENU_KASIR,
+  MENU_MARKETPLACE,
   MENU_KATALOG,
   MENU_LUAR_KELOMPOK,
   URUTAN_LACI_HP,
@@ -67,7 +70,7 @@ const POPUP_NOTIFICATION_STATUSES = new Set(["Request Pesanan", "Siap Kirim", "S
 // `/lacak` dan `/orderan` wajib ada di sini: pembeli yang melacak atau membuka
 // kembali orderannya tidak punya akun, dan tanpa pengecualian ini mereka
 // langsung dilempar ke /login.
-const PUBLIC_ROUTES = ["/", "/login", "/lacak", "/orderan", "/toko"];
+const PUBLIC_ROUTES = ["/", "/login", "/lacak", "/orderan", "/pesan", "/toko"];
 
 type UserSession = {
   id: number;
@@ -221,11 +224,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     hasLoadedSettingsRef.current = true;
     // `tampilan=1` melewatkan receiptLogo (2,8 MB) yang tidak dipakai di sini.
     // Endpoint ini jalan di SETIAP halaman lewat root layout.
-    fetch("/api/pengaturan?tampilan=1")
-      .then((res) => res.json())
+    fetchStoreIdentity()
       .then((data) => {
-        if (data && data.logo) setLogo(data.logo);
-        if (data && data.brand) setBrand(data.brand);
+        setLogo(data.logo);
+        setBrand(data.brand);
       })
       .catch(() => {
         hasLoadedSettingsRef.current = false;
@@ -873,11 +875,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 title="Lihat Logo Toko"
                 className="w-11 h-11 rounded-xl bg-white border-2 border-pink-200 flex items-center justify-center overflow-hidden text-pink-500 flex-shrink-0 shadow-sm transition-colors hover:border-pink-400"
               >
-                {logo ? (
-                  <img src={logo} alt="Logo" className="w-full h-full object-contain p-0.5" />
-                ) : (
-                  <Flower2 size={22} />
-                )}
+                <StoreLogo logo={logo} />
               </button>
               {/* Nama toko adalah yang PERTAMA dikorbankan saat ruang menyempit —
                   logonya sudah cukup sebagai penanda. Teks kepala kelompok tidak
@@ -922,6 +920,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     dan di HP yang sudah dipasang sebagai aplikasi, berarti
                     menutup aplikasinya dulu. Sengaja tombol tersendiri, bukan
                     isi tarikan-bawah, supaya benar-benar jadi jalan cepat. */}
+                {bolehLihat(MENU_MARKETPLACE.syarat, user?.role) && (
+                  <Link href={MENU_MARKETPLACE.href} aria-label={MENU_MARKETPLACE.label}
+                    className="flex h-11 items-center gap-2 rounded-xl border border-pink-100 bg-white px-3 font-bold text-pink-600 transition-colors hover:bg-pink-50">
+                    <MENU_MARKETPLACE.Ikon size={20} /><span className="hidden xl:inline text-sm">Marketplace</span>
+                  </Link>
+                )}
                 {bolehLihat(MENU_KATALOG.syarat, user?.role) && (
                   <Link
                     href={MENU_KATALOG.href}
@@ -1087,11 +1091,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 title="Lihat Logo Toko"
                 className="w-11 h-11 rounded-xl bg-white border-2 border-pink-200 flex items-center justify-center overflow-hidden text-pink-500 flex-shrink-0 shadow-sm transition-colors hover:border-pink-400"
               >
-                {logo ? (
-                  <img src={logo} alt="Logo" className="w-full h-full object-contain p-0.5" />
-                ) : (
-                  <Flower2 size={22} />
-                )}
+                <StoreLogo logo={logo} />
               </button>
               <span className="flex-1 min-w-0 text-sm font-black text-rose-950 truncate leading-tight">{brand}</span>
 

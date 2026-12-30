@@ -1440,7 +1440,22 @@ async function retailBrowserChecks(browser,baseURL) {
         assert.equal(await page.getByText("Dashboard",{exact:true}).count(),0);
         await page.route("**/api/katalog-retail",route=>route.fulfill({status:failed?503:200,
           contentType:"application/json",body:JSON.stringify(failed?{error:"Unavailable"}:catalog)}));
+        let checkoutStatus={status:200,body:'{"enabled":false}'};
+        await page.route("**/api/checkout-retail/status",route=>route.fulfill({
+          status:checkoutStatus.status,contentType:"application/json",body:checkoutStatus.body}));
+        catalog=[];
         await page.goto("/toko");
+        await page.getByRole("heading",{name:"Belum ada produk retail yang diterbitkan."}).waitFor();
+        assert(await page.getByRole("link",{name:"Buka katalog permintaan manual"}).isVisible());
+        assert.equal(await page.locator('main a[href^="/toko/p/"]').count(),0);
+        assert(await page.getByText("Pemesanan online belum dibuka.",{exact:false}).first().isVisible());
+        checkoutStatus={status:503,body:'{"error":"Unavailable"}'};
+        await page.reload();
+        assert(await page.getByText("Pemesanan online belum dibuka.",{exact:false}).first().isVisible());
+        checkoutStatus={status:200,body:'{"enabled":true}'};
+        catalog=products;
+        await page.goto("/toko");
+        await page.getByText("Pilih produk untuk keranjang. Ongkir dihitung setelah alamat dan layanan dipilih saat checkout.").waitFor();
         await page.getByText("3 produk ditemukan").waitFor();
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
         const card=page.locator('main a[href="/toko/p/etalase-uji-varian"]');
@@ -1459,6 +1474,7 @@ async function retailBrowserChecks(browser,baseURL) {
         assert.equal(await page.locator('main a[href^="/toko/p/"]').first().getAttribute("href"),"/toko/p/etalase-uji-tanpa-varian");
         await page.goto("/toko/p/etalase-uji-varian");
         await page.getByRole("heading",{name:"Uji Varian"}).waitFor();
+        await page.getByText("Pengiriman dihitung saat checkout").waitFor();
         assert.match(await page.locator("main").innerText(),/12\.000.*\/pcs.*Pre-order.*Produksi 2–4 hari kalender/s);
         if(width===390){
           const photoBox=await page.getByRole("button",{name:"Perbesar foto"}).boundingBox();

@@ -11,4 +11,4 @@
 ## 3. Verifikasi
 
 - [x] 3.1 Uji batas WIB, cicilan/refund lintas bulan, tanpa duplikasi, auth, regresi, TypeScript, lint, build dan OpenSpec.
-- [ ] 3.2 Periksa Preview dengan gate checkout mati, sinkronkan spec dan arsipkan change.
+- [x] 3.2 Periksa Preview dengan gate checkout mati, sinkronkan spec dan arsipkan change.

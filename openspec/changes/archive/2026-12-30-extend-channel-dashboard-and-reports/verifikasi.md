@@ -8,3 +8,4 @@ Tanggal: 2026-12-30. Cabang: `codex/phase-0-3-histori`.
 - Browser Chrome lokal lulus pada 1440 dan 390 px: laporan Owner, filter hari/kanal, sumber retail, komponen, unduhan CSV dan tanpa luapan horizontal; regresi POS, retail, refund, pengiriman, katalog dan autentikasi lulus.
 - TypeScript, lint terarah, Next build dan OpenSpec strict lulus. Build masih mengeluarkan peringatan NFT trace pada Prisma/next.config.ts yang sudah ada.
 - Tidak ada migrasi. Report baru baca saja. Nilai transaksi/biaya/penerimaan operasional belum menjadi kebijakan omzet atau laba resmi. Data retail nyata belum tersedia; Preview tetap membatasi checkout.
+- Commit implementasi `88a0b4b` telah didorong. Preview `https://linaflowers-nydjmzxby-insinyurfan-s-projects.vercel.app` Ready: `/toko`, `/dashboard` dan `/laporan-kanal` 200, GET anonim `/api/laporan-kanal` 401, `/api/checkout-retail/status` `{"enabled":false}`. Domain produksi tidak berubah.

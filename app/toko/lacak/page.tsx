@@ -6,12 +6,19 @@ import { RetailHeader } from "@/components/RetailHeader";
 import { rupiah } from "@/lib/retailStorefront";
 
 type OrderView = { code: string; status: string; paymentHold?: boolean; createdAt: string; total: number;
+  fulfillment?: { status: string; parcels: { parcelIndex: number; status: string }[] };
   paymentAvailable?: boolean; payment?: { status: string; redirectUrl: string | null } | null;
   refunds?: { status: string; amount: number; confirmedAt: string | null }[];
   items: { productName: string; variantName: string | null; quantity: number; subtotal: number }[];
   shipments: { parcelIndex: number; courierName: string; trackingNumber: string; trackingUrl: string }[] };
 const statusLabel: Record<string, string> = { WAITING_PAYMENT: "Menunggu pembayaran",
   PAID: "Pembayaran terverifikasi", CANCELLED: "Dibatalkan", EXPIRED: "Kedaluwarsa" };
+const fulfillmentLabel: Record<string, string> = { NOT_STARTED: "Belum masuk proses fisik",
+  ON_HOLD: "Pemenuhan sedang ditinjau toko", PRODUCTION: "Barang sedang disiapkan",
+  READY_FOR_PACKING: "Barang siap dikemas", PACKED: "Paket sudah dikemas",
+  PICKUP_BOOKED: "Penjemputan kurir dijadwalkan", PICKUP_FAILED: "Penjemputan belum berhasil",
+  PICKED_UP: "Paket diserahkan ke kurir", DELIVERED: "Pengiriman dinyatakan selesai oleh toko",
+  RETURNED: "Paket kembali ke toko" };
 
 export default function RetailOrderTrackingPage() {
   const [code, setCode] = useState("");
@@ -76,6 +83,11 @@ export default function RetailOrderTrackingPage() {
         <div><h2 className="text-xl font-bold text-rose-950">{order.code}</h2>
           <p className="mt-1 text-sm">{order.paymentHold ? "Pembayaran sedang ditinjau toko" : statusLabel[order.status] ?? order.status}</p>
           {order.status === "WAITING_PAYMENT" && <p className="mt-1 text-sm text-slate-600">Pesanan belum masuk produksi dan belum dikirim.</p>}</div>
+        {order.status === "PAID" && order.fulfillment && <div className="rounded-xl bg-rose-50 p-4 text-sm">
+          <h3 className="font-bold">Kemajuan pesanan</h3>
+          <p className="mt-1">{fulfillmentLabel[order.fulfillment.status] ?? "Sedang ditinjau toko"}</p>
+          <p className="mt-1 text-xs text-slate-600">Status ini dicatat toko secara manual. Detail perjalanan terbaru tersedia melalui tautan resmi kurir pada resi.</p>
+        </div>}
         {order.status === "WAITING_PAYMENT" && <div className="rounded-xl bg-pink-50 p-4 text-sm">
           <h3 className="font-bold">Pembayaran</h3>
           {order.payment?.redirectUrl ? <a href={order.payment.redirectUrl} target="_blank" rel="noopener noreferrer"

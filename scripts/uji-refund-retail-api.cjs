@@ -172,12 +172,32 @@ module.exports = async ({ db, request, call, assert, paymentOrder }) => {
     await db.retailPaymentAttempt.create({ data: { id: randomUUID(), onlineOrderId: shipped.id,
       providerOrderId: shippedCode + "-P1", environment: "sandbox", amount: shipped.total,
       status: "PAID", paymentType: "qris", providerTransactionId: "tx-" + shippedCode } });
+    const sourceItems = await db.onlineOrderItem.findMany({ where: { onlineOrderId: source.id } });
+    for (const sourceItem of sourceItems) {
+      const createdItem = await db.onlineOrderItem.create({ data: { ...sourceItem,
+        id: undefined, onlineOrderId: shipped.id } });
+      await db.retailItemWork.create({ data: { onlineOrderItemId: createdItem.id,
+        preparedQty: createdItem.quantity, qcQty: createdItem.quantity,
+        updatedById: 1, updatedByName: "Owner" } });
+    }
+    for (let parcelIndex = 0; parcelIndex < shipped.parcels.length; parcelIndex++)
+      await db.retailParcelWork.create({ data: { onlineOrderId: shipped.id, parcelIndex,
+        actualWeightGrams: 1000, lengthMm: 100, widthMm: 100, heightMm: 100,
+        updatedById: 1, updatedByName: "Owner" } });
     for (let parcelIndex = 0; parcelIndex < shipped.parcels.length; parcelIndex++)
       await db.retailShippingCost.create({ data: { onlineOrderId: shipped.id, parcelIndex,
         actualFee: parcelIndex === 0 ? shipped.shippingFee : 0, reference: "tagihan refund uji",
         updatedById: 1, updatedByName: "Owner" } });
-    await db.onlineOrderShipment.create({ data: { onlineOrderId: shipped.id, parcelIndex: 0,
-      courierName: "SiCepat", trackingNumber: "ALREADY123", trackingUrl: "https://sicepat.com/" } });
+    for (let parcelIndex = 0; parcelIndex < shipped.parcels.length; parcelIndex++)
+      await db.onlineOrderShipment.create({ data: { onlineOrderId: shipped.id, parcelIndex,
+        courierName: "SiCepat", trackingNumber: `ALREADY${parcelIndex}123`, trackingUrl: "https://sicepat.com/" } });
+    await request("produksi-retail", "POST", 1, { code: shippedCode, parcelIndex: 0,
+      action: "BOOK", expectedVersion: 0, note: "", pickupPlannedAt: new Date().toISOString(),
+      pickupReference: "pickup retur uji" });
+    await request("produksi-retail", "POST", 1, { code: shippedCode, parcelIndex: 0,
+      action: "PICKED_UP", expectedVersion: 1, note: "" });
+    await request("produksi-retail", "POST", 1, { code: shippedCode, parcelIndex: 0,
+      action: "RETURNED", expectedVersion: 2, note: "Dikembalikan kurir" });
     const shippedRefundId = randomUUID();
     await request(path, "POST", 2, { id: shippedRefundId, code: shippedCode,
       reason: "Paket sudah dikirim, perlu tinjauan" }, 201);

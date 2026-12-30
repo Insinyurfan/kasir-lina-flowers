@@ -72,6 +72,7 @@ const KASIR: MenuNavigasi = { href: "/pos", label: "Kasir (POS)", Ikon: Shopping
 const PRODUK: MenuNavigasi = { href: "/produk", label: "Produk", Ikon: Package, syarat: "semua" };
 const ASAL_RETAIL: MenuNavigasi = { href: "/asal-pengiriman-retail", label: "Asal Pengiriman Retail", Ikon: MapPin, syarat: "ownerSaja" };
 const PENGIRIMAN_RETAIL: MenuNavigasi = { href: "/pengiriman-retail", label: "Pengiriman Retail", Ikon: PackageCheck, syarat: "ownerSaja" };
+const PRODUKSI_RETAIL: MenuNavigasi = { href: "/produksi-retail", label: "Produksi Retail", Ikon: ClipboardCheck, syarat: "ownerAdmin" };
 const VOUCHER_RETAIL: MenuNavigasi = { href: "/voucher-retail", label: "Voucher Retail", Ikon: ReceiptHistoryIcon, syarat: "ownerAdmin" };
 const PEMBAYARAN_RETAIL: MenuNavigasi = { href: "/pembayaran-retail", label: "Pembayaran Retail", Ikon: HandCoins, syarat: "ownerAdmin" };
 const REFUND_RETAIL: MenuNavigasi = { href: "/refund-retail", label: "Refund Retail", Ikon: Wallet, syarat: "ownerAdmin" };
@@ -122,7 +123,7 @@ export const KELOMPOK_MENU: KelompokMenu[] = [
   {
     id: "orderan",
     label: "Orderan",
-    menu: [REQUEST_PESANAN, STATUS_PESANAN, PENGIRIMAN_RETAIL, RIWAYAT_PENJUALAN, UNDUH_NOTA],
+    menu: [REQUEST_PESANAN, STATUS_PESANAN, PRODUKSI_RETAIL, PENGIRIMAN_RETAIL, RIWAYAT_PENJUALAN, UNDUH_NOTA],
   },
   {
     id: "tugas",
@@ -158,6 +159,7 @@ export const URUTAN_LACI_HP: MenuNavigasi[] = [
   ASAL_RETAIL,
   REQUEST_PESANAN,
   STATUS_PESANAN,
+  PRODUKSI_RETAIL,
   PENGIRIMAN_RETAIL,
   CHECKLIST_PACKING,
   PELANGGAN,

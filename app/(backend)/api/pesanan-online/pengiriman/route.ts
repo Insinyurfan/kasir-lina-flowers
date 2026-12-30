@@ -5,6 +5,7 @@ import { actorFromUser, requireRole } from "@/lib/apiAuth";
 import { enqueueRetailEmail } from "@/lib/retailEmail";
 import { scheduleRetailEmailDelivery } from "@/lib/retailEmailSchedule";
 import { summarizeShippingCosts } from "@/lib/retailShippingReconciliation";
+import { summarizeRetailFulfillment } from "@/lib/retailFulfillment";
 
 const headers = { "Cache-Control": "private, no-store" };
 const codePattern = /^LF-[0-9A-F]{12}$/;
@@ -33,6 +34,9 @@ function readLink(value: unknown) {
 }
 const orderSelect = { id: true, code: true, status: true, paymentHold: true, parcels: true,
   shippingFee: true, discountShipping: true, shippingCostRevision: true,
+  items: { select: { id: true, productId: true, variantId: true, productName: true, variantName: true,
+    quantity: true, fulfillment: true, work: true } },
+  parcelWorks: { select: { parcelIndex: true, status: true, version: true } },
   shippingCosts: { orderBy: { parcelIndex: "asc" as const }, include: { events: { orderBy: { createdAt: "desc" as const }, take: 10 } } },
   shippingCostApproval: true, shipments: { orderBy: { parcelIndex: "asc" as const } } } as const;
 function present(order: Prisma.OnlineOrderGetPayload<{ select: typeof orderSelect }>) {
@@ -40,6 +44,8 @@ function present(order: Prisma.OnlineOrderGetPayload<{ select: typeof orderSelec
   return { code: order.code, status: order.status, paymentHold: order.paymentHold, parcelCount,
     shipments: order.shipments, shippingCosts: order.shippingCosts,
     shippingCostRevision: order.shippingCostRevision, shippingCostApproval: order.shippingCostApproval,
+    fulfillmentSummary: summarizeRetailFulfillment({ status: order.status, paymentHold: order.paymentHold,
+      items: order.items, parcelCount, parcelWorks: order.parcelWorks }),
     shippingSummary: summarizeShippingCosts({ shippingFee: order.shippingFee,
       discountShipping: order.discountShipping, parcelCount, revision: order.shippingCostRevision,
       costs: order.shippingCosts, approval: order.shippingCostApproval }) };
@@ -94,7 +100,10 @@ export async function PUT(request: Request) {
       const order = await tx.onlineOrder.findUnique({ where: { code }, select: {
         id: true, status: true, paymentHold: true, parcels: true, buyerEmail: true,
         shippingFee: true, discountShipping: true, shippingCostRevision: true,
-        shippingCosts: true, shippingCostApproval: true } });
+        shippingCosts: true, shippingCostApproval: true,
+        items: { select: { id: true, productId: true, variantId: true, productName: true,
+          variantName: true, quantity: true, fulfillment: true, work: true } },
+        parcelWorks: { select: { parcelIndex: true, status: true, version: true } } } });
       if (!order) throw new ShipmentError(404, "Pesanan tidak ditemukan.");
       if (order.status !== "PAID" || order.paymentHold) throw new ShipmentError(409, "Resi memerlukan pembayaran terverifikasi tanpa penahanan.");
       const blocked = await tx.retailRefundRequest.findFirst({ where: {
@@ -108,6 +117,10 @@ export async function PUT(request: Request) {
         revision: order.shippingCostRevision, costs: order.shippingCosts,
         approval: order.shippingCostApproval });
       if (!summary.ready) throw new ShipmentError(409, "Rekonsiliasi ongkir belum lengkap atau selisih belum disetujui.");
+      const fulfillment = summarizeRetailFulfillment({ status: order.status,
+        paymentHold: order.paymentHold, items: order.items,
+        parcelCount: order.parcels.length, parcelWorks: order.parcelWorks });
+      if (!fulfillment.packedReady) throw new ShipmentError(409, "Seluruh barang harus lolos QC dan seluruh paket dikemas sebelum resi.");
       const before = await tx.onlineOrderShipment.findUnique({ where: {
         onlineOrderId_parcelIndex: { onlineOrderId: order.id, parcelIndex } } });
       if ((before?.version ?? null) !== expectedVersion) throw new ShipmentError(409, "Data paket berubah. Muat ulang.");

@@ -11,6 +11,7 @@ type ShippingSummary = { quotedGross: number; promoShipping: number; customerNet
   excess: number | null; complete: boolean; approved: boolean; ready: boolean };
 type Order = { code: string; status: string; paymentHold: boolean; parcelCount: number;
   shipments: Shipment[]; shippingCosts: ShippingCost[]; shippingCostRevision: number;
+  fulfillmentSummary?: { qcReady: boolean; packedReady: boolean; packedCount: number };
   shippingSummary: ShippingSummary; shippingCostApproval: { reason: string; approvedByName: string; approvedAt: string } | null };
 const fieldClass = "mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2";
 const money = (amount: number) => `Rp${amount.toLocaleString("id-ID")}`;
@@ -51,9 +52,10 @@ function ShipmentEditor({ order, index, onSaved }: { order: Order; index: number
       <label className="text-sm font-semibold sm:col-span-2">Tautan lacak HTTPS dari kurir
         <input className={fieldClass} type="url" value={trackingUrl} onChange={event => setTrackingUrl(event.target.value)} required maxLength={1000} placeholder="https://…" /></label></div>
     <p className="mt-2 text-xs text-slate-600">Periksa domain resmi kurir sebelum menyimpan. Tautan ini akan terlihat oleh pembeli yang memiliki kunci akses.</p>
-    <button type="submit" disabled={busy || order.status !== "PAID" || order.paymentHold || !order.shippingSummary.ready} className="mt-3 rounded-xl bg-pink-600 px-4 py-2 font-bold text-white disabled:opacity-50">Simpan resi</button>
+    <button type="submit" disabled={busy || order.status !== "PAID" || order.paymentHold || !order.shippingSummary.ready || !order.fulfillmentSummary?.packedReady} className="mt-3 rounded-xl bg-pink-600 px-4 py-2 font-bold text-white disabled:opacity-50">Simpan resi</button>
     {order.status !== "PAID" && <p className="mt-2 text-sm text-amber-800">Resi baru dapat dicatat setelah pembayaran terverifikasi.</p>}
     {order.status === "PAID" && !order.shippingSummary.ready && <p className="mt-2 text-sm text-amber-800">Lengkapi biaya seluruh paket dan setujui kelebihan ongkir sebelum mencatat resi.</p>}
+    {order.status === "PAID" && !order.fulfillmentSummary?.packedReady && <p className="mt-2 text-sm text-amber-800">Selesaikan QC dan kemas semua paket di halaman Produksi Retail sebelum mencatat resi.</p>}
     {message && <p role="status" className="mt-2 text-sm">{message}</p>}
   </form>;
 }

@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { checkRateLimit, getClientIp, recordHit } from "@/lib/rateLimit";
 import { canCreateMidtransPayments, midtransConfig, readSnapUrl } from "@/lib/midtransSnap";
+import { summarizeRetailFulfillment } from "@/lib/retailFulfillment";
 
 const headers = { "Cache-Control": "private, no-store" };
 const denied = () => NextResponse.json({ error: "Pesanan atau akses tidak ditemukan." }, { status: 404, headers });
@@ -25,8 +26,10 @@ export async function POST(request: Request) {
     typeof guestToken !== "string" || !/^[0-9a-f]{64}$/.test(guestToken)) return denied();
   try {
     const order = await prisma.onlineOrder.findUnique({ where: { code }, include: {
-      items: { orderBy: { id: "asc" } }, shipments: { orderBy: { parcelIndex: "asc" } },
-      history: { orderBy: { createdAt: "asc" } }, paymentAttempt: true,
+      items: { orderBy: { id: "asc" }, include: { work: true } }, shipments: { orderBy: { parcelIndex: "asc" } },
+      parcelWorks: { select: { parcelIndex: true, status: true, version: true } },
+      history: { orderBy: { createdAt: "asc" } },
+      paymentAttempt: { include: { refunds: { select: { status: true, fulfillmentReleasedAt: true } } } },
     } });
     if (!order) return denied();
     const supplied = createHash("sha256").update(guestToken).digest();
@@ -36,6 +39,12 @@ export async function POST(request: Request) {
     const refunds = attemptRefunds(order.paymentAttempt?.id);
     let paymentUrl: string | null = null;
     const attempt = order.paymentAttempt;
+    const refundBlocked = !!order.paymentAttempt?.refunds.some(refund =>
+      refund.status !== "REJECTED" && refund.fulfillmentReleasedAt === null);
+    const fulfillment = summarizeRetailFulfillment({ status: order.status,
+      paymentHold: order.paymentHold || refundBlocked, items: order.items,
+      parcelCount: Array.isArray(order.parcels) ? order.parcels.length : 0,
+      parcelWorks: order.parcelWorks });
     if (attempt && attempt.snapUrl && attempt.snapExpiresAt && attempt.snapExpiresAt > new Date() &&
       ["READY", "PENDING"].includes(attempt.status)) {
       try { paymentUrl = readSnapUrl(attempt.snapUrl, attempt.environment as "sandbox" | "production"); }
@@ -46,6 +55,8 @@ export async function POST(request: Request) {
       createdAt: order.createdAt,
       paymentAvailable: order.status === "WAITING_PAYMENT" && canCreateMidtransPayments(midtransConfig()),
       payment: attempt ? { status: attempt.status, redirectUrl: paymentUrl } : null,
+      fulfillment: { status: fulfillment.fulfillmentStatus,
+        parcels: order.parcelWorks.map(row => ({ parcelIndex: row.parcelIndex, status: row.status })) },
       destination: order.destination, service: order.service, parcels: order.parcels,
       itemSubtotal: order.itemSubtotal, discountGoods: order.discountGoods, packingFee: order.packingFee,
       shippingFee: order.shippingFee, discountShipping: order.discountShipping, total: order.total,

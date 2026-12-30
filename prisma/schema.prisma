@@ -187,6 +187,7 @@ model OnlineOrder {
   shipments               OnlineOrderShipment[]
   shippingCosts           RetailShippingCost[]
   shippingCostApproval    RetailShippingCostApproval?
+  parcelWorks             RetailParcelWork[]
   voucherClaim            RetailVoucherClaim?
   paymentAttempt          RetailPaymentAttempt?
   emails                  RetailEmailOutbox[]
@@ -213,6 +214,7 @@ model OnlineOrderItem {
   mtoMin        Int?
   mtoMax        Int?
   measurements  Json
+  work          RetailItemWork?
 
   @@index([onlineOrderId])
 }
@@ -290,6 +292,79 @@ model RetailShippingCostApproval {
   approvedById  Int
   approvedByName String
   approvedAt    DateTime    @default(now())
+}
+
+model RetailItemWork {
+  onlineOrderItemId Int              @id
+  item              OnlineOrderItem  @relation(fields: [onlineOrderItemId], references: [id], onDelete: Restrict)
+  preparedQty       Int              @default(0)
+  qcQty             Int              @default(0)
+  version           Int              @default(0)
+  note              String           @default("")
+  updatedById       Int
+  updatedByName     String
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+  events            RetailItemWorkEvent[]
+}
+
+model RetailItemWorkEvent {
+  id                Int            @id @default(autoincrement())
+  onlineOrderItemId Int
+  work              RetailItemWork @relation(fields: [onlineOrderItemId], references: [onlineOrderItemId], onDelete: Restrict)
+  preparedQty       Int
+  qcQty             Int
+  version           Int
+  note              String
+  actorId           Int
+  actorName         String
+  createdAt         DateTime       @default(now())
+
+  @@index([onlineOrderItemId, createdAt])
+}
+
+model RetailParcelWork {
+  id               Int            @id @default(autoincrement())
+  onlineOrderId    String         @db.Uuid
+  order            OnlineOrder    @relation(fields: [onlineOrderId], references: [id], onDelete: Restrict)
+  parcelIndex      Int
+  status           String         @default("PACKED")
+  actualWeightGrams Int
+  lengthMm         Int
+  widthMm          Int
+  heightMm         Int
+  pickupPlannedAt  DateTime?
+  pickupReference  String?
+  version          Int            @default(0)
+  note             String         @default("")
+  updatedById      Int
+  updatedByName    String
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  events           RetailParcelWorkEvent[]
+
+  @@unique([onlineOrderId, parcelIndex])
+  @@index([onlineOrderId])
+}
+
+model RetailParcelWorkEvent {
+  id           Int              @id @default(autoincrement())
+  parcelWorkId Int
+  work         RetailParcelWork @relation(fields: [parcelWorkId], references: [id], onDelete: Restrict)
+  status       String
+  actualWeightGrams Int
+  lengthMm     Int
+  widthMm      Int
+  heightMm     Int
+  pickupPlannedAt DateTime?
+  pickupReference String?
+  version      Int
+  note         String
+  actorId      Int
+  actorName    String
+  createdAt    DateTime         @default(now())
+
+  @@index([parcelWorkId, createdAt])
 }
 
 model RetailVoucher {

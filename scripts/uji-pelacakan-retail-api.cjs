@@ -67,6 +67,32 @@ module.exports = async ({ db, request, assert, retailOrder }) => {
   const revision = (await db.onlineOrder.findUniqueOrThrow({ where: { code } })).shippingCostRevision;
   await request(biaya, "POST", 1, { code, expectedRevision: revision - 1, reason: "selisih disetujui" }, 409);
   await request(biaya, "POST", 1, { code, expectedRevision: revision, reason: "selisih disetujui" });
+  const workPath = "produksi-retail";
+  const lines = await db.onlineOrderItem.findMany({ where: { onlineOrderId: order.id }, orderBy: { id: "asc" } });
+  const firstLine = lines[0];
+  await request(workPath, "PUT", 2, { code, itemId: firstLine.id,
+    preparedQty: firstLine.quantity, qcQty: 0, note: "", expectedVersion: null });
+  await request(workPath, "POST", 2, { code, parcelIndex: 0, action: "PACK",
+    expectedVersion: null, actualWeightGrams: 1000, lengthMm: 100,
+    widthMm: 100, heightMm: 100, note: "" }, 409);
+  await request(workPath, "PUT", 2, { code, itemId: firstLine.id,
+    preparedQty: firstLine.quantity, qcQty: firstLine.quantity,
+    note: "QC lengkap", expectedVersion: 0 });
+  await request(workPath, "PUT", 2, { code, itemId: firstLine.id,
+    preparedQty: firstLine.quantity, qcQty: 0, note: "", expectedVersion: 1 }, 400);
+  await request(workPath, "PUT", 2, { code, itemId: firstLine.id,
+    preparedQty: firstLine.quantity, qcQty: 0, note: "Perlu perbaikan", expectedVersion: 1 });
+  await request(workPath, "PUT", 2, { code, itemId: firstLine.id,
+    preparedQty: firstLine.quantity, qcQty: firstLine.quantity,
+    note: "Perbaikan selesai", expectedVersion: 2 });
+  for (const item of lines.slice(1)) await request(workPath, "PUT", 2, { code, itemId: item.id,
+    preparedQty: item.quantity, qcQty: item.quantity, note: "QC lengkap", expectedVersion: null });
+  for (let parcelIndex = 0; parcelIndex < order.parcels.length; parcelIndex++) {
+    await request(workPath, "POST", 2, { code, parcelIndex, action: "PACK",
+      expectedVersion: null, actualWeightGrams: 1000, lengthMm: 100,
+      widthMm: 100, heightMm: 100, note: "" });
+    if (parcelIndex < order.parcels.length - 1) await request(kirim, "PUT", 1, shipment, 409);
+  }
   const created = await request(kirim, "PUT", 1, shipment, 201);
   assert.equal(created.version, 0);
   await request(biaya, "PUT", 1, { ...cost, actualFee: cost.actualFee + 1, expectedVersion: 0 }, 409);
@@ -76,12 +102,34 @@ module.exports = async ({ db, request, assert, retailOrder }) => {
   await request(kirim, "PUT", 1, shipment, 409);
   const edited = await request(kirim, "PUT", 1, { ...shipment, trackingNumber: "SCP654321", expectedVersion: 0 });
   assert.equal(edited.version, 1);
+  for (let parcelIndex = 1; parcelIndex < order.parcels.length; parcelIndex++)
+    await request(kirim, "PUT", 1, { ...shipment, parcelIndex,
+      trackingNumber: `SCP${parcelIndex}12345`, expectedVersion: null }, 201);
+  const pickup = { code, parcelIndex: 0, note: "", expectedVersion: 0 };
+  await request(workPath, "POST", 1, { ...pickup, action: "DELIVERED", note: "bukti" }, 409);
+  await request(workPath, "POST", 2, { ...pickup, action: "BOOK",
+    pickupPlannedAt: new Date().toISOString(), pickupReference: "pickup uji" }, 403);
+  await request(workPath, "POST", 1, { ...pickup, action: "BOOK",
+    pickupPlannedAt: new Date().toISOString(), pickupReference: "pickup uji" });
+  await request(workPath, "POST", 1, { ...pickup, action: "PICKUP_FAILED",
+    expectedVersion: 1, note: "Kurir tidak datang" });
+  await request(workPath, "POST", 1, { ...pickup, action: "BOOK", expectedVersion: 2,
+    pickupPlannedAt: new Date().toISOString(), pickupReference: "pickup ulang" });
+  await request(workPath, "POST", 1, { ...pickup, action: "PICKED_UP", expectedVersion: 3 });
+  await request(workPath, "POST", 1, { ...pickup, action: "DELIVERED", expectedVersion: 4,
+    note: "Konfirmasi resi kurir" });
+  await request(workPath, "POST", 1, { ...pickup, action: "DELIVERED", expectedVersion: 4,
+    note: "Konfirmasi resi kurir" }, 409);
+  assert.equal(await db.retailParcelWorkEvent.count({ where: { work: { onlineOrderId: order.id, parcelIndex: 0 } } }), 6);
   const guestDetail = await request(lacak, "POST", 0, { code, guestToken: rotated.guestToken });
   assert.equal(guestDetail.shipments[0].trackingNumber, "SCP654321");
+  assert.equal(guestDetail.fulfillment.parcels.find(item => item.parcelIndex === 0).status, "DELIVERED");
   const guestView = JSON.stringify(guestDetail);
   assert(!guestView.includes("tagihan-kurir-uji"));
   assert(!guestView.includes("actualFee"));
   assert(!guestView.includes("shippingCostApproval"));
+  assert(!guestView.includes("Kurir tidak datang"));
+  assert(!guestView.includes("pickup ulang"));
   await request(lacak, "POST", 0, { code, guestToken: rotated.guestToken }, 429);
   assert.equal(await db.transaction.count(), countBefore);
   console.log("Pelacakan retail: bukti, kedaluwarsa, rotasi, resi manual dan hak Owner OK");

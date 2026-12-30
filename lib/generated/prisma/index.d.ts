@@ -89,6 +89,26 @@ export type RetailShippingCostEvent = $Result.DefaultSelection<Prisma.$RetailShi
  */
 export type RetailShippingCostApproval = $Result.DefaultSelection<Prisma.$RetailShippingCostApprovalPayload>
 /**
+ * Model RetailItemWork
+ * 
+ */
+export type RetailItemWork = $Result.DefaultSelection<Prisma.$RetailItemWorkPayload>
+/**
+ * Model RetailItemWorkEvent
+ * 
+ */
+export type RetailItemWorkEvent = $Result.DefaultSelection<Prisma.$RetailItemWorkEventPayload>
+/**
+ * Model RetailParcelWork
+ * 
+ */
+export type RetailParcelWork = $Result.DefaultSelection<Prisma.$RetailParcelWorkPayload>
+/**
+ * Model RetailParcelWorkEvent
+ * 
+ */
+export type RetailParcelWorkEvent = $Result.DefaultSelection<Prisma.$RetailParcelWorkEventPayload>
+/**
  * Model RetailVoucher
  * 
  */
@@ -511,6 +531,46 @@ export class PrismaClient<
     * ```
     */
   get retailShippingCostApproval(): Prisma.RetailShippingCostApprovalDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.retailItemWork`: Exposes CRUD operations for the **RetailItemWork** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RetailItemWorks
+    * const retailItemWorks = await prisma.retailItemWork.findMany()
+    * ```
+    */
+  get retailItemWork(): Prisma.RetailItemWorkDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.retailItemWorkEvent`: Exposes CRUD operations for the **RetailItemWorkEvent** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RetailItemWorkEvents
+    * const retailItemWorkEvents = await prisma.retailItemWorkEvent.findMany()
+    * ```
+    */
+  get retailItemWorkEvent(): Prisma.RetailItemWorkEventDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.retailParcelWork`: Exposes CRUD operations for the **RetailParcelWork** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RetailParcelWorks
+    * const retailParcelWorks = await prisma.retailParcelWork.findMany()
+    * ```
+    */
+  get retailParcelWork(): Prisma.RetailParcelWorkDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.retailParcelWorkEvent`: Exposes CRUD operations for the **RetailParcelWorkEvent** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RetailParcelWorkEvents
+    * const retailParcelWorkEvents = await prisma.retailParcelWorkEvent.findMany()
+    * ```
+    */
+  get retailParcelWorkEvent(): Prisma.RetailParcelWorkEventDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.retailVoucher`: Exposes CRUD operations for the **RetailVoucher** model.
@@ -1277,6 +1337,10 @@ export namespace Prisma {
     RetailShippingCost: 'RetailShippingCost',
     RetailShippingCostEvent: 'RetailShippingCostEvent',
     RetailShippingCostApproval: 'RetailShippingCostApproval',
+    RetailItemWork: 'RetailItemWork',
+    RetailItemWorkEvent: 'RetailItemWorkEvent',
+    RetailParcelWork: 'RetailParcelWork',
+    RetailParcelWorkEvent: 'RetailParcelWorkEvent',
     RetailVoucher: 'RetailVoucher',
     RetailVoucherClaim: 'RetailVoucherClaim',
     RetailPaymentAttempt: 'RetailPaymentAttempt',
@@ -1326,7 +1390,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "product" | "productVariant" | "catalogCategory" | "retailShippingOrigin" | "retailPackingRule" | "retailQuoteBudget" | "retailPackingFeePolicy" | "onlineOrder" | "onlineOrderItem" | "onlineOrderStatusHistory" | "onlineOrderShipment" | "retailShippingCost" | "retailShippingCostEvent" | "retailShippingCostApproval" | "retailVoucher" | "retailVoucherClaim" | "retailPaymentAttempt" | "retailPaymentEvent" | "retailPaymentAnomaly" | "retailRefundRequest" | "retailRefundEvent" | "retailEmailOutbox" | "transaction" | "payment" | "expense" | "transactionItem" | "kelompok" | "pengrajin" | "tarifPengrajin" | "penugasan" | "setoran" | "penarikan" | "storeSetting" | "customerPrice" | "customer" | "customerCode" | "notification" | "activityLog" | "userCart" | "userCartItem" | "orderRequest" | "orderStatusHistory" | "orderRequestItem" | "productUnit" | "productPrice"
+      modelProps: "user" | "product" | "productVariant" | "catalogCategory" | "retailShippingOrigin" | "retailPackingRule" | "retailQuoteBudget" | "retailPackingFeePolicy" | "onlineOrder" | "onlineOrderItem" | "onlineOrderStatusHistory" | "onlineOrderShipment" | "retailShippingCost" | "retailShippingCostEvent" | "retailShippingCostApproval" | "retailItemWork" | "retailItemWorkEvent" | "retailParcelWork" | "retailParcelWorkEvent" | "retailVoucher" | "retailVoucherClaim" | "retailPaymentAttempt" | "retailPaymentEvent" | "retailPaymentAnomaly" | "retailRefundRequest" | "retailRefundEvent" | "retailEmailOutbox" | "transaction" | "payment" | "expense" | "transactionItem" | "kelompok" | "pengrajin" | "tarifPengrajin" | "penugasan" | "setoran" | "penarikan" | "storeSetting" | "customerPrice" | "customer" | "customerCode" | "notification" | "activityLog" | "userCart" | "userCartItem" | "orderRequest" | "orderStatusHistory" | "orderRequestItem" | "productUnit" | "productPrice"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2437,6 +2501,302 @@ export namespace Prisma {
           count: {
             args: Prisma.RetailShippingCostApprovalCountArgs<ExtArgs>
             result: $Utils.Optional<RetailShippingCostApprovalCountAggregateOutputType> | number
+          }
+        }
+      }
+      RetailItemWork: {
+        payload: Prisma.$RetailItemWorkPayload<ExtArgs>
+        fields: Prisma.RetailItemWorkFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RetailItemWorkFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailItemWorkPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RetailItemWorkFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailItemWorkPayload>
+          }
+          findFirst: {
+            args: Prisma.RetailItemWorkFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailItemWorkPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RetailItemWorkFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailItemWorkPayload>
+          }
+          findMany: {
+            args: Prisma.RetailItemWorkFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailItemWorkPayload>[]
+          }
+          create: {
+            args: Prisma.RetailItemWorkCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailItemWorkPayload>
+          }
+          createMany: {
+            args: Prisma.RetailItemWorkCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RetailItemWorkCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailItemWorkPayload>[]
+          }
+          delete: {
+            args: Prisma.RetailItemWorkDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailItemWorkPayload>
+          }
+          update: {
+            args: Prisma.RetailItemWorkUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailItemWorkPayload>
+          }
+          deleteMany: {
+            args: Prisma.RetailItemWorkDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RetailItemWorkUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.RetailItemWorkUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailItemWorkPayload>[]
+          }
+          upsert: {
+            args: Prisma.RetailItemWorkUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailItemWorkPayload>
+          }
+          aggregate: {
+            args: Prisma.RetailItemWorkAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRetailItemWork>
+          }
+          groupBy: {
+            args: Prisma.RetailItemWorkGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RetailItemWorkGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RetailItemWorkCountArgs<ExtArgs>
+            result: $Utils.Optional<RetailItemWorkCountAggregateOutputType> | number
+          }
+        }
+      }
+      RetailItemWorkEvent: {
+        payload: Prisma.$RetailItemWorkEventPayload<ExtArgs>
+        fields: Prisma.RetailItemWorkEventFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RetailItemWorkEventFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailItemWorkEventPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RetailItemWorkEventFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailItemWorkEventPayload>
+          }
+          findFirst: {
+            args: Prisma.RetailItemWorkEventFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailItemWorkEventPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RetailItemWorkEventFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailItemWorkEventPayload>
+          }
+          findMany: {
+            args: Prisma.RetailItemWorkEventFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailItemWorkEventPayload>[]
+          }
+          create: {
+            args: Prisma.RetailItemWorkEventCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailItemWorkEventPayload>
+          }
+          createMany: {
+            args: Prisma.RetailItemWorkEventCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RetailItemWorkEventCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailItemWorkEventPayload>[]
+          }
+          delete: {
+            args: Prisma.RetailItemWorkEventDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailItemWorkEventPayload>
+          }
+          update: {
+            args: Prisma.RetailItemWorkEventUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailItemWorkEventPayload>
+          }
+          deleteMany: {
+            args: Prisma.RetailItemWorkEventDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RetailItemWorkEventUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.RetailItemWorkEventUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailItemWorkEventPayload>[]
+          }
+          upsert: {
+            args: Prisma.RetailItemWorkEventUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailItemWorkEventPayload>
+          }
+          aggregate: {
+            args: Prisma.RetailItemWorkEventAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRetailItemWorkEvent>
+          }
+          groupBy: {
+            args: Prisma.RetailItemWorkEventGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RetailItemWorkEventGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RetailItemWorkEventCountArgs<ExtArgs>
+            result: $Utils.Optional<RetailItemWorkEventCountAggregateOutputType> | number
+          }
+        }
+      }
+      RetailParcelWork: {
+        payload: Prisma.$RetailParcelWorkPayload<ExtArgs>
+        fields: Prisma.RetailParcelWorkFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RetailParcelWorkFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailParcelWorkPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RetailParcelWorkFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailParcelWorkPayload>
+          }
+          findFirst: {
+            args: Prisma.RetailParcelWorkFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailParcelWorkPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RetailParcelWorkFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailParcelWorkPayload>
+          }
+          findMany: {
+            args: Prisma.RetailParcelWorkFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailParcelWorkPayload>[]
+          }
+          create: {
+            args: Prisma.RetailParcelWorkCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailParcelWorkPayload>
+          }
+          createMany: {
+            args: Prisma.RetailParcelWorkCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RetailParcelWorkCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailParcelWorkPayload>[]
+          }
+          delete: {
+            args: Prisma.RetailParcelWorkDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailParcelWorkPayload>
+          }
+          update: {
+            args: Prisma.RetailParcelWorkUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailParcelWorkPayload>
+          }
+          deleteMany: {
+            args: Prisma.RetailParcelWorkDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RetailParcelWorkUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.RetailParcelWorkUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailParcelWorkPayload>[]
+          }
+          upsert: {
+            args: Prisma.RetailParcelWorkUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailParcelWorkPayload>
+          }
+          aggregate: {
+            args: Prisma.RetailParcelWorkAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRetailParcelWork>
+          }
+          groupBy: {
+            args: Prisma.RetailParcelWorkGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RetailParcelWorkGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RetailParcelWorkCountArgs<ExtArgs>
+            result: $Utils.Optional<RetailParcelWorkCountAggregateOutputType> | number
+          }
+        }
+      }
+      RetailParcelWorkEvent: {
+        payload: Prisma.$RetailParcelWorkEventPayload<ExtArgs>
+        fields: Prisma.RetailParcelWorkEventFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RetailParcelWorkEventFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailParcelWorkEventPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RetailParcelWorkEventFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailParcelWorkEventPayload>
+          }
+          findFirst: {
+            args: Prisma.RetailParcelWorkEventFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailParcelWorkEventPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RetailParcelWorkEventFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailParcelWorkEventPayload>
+          }
+          findMany: {
+            args: Prisma.RetailParcelWorkEventFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailParcelWorkEventPayload>[]
+          }
+          create: {
+            args: Prisma.RetailParcelWorkEventCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailParcelWorkEventPayload>
+          }
+          createMany: {
+            args: Prisma.RetailParcelWorkEventCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RetailParcelWorkEventCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailParcelWorkEventPayload>[]
+          }
+          delete: {
+            args: Prisma.RetailParcelWorkEventDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailParcelWorkEventPayload>
+          }
+          update: {
+            args: Prisma.RetailParcelWorkEventUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailParcelWorkEventPayload>
+          }
+          deleteMany: {
+            args: Prisma.RetailParcelWorkEventDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RetailParcelWorkEventUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.RetailParcelWorkEventUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailParcelWorkEventPayload>[]
+          }
+          upsert: {
+            args: Prisma.RetailParcelWorkEventUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailParcelWorkEventPayload>
+          }
+          aggregate: {
+            args: Prisma.RetailParcelWorkEventAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRetailParcelWorkEvent>
+          }
+          groupBy: {
+            args: Prisma.RetailParcelWorkEventGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RetailParcelWorkEventGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RetailParcelWorkEventCountArgs<ExtArgs>
+            result: $Utils.Optional<RetailParcelWorkEventCountAggregateOutputType> | number
           }
         }
       }
@@ -4845,6 +5205,10 @@ export namespace Prisma {
     retailShippingCost?: RetailShippingCostOmit
     retailShippingCostEvent?: RetailShippingCostEventOmit
     retailShippingCostApproval?: RetailShippingCostApprovalOmit
+    retailItemWork?: RetailItemWorkOmit
+    retailItemWorkEvent?: RetailItemWorkEventOmit
+    retailParcelWork?: RetailParcelWorkOmit
+    retailParcelWorkEvent?: RetailParcelWorkEventOmit
     retailVoucher?: RetailVoucherOmit
     retailVoucherClaim?: RetailVoucherClaimOmit
     retailPaymentAttempt?: RetailPaymentAttemptOmit
@@ -5156,6 +5520,7 @@ export namespace Prisma {
     history: number
     shipments: number
     shippingCosts: number
+    parcelWorks: number
     emails: number
   }
 
@@ -5164,6 +5529,7 @@ export namespace Prisma {
     history?: boolean | OnlineOrderCountOutputTypeCountHistoryArgs
     shipments?: boolean | OnlineOrderCountOutputTypeCountShipmentsArgs
     shippingCosts?: boolean | OnlineOrderCountOutputTypeCountShippingCostsArgs
+    parcelWorks?: boolean | OnlineOrderCountOutputTypeCountParcelWorksArgs
     emails?: boolean | OnlineOrderCountOutputTypeCountEmailsArgs
   }
 
@@ -5209,6 +5575,13 @@ export namespace Prisma {
   /**
    * OnlineOrderCountOutputType without action
    */
+  export type OnlineOrderCountOutputTypeCountParcelWorksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailParcelWorkWhereInput
+  }
+
+  /**
+   * OnlineOrderCountOutputType without action
+   */
   export type OnlineOrderCountOutputTypeCountEmailsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: RetailEmailOutboxWhereInput
   }
@@ -5242,6 +5615,68 @@ export namespace Prisma {
    */
   export type RetailShippingCostCountOutputTypeCountEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: RetailShippingCostEventWhereInput
+  }
+
+
+  /**
+   * Count Type RetailItemWorkCountOutputType
+   */
+
+  export type RetailItemWorkCountOutputType = {
+    events: number
+  }
+
+  export type RetailItemWorkCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    events?: boolean | RetailItemWorkCountOutputTypeCountEventsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * RetailItemWorkCountOutputType without action
+   */
+  export type RetailItemWorkCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWorkCountOutputType
+     */
+    select?: RetailItemWorkCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * RetailItemWorkCountOutputType without action
+   */
+  export type RetailItemWorkCountOutputTypeCountEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailItemWorkEventWhereInput
+  }
+
+
+  /**
+   * Count Type RetailParcelWorkCountOutputType
+   */
+
+  export type RetailParcelWorkCountOutputType = {
+    events: number
+  }
+
+  export type RetailParcelWorkCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    events?: boolean | RetailParcelWorkCountOutputTypeCountEventsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * RetailParcelWorkCountOutputType without action
+   */
+  export type RetailParcelWorkCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWorkCountOutputType
+     */
+    select?: RetailParcelWorkCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * RetailParcelWorkCountOutputType without action
+   */
+  export type RetailParcelWorkCountOutputTypeCountEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailParcelWorkEventWhereInput
   }
 
 
@@ -15853,6 +16288,7 @@ export namespace Prisma {
     shipments?: boolean | OnlineOrder$shipmentsArgs<ExtArgs>
     shippingCosts?: boolean | OnlineOrder$shippingCostsArgs<ExtArgs>
     shippingCostApproval?: boolean | OnlineOrder$shippingCostApprovalArgs<ExtArgs>
+    parcelWorks?: boolean | OnlineOrder$parcelWorksArgs<ExtArgs>
     voucherClaim?: boolean | OnlineOrder$voucherClaimArgs<ExtArgs>
     paymentAttempt?: boolean | OnlineOrder$paymentAttemptArgs<ExtArgs>
     emails?: boolean | OnlineOrder$emailsArgs<ExtArgs>
@@ -15960,6 +16396,7 @@ export namespace Prisma {
     shipments?: boolean | OnlineOrder$shipmentsArgs<ExtArgs>
     shippingCosts?: boolean | OnlineOrder$shippingCostsArgs<ExtArgs>
     shippingCostApproval?: boolean | OnlineOrder$shippingCostApprovalArgs<ExtArgs>
+    parcelWorks?: boolean | OnlineOrder$parcelWorksArgs<ExtArgs>
     voucherClaim?: boolean | OnlineOrder$voucherClaimArgs<ExtArgs>
     paymentAttempt?: boolean | OnlineOrder$paymentAttemptArgs<ExtArgs>
     emails?: boolean | OnlineOrder$emailsArgs<ExtArgs>
@@ -15977,6 +16414,7 @@ export namespace Prisma {
       shipments: Prisma.$OnlineOrderShipmentPayload<ExtArgs>[]
       shippingCosts: Prisma.$RetailShippingCostPayload<ExtArgs>[]
       shippingCostApproval: Prisma.$RetailShippingCostApprovalPayload<ExtArgs> | null
+      parcelWorks: Prisma.$RetailParcelWorkPayload<ExtArgs>[]
       voucherClaim: Prisma.$RetailVoucherClaimPayload<ExtArgs> | null
       paymentAttempt: Prisma.$RetailPaymentAttemptPayload<ExtArgs> | null
       emails: Prisma.$RetailEmailOutboxPayload<ExtArgs>[]
@@ -16410,6 +16848,7 @@ export namespace Prisma {
     shipments<T extends OnlineOrder$shipmentsArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrder$shipmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OnlineOrderShipmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     shippingCosts<T extends OnlineOrder$shippingCostsArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrder$shippingCostsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailShippingCostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     shippingCostApproval<T extends OnlineOrder$shippingCostApprovalArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrder$shippingCostApprovalArgs<ExtArgs>>): Prisma__RetailShippingCostApprovalClient<$Result.GetResult<Prisma.$RetailShippingCostApprovalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    parcelWorks<T extends OnlineOrder$parcelWorksArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrder$parcelWorksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailParcelWorkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     voucherClaim<T extends OnlineOrder$voucherClaimArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrder$voucherClaimArgs<ExtArgs>>): Prisma__RetailVoucherClaimClient<$Result.GetResult<Prisma.$RetailVoucherClaimPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     paymentAttempt<T extends OnlineOrder$paymentAttemptArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrder$paymentAttemptArgs<ExtArgs>>): Prisma__RetailPaymentAttemptClient<$Result.GetResult<Prisma.$RetailPaymentAttemptPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     emails<T extends OnlineOrder$emailsArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrder$emailsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailEmailOutboxPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -16974,6 +17413,30 @@ export namespace Prisma {
   }
 
   /**
+   * OnlineOrder.parcelWorks
+   */
+  export type OnlineOrder$parcelWorksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWork
+     */
+    select?: RetailParcelWorkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWork
+     */
+    omit?: RetailParcelWorkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkInclude<ExtArgs> | null
+    where?: RetailParcelWorkWhereInput
+    orderBy?: RetailParcelWorkOrderByWithRelationInput | RetailParcelWorkOrderByWithRelationInput[]
+    cursor?: RetailParcelWorkWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RetailParcelWorkScalarFieldEnum | RetailParcelWorkScalarFieldEnum[]
+  }
+
+  /**
    * OnlineOrder.voucherClaim
    */
   export type OnlineOrder$voucherClaimArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -17369,6 +17832,7 @@ export namespace Prisma {
     measurements?: boolean
     order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    work?: boolean | OnlineOrderItem$workArgs<ExtArgs>
   }, ExtArgs["result"]["onlineOrderItem"]>
 
   export type OnlineOrderItemSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -17430,6 +17894,7 @@ export namespace Prisma {
   export type OnlineOrderItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    work?: boolean | OnlineOrderItem$workArgs<ExtArgs>
   }
   export type OnlineOrderItemIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
@@ -17445,6 +17910,7 @@ export namespace Prisma {
     objects: {
       order: Prisma.$OnlineOrderPayload<ExtArgs>
       product: Prisma.$ProductPayload<ExtArgs>
+      work: Prisma.$RetailItemWorkPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -17857,6 +18323,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     order<T extends OnlineOrderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrderDefaultArgs<ExtArgs>>): Prisma__OnlineOrderClient<$Result.GetResult<Prisma.$OnlineOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     product<T extends ProductDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductDefaultArgs<ExtArgs>>): Prisma__ProductClient<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    work<T extends OnlineOrderItem$workArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrderItem$workArgs<ExtArgs>>): Prisma__RetailItemWorkClient<$Result.GetResult<Prisma.$RetailItemWorkPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -18293,6 +18760,25 @@ export namespace Prisma {
      * Limit how many OnlineOrderItems to delete.
      */
     limit?: number
+  }
+
+  /**
+   * OnlineOrderItem.work
+   */
+  export type OnlineOrderItem$workArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWork
+     */
+    select?: RetailItemWorkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWork
+     */
+    omit?: RetailItemWorkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkInclude<ExtArgs> | null
+    where?: RetailItemWorkWhereInput
   }
 
   /**
@@ -24104,6 +24590,4890 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: RetailShippingCostApprovalInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model RetailItemWork
+   */
+
+  export type AggregateRetailItemWork = {
+    _count: RetailItemWorkCountAggregateOutputType | null
+    _avg: RetailItemWorkAvgAggregateOutputType | null
+    _sum: RetailItemWorkSumAggregateOutputType | null
+    _min: RetailItemWorkMinAggregateOutputType | null
+    _max: RetailItemWorkMaxAggregateOutputType | null
+  }
+
+  export type RetailItemWorkAvgAggregateOutputType = {
+    onlineOrderItemId: number | null
+    preparedQty: number | null
+    qcQty: number | null
+    version: number | null
+    updatedById: number | null
+  }
+
+  export type RetailItemWorkSumAggregateOutputType = {
+    onlineOrderItemId: number | null
+    preparedQty: number | null
+    qcQty: number | null
+    version: number | null
+    updatedById: number | null
+  }
+
+  export type RetailItemWorkMinAggregateOutputType = {
+    onlineOrderItemId: number | null
+    preparedQty: number | null
+    qcQty: number | null
+    version: number | null
+    note: string | null
+    updatedById: number | null
+    updatedByName: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RetailItemWorkMaxAggregateOutputType = {
+    onlineOrderItemId: number | null
+    preparedQty: number | null
+    qcQty: number | null
+    version: number | null
+    note: string | null
+    updatedById: number | null
+    updatedByName: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RetailItemWorkCountAggregateOutputType = {
+    onlineOrderItemId: number
+    preparedQty: number
+    qcQty: number
+    version: number
+    note: number
+    updatedById: number
+    updatedByName: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type RetailItemWorkAvgAggregateInputType = {
+    onlineOrderItemId?: true
+    preparedQty?: true
+    qcQty?: true
+    version?: true
+    updatedById?: true
+  }
+
+  export type RetailItemWorkSumAggregateInputType = {
+    onlineOrderItemId?: true
+    preparedQty?: true
+    qcQty?: true
+    version?: true
+    updatedById?: true
+  }
+
+  export type RetailItemWorkMinAggregateInputType = {
+    onlineOrderItemId?: true
+    preparedQty?: true
+    qcQty?: true
+    version?: true
+    note?: true
+    updatedById?: true
+    updatedByName?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RetailItemWorkMaxAggregateInputType = {
+    onlineOrderItemId?: true
+    preparedQty?: true
+    qcQty?: true
+    version?: true
+    note?: true
+    updatedById?: true
+    updatedByName?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RetailItemWorkCountAggregateInputType = {
+    onlineOrderItemId?: true
+    preparedQty?: true
+    qcQty?: true
+    version?: true
+    note?: true
+    updatedById?: true
+    updatedByName?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type RetailItemWorkAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailItemWork to aggregate.
+     */
+    where?: RetailItemWorkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailItemWorks to fetch.
+     */
+    orderBy?: RetailItemWorkOrderByWithRelationInput | RetailItemWorkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RetailItemWorkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailItemWorks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailItemWorks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RetailItemWorks
+    **/
+    _count?: true | RetailItemWorkCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RetailItemWorkAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RetailItemWorkSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RetailItemWorkMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RetailItemWorkMaxAggregateInputType
+  }
+
+  export type GetRetailItemWorkAggregateType<T extends RetailItemWorkAggregateArgs> = {
+        [P in keyof T & keyof AggregateRetailItemWork]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRetailItemWork[P]>
+      : GetScalarType<T[P], AggregateRetailItemWork[P]>
+  }
+
+
+
+
+  export type RetailItemWorkGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailItemWorkWhereInput
+    orderBy?: RetailItemWorkOrderByWithAggregationInput | RetailItemWorkOrderByWithAggregationInput[]
+    by: RetailItemWorkScalarFieldEnum[] | RetailItemWorkScalarFieldEnum
+    having?: RetailItemWorkScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RetailItemWorkCountAggregateInputType | true
+    _avg?: RetailItemWorkAvgAggregateInputType
+    _sum?: RetailItemWorkSumAggregateInputType
+    _min?: RetailItemWorkMinAggregateInputType
+    _max?: RetailItemWorkMaxAggregateInputType
+  }
+
+  export type RetailItemWorkGroupByOutputType = {
+    onlineOrderItemId: number
+    preparedQty: number
+    qcQty: number
+    version: number
+    note: string
+    updatedById: number
+    updatedByName: string
+    createdAt: Date
+    updatedAt: Date
+    _count: RetailItemWorkCountAggregateOutputType | null
+    _avg: RetailItemWorkAvgAggregateOutputType | null
+    _sum: RetailItemWorkSumAggregateOutputType | null
+    _min: RetailItemWorkMinAggregateOutputType | null
+    _max: RetailItemWorkMaxAggregateOutputType | null
+  }
+
+  type GetRetailItemWorkGroupByPayload<T extends RetailItemWorkGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RetailItemWorkGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RetailItemWorkGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RetailItemWorkGroupByOutputType[P]>
+            : GetScalarType<T[P], RetailItemWorkGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RetailItemWorkSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    onlineOrderItemId?: boolean
+    preparedQty?: boolean
+    qcQty?: boolean
+    version?: boolean
+    note?: boolean
+    updatedById?: boolean
+    updatedByName?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    item?: boolean | OnlineOrderItemDefaultArgs<ExtArgs>
+    events?: boolean | RetailItemWork$eventsArgs<ExtArgs>
+    _count?: boolean | RetailItemWorkCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailItemWork"]>
+
+  export type RetailItemWorkSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    onlineOrderItemId?: boolean
+    preparedQty?: boolean
+    qcQty?: boolean
+    version?: boolean
+    note?: boolean
+    updatedById?: boolean
+    updatedByName?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    item?: boolean | OnlineOrderItemDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailItemWork"]>
+
+  export type RetailItemWorkSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    onlineOrderItemId?: boolean
+    preparedQty?: boolean
+    qcQty?: boolean
+    version?: boolean
+    note?: boolean
+    updatedById?: boolean
+    updatedByName?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    item?: boolean | OnlineOrderItemDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailItemWork"]>
+
+  export type RetailItemWorkSelectScalar = {
+    onlineOrderItemId?: boolean
+    preparedQty?: boolean
+    qcQty?: boolean
+    version?: boolean
+    note?: boolean
+    updatedById?: boolean
+    updatedByName?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type RetailItemWorkOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"onlineOrderItemId" | "preparedQty" | "qcQty" | "version" | "note" | "updatedById" | "updatedByName" | "createdAt" | "updatedAt", ExtArgs["result"]["retailItemWork"]>
+  export type RetailItemWorkInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    item?: boolean | OnlineOrderItemDefaultArgs<ExtArgs>
+    events?: boolean | RetailItemWork$eventsArgs<ExtArgs>
+    _count?: boolean | RetailItemWorkCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type RetailItemWorkIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    item?: boolean | OnlineOrderItemDefaultArgs<ExtArgs>
+  }
+  export type RetailItemWorkIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    item?: boolean | OnlineOrderItemDefaultArgs<ExtArgs>
+  }
+
+  export type $RetailItemWorkPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RetailItemWork"
+    objects: {
+      item: Prisma.$OnlineOrderItemPayload<ExtArgs>
+      events: Prisma.$RetailItemWorkEventPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      onlineOrderItemId: number
+      preparedQty: number
+      qcQty: number
+      version: number
+      note: string
+      updatedById: number
+      updatedByName: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["retailItemWork"]>
+    composites: {}
+  }
+
+  type RetailItemWorkGetPayload<S extends boolean | null | undefined | RetailItemWorkDefaultArgs> = $Result.GetResult<Prisma.$RetailItemWorkPayload, S>
+
+  type RetailItemWorkCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RetailItemWorkFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RetailItemWorkCountAggregateInputType | true
+    }
+
+  export interface RetailItemWorkDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RetailItemWork'], meta: { name: 'RetailItemWork' } }
+    /**
+     * Find zero or one RetailItemWork that matches the filter.
+     * @param {RetailItemWorkFindUniqueArgs} args - Arguments to find a RetailItemWork
+     * @example
+     * // Get one RetailItemWork
+     * const retailItemWork = await prisma.retailItemWork.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RetailItemWorkFindUniqueArgs>(args: SelectSubset<T, RetailItemWorkFindUniqueArgs<ExtArgs>>): Prisma__RetailItemWorkClient<$Result.GetResult<Prisma.$RetailItemWorkPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one RetailItemWork that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RetailItemWorkFindUniqueOrThrowArgs} args - Arguments to find a RetailItemWork
+     * @example
+     * // Get one RetailItemWork
+     * const retailItemWork = await prisma.retailItemWork.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RetailItemWorkFindUniqueOrThrowArgs>(args: SelectSubset<T, RetailItemWorkFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RetailItemWorkClient<$Result.GetResult<Prisma.$RetailItemWorkPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailItemWork that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailItemWorkFindFirstArgs} args - Arguments to find a RetailItemWork
+     * @example
+     * // Get one RetailItemWork
+     * const retailItemWork = await prisma.retailItemWork.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RetailItemWorkFindFirstArgs>(args?: SelectSubset<T, RetailItemWorkFindFirstArgs<ExtArgs>>): Prisma__RetailItemWorkClient<$Result.GetResult<Prisma.$RetailItemWorkPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailItemWork that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailItemWorkFindFirstOrThrowArgs} args - Arguments to find a RetailItemWork
+     * @example
+     * // Get one RetailItemWork
+     * const retailItemWork = await prisma.retailItemWork.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RetailItemWorkFindFirstOrThrowArgs>(args?: SelectSubset<T, RetailItemWorkFindFirstOrThrowArgs<ExtArgs>>): Prisma__RetailItemWorkClient<$Result.GetResult<Prisma.$RetailItemWorkPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more RetailItemWorks that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailItemWorkFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RetailItemWorks
+     * const retailItemWorks = await prisma.retailItemWork.findMany()
+     * 
+     * // Get first 10 RetailItemWorks
+     * const retailItemWorks = await prisma.retailItemWork.findMany({ take: 10 })
+     * 
+     * // Only select the `onlineOrderItemId`
+     * const retailItemWorkWithOnlineOrderItemIdOnly = await prisma.retailItemWork.findMany({ select: { onlineOrderItemId: true } })
+     * 
+     */
+    findMany<T extends RetailItemWorkFindManyArgs>(args?: SelectSubset<T, RetailItemWorkFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailItemWorkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a RetailItemWork.
+     * @param {RetailItemWorkCreateArgs} args - Arguments to create a RetailItemWork.
+     * @example
+     * // Create one RetailItemWork
+     * const RetailItemWork = await prisma.retailItemWork.create({
+     *   data: {
+     *     // ... data to create a RetailItemWork
+     *   }
+     * })
+     * 
+     */
+    create<T extends RetailItemWorkCreateArgs>(args: SelectSubset<T, RetailItemWorkCreateArgs<ExtArgs>>): Prisma__RetailItemWorkClient<$Result.GetResult<Prisma.$RetailItemWorkPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many RetailItemWorks.
+     * @param {RetailItemWorkCreateManyArgs} args - Arguments to create many RetailItemWorks.
+     * @example
+     * // Create many RetailItemWorks
+     * const retailItemWork = await prisma.retailItemWork.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RetailItemWorkCreateManyArgs>(args?: SelectSubset<T, RetailItemWorkCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many RetailItemWorks and returns the data saved in the database.
+     * @param {RetailItemWorkCreateManyAndReturnArgs} args - Arguments to create many RetailItemWorks.
+     * @example
+     * // Create many RetailItemWorks
+     * const retailItemWork = await prisma.retailItemWork.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many RetailItemWorks and only return the `onlineOrderItemId`
+     * const retailItemWorkWithOnlineOrderItemIdOnly = await prisma.retailItemWork.createManyAndReturn({
+     *   select: { onlineOrderItemId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RetailItemWorkCreateManyAndReturnArgs>(args?: SelectSubset<T, RetailItemWorkCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailItemWorkPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a RetailItemWork.
+     * @param {RetailItemWorkDeleteArgs} args - Arguments to delete one RetailItemWork.
+     * @example
+     * // Delete one RetailItemWork
+     * const RetailItemWork = await prisma.retailItemWork.delete({
+     *   where: {
+     *     // ... filter to delete one RetailItemWork
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RetailItemWorkDeleteArgs>(args: SelectSubset<T, RetailItemWorkDeleteArgs<ExtArgs>>): Prisma__RetailItemWorkClient<$Result.GetResult<Prisma.$RetailItemWorkPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one RetailItemWork.
+     * @param {RetailItemWorkUpdateArgs} args - Arguments to update one RetailItemWork.
+     * @example
+     * // Update one RetailItemWork
+     * const retailItemWork = await prisma.retailItemWork.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RetailItemWorkUpdateArgs>(args: SelectSubset<T, RetailItemWorkUpdateArgs<ExtArgs>>): Prisma__RetailItemWorkClient<$Result.GetResult<Prisma.$RetailItemWorkPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more RetailItemWorks.
+     * @param {RetailItemWorkDeleteManyArgs} args - Arguments to filter RetailItemWorks to delete.
+     * @example
+     * // Delete a few RetailItemWorks
+     * const { count } = await prisma.retailItemWork.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RetailItemWorkDeleteManyArgs>(args?: SelectSubset<T, RetailItemWorkDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailItemWorks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailItemWorkUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RetailItemWorks
+     * const retailItemWork = await prisma.retailItemWork.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RetailItemWorkUpdateManyArgs>(args: SelectSubset<T, RetailItemWorkUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailItemWorks and returns the data updated in the database.
+     * @param {RetailItemWorkUpdateManyAndReturnArgs} args - Arguments to update many RetailItemWorks.
+     * @example
+     * // Update many RetailItemWorks
+     * const retailItemWork = await prisma.retailItemWork.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more RetailItemWorks and only return the `onlineOrderItemId`
+     * const retailItemWorkWithOnlineOrderItemIdOnly = await prisma.retailItemWork.updateManyAndReturn({
+     *   select: { onlineOrderItemId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends RetailItemWorkUpdateManyAndReturnArgs>(args: SelectSubset<T, RetailItemWorkUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailItemWorkPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one RetailItemWork.
+     * @param {RetailItemWorkUpsertArgs} args - Arguments to update or create a RetailItemWork.
+     * @example
+     * // Update or create a RetailItemWork
+     * const retailItemWork = await prisma.retailItemWork.upsert({
+     *   create: {
+     *     // ... data to create a RetailItemWork
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RetailItemWork we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RetailItemWorkUpsertArgs>(args: SelectSubset<T, RetailItemWorkUpsertArgs<ExtArgs>>): Prisma__RetailItemWorkClient<$Result.GetResult<Prisma.$RetailItemWorkPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of RetailItemWorks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailItemWorkCountArgs} args - Arguments to filter RetailItemWorks to count.
+     * @example
+     * // Count the number of RetailItemWorks
+     * const count = await prisma.retailItemWork.count({
+     *   where: {
+     *     // ... the filter for the RetailItemWorks we want to count
+     *   }
+     * })
+    **/
+    count<T extends RetailItemWorkCountArgs>(
+      args?: Subset<T, RetailItemWorkCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RetailItemWorkCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RetailItemWork.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailItemWorkAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RetailItemWorkAggregateArgs>(args: Subset<T, RetailItemWorkAggregateArgs>): Prisma.PrismaPromise<GetRetailItemWorkAggregateType<T>>
+
+    /**
+     * Group by RetailItemWork.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailItemWorkGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RetailItemWorkGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RetailItemWorkGroupByArgs['orderBy'] }
+        : { orderBy?: RetailItemWorkGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RetailItemWorkGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRetailItemWorkGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RetailItemWork model
+   */
+  readonly fields: RetailItemWorkFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RetailItemWork.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RetailItemWorkClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    item<T extends OnlineOrderItemDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrderItemDefaultArgs<ExtArgs>>): Prisma__OnlineOrderItemClient<$Result.GetResult<Prisma.$OnlineOrderItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    events<T extends RetailItemWork$eventsArgs<ExtArgs> = {}>(args?: Subset<T, RetailItemWork$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailItemWorkEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RetailItemWork model
+   */
+  interface RetailItemWorkFieldRefs {
+    readonly onlineOrderItemId: FieldRef<"RetailItemWork", 'Int'>
+    readonly preparedQty: FieldRef<"RetailItemWork", 'Int'>
+    readonly qcQty: FieldRef<"RetailItemWork", 'Int'>
+    readonly version: FieldRef<"RetailItemWork", 'Int'>
+    readonly note: FieldRef<"RetailItemWork", 'String'>
+    readonly updatedById: FieldRef<"RetailItemWork", 'Int'>
+    readonly updatedByName: FieldRef<"RetailItemWork", 'String'>
+    readonly createdAt: FieldRef<"RetailItemWork", 'DateTime'>
+    readonly updatedAt: FieldRef<"RetailItemWork", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RetailItemWork findUnique
+   */
+  export type RetailItemWorkFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWork
+     */
+    select?: RetailItemWorkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWork
+     */
+    omit?: RetailItemWorkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailItemWork to fetch.
+     */
+    where: RetailItemWorkWhereUniqueInput
+  }
+
+  /**
+   * RetailItemWork findUniqueOrThrow
+   */
+  export type RetailItemWorkFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWork
+     */
+    select?: RetailItemWorkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWork
+     */
+    omit?: RetailItemWorkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailItemWork to fetch.
+     */
+    where: RetailItemWorkWhereUniqueInput
+  }
+
+  /**
+   * RetailItemWork findFirst
+   */
+  export type RetailItemWorkFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWork
+     */
+    select?: RetailItemWorkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWork
+     */
+    omit?: RetailItemWorkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailItemWork to fetch.
+     */
+    where?: RetailItemWorkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailItemWorks to fetch.
+     */
+    orderBy?: RetailItemWorkOrderByWithRelationInput | RetailItemWorkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailItemWorks.
+     */
+    cursor?: RetailItemWorkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailItemWorks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailItemWorks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailItemWorks.
+     */
+    distinct?: RetailItemWorkScalarFieldEnum | RetailItemWorkScalarFieldEnum[]
+  }
+
+  /**
+   * RetailItemWork findFirstOrThrow
+   */
+  export type RetailItemWorkFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWork
+     */
+    select?: RetailItemWorkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWork
+     */
+    omit?: RetailItemWorkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailItemWork to fetch.
+     */
+    where?: RetailItemWorkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailItemWorks to fetch.
+     */
+    orderBy?: RetailItemWorkOrderByWithRelationInput | RetailItemWorkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailItemWorks.
+     */
+    cursor?: RetailItemWorkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailItemWorks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailItemWorks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailItemWorks.
+     */
+    distinct?: RetailItemWorkScalarFieldEnum | RetailItemWorkScalarFieldEnum[]
+  }
+
+  /**
+   * RetailItemWork findMany
+   */
+  export type RetailItemWorkFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWork
+     */
+    select?: RetailItemWorkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWork
+     */
+    omit?: RetailItemWorkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailItemWorks to fetch.
+     */
+    where?: RetailItemWorkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailItemWorks to fetch.
+     */
+    orderBy?: RetailItemWorkOrderByWithRelationInput | RetailItemWorkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RetailItemWorks.
+     */
+    cursor?: RetailItemWorkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailItemWorks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailItemWorks.
+     */
+    skip?: number
+    distinct?: RetailItemWorkScalarFieldEnum | RetailItemWorkScalarFieldEnum[]
+  }
+
+  /**
+   * RetailItemWork create
+   */
+  export type RetailItemWorkCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWork
+     */
+    select?: RetailItemWorkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWork
+     */
+    omit?: RetailItemWorkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkInclude<ExtArgs> | null
+    /**
+     * The data needed to create a RetailItemWork.
+     */
+    data: XOR<RetailItemWorkCreateInput, RetailItemWorkUncheckedCreateInput>
+  }
+
+  /**
+   * RetailItemWork createMany
+   */
+  export type RetailItemWorkCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RetailItemWorks.
+     */
+    data: RetailItemWorkCreateManyInput | RetailItemWorkCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RetailItemWork createManyAndReturn
+   */
+  export type RetailItemWorkCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWork
+     */
+    select?: RetailItemWorkSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWork
+     */
+    omit?: RetailItemWorkOmit<ExtArgs> | null
+    /**
+     * The data used to create many RetailItemWorks.
+     */
+    data: RetailItemWorkCreateManyInput | RetailItemWorkCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailItemWork update
+   */
+  export type RetailItemWorkUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWork
+     */
+    select?: RetailItemWorkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWork
+     */
+    omit?: RetailItemWorkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkInclude<ExtArgs> | null
+    /**
+     * The data needed to update a RetailItemWork.
+     */
+    data: XOR<RetailItemWorkUpdateInput, RetailItemWorkUncheckedUpdateInput>
+    /**
+     * Choose, which RetailItemWork to update.
+     */
+    where: RetailItemWorkWhereUniqueInput
+  }
+
+  /**
+   * RetailItemWork updateMany
+   */
+  export type RetailItemWorkUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RetailItemWorks.
+     */
+    data: XOR<RetailItemWorkUpdateManyMutationInput, RetailItemWorkUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailItemWorks to update
+     */
+    where?: RetailItemWorkWhereInput
+    /**
+     * Limit how many RetailItemWorks to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailItemWork updateManyAndReturn
+   */
+  export type RetailItemWorkUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWork
+     */
+    select?: RetailItemWorkSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWork
+     */
+    omit?: RetailItemWorkOmit<ExtArgs> | null
+    /**
+     * The data used to update RetailItemWorks.
+     */
+    data: XOR<RetailItemWorkUpdateManyMutationInput, RetailItemWorkUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailItemWorks to update
+     */
+    where?: RetailItemWorkWhereInput
+    /**
+     * Limit how many RetailItemWorks to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailItemWork upsert
+   */
+  export type RetailItemWorkUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWork
+     */
+    select?: RetailItemWorkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWork
+     */
+    omit?: RetailItemWorkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkInclude<ExtArgs> | null
+    /**
+     * The filter to search for the RetailItemWork to update in case it exists.
+     */
+    where: RetailItemWorkWhereUniqueInput
+    /**
+     * In case the RetailItemWork found by the `where` argument doesn't exist, create a new RetailItemWork with this data.
+     */
+    create: XOR<RetailItemWorkCreateInput, RetailItemWorkUncheckedCreateInput>
+    /**
+     * In case the RetailItemWork was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RetailItemWorkUpdateInput, RetailItemWorkUncheckedUpdateInput>
+  }
+
+  /**
+   * RetailItemWork delete
+   */
+  export type RetailItemWorkDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWork
+     */
+    select?: RetailItemWorkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWork
+     */
+    omit?: RetailItemWorkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkInclude<ExtArgs> | null
+    /**
+     * Filter which RetailItemWork to delete.
+     */
+    where: RetailItemWorkWhereUniqueInput
+  }
+
+  /**
+   * RetailItemWork deleteMany
+   */
+  export type RetailItemWorkDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailItemWorks to delete
+     */
+    where?: RetailItemWorkWhereInput
+    /**
+     * Limit how many RetailItemWorks to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailItemWork.events
+   */
+  export type RetailItemWork$eventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWorkEvent
+     */
+    select?: RetailItemWorkEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWorkEvent
+     */
+    omit?: RetailItemWorkEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkEventInclude<ExtArgs> | null
+    where?: RetailItemWorkEventWhereInput
+    orderBy?: RetailItemWorkEventOrderByWithRelationInput | RetailItemWorkEventOrderByWithRelationInput[]
+    cursor?: RetailItemWorkEventWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RetailItemWorkEventScalarFieldEnum | RetailItemWorkEventScalarFieldEnum[]
+  }
+
+  /**
+   * RetailItemWork without action
+   */
+  export type RetailItemWorkDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWork
+     */
+    select?: RetailItemWorkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWork
+     */
+    omit?: RetailItemWorkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model RetailItemWorkEvent
+   */
+
+  export type AggregateRetailItemWorkEvent = {
+    _count: RetailItemWorkEventCountAggregateOutputType | null
+    _avg: RetailItemWorkEventAvgAggregateOutputType | null
+    _sum: RetailItemWorkEventSumAggregateOutputType | null
+    _min: RetailItemWorkEventMinAggregateOutputType | null
+    _max: RetailItemWorkEventMaxAggregateOutputType | null
+  }
+
+  export type RetailItemWorkEventAvgAggregateOutputType = {
+    id: number | null
+    onlineOrderItemId: number | null
+    preparedQty: number | null
+    qcQty: number | null
+    version: number | null
+    actorId: number | null
+  }
+
+  export type RetailItemWorkEventSumAggregateOutputType = {
+    id: number | null
+    onlineOrderItemId: number | null
+    preparedQty: number | null
+    qcQty: number | null
+    version: number | null
+    actorId: number | null
+  }
+
+  export type RetailItemWorkEventMinAggregateOutputType = {
+    id: number | null
+    onlineOrderItemId: number | null
+    preparedQty: number | null
+    qcQty: number | null
+    version: number | null
+    note: string | null
+    actorId: number | null
+    actorName: string | null
+    createdAt: Date | null
+  }
+
+  export type RetailItemWorkEventMaxAggregateOutputType = {
+    id: number | null
+    onlineOrderItemId: number | null
+    preparedQty: number | null
+    qcQty: number | null
+    version: number | null
+    note: string | null
+    actorId: number | null
+    actorName: string | null
+    createdAt: Date | null
+  }
+
+  export type RetailItemWorkEventCountAggregateOutputType = {
+    id: number
+    onlineOrderItemId: number
+    preparedQty: number
+    qcQty: number
+    version: number
+    note: number
+    actorId: number
+    actorName: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type RetailItemWorkEventAvgAggregateInputType = {
+    id?: true
+    onlineOrderItemId?: true
+    preparedQty?: true
+    qcQty?: true
+    version?: true
+    actorId?: true
+  }
+
+  export type RetailItemWorkEventSumAggregateInputType = {
+    id?: true
+    onlineOrderItemId?: true
+    preparedQty?: true
+    qcQty?: true
+    version?: true
+    actorId?: true
+  }
+
+  export type RetailItemWorkEventMinAggregateInputType = {
+    id?: true
+    onlineOrderItemId?: true
+    preparedQty?: true
+    qcQty?: true
+    version?: true
+    note?: true
+    actorId?: true
+    actorName?: true
+    createdAt?: true
+  }
+
+  export type RetailItemWorkEventMaxAggregateInputType = {
+    id?: true
+    onlineOrderItemId?: true
+    preparedQty?: true
+    qcQty?: true
+    version?: true
+    note?: true
+    actorId?: true
+    actorName?: true
+    createdAt?: true
+  }
+
+  export type RetailItemWorkEventCountAggregateInputType = {
+    id?: true
+    onlineOrderItemId?: true
+    preparedQty?: true
+    qcQty?: true
+    version?: true
+    note?: true
+    actorId?: true
+    actorName?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type RetailItemWorkEventAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailItemWorkEvent to aggregate.
+     */
+    where?: RetailItemWorkEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailItemWorkEvents to fetch.
+     */
+    orderBy?: RetailItemWorkEventOrderByWithRelationInput | RetailItemWorkEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RetailItemWorkEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailItemWorkEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailItemWorkEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RetailItemWorkEvents
+    **/
+    _count?: true | RetailItemWorkEventCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RetailItemWorkEventAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RetailItemWorkEventSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RetailItemWorkEventMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RetailItemWorkEventMaxAggregateInputType
+  }
+
+  export type GetRetailItemWorkEventAggregateType<T extends RetailItemWorkEventAggregateArgs> = {
+        [P in keyof T & keyof AggregateRetailItemWorkEvent]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRetailItemWorkEvent[P]>
+      : GetScalarType<T[P], AggregateRetailItemWorkEvent[P]>
+  }
+
+
+
+
+  export type RetailItemWorkEventGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailItemWorkEventWhereInput
+    orderBy?: RetailItemWorkEventOrderByWithAggregationInput | RetailItemWorkEventOrderByWithAggregationInput[]
+    by: RetailItemWorkEventScalarFieldEnum[] | RetailItemWorkEventScalarFieldEnum
+    having?: RetailItemWorkEventScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RetailItemWorkEventCountAggregateInputType | true
+    _avg?: RetailItemWorkEventAvgAggregateInputType
+    _sum?: RetailItemWorkEventSumAggregateInputType
+    _min?: RetailItemWorkEventMinAggregateInputType
+    _max?: RetailItemWorkEventMaxAggregateInputType
+  }
+
+  export type RetailItemWorkEventGroupByOutputType = {
+    id: number
+    onlineOrderItemId: number
+    preparedQty: number
+    qcQty: number
+    version: number
+    note: string
+    actorId: number
+    actorName: string
+    createdAt: Date
+    _count: RetailItemWorkEventCountAggregateOutputType | null
+    _avg: RetailItemWorkEventAvgAggregateOutputType | null
+    _sum: RetailItemWorkEventSumAggregateOutputType | null
+    _min: RetailItemWorkEventMinAggregateOutputType | null
+    _max: RetailItemWorkEventMaxAggregateOutputType | null
+  }
+
+  type GetRetailItemWorkEventGroupByPayload<T extends RetailItemWorkEventGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RetailItemWorkEventGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RetailItemWorkEventGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RetailItemWorkEventGroupByOutputType[P]>
+            : GetScalarType<T[P], RetailItemWorkEventGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RetailItemWorkEventSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    onlineOrderItemId?: boolean
+    preparedQty?: boolean
+    qcQty?: boolean
+    version?: boolean
+    note?: boolean
+    actorId?: boolean
+    actorName?: boolean
+    createdAt?: boolean
+    work?: boolean | RetailItemWorkDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailItemWorkEvent"]>
+
+  export type RetailItemWorkEventSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    onlineOrderItemId?: boolean
+    preparedQty?: boolean
+    qcQty?: boolean
+    version?: boolean
+    note?: boolean
+    actorId?: boolean
+    actorName?: boolean
+    createdAt?: boolean
+    work?: boolean | RetailItemWorkDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailItemWorkEvent"]>
+
+  export type RetailItemWorkEventSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    onlineOrderItemId?: boolean
+    preparedQty?: boolean
+    qcQty?: boolean
+    version?: boolean
+    note?: boolean
+    actorId?: boolean
+    actorName?: boolean
+    createdAt?: boolean
+    work?: boolean | RetailItemWorkDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailItemWorkEvent"]>
+
+  export type RetailItemWorkEventSelectScalar = {
+    id?: boolean
+    onlineOrderItemId?: boolean
+    preparedQty?: boolean
+    qcQty?: boolean
+    version?: boolean
+    note?: boolean
+    actorId?: boolean
+    actorName?: boolean
+    createdAt?: boolean
+  }
+
+  export type RetailItemWorkEventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "onlineOrderItemId" | "preparedQty" | "qcQty" | "version" | "note" | "actorId" | "actorName" | "createdAt", ExtArgs["result"]["retailItemWorkEvent"]>
+  export type RetailItemWorkEventInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    work?: boolean | RetailItemWorkDefaultArgs<ExtArgs>
+  }
+  export type RetailItemWorkEventIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    work?: boolean | RetailItemWorkDefaultArgs<ExtArgs>
+  }
+  export type RetailItemWorkEventIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    work?: boolean | RetailItemWorkDefaultArgs<ExtArgs>
+  }
+
+  export type $RetailItemWorkEventPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RetailItemWorkEvent"
+    objects: {
+      work: Prisma.$RetailItemWorkPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      onlineOrderItemId: number
+      preparedQty: number
+      qcQty: number
+      version: number
+      note: string
+      actorId: number
+      actorName: string
+      createdAt: Date
+    }, ExtArgs["result"]["retailItemWorkEvent"]>
+    composites: {}
+  }
+
+  type RetailItemWorkEventGetPayload<S extends boolean | null | undefined | RetailItemWorkEventDefaultArgs> = $Result.GetResult<Prisma.$RetailItemWorkEventPayload, S>
+
+  type RetailItemWorkEventCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RetailItemWorkEventFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RetailItemWorkEventCountAggregateInputType | true
+    }
+
+  export interface RetailItemWorkEventDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RetailItemWorkEvent'], meta: { name: 'RetailItemWorkEvent' } }
+    /**
+     * Find zero or one RetailItemWorkEvent that matches the filter.
+     * @param {RetailItemWorkEventFindUniqueArgs} args - Arguments to find a RetailItemWorkEvent
+     * @example
+     * // Get one RetailItemWorkEvent
+     * const retailItemWorkEvent = await prisma.retailItemWorkEvent.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RetailItemWorkEventFindUniqueArgs>(args: SelectSubset<T, RetailItemWorkEventFindUniqueArgs<ExtArgs>>): Prisma__RetailItemWorkEventClient<$Result.GetResult<Prisma.$RetailItemWorkEventPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one RetailItemWorkEvent that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RetailItemWorkEventFindUniqueOrThrowArgs} args - Arguments to find a RetailItemWorkEvent
+     * @example
+     * // Get one RetailItemWorkEvent
+     * const retailItemWorkEvent = await prisma.retailItemWorkEvent.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RetailItemWorkEventFindUniqueOrThrowArgs>(args: SelectSubset<T, RetailItemWorkEventFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RetailItemWorkEventClient<$Result.GetResult<Prisma.$RetailItemWorkEventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailItemWorkEvent that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailItemWorkEventFindFirstArgs} args - Arguments to find a RetailItemWorkEvent
+     * @example
+     * // Get one RetailItemWorkEvent
+     * const retailItemWorkEvent = await prisma.retailItemWorkEvent.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RetailItemWorkEventFindFirstArgs>(args?: SelectSubset<T, RetailItemWorkEventFindFirstArgs<ExtArgs>>): Prisma__RetailItemWorkEventClient<$Result.GetResult<Prisma.$RetailItemWorkEventPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailItemWorkEvent that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailItemWorkEventFindFirstOrThrowArgs} args - Arguments to find a RetailItemWorkEvent
+     * @example
+     * // Get one RetailItemWorkEvent
+     * const retailItemWorkEvent = await prisma.retailItemWorkEvent.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RetailItemWorkEventFindFirstOrThrowArgs>(args?: SelectSubset<T, RetailItemWorkEventFindFirstOrThrowArgs<ExtArgs>>): Prisma__RetailItemWorkEventClient<$Result.GetResult<Prisma.$RetailItemWorkEventPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more RetailItemWorkEvents that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailItemWorkEventFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RetailItemWorkEvents
+     * const retailItemWorkEvents = await prisma.retailItemWorkEvent.findMany()
+     * 
+     * // Get first 10 RetailItemWorkEvents
+     * const retailItemWorkEvents = await prisma.retailItemWorkEvent.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const retailItemWorkEventWithIdOnly = await prisma.retailItemWorkEvent.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RetailItemWorkEventFindManyArgs>(args?: SelectSubset<T, RetailItemWorkEventFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailItemWorkEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a RetailItemWorkEvent.
+     * @param {RetailItemWorkEventCreateArgs} args - Arguments to create a RetailItemWorkEvent.
+     * @example
+     * // Create one RetailItemWorkEvent
+     * const RetailItemWorkEvent = await prisma.retailItemWorkEvent.create({
+     *   data: {
+     *     // ... data to create a RetailItemWorkEvent
+     *   }
+     * })
+     * 
+     */
+    create<T extends RetailItemWorkEventCreateArgs>(args: SelectSubset<T, RetailItemWorkEventCreateArgs<ExtArgs>>): Prisma__RetailItemWorkEventClient<$Result.GetResult<Prisma.$RetailItemWorkEventPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many RetailItemWorkEvents.
+     * @param {RetailItemWorkEventCreateManyArgs} args - Arguments to create many RetailItemWorkEvents.
+     * @example
+     * // Create many RetailItemWorkEvents
+     * const retailItemWorkEvent = await prisma.retailItemWorkEvent.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RetailItemWorkEventCreateManyArgs>(args?: SelectSubset<T, RetailItemWorkEventCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many RetailItemWorkEvents and returns the data saved in the database.
+     * @param {RetailItemWorkEventCreateManyAndReturnArgs} args - Arguments to create many RetailItemWorkEvents.
+     * @example
+     * // Create many RetailItemWorkEvents
+     * const retailItemWorkEvent = await prisma.retailItemWorkEvent.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many RetailItemWorkEvents and only return the `id`
+     * const retailItemWorkEventWithIdOnly = await prisma.retailItemWorkEvent.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RetailItemWorkEventCreateManyAndReturnArgs>(args?: SelectSubset<T, RetailItemWorkEventCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailItemWorkEventPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a RetailItemWorkEvent.
+     * @param {RetailItemWorkEventDeleteArgs} args - Arguments to delete one RetailItemWorkEvent.
+     * @example
+     * // Delete one RetailItemWorkEvent
+     * const RetailItemWorkEvent = await prisma.retailItemWorkEvent.delete({
+     *   where: {
+     *     // ... filter to delete one RetailItemWorkEvent
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RetailItemWorkEventDeleteArgs>(args: SelectSubset<T, RetailItemWorkEventDeleteArgs<ExtArgs>>): Prisma__RetailItemWorkEventClient<$Result.GetResult<Prisma.$RetailItemWorkEventPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one RetailItemWorkEvent.
+     * @param {RetailItemWorkEventUpdateArgs} args - Arguments to update one RetailItemWorkEvent.
+     * @example
+     * // Update one RetailItemWorkEvent
+     * const retailItemWorkEvent = await prisma.retailItemWorkEvent.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RetailItemWorkEventUpdateArgs>(args: SelectSubset<T, RetailItemWorkEventUpdateArgs<ExtArgs>>): Prisma__RetailItemWorkEventClient<$Result.GetResult<Prisma.$RetailItemWorkEventPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more RetailItemWorkEvents.
+     * @param {RetailItemWorkEventDeleteManyArgs} args - Arguments to filter RetailItemWorkEvents to delete.
+     * @example
+     * // Delete a few RetailItemWorkEvents
+     * const { count } = await prisma.retailItemWorkEvent.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RetailItemWorkEventDeleteManyArgs>(args?: SelectSubset<T, RetailItemWorkEventDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailItemWorkEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailItemWorkEventUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RetailItemWorkEvents
+     * const retailItemWorkEvent = await prisma.retailItemWorkEvent.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RetailItemWorkEventUpdateManyArgs>(args: SelectSubset<T, RetailItemWorkEventUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailItemWorkEvents and returns the data updated in the database.
+     * @param {RetailItemWorkEventUpdateManyAndReturnArgs} args - Arguments to update many RetailItemWorkEvents.
+     * @example
+     * // Update many RetailItemWorkEvents
+     * const retailItemWorkEvent = await prisma.retailItemWorkEvent.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more RetailItemWorkEvents and only return the `id`
+     * const retailItemWorkEventWithIdOnly = await prisma.retailItemWorkEvent.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends RetailItemWorkEventUpdateManyAndReturnArgs>(args: SelectSubset<T, RetailItemWorkEventUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailItemWorkEventPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one RetailItemWorkEvent.
+     * @param {RetailItemWorkEventUpsertArgs} args - Arguments to update or create a RetailItemWorkEvent.
+     * @example
+     * // Update or create a RetailItemWorkEvent
+     * const retailItemWorkEvent = await prisma.retailItemWorkEvent.upsert({
+     *   create: {
+     *     // ... data to create a RetailItemWorkEvent
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RetailItemWorkEvent we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RetailItemWorkEventUpsertArgs>(args: SelectSubset<T, RetailItemWorkEventUpsertArgs<ExtArgs>>): Prisma__RetailItemWorkEventClient<$Result.GetResult<Prisma.$RetailItemWorkEventPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of RetailItemWorkEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailItemWorkEventCountArgs} args - Arguments to filter RetailItemWorkEvents to count.
+     * @example
+     * // Count the number of RetailItemWorkEvents
+     * const count = await prisma.retailItemWorkEvent.count({
+     *   where: {
+     *     // ... the filter for the RetailItemWorkEvents we want to count
+     *   }
+     * })
+    **/
+    count<T extends RetailItemWorkEventCountArgs>(
+      args?: Subset<T, RetailItemWorkEventCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RetailItemWorkEventCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RetailItemWorkEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailItemWorkEventAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RetailItemWorkEventAggregateArgs>(args: Subset<T, RetailItemWorkEventAggregateArgs>): Prisma.PrismaPromise<GetRetailItemWorkEventAggregateType<T>>
+
+    /**
+     * Group by RetailItemWorkEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailItemWorkEventGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RetailItemWorkEventGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RetailItemWorkEventGroupByArgs['orderBy'] }
+        : { orderBy?: RetailItemWorkEventGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RetailItemWorkEventGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRetailItemWorkEventGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RetailItemWorkEvent model
+   */
+  readonly fields: RetailItemWorkEventFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RetailItemWorkEvent.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RetailItemWorkEventClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    work<T extends RetailItemWorkDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RetailItemWorkDefaultArgs<ExtArgs>>): Prisma__RetailItemWorkClient<$Result.GetResult<Prisma.$RetailItemWorkPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RetailItemWorkEvent model
+   */
+  interface RetailItemWorkEventFieldRefs {
+    readonly id: FieldRef<"RetailItemWorkEvent", 'Int'>
+    readonly onlineOrderItemId: FieldRef<"RetailItemWorkEvent", 'Int'>
+    readonly preparedQty: FieldRef<"RetailItemWorkEvent", 'Int'>
+    readonly qcQty: FieldRef<"RetailItemWorkEvent", 'Int'>
+    readonly version: FieldRef<"RetailItemWorkEvent", 'Int'>
+    readonly note: FieldRef<"RetailItemWorkEvent", 'String'>
+    readonly actorId: FieldRef<"RetailItemWorkEvent", 'Int'>
+    readonly actorName: FieldRef<"RetailItemWorkEvent", 'String'>
+    readonly createdAt: FieldRef<"RetailItemWorkEvent", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RetailItemWorkEvent findUnique
+   */
+  export type RetailItemWorkEventFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWorkEvent
+     */
+    select?: RetailItemWorkEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWorkEvent
+     */
+    omit?: RetailItemWorkEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkEventInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailItemWorkEvent to fetch.
+     */
+    where: RetailItemWorkEventWhereUniqueInput
+  }
+
+  /**
+   * RetailItemWorkEvent findUniqueOrThrow
+   */
+  export type RetailItemWorkEventFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWorkEvent
+     */
+    select?: RetailItemWorkEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWorkEvent
+     */
+    omit?: RetailItemWorkEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkEventInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailItemWorkEvent to fetch.
+     */
+    where: RetailItemWorkEventWhereUniqueInput
+  }
+
+  /**
+   * RetailItemWorkEvent findFirst
+   */
+  export type RetailItemWorkEventFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWorkEvent
+     */
+    select?: RetailItemWorkEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWorkEvent
+     */
+    omit?: RetailItemWorkEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkEventInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailItemWorkEvent to fetch.
+     */
+    where?: RetailItemWorkEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailItemWorkEvents to fetch.
+     */
+    orderBy?: RetailItemWorkEventOrderByWithRelationInput | RetailItemWorkEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailItemWorkEvents.
+     */
+    cursor?: RetailItemWorkEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailItemWorkEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailItemWorkEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailItemWorkEvents.
+     */
+    distinct?: RetailItemWorkEventScalarFieldEnum | RetailItemWorkEventScalarFieldEnum[]
+  }
+
+  /**
+   * RetailItemWorkEvent findFirstOrThrow
+   */
+  export type RetailItemWorkEventFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWorkEvent
+     */
+    select?: RetailItemWorkEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWorkEvent
+     */
+    omit?: RetailItemWorkEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkEventInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailItemWorkEvent to fetch.
+     */
+    where?: RetailItemWorkEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailItemWorkEvents to fetch.
+     */
+    orderBy?: RetailItemWorkEventOrderByWithRelationInput | RetailItemWorkEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailItemWorkEvents.
+     */
+    cursor?: RetailItemWorkEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailItemWorkEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailItemWorkEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailItemWorkEvents.
+     */
+    distinct?: RetailItemWorkEventScalarFieldEnum | RetailItemWorkEventScalarFieldEnum[]
+  }
+
+  /**
+   * RetailItemWorkEvent findMany
+   */
+  export type RetailItemWorkEventFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWorkEvent
+     */
+    select?: RetailItemWorkEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWorkEvent
+     */
+    omit?: RetailItemWorkEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkEventInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailItemWorkEvents to fetch.
+     */
+    where?: RetailItemWorkEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailItemWorkEvents to fetch.
+     */
+    orderBy?: RetailItemWorkEventOrderByWithRelationInput | RetailItemWorkEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RetailItemWorkEvents.
+     */
+    cursor?: RetailItemWorkEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailItemWorkEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailItemWorkEvents.
+     */
+    skip?: number
+    distinct?: RetailItemWorkEventScalarFieldEnum | RetailItemWorkEventScalarFieldEnum[]
+  }
+
+  /**
+   * RetailItemWorkEvent create
+   */
+  export type RetailItemWorkEventCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWorkEvent
+     */
+    select?: RetailItemWorkEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWorkEvent
+     */
+    omit?: RetailItemWorkEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkEventInclude<ExtArgs> | null
+    /**
+     * The data needed to create a RetailItemWorkEvent.
+     */
+    data: XOR<RetailItemWorkEventCreateInput, RetailItemWorkEventUncheckedCreateInput>
+  }
+
+  /**
+   * RetailItemWorkEvent createMany
+   */
+  export type RetailItemWorkEventCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RetailItemWorkEvents.
+     */
+    data: RetailItemWorkEventCreateManyInput | RetailItemWorkEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RetailItemWorkEvent createManyAndReturn
+   */
+  export type RetailItemWorkEventCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWorkEvent
+     */
+    select?: RetailItemWorkEventSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWorkEvent
+     */
+    omit?: RetailItemWorkEventOmit<ExtArgs> | null
+    /**
+     * The data used to create many RetailItemWorkEvents.
+     */
+    data: RetailItemWorkEventCreateManyInput | RetailItemWorkEventCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkEventIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailItemWorkEvent update
+   */
+  export type RetailItemWorkEventUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWorkEvent
+     */
+    select?: RetailItemWorkEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWorkEvent
+     */
+    omit?: RetailItemWorkEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkEventInclude<ExtArgs> | null
+    /**
+     * The data needed to update a RetailItemWorkEvent.
+     */
+    data: XOR<RetailItemWorkEventUpdateInput, RetailItemWorkEventUncheckedUpdateInput>
+    /**
+     * Choose, which RetailItemWorkEvent to update.
+     */
+    where: RetailItemWorkEventWhereUniqueInput
+  }
+
+  /**
+   * RetailItemWorkEvent updateMany
+   */
+  export type RetailItemWorkEventUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RetailItemWorkEvents.
+     */
+    data: XOR<RetailItemWorkEventUpdateManyMutationInput, RetailItemWorkEventUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailItemWorkEvents to update
+     */
+    where?: RetailItemWorkEventWhereInput
+    /**
+     * Limit how many RetailItemWorkEvents to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailItemWorkEvent updateManyAndReturn
+   */
+  export type RetailItemWorkEventUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWorkEvent
+     */
+    select?: RetailItemWorkEventSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWorkEvent
+     */
+    omit?: RetailItemWorkEventOmit<ExtArgs> | null
+    /**
+     * The data used to update RetailItemWorkEvents.
+     */
+    data: XOR<RetailItemWorkEventUpdateManyMutationInput, RetailItemWorkEventUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailItemWorkEvents to update
+     */
+    where?: RetailItemWorkEventWhereInput
+    /**
+     * Limit how many RetailItemWorkEvents to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkEventIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailItemWorkEvent upsert
+   */
+  export type RetailItemWorkEventUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWorkEvent
+     */
+    select?: RetailItemWorkEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWorkEvent
+     */
+    omit?: RetailItemWorkEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkEventInclude<ExtArgs> | null
+    /**
+     * The filter to search for the RetailItemWorkEvent to update in case it exists.
+     */
+    where: RetailItemWorkEventWhereUniqueInput
+    /**
+     * In case the RetailItemWorkEvent found by the `where` argument doesn't exist, create a new RetailItemWorkEvent with this data.
+     */
+    create: XOR<RetailItemWorkEventCreateInput, RetailItemWorkEventUncheckedCreateInput>
+    /**
+     * In case the RetailItemWorkEvent was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RetailItemWorkEventUpdateInput, RetailItemWorkEventUncheckedUpdateInput>
+  }
+
+  /**
+   * RetailItemWorkEvent delete
+   */
+  export type RetailItemWorkEventDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWorkEvent
+     */
+    select?: RetailItemWorkEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWorkEvent
+     */
+    omit?: RetailItemWorkEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkEventInclude<ExtArgs> | null
+    /**
+     * Filter which RetailItemWorkEvent to delete.
+     */
+    where: RetailItemWorkEventWhereUniqueInput
+  }
+
+  /**
+   * RetailItemWorkEvent deleteMany
+   */
+  export type RetailItemWorkEventDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailItemWorkEvents to delete
+     */
+    where?: RetailItemWorkEventWhereInput
+    /**
+     * Limit how many RetailItemWorkEvents to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailItemWorkEvent without action
+   */
+  export type RetailItemWorkEventDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailItemWorkEvent
+     */
+    select?: RetailItemWorkEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailItemWorkEvent
+     */
+    omit?: RetailItemWorkEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailItemWorkEventInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model RetailParcelWork
+   */
+
+  export type AggregateRetailParcelWork = {
+    _count: RetailParcelWorkCountAggregateOutputType | null
+    _avg: RetailParcelWorkAvgAggregateOutputType | null
+    _sum: RetailParcelWorkSumAggregateOutputType | null
+    _min: RetailParcelWorkMinAggregateOutputType | null
+    _max: RetailParcelWorkMaxAggregateOutputType | null
+  }
+
+  export type RetailParcelWorkAvgAggregateOutputType = {
+    id: number | null
+    parcelIndex: number | null
+    actualWeightGrams: number | null
+    lengthMm: number | null
+    widthMm: number | null
+    heightMm: number | null
+    version: number | null
+    updatedById: number | null
+  }
+
+  export type RetailParcelWorkSumAggregateOutputType = {
+    id: number | null
+    parcelIndex: number | null
+    actualWeightGrams: number | null
+    lengthMm: number | null
+    widthMm: number | null
+    heightMm: number | null
+    version: number | null
+    updatedById: number | null
+  }
+
+  export type RetailParcelWorkMinAggregateOutputType = {
+    id: number | null
+    onlineOrderId: string | null
+    parcelIndex: number | null
+    status: string | null
+    actualWeightGrams: number | null
+    lengthMm: number | null
+    widthMm: number | null
+    heightMm: number | null
+    pickupPlannedAt: Date | null
+    pickupReference: string | null
+    version: number | null
+    note: string | null
+    updatedById: number | null
+    updatedByName: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RetailParcelWorkMaxAggregateOutputType = {
+    id: number | null
+    onlineOrderId: string | null
+    parcelIndex: number | null
+    status: string | null
+    actualWeightGrams: number | null
+    lengthMm: number | null
+    widthMm: number | null
+    heightMm: number | null
+    pickupPlannedAt: Date | null
+    pickupReference: string | null
+    version: number | null
+    note: string | null
+    updatedById: number | null
+    updatedByName: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RetailParcelWorkCountAggregateOutputType = {
+    id: number
+    onlineOrderId: number
+    parcelIndex: number
+    status: number
+    actualWeightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    pickupPlannedAt: number
+    pickupReference: number
+    version: number
+    note: number
+    updatedById: number
+    updatedByName: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type RetailParcelWorkAvgAggregateInputType = {
+    id?: true
+    parcelIndex?: true
+    actualWeightGrams?: true
+    lengthMm?: true
+    widthMm?: true
+    heightMm?: true
+    version?: true
+    updatedById?: true
+  }
+
+  export type RetailParcelWorkSumAggregateInputType = {
+    id?: true
+    parcelIndex?: true
+    actualWeightGrams?: true
+    lengthMm?: true
+    widthMm?: true
+    heightMm?: true
+    version?: true
+    updatedById?: true
+  }
+
+  export type RetailParcelWorkMinAggregateInputType = {
+    id?: true
+    onlineOrderId?: true
+    parcelIndex?: true
+    status?: true
+    actualWeightGrams?: true
+    lengthMm?: true
+    widthMm?: true
+    heightMm?: true
+    pickupPlannedAt?: true
+    pickupReference?: true
+    version?: true
+    note?: true
+    updatedById?: true
+    updatedByName?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RetailParcelWorkMaxAggregateInputType = {
+    id?: true
+    onlineOrderId?: true
+    parcelIndex?: true
+    status?: true
+    actualWeightGrams?: true
+    lengthMm?: true
+    widthMm?: true
+    heightMm?: true
+    pickupPlannedAt?: true
+    pickupReference?: true
+    version?: true
+    note?: true
+    updatedById?: true
+    updatedByName?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RetailParcelWorkCountAggregateInputType = {
+    id?: true
+    onlineOrderId?: true
+    parcelIndex?: true
+    status?: true
+    actualWeightGrams?: true
+    lengthMm?: true
+    widthMm?: true
+    heightMm?: true
+    pickupPlannedAt?: true
+    pickupReference?: true
+    version?: true
+    note?: true
+    updatedById?: true
+    updatedByName?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type RetailParcelWorkAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailParcelWork to aggregate.
+     */
+    where?: RetailParcelWorkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailParcelWorks to fetch.
+     */
+    orderBy?: RetailParcelWorkOrderByWithRelationInput | RetailParcelWorkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RetailParcelWorkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailParcelWorks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailParcelWorks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RetailParcelWorks
+    **/
+    _count?: true | RetailParcelWorkCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RetailParcelWorkAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RetailParcelWorkSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RetailParcelWorkMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RetailParcelWorkMaxAggregateInputType
+  }
+
+  export type GetRetailParcelWorkAggregateType<T extends RetailParcelWorkAggregateArgs> = {
+        [P in keyof T & keyof AggregateRetailParcelWork]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRetailParcelWork[P]>
+      : GetScalarType<T[P], AggregateRetailParcelWork[P]>
+  }
+
+
+
+
+  export type RetailParcelWorkGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailParcelWorkWhereInput
+    orderBy?: RetailParcelWorkOrderByWithAggregationInput | RetailParcelWorkOrderByWithAggregationInput[]
+    by: RetailParcelWorkScalarFieldEnum[] | RetailParcelWorkScalarFieldEnum
+    having?: RetailParcelWorkScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RetailParcelWorkCountAggregateInputType | true
+    _avg?: RetailParcelWorkAvgAggregateInputType
+    _sum?: RetailParcelWorkSumAggregateInputType
+    _min?: RetailParcelWorkMinAggregateInputType
+    _max?: RetailParcelWorkMaxAggregateInputType
+  }
+
+  export type RetailParcelWorkGroupByOutputType = {
+    id: number
+    onlineOrderId: string
+    parcelIndex: number
+    status: string
+    actualWeightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    pickupPlannedAt: Date | null
+    pickupReference: string | null
+    version: number
+    note: string
+    updatedById: number
+    updatedByName: string
+    createdAt: Date
+    updatedAt: Date
+    _count: RetailParcelWorkCountAggregateOutputType | null
+    _avg: RetailParcelWorkAvgAggregateOutputType | null
+    _sum: RetailParcelWorkSumAggregateOutputType | null
+    _min: RetailParcelWorkMinAggregateOutputType | null
+    _max: RetailParcelWorkMaxAggregateOutputType | null
+  }
+
+  type GetRetailParcelWorkGroupByPayload<T extends RetailParcelWorkGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RetailParcelWorkGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RetailParcelWorkGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RetailParcelWorkGroupByOutputType[P]>
+            : GetScalarType<T[P], RetailParcelWorkGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RetailParcelWorkSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    onlineOrderId?: boolean
+    parcelIndex?: boolean
+    status?: boolean
+    actualWeightGrams?: boolean
+    lengthMm?: boolean
+    widthMm?: boolean
+    heightMm?: boolean
+    pickupPlannedAt?: boolean
+    pickupReference?: boolean
+    version?: boolean
+    note?: boolean
+    updatedById?: boolean
+    updatedByName?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+    events?: boolean | RetailParcelWork$eventsArgs<ExtArgs>
+    _count?: boolean | RetailParcelWorkCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailParcelWork"]>
+
+  export type RetailParcelWorkSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    onlineOrderId?: boolean
+    parcelIndex?: boolean
+    status?: boolean
+    actualWeightGrams?: boolean
+    lengthMm?: boolean
+    widthMm?: boolean
+    heightMm?: boolean
+    pickupPlannedAt?: boolean
+    pickupReference?: boolean
+    version?: boolean
+    note?: boolean
+    updatedById?: boolean
+    updatedByName?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailParcelWork"]>
+
+  export type RetailParcelWorkSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    onlineOrderId?: boolean
+    parcelIndex?: boolean
+    status?: boolean
+    actualWeightGrams?: boolean
+    lengthMm?: boolean
+    widthMm?: boolean
+    heightMm?: boolean
+    pickupPlannedAt?: boolean
+    pickupReference?: boolean
+    version?: boolean
+    note?: boolean
+    updatedById?: boolean
+    updatedByName?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailParcelWork"]>
+
+  export type RetailParcelWorkSelectScalar = {
+    id?: boolean
+    onlineOrderId?: boolean
+    parcelIndex?: boolean
+    status?: boolean
+    actualWeightGrams?: boolean
+    lengthMm?: boolean
+    widthMm?: boolean
+    heightMm?: boolean
+    pickupPlannedAt?: boolean
+    pickupReference?: boolean
+    version?: boolean
+    note?: boolean
+    updatedById?: boolean
+    updatedByName?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type RetailParcelWorkOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "onlineOrderId" | "parcelIndex" | "status" | "actualWeightGrams" | "lengthMm" | "widthMm" | "heightMm" | "pickupPlannedAt" | "pickupReference" | "version" | "note" | "updatedById" | "updatedByName" | "createdAt" | "updatedAt", ExtArgs["result"]["retailParcelWork"]>
+  export type RetailParcelWorkInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+    events?: boolean | RetailParcelWork$eventsArgs<ExtArgs>
+    _count?: boolean | RetailParcelWorkCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type RetailParcelWorkIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }
+  export type RetailParcelWorkIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OnlineOrderDefaultArgs<ExtArgs>
+  }
+
+  export type $RetailParcelWorkPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RetailParcelWork"
+    objects: {
+      order: Prisma.$OnlineOrderPayload<ExtArgs>
+      events: Prisma.$RetailParcelWorkEventPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      onlineOrderId: string
+      parcelIndex: number
+      status: string
+      actualWeightGrams: number
+      lengthMm: number
+      widthMm: number
+      heightMm: number
+      pickupPlannedAt: Date | null
+      pickupReference: string | null
+      version: number
+      note: string
+      updatedById: number
+      updatedByName: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["retailParcelWork"]>
+    composites: {}
+  }
+
+  type RetailParcelWorkGetPayload<S extends boolean | null | undefined | RetailParcelWorkDefaultArgs> = $Result.GetResult<Prisma.$RetailParcelWorkPayload, S>
+
+  type RetailParcelWorkCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RetailParcelWorkFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RetailParcelWorkCountAggregateInputType | true
+    }
+
+  export interface RetailParcelWorkDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RetailParcelWork'], meta: { name: 'RetailParcelWork' } }
+    /**
+     * Find zero or one RetailParcelWork that matches the filter.
+     * @param {RetailParcelWorkFindUniqueArgs} args - Arguments to find a RetailParcelWork
+     * @example
+     * // Get one RetailParcelWork
+     * const retailParcelWork = await prisma.retailParcelWork.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RetailParcelWorkFindUniqueArgs>(args: SelectSubset<T, RetailParcelWorkFindUniqueArgs<ExtArgs>>): Prisma__RetailParcelWorkClient<$Result.GetResult<Prisma.$RetailParcelWorkPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one RetailParcelWork that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RetailParcelWorkFindUniqueOrThrowArgs} args - Arguments to find a RetailParcelWork
+     * @example
+     * // Get one RetailParcelWork
+     * const retailParcelWork = await prisma.retailParcelWork.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RetailParcelWorkFindUniqueOrThrowArgs>(args: SelectSubset<T, RetailParcelWorkFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RetailParcelWorkClient<$Result.GetResult<Prisma.$RetailParcelWorkPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailParcelWork that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailParcelWorkFindFirstArgs} args - Arguments to find a RetailParcelWork
+     * @example
+     * // Get one RetailParcelWork
+     * const retailParcelWork = await prisma.retailParcelWork.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RetailParcelWorkFindFirstArgs>(args?: SelectSubset<T, RetailParcelWorkFindFirstArgs<ExtArgs>>): Prisma__RetailParcelWorkClient<$Result.GetResult<Prisma.$RetailParcelWorkPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailParcelWork that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailParcelWorkFindFirstOrThrowArgs} args - Arguments to find a RetailParcelWork
+     * @example
+     * // Get one RetailParcelWork
+     * const retailParcelWork = await prisma.retailParcelWork.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RetailParcelWorkFindFirstOrThrowArgs>(args?: SelectSubset<T, RetailParcelWorkFindFirstOrThrowArgs<ExtArgs>>): Prisma__RetailParcelWorkClient<$Result.GetResult<Prisma.$RetailParcelWorkPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more RetailParcelWorks that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailParcelWorkFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RetailParcelWorks
+     * const retailParcelWorks = await prisma.retailParcelWork.findMany()
+     * 
+     * // Get first 10 RetailParcelWorks
+     * const retailParcelWorks = await prisma.retailParcelWork.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const retailParcelWorkWithIdOnly = await prisma.retailParcelWork.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RetailParcelWorkFindManyArgs>(args?: SelectSubset<T, RetailParcelWorkFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailParcelWorkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a RetailParcelWork.
+     * @param {RetailParcelWorkCreateArgs} args - Arguments to create a RetailParcelWork.
+     * @example
+     * // Create one RetailParcelWork
+     * const RetailParcelWork = await prisma.retailParcelWork.create({
+     *   data: {
+     *     // ... data to create a RetailParcelWork
+     *   }
+     * })
+     * 
+     */
+    create<T extends RetailParcelWorkCreateArgs>(args: SelectSubset<T, RetailParcelWorkCreateArgs<ExtArgs>>): Prisma__RetailParcelWorkClient<$Result.GetResult<Prisma.$RetailParcelWorkPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many RetailParcelWorks.
+     * @param {RetailParcelWorkCreateManyArgs} args - Arguments to create many RetailParcelWorks.
+     * @example
+     * // Create many RetailParcelWorks
+     * const retailParcelWork = await prisma.retailParcelWork.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RetailParcelWorkCreateManyArgs>(args?: SelectSubset<T, RetailParcelWorkCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many RetailParcelWorks and returns the data saved in the database.
+     * @param {RetailParcelWorkCreateManyAndReturnArgs} args - Arguments to create many RetailParcelWorks.
+     * @example
+     * // Create many RetailParcelWorks
+     * const retailParcelWork = await prisma.retailParcelWork.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many RetailParcelWorks and only return the `id`
+     * const retailParcelWorkWithIdOnly = await prisma.retailParcelWork.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RetailParcelWorkCreateManyAndReturnArgs>(args?: SelectSubset<T, RetailParcelWorkCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailParcelWorkPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a RetailParcelWork.
+     * @param {RetailParcelWorkDeleteArgs} args - Arguments to delete one RetailParcelWork.
+     * @example
+     * // Delete one RetailParcelWork
+     * const RetailParcelWork = await prisma.retailParcelWork.delete({
+     *   where: {
+     *     // ... filter to delete one RetailParcelWork
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RetailParcelWorkDeleteArgs>(args: SelectSubset<T, RetailParcelWorkDeleteArgs<ExtArgs>>): Prisma__RetailParcelWorkClient<$Result.GetResult<Prisma.$RetailParcelWorkPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one RetailParcelWork.
+     * @param {RetailParcelWorkUpdateArgs} args - Arguments to update one RetailParcelWork.
+     * @example
+     * // Update one RetailParcelWork
+     * const retailParcelWork = await prisma.retailParcelWork.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RetailParcelWorkUpdateArgs>(args: SelectSubset<T, RetailParcelWorkUpdateArgs<ExtArgs>>): Prisma__RetailParcelWorkClient<$Result.GetResult<Prisma.$RetailParcelWorkPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more RetailParcelWorks.
+     * @param {RetailParcelWorkDeleteManyArgs} args - Arguments to filter RetailParcelWorks to delete.
+     * @example
+     * // Delete a few RetailParcelWorks
+     * const { count } = await prisma.retailParcelWork.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RetailParcelWorkDeleteManyArgs>(args?: SelectSubset<T, RetailParcelWorkDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailParcelWorks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailParcelWorkUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RetailParcelWorks
+     * const retailParcelWork = await prisma.retailParcelWork.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RetailParcelWorkUpdateManyArgs>(args: SelectSubset<T, RetailParcelWorkUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailParcelWorks and returns the data updated in the database.
+     * @param {RetailParcelWorkUpdateManyAndReturnArgs} args - Arguments to update many RetailParcelWorks.
+     * @example
+     * // Update many RetailParcelWorks
+     * const retailParcelWork = await prisma.retailParcelWork.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more RetailParcelWorks and only return the `id`
+     * const retailParcelWorkWithIdOnly = await prisma.retailParcelWork.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends RetailParcelWorkUpdateManyAndReturnArgs>(args: SelectSubset<T, RetailParcelWorkUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailParcelWorkPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one RetailParcelWork.
+     * @param {RetailParcelWorkUpsertArgs} args - Arguments to update or create a RetailParcelWork.
+     * @example
+     * // Update or create a RetailParcelWork
+     * const retailParcelWork = await prisma.retailParcelWork.upsert({
+     *   create: {
+     *     // ... data to create a RetailParcelWork
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RetailParcelWork we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RetailParcelWorkUpsertArgs>(args: SelectSubset<T, RetailParcelWorkUpsertArgs<ExtArgs>>): Prisma__RetailParcelWorkClient<$Result.GetResult<Prisma.$RetailParcelWorkPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of RetailParcelWorks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailParcelWorkCountArgs} args - Arguments to filter RetailParcelWorks to count.
+     * @example
+     * // Count the number of RetailParcelWorks
+     * const count = await prisma.retailParcelWork.count({
+     *   where: {
+     *     // ... the filter for the RetailParcelWorks we want to count
+     *   }
+     * })
+    **/
+    count<T extends RetailParcelWorkCountArgs>(
+      args?: Subset<T, RetailParcelWorkCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RetailParcelWorkCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RetailParcelWork.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailParcelWorkAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RetailParcelWorkAggregateArgs>(args: Subset<T, RetailParcelWorkAggregateArgs>): Prisma.PrismaPromise<GetRetailParcelWorkAggregateType<T>>
+
+    /**
+     * Group by RetailParcelWork.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailParcelWorkGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RetailParcelWorkGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RetailParcelWorkGroupByArgs['orderBy'] }
+        : { orderBy?: RetailParcelWorkGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RetailParcelWorkGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRetailParcelWorkGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RetailParcelWork model
+   */
+  readonly fields: RetailParcelWorkFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RetailParcelWork.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RetailParcelWorkClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    order<T extends OnlineOrderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OnlineOrderDefaultArgs<ExtArgs>>): Prisma__OnlineOrderClient<$Result.GetResult<Prisma.$OnlineOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    events<T extends RetailParcelWork$eventsArgs<ExtArgs> = {}>(args?: Subset<T, RetailParcelWork$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailParcelWorkEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RetailParcelWork model
+   */
+  interface RetailParcelWorkFieldRefs {
+    readonly id: FieldRef<"RetailParcelWork", 'Int'>
+    readonly onlineOrderId: FieldRef<"RetailParcelWork", 'String'>
+    readonly parcelIndex: FieldRef<"RetailParcelWork", 'Int'>
+    readonly status: FieldRef<"RetailParcelWork", 'String'>
+    readonly actualWeightGrams: FieldRef<"RetailParcelWork", 'Int'>
+    readonly lengthMm: FieldRef<"RetailParcelWork", 'Int'>
+    readonly widthMm: FieldRef<"RetailParcelWork", 'Int'>
+    readonly heightMm: FieldRef<"RetailParcelWork", 'Int'>
+    readonly pickupPlannedAt: FieldRef<"RetailParcelWork", 'DateTime'>
+    readonly pickupReference: FieldRef<"RetailParcelWork", 'String'>
+    readonly version: FieldRef<"RetailParcelWork", 'Int'>
+    readonly note: FieldRef<"RetailParcelWork", 'String'>
+    readonly updatedById: FieldRef<"RetailParcelWork", 'Int'>
+    readonly updatedByName: FieldRef<"RetailParcelWork", 'String'>
+    readonly createdAt: FieldRef<"RetailParcelWork", 'DateTime'>
+    readonly updatedAt: FieldRef<"RetailParcelWork", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RetailParcelWork findUnique
+   */
+  export type RetailParcelWorkFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWork
+     */
+    select?: RetailParcelWorkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWork
+     */
+    omit?: RetailParcelWorkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailParcelWork to fetch.
+     */
+    where: RetailParcelWorkWhereUniqueInput
+  }
+
+  /**
+   * RetailParcelWork findUniqueOrThrow
+   */
+  export type RetailParcelWorkFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWork
+     */
+    select?: RetailParcelWorkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWork
+     */
+    omit?: RetailParcelWorkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailParcelWork to fetch.
+     */
+    where: RetailParcelWorkWhereUniqueInput
+  }
+
+  /**
+   * RetailParcelWork findFirst
+   */
+  export type RetailParcelWorkFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWork
+     */
+    select?: RetailParcelWorkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWork
+     */
+    omit?: RetailParcelWorkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailParcelWork to fetch.
+     */
+    where?: RetailParcelWorkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailParcelWorks to fetch.
+     */
+    orderBy?: RetailParcelWorkOrderByWithRelationInput | RetailParcelWorkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailParcelWorks.
+     */
+    cursor?: RetailParcelWorkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailParcelWorks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailParcelWorks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailParcelWorks.
+     */
+    distinct?: RetailParcelWorkScalarFieldEnum | RetailParcelWorkScalarFieldEnum[]
+  }
+
+  /**
+   * RetailParcelWork findFirstOrThrow
+   */
+  export type RetailParcelWorkFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWork
+     */
+    select?: RetailParcelWorkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWork
+     */
+    omit?: RetailParcelWorkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailParcelWork to fetch.
+     */
+    where?: RetailParcelWorkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailParcelWorks to fetch.
+     */
+    orderBy?: RetailParcelWorkOrderByWithRelationInput | RetailParcelWorkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailParcelWorks.
+     */
+    cursor?: RetailParcelWorkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailParcelWorks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailParcelWorks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailParcelWorks.
+     */
+    distinct?: RetailParcelWorkScalarFieldEnum | RetailParcelWorkScalarFieldEnum[]
+  }
+
+  /**
+   * RetailParcelWork findMany
+   */
+  export type RetailParcelWorkFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWork
+     */
+    select?: RetailParcelWorkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWork
+     */
+    omit?: RetailParcelWorkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailParcelWorks to fetch.
+     */
+    where?: RetailParcelWorkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailParcelWorks to fetch.
+     */
+    orderBy?: RetailParcelWorkOrderByWithRelationInput | RetailParcelWorkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RetailParcelWorks.
+     */
+    cursor?: RetailParcelWorkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailParcelWorks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailParcelWorks.
+     */
+    skip?: number
+    distinct?: RetailParcelWorkScalarFieldEnum | RetailParcelWorkScalarFieldEnum[]
+  }
+
+  /**
+   * RetailParcelWork create
+   */
+  export type RetailParcelWorkCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWork
+     */
+    select?: RetailParcelWorkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWork
+     */
+    omit?: RetailParcelWorkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkInclude<ExtArgs> | null
+    /**
+     * The data needed to create a RetailParcelWork.
+     */
+    data: XOR<RetailParcelWorkCreateInput, RetailParcelWorkUncheckedCreateInput>
+  }
+
+  /**
+   * RetailParcelWork createMany
+   */
+  export type RetailParcelWorkCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RetailParcelWorks.
+     */
+    data: RetailParcelWorkCreateManyInput | RetailParcelWorkCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RetailParcelWork createManyAndReturn
+   */
+  export type RetailParcelWorkCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWork
+     */
+    select?: RetailParcelWorkSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWork
+     */
+    omit?: RetailParcelWorkOmit<ExtArgs> | null
+    /**
+     * The data used to create many RetailParcelWorks.
+     */
+    data: RetailParcelWorkCreateManyInput | RetailParcelWorkCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailParcelWork update
+   */
+  export type RetailParcelWorkUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWork
+     */
+    select?: RetailParcelWorkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWork
+     */
+    omit?: RetailParcelWorkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkInclude<ExtArgs> | null
+    /**
+     * The data needed to update a RetailParcelWork.
+     */
+    data: XOR<RetailParcelWorkUpdateInput, RetailParcelWorkUncheckedUpdateInput>
+    /**
+     * Choose, which RetailParcelWork to update.
+     */
+    where: RetailParcelWorkWhereUniqueInput
+  }
+
+  /**
+   * RetailParcelWork updateMany
+   */
+  export type RetailParcelWorkUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RetailParcelWorks.
+     */
+    data: XOR<RetailParcelWorkUpdateManyMutationInput, RetailParcelWorkUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailParcelWorks to update
+     */
+    where?: RetailParcelWorkWhereInput
+    /**
+     * Limit how many RetailParcelWorks to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailParcelWork updateManyAndReturn
+   */
+  export type RetailParcelWorkUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWork
+     */
+    select?: RetailParcelWorkSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWork
+     */
+    omit?: RetailParcelWorkOmit<ExtArgs> | null
+    /**
+     * The data used to update RetailParcelWorks.
+     */
+    data: XOR<RetailParcelWorkUpdateManyMutationInput, RetailParcelWorkUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailParcelWorks to update
+     */
+    where?: RetailParcelWorkWhereInput
+    /**
+     * Limit how many RetailParcelWorks to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailParcelWork upsert
+   */
+  export type RetailParcelWorkUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWork
+     */
+    select?: RetailParcelWorkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWork
+     */
+    omit?: RetailParcelWorkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkInclude<ExtArgs> | null
+    /**
+     * The filter to search for the RetailParcelWork to update in case it exists.
+     */
+    where: RetailParcelWorkWhereUniqueInput
+    /**
+     * In case the RetailParcelWork found by the `where` argument doesn't exist, create a new RetailParcelWork with this data.
+     */
+    create: XOR<RetailParcelWorkCreateInput, RetailParcelWorkUncheckedCreateInput>
+    /**
+     * In case the RetailParcelWork was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RetailParcelWorkUpdateInput, RetailParcelWorkUncheckedUpdateInput>
+  }
+
+  /**
+   * RetailParcelWork delete
+   */
+  export type RetailParcelWorkDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWork
+     */
+    select?: RetailParcelWorkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWork
+     */
+    omit?: RetailParcelWorkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkInclude<ExtArgs> | null
+    /**
+     * Filter which RetailParcelWork to delete.
+     */
+    where: RetailParcelWorkWhereUniqueInput
+  }
+
+  /**
+   * RetailParcelWork deleteMany
+   */
+  export type RetailParcelWorkDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailParcelWorks to delete
+     */
+    where?: RetailParcelWorkWhereInput
+    /**
+     * Limit how many RetailParcelWorks to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailParcelWork.events
+   */
+  export type RetailParcelWork$eventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWorkEvent
+     */
+    select?: RetailParcelWorkEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWorkEvent
+     */
+    omit?: RetailParcelWorkEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkEventInclude<ExtArgs> | null
+    where?: RetailParcelWorkEventWhereInput
+    orderBy?: RetailParcelWorkEventOrderByWithRelationInput | RetailParcelWorkEventOrderByWithRelationInput[]
+    cursor?: RetailParcelWorkEventWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RetailParcelWorkEventScalarFieldEnum | RetailParcelWorkEventScalarFieldEnum[]
+  }
+
+  /**
+   * RetailParcelWork without action
+   */
+  export type RetailParcelWorkDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWork
+     */
+    select?: RetailParcelWorkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWork
+     */
+    omit?: RetailParcelWorkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model RetailParcelWorkEvent
+   */
+
+  export type AggregateRetailParcelWorkEvent = {
+    _count: RetailParcelWorkEventCountAggregateOutputType | null
+    _avg: RetailParcelWorkEventAvgAggregateOutputType | null
+    _sum: RetailParcelWorkEventSumAggregateOutputType | null
+    _min: RetailParcelWorkEventMinAggregateOutputType | null
+    _max: RetailParcelWorkEventMaxAggregateOutputType | null
+  }
+
+  export type RetailParcelWorkEventAvgAggregateOutputType = {
+    id: number | null
+    parcelWorkId: number | null
+    actualWeightGrams: number | null
+    lengthMm: number | null
+    widthMm: number | null
+    heightMm: number | null
+    version: number | null
+    actorId: number | null
+  }
+
+  export type RetailParcelWorkEventSumAggregateOutputType = {
+    id: number | null
+    parcelWorkId: number | null
+    actualWeightGrams: number | null
+    lengthMm: number | null
+    widthMm: number | null
+    heightMm: number | null
+    version: number | null
+    actorId: number | null
+  }
+
+  export type RetailParcelWorkEventMinAggregateOutputType = {
+    id: number | null
+    parcelWorkId: number | null
+    status: string | null
+    actualWeightGrams: number | null
+    lengthMm: number | null
+    widthMm: number | null
+    heightMm: number | null
+    pickupPlannedAt: Date | null
+    pickupReference: string | null
+    version: number | null
+    note: string | null
+    actorId: number | null
+    actorName: string | null
+    createdAt: Date | null
+  }
+
+  export type RetailParcelWorkEventMaxAggregateOutputType = {
+    id: number | null
+    parcelWorkId: number | null
+    status: string | null
+    actualWeightGrams: number | null
+    lengthMm: number | null
+    widthMm: number | null
+    heightMm: number | null
+    pickupPlannedAt: Date | null
+    pickupReference: string | null
+    version: number | null
+    note: string | null
+    actorId: number | null
+    actorName: string | null
+    createdAt: Date | null
+  }
+
+  export type RetailParcelWorkEventCountAggregateOutputType = {
+    id: number
+    parcelWorkId: number
+    status: number
+    actualWeightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    pickupPlannedAt: number
+    pickupReference: number
+    version: number
+    note: number
+    actorId: number
+    actorName: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type RetailParcelWorkEventAvgAggregateInputType = {
+    id?: true
+    parcelWorkId?: true
+    actualWeightGrams?: true
+    lengthMm?: true
+    widthMm?: true
+    heightMm?: true
+    version?: true
+    actorId?: true
+  }
+
+  export type RetailParcelWorkEventSumAggregateInputType = {
+    id?: true
+    parcelWorkId?: true
+    actualWeightGrams?: true
+    lengthMm?: true
+    widthMm?: true
+    heightMm?: true
+    version?: true
+    actorId?: true
+  }
+
+  export type RetailParcelWorkEventMinAggregateInputType = {
+    id?: true
+    parcelWorkId?: true
+    status?: true
+    actualWeightGrams?: true
+    lengthMm?: true
+    widthMm?: true
+    heightMm?: true
+    pickupPlannedAt?: true
+    pickupReference?: true
+    version?: true
+    note?: true
+    actorId?: true
+    actorName?: true
+    createdAt?: true
+  }
+
+  export type RetailParcelWorkEventMaxAggregateInputType = {
+    id?: true
+    parcelWorkId?: true
+    status?: true
+    actualWeightGrams?: true
+    lengthMm?: true
+    widthMm?: true
+    heightMm?: true
+    pickupPlannedAt?: true
+    pickupReference?: true
+    version?: true
+    note?: true
+    actorId?: true
+    actorName?: true
+    createdAt?: true
+  }
+
+  export type RetailParcelWorkEventCountAggregateInputType = {
+    id?: true
+    parcelWorkId?: true
+    status?: true
+    actualWeightGrams?: true
+    lengthMm?: true
+    widthMm?: true
+    heightMm?: true
+    pickupPlannedAt?: true
+    pickupReference?: true
+    version?: true
+    note?: true
+    actorId?: true
+    actorName?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type RetailParcelWorkEventAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailParcelWorkEvent to aggregate.
+     */
+    where?: RetailParcelWorkEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailParcelWorkEvents to fetch.
+     */
+    orderBy?: RetailParcelWorkEventOrderByWithRelationInput | RetailParcelWorkEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RetailParcelWorkEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailParcelWorkEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailParcelWorkEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RetailParcelWorkEvents
+    **/
+    _count?: true | RetailParcelWorkEventCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RetailParcelWorkEventAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RetailParcelWorkEventSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RetailParcelWorkEventMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RetailParcelWorkEventMaxAggregateInputType
+  }
+
+  export type GetRetailParcelWorkEventAggregateType<T extends RetailParcelWorkEventAggregateArgs> = {
+        [P in keyof T & keyof AggregateRetailParcelWorkEvent]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRetailParcelWorkEvent[P]>
+      : GetScalarType<T[P], AggregateRetailParcelWorkEvent[P]>
+  }
+
+
+
+
+  export type RetailParcelWorkEventGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailParcelWorkEventWhereInput
+    orderBy?: RetailParcelWorkEventOrderByWithAggregationInput | RetailParcelWorkEventOrderByWithAggregationInput[]
+    by: RetailParcelWorkEventScalarFieldEnum[] | RetailParcelWorkEventScalarFieldEnum
+    having?: RetailParcelWorkEventScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RetailParcelWorkEventCountAggregateInputType | true
+    _avg?: RetailParcelWorkEventAvgAggregateInputType
+    _sum?: RetailParcelWorkEventSumAggregateInputType
+    _min?: RetailParcelWorkEventMinAggregateInputType
+    _max?: RetailParcelWorkEventMaxAggregateInputType
+  }
+
+  export type RetailParcelWorkEventGroupByOutputType = {
+    id: number
+    parcelWorkId: number
+    status: string
+    actualWeightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    pickupPlannedAt: Date | null
+    pickupReference: string | null
+    version: number
+    note: string
+    actorId: number
+    actorName: string
+    createdAt: Date
+    _count: RetailParcelWorkEventCountAggregateOutputType | null
+    _avg: RetailParcelWorkEventAvgAggregateOutputType | null
+    _sum: RetailParcelWorkEventSumAggregateOutputType | null
+    _min: RetailParcelWorkEventMinAggregateOutputType | null
+    _max: RetailParcelWorkEventMaxAggregateOutputType | null
+  }
+
+  type GetRetailParcelWorkEventGroupByPayload<T extends RetailParcelWorkEventGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RetailParcelWorkEventGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RetailParcelWorkEventGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RetailParcelWorkEventGroupByOutputType[P]>
+            : GetScalarType<T[P], RetailParcelWorkEventGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RetailParcelWorkEventSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    parcelWorkId?: boolean
+    status?: boolean
+    actualWeightGrams?: boolean
+    lengthMm?: boolean
+    widthMm?: boolean
+    heightMm?: boolean
+    pickupPlannedAt?: boolean
+    pickupReference?: boolean
+    version?: boolean
+    note?: boolean
+    actorId?: boolean
+    actorName?: boolean
+    createdAt?: boolean
+    work?: boolean | RetailParcelWorkDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailParcelWorkEvent"]>
+
+  export type RetailParcelWorkEventSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    parcelWorkId?: boolean
+    status?: boolean
+    actualWeightGrams?: boolean
+    lengthMm?: boolean
+    widthMm?: boolean
+    heightMm?: boolean
+    pickupPlannedAt?: boolean
+    pickupReference?: boolean
+    version?: boolean
+    note?: boolean
+    actorId?: boolean
+    actorName?: boolean
+    createdAt?: boolean
+    work?: boolean | RetailParcelWorkDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailParcelWorkEvent"]>
+
+  export type RetailParcelWorkEventSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    parcelWorkId?: boolean
+    status?: boolean
+    actualWeightGrams?: boolean
+    lengthMm?: boolean
+    widthMm?: boolean
+    heightMm?: boolean
+    pickupPlannedAt?: boolean
+    pickupReference?: boolean
+    version?: boolean
+    note?: boolean
+    actorId?: boolean
+    actorName?: boolean
+    createdAt?: boolean
+    work?: boolean | RetailParcelWorkDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["retailParcelWorkEvent"]>
+
+  export type RetailParcelWorkEventSelectScalar = {
+    id?: boolean
+    parcelWorkId?: boolean
+    status?: boolean
+    actualWeightGrams?: boolean
+    lengthMm?: boolean
+    widthMm?: boolean
+    heightMm?: boolean
+    pickupPlannedAt?: boolean
+    pickupReference?: boolean
+    version?: boolean
+    note?: boolean
+    actorId?: boolean
+    actorName?: boolean
+    createdAt?: boolean
+  }
+
+  export type RetailParcelWorkEventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "parcelWorkId" | "status" | "actualWeightGrams" | "lengthMm" | "widthMm" | "heightMm" | "pickupPlannedAt" | "pickupReference" | "version" | "note" | "actorId" | "actorName" | "createdAt", ExtArgs["result"]["retailParcelWorkEvent"]>
+  export type RetailParcelWorkEventInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    work?: boolean | RetailParcelWorkDefaultArgs<ExtArgs>
+  }
+  export type RetailParcelWorkEventIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    work?: boolean | RetailParcelWorkDefaultArgs<ExtArgs>
+  }
+  export type RetailParcelWorkEventIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    work?: boolean | RetailParcelWorkDefaultArgs<ExtArgs>
+  }
+
+  export type $RetailParcelWorkEventPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RetailParcelWorkEvent"
+    objects: {
+      work: Prisma.$RetailParcelWorkPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      parcelWorkId: number
+      status: string
+      actualWeightGrams: number
+      lengthMm: number
+      widthMm: number
+      heightMm: number
+      pickupPlannedAt: Date | null
+      pickupReference: string | null
+      version: number
+      note: string
+      actorId: number
+      actorName: string
+      createdAt: Date
+    }, ExtArgs["result"]["retailParcelWorkEvent"]>
+    composites: {}
+  }
+
+  type RetailParcelWorkEventGetPayload<S extends boolean | null | undefined | RetailParcelWorkEventDefaultArgs> = $Result.GetResult<Prisma.$RetailParcelWorkEventPayload, S>
+
+  type RetailParcelWorkEventCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RetailParcelWorkEventFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RetailParcelWorkEventCountAggregateInputType | true
+    }
+
+  export interface RetailParcelWorkEventDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RetailParcelWorkEvent'], meta: { name: 'RetailParcelWorkEvent' } }
+    /**
+     * Find zero or one RetailParcelWorkEvent that matches the filter.
+     * @param {RetailParcelWorkEventFindUniqueArgs} args - Arguments to find a RetailParcelWorkEvent
+     * @example
+     * // Get one RetailParcelWorkEvent
+     * const retailParcelWorkEvent = await prisma.retailParcelWorkEvent.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RetailParcelWorkEventFindUniqueArgs>(args: SelectSubset<T, RetailParcelWorkEventFindUniqueArgs<ExtArgs>>): Prisma__RetailParcelWorkEventClient<$Result.GetResult<Prisma.$RetailParcelWorkEventPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one RetailParcelWorkEvent that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RetailParcelWorkEventFindUniqueOrThrowArgs} args - Arguments to find a RetailParcelWorkEvent
+     * @example
+     * // Get one RetailParcelWorkEvent
+     * const retailParcelWorkEvent = await prisma.retailParcelWorkEvent.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RetailParcelWorkEventFindUniqueOrThrowArgs>(args: SelectSubset<T, RetailParcelWorkEventFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RetailParcelWorkEventClient<$Result.GetResult<Prisma.$RetailParcelWorkEventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailParcelWorkEvent that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailParcelWorkEventFindFirstArgs} args - Arguments to find a RetailParcelWorkEvent
+     * @example
+     * // Get one RetailParcelWorkEvent
+     * const retailParcelWorkEvent = await prisma.retailParcelWorkEvent.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RetailParcelWorkEventFindFirstArgs>(args?: SelectSubset<T, RetailParcelWorkEventFindFirstArgs<ExtArgs>>): Prisma__RetailParcelWorkEventClient<$Result.GetResult<Prisma.$RetailParcelWorkEventPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailParcelWorkEvent that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailParcelWorkEventFindFirstOrThrowArgs} args - Arguments to find a RetailParcelWorkEvent
+     * @example
+     * // Get one RetailParcelWorkEvent
+     * const retailParcelWorkEvent = await prisma.retailParcelWorkEvent.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RetailParcelWorkEventFindFirstOrThrowArgs>(args?: SelectSubset<T, RetailParcelWorkEventFindFirstOrThrowArgs<ExtArgs>>): Prisma__RetailParcelWorkEventClient<$Result.GetResult<Prisma.$RetailParcelWorkEventPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more RetailParcelWorkEvents that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailParcelWorkEventFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RetailParcelWorkEvents
+     * const retailParcelWorkEvents = await prisma.retailParcelWorkEvent.findMany()
+     * 
+     * // Get first 10 RetailParcelWorkEvents
+     * const retailParcelWorkEvents = await prisma.retailParcelWorkEvent.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const retailParcelWorkEventWithIdOnly = await prisma.retailParcelWorkEvent.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RetailParcelWorkEventFindManyArgs>(args?: SelectSubset<T, RetailParcelWorkEventFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailParcelWorkEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a RetailParcelWorkEvent.
+     * @param {RetailParcelWorkEventCreateArgs} args - Arguments to create a RetailParcelWorkEvent.
+     * @example
+     * // Create one RetailParcelWorkEvent
+     * const RetailParcelWorkEvent = await prisma.retailParcelWorkEvent.create({
+     *   data: {
+     *     // ... data to create a RetailParcelWorkEvent
+     *   }
+     * })
+     * 
+     */
+    create<T extends RetailParcelWorkEventCreateArgs>(args: SelectSubset<T, RetailParcelWorkEventCreateArgs<ExtArgs>>): Prisma__RetailParcelWorkEventClient<$Result.GetResult<Prisma.$RetailParcelWorkEventPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many RetailParcelWorkEvents.
+     * @param {RetailParcelWorkEventCreateManyArgs} args - Arguments to create many RetailParcelWorkEvents.
+     * @example
+     * // Create many RetailParcelWorkEvents
+     * const retailParcelWorkEvent = await prisma.retailParcelWorkEvent.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RetailParcelWorkEventCreateManyArgs>(args?: SelectSubset<T, RetailParcelWorkEventCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many RetailParcelWorkEvents and returns the data saved in the database.
+     * @param {RetailParcelWorkEventCreateManyAndReturnArgs} args - Arguments to create many RetailParcelWorkEvents.
+     * @example
+     * // Create many RetailParcelWorkEvents
+     * const retailParcelWorkEvent = await prisma.retailParcelWorkEvent.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many RetailParcelWorkEvents and only return the `id`
+     * const retailParcelWorkEventWithIdOnly = await prisma.retailParcelWorkEvent.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RetailParcelWorkEventCreateManyAndReturnArgs>(args?: SelectSubset<T, RetailParcelWorkEventCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailParcelWorkEventPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a RetailParcelWorkEvent.
+     * @param {RetailParcelWorkEventDeleteArgs} args - Arguments to delete one RetailParcelWorkEvent.
+     * @example
+     * // Delete one RetailParcelWorkEvent
+     * const RetailParcelWorkEvent = await prisma.retailParcelWorkEvent.delete({
+     *   where: {
+     *     // ... filter to delete one RetailParcelWorkEvent
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RetailParcelWorkEventDeleteArgs>(args: SelectSubset<T, RetailParcelWorkEventDeleteArgs<ExtArgs>>): Prisma__RetailParcelWorkEventClient<$Result.GetResult<Prisma.$RetailParcelWorkEventPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one RetailParcelWorkEvent.
+     * @param {RetailParcelWorkEventUpdateArgs} args - Arguments to update one RetailParcelWorkEvent.
+     * @example
+     * // Update one RetailParcelWorkEvent
+     * const retailParcelWorkEvent = await prisma.retailParcelWorkEvent.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RetailParcelWorkEventUpdateArgs>(args: SelectSubset<T, RetailParcelWorkEventUpdateArgs<ExtArgs>>): Prisma__RetailParcelWorkEventClient<$Result.GetResult<Prisma.$RetailParcelWorkEventPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more RetailParcelWorkEvents.
+     * @param {RetailParcelWorkEventDeleteManyArgs} args - Arguments to filter RetailParcelWorkEvents to delete.
+     * @example
+     * // Delete a few RetailParcelWorkEvents
+     * const { count } = await prisma.retailParcelWorkEvent.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RetailParcelWorkEventDeleteManyArgs>(args?: SelectSubset<T, RetailParcelWorkEventDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailParcelWorkEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailParcelWorkEventUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RetailParcelWorkEvents
+     * const retailParcelWorkEvent = await prisma.retailParcelWorkEvent.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RetailParcelWorkEventUpdateManyArgs>(args: SelectSubset<T, RetailParcelWorkEventUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailParcelWorkEvents and returns the data updated in the database.
+     * @param {RetailParcelWorkEventUpdateManyAndReturnArgs} args - Arguments to update many RetailParcelWorkEvents.
+     * @example
+     * // Update many RetailParcelWorkEvents
+     * const retailParcelWorkEvent = await prisma.retailParcelWorkEvent.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more RetailParcelWorkEvents and only return the `id`
+     * const retailParcelWorkEventWithIdOnly = await prisma.retailParcelWorkEvent.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends RetailParcelWorkEventUpdateManyAndReturnArgs>(args: SelectSubset<T, RetailParcelWorkEventUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailParcelWorkEventPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one RetailParcelWorkEvent.
+     * @param {RetailParcelWorkEventUpsertArgs} args - Arguments to update or create a RetailParcelWorkEvent.
+     * @example
+     * // Update or create a RetailParcelWorkEvent
+     * const retailParcelWorkEvent = await prisma.retailParcelWorkEvent.upsert({
+     *   create: {
+     *     // ... data to create a RetailParcelWorkEvent
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RetailParcelWorkEvent we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RetailParcelWorkEventUpsertArgs>(args: SelectSubset<T, RetailParcelWorkEventUpsertArgs<ExtArgs>>): Prisma__RetailParcelWorkEventClient<$Result.GetResult<Prisma.$RetailParcelWorkEventPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of RetailParcelWorkEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailParcelWorkEventCountArgs} args - Arguments to filter RetailParcelWorkEvents to count.
+     * @example
+     * // Count the number of RetailParcelWorkEvents
+     * const count = await prisma.retailParcelWorkEvent.count({
+     *   where: {
+     *     // ... the filter for the RetailParcelWorkEvents we want to count
+     *   }
+     * })
+    **/
+    count<T extends RetailParcelWorkEventCountArgs>(
+      args?: Subset<T, RetailParcelWorkEventCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RetailParcelWorkEventCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RetailParcelWorkEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailParcelWorkEventAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RetailParcelWorkEventAggregateArgs>(args: Subset<T, RetailParcelWorkEventAggregateArgs>): Prisma.PrismaPromise<GetRetailParcelWorkEventAggregateType<T>>
+
+    /**
+     * Group by RetailParcelWorkEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailParcelWorkEventGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RetailParcelWorkEventGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RetailParcelWorkEventGroupByArgs['orderBy'] }
+        : { orderBy?: RetailParcelWorkEventGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RetailParcelWorkEventGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRetailParcelWorkEventGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RetailParcelWorkEvent model
+   */
+  readonly fields: RetailParcelWorkEventFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RetailParcelWorkEvent.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RetailParcelWorkEventClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    work<T extends RetailParcelWorkDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RetailParcelWorkDefaultArgs<ExtArgs>>): Prisma__RetailParcelWorkClient<$Result.GetResult<Prisma.$RetailParcelWorkPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RetailParcelWorkEvent model
+   */
+  interface RetailParcelWorkEventFieldRefs {
+    readonly id: FieldRef<"RetailParcelWorkEvent", 'Int'>
+    readonly parcelWorkId: FieldRef<"RetailParcelWorkEvent", 'Int'>
+    readonly status: FieldRef<"RetailParcelWorkEvent", 'String'>
+    readonly actualWeightGrams: FieldRef<"RetailParcelWorkEvent", 'Int'>
+    readonly lengthMm: FieldRef<"RetailParcelWorkEvent", 'Int'>
+    readonly widthMm: FieldRef<"RetailParcelWorkEvent", 'Int'>
+    readonly heightMm: FieldRef<"RetailParcelWorkEvent", 'Int'>
+    readonly pickupPlannedAt: FieldRef<"RetailParcelWorkEvent", 'DateTime'>
+    readonly pickupReference: FieldRef<"RetailParcelWorkEvent", 'String'>
+    readonly version: FieldRef<"RetailParcelWorkEvent", 'Int'>
+    readonly note: FieldRef<"RetailParcelWorkEvent", 'String'>
+    readonly actorId: FieldRef<"RetailParcelWorkEvent", 'Int'>
+    readonly actorName: FieldRef<"RetailParcelWorkEvent", 'String'>
+    readonly createdAt: FieldRef<"RetailParcelWorkEvent", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RetailParcelWorkEvent findUnique
+   */
+  export type RetailParcelWorkEventFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWorkEvent
+     */
+    select?: RetailParcelWorkEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWorkEvent
+     */
+    omit?: RetailParcelWorkEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkEventInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailParcelWorkEvent to fetch.
+     */
+    where: RetailParcelWorkEventWhereUniqueInput
+  }
+
+  /**
+   * RetailParcelWorkEvent findUniqueOrThrow
+   */
+  export type RetailParcelWorkEventFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWorkEvent
+     */
+    select?: RetailParcelWorkEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWorkEvent
+     */
+    omit?: RetailParcelWorkEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkEventInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailParcelWorkEvent to fetch.
+     */
+    where: RetailParcelWorkEventWhereUniqueInput
+  }
+
+  /**
+   * RetailParcelWorkEvent findFirst
+   */
+  export type RetailParcelWorkEventFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWorkEvent
+     */
+    select?: RetailParcelWorkEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWorkEvent
+     */
+    omit?: RetailParcelWorkEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkEventInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailParcelWorkEvent to fetch.
+     */
+    where?: RetailParcelWorkEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailParcelWorkEvents to fetch.
+     */
+    orderBy?: RetailParcelWorkEventOrderByWithRelationInput | RetailParcelWorkEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailParcelWorkEvents.
+     */
+    cursor?: RetailParcelWorkEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailParcelWorkEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailParcelWorkEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailParcelWorkEvents.
+     */
+    distinct?: RetailParcelWorkEventScalarFieldEnum | RetailParcelWorkEventScalarFieldEnum[]
+  }
+
+  /**
+   * RetailParcelWorkEvent findFirstOrThrow
+   */
+  export type RetailParcelWorkEventFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWorkEvent
+     */
+    select?: RetailParcelWorkEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWorkEvent
+     */
+    omit?: RetailParcelWorkEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkEventInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailParcelWorkEvent to fetch.
+     */
+    where?: RetailParcelWorkEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailParcelWorkEvents to fetch.
+     */
+    orderBy?: RetailParcelWorkEventOrderByWithRelationInput | RetailParcelWorkEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailParcelWorkEvents.
+     */
+    cursor?: RetailParcelWorkEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailParcelWorkEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailParcelWorkEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailParcelWorkEvents.
+     */
+    distinct?: RetailParcelWorkEventScalarFieldEnum | RetailParcelWorkEventScalarFieldEnum[]
+  }
+
+  /**
+   * RetailParcelWorkEvent findMany
+   */
+  export type RetailParcelWorkEventFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWorkEvent
+     */
+    select?: RetailParcelWorkEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWorkEvent
+     */
+    omit?: RetailParcelWorkEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkEventInclude<ExtArgs> | null
+    /**
+     * Filter, which RetailParcelWorkEvents to fetch.
+     */
+    where?: RetailParcelWorkEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailParcelWorkEvents to fetch.
+     */
+    orderBy?: RetailParcelWorkEventOrderByWithRelationInput | RetailParcelWorkEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RetailParcelWorkEvents.
+     */
+    cursor?: RetailParcelWorkEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailParcelWorkEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailParcelWorkEvents.
+     */
+    skip?: number
+    distinct?: RetailParcelWorkEventScalarFieldEnum | RetailParcelWorkEventScalarFieldEnum[]
+  }
+
+  /**
+   * RetailParcelWorkEvent create
+   */
+  export type RetailParcelWorkEventCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWorkEvent
+     */
+    select?: RetailParcelWorkEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWorkEvent
+     */
+    omit?: RetailParcelWorkEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkEventInclude<ExtArgs> | null
+    /**
+     * The data needed to create a RetailParcelWorkEvent.
+     */
+    data: XOR<RetailParcelWorkEventCreateInput, RetailParcelWorkEventUncheckedCreateInput>
+  }
+
+  /**
+   * RetailParcelWorkEvent createMany
+   */
+  export type RetailParcelWorkEventCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RetailParcelWorkEvents.
+     */
+    data: RetailParcelWorkEventCreateManyInput | RetailParcelWorkEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RetailParcelWorkEvent createManyAndReturn
+   */
+  export type RetailParcelWorkEventCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWorkEvent
+     */
+    select?: RetailParcelWorkEventSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWorkEvent
+     */
+    omit?: RetailParcelWorkEventOmit<ExtArgs> | null
+    /**
+     * The data used to create many RetailParcelWorkEvents.
+     */
+    data: RetailParcelWorkEventCreateManyInput | RetailParcelWorkEventCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkEventIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailParcelWorkEvent update
+   */
+  export type RetailParcelWorkEventUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWorkEvent
+     */
+    select?: RetailParcelWorkEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWorkEvent
+     */
+    omit?: RetailParcelWorkEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkEventInclude<ExtArgs> | null
+    /**
+     * The data needed to update a RetailParcelWorkEvent.
+     */
+    data: XOR<RetailParcelWorkEventUpdateInput, RetailParcelWorkEventUncheckedUpdateInput>
+    /**
+     * Choose, which RetailParcelWorkEvent to update.
+     */
+    where: RetailParcelWorkEventWhereUniqueInput
+  }
+
+  /**
+   * RetailParcelWorkEvent updateMany
+   */
+  export type RetailParcelWorkEventUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RetailParcelWorkEvents.
+     */
+    data: XOR<RetailParcelWorkEventUpdateManyMutationInput, RetailParcelWorkEventUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailParcelWorkEvents to update
+     */
+    where?: RetailParcelWorkEventWhereInput
+    /**
+     * Limit how many RetailParcelWorkEvents to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailParcelWorkEvent updateManyAndReturn
+   */
+  export type RetailParcelWorkEventUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWorkEvent
+     */
+    select?: RetailParcelWorkEventSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWorkEvent
+     */
+    omit?: RetailParcelWorkEventOmit<ExtArgs> | null
+    /**
+     * The data used to update RetailParcelWorkEvents.
+     */
+    data: XOR<RetailParcelWorkEventUpdateManyMutationInput, RetailParcelWorkEventUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailParcelWorkEvents to update
+     */
+    where?: RetailParcelWorkEventWhereInput
+    /**
+     * Limit how many RetailParcelWorkEvents to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkEventIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RetailParcelWorkEvent upsert
+   */
+  export type RetailParcelWorkEventUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWorkEvent
+     */
+    select?: RetailParcelWorkEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWorkEvent
+     */
+    omit?: RetailParcelWorkEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkEventInclude<ExtArgs> | null
+    /**
+     * The filter to search for the RetailParcelWorkEvent to update in case it exists.
+     */
+    where: RetailParcelWorkEventWhereUniqueInput
+    /**
+     * In case the RetailParcelWorkEvent found by the `where` argument doesn't exist, create a new RetailParcelWorkEvent with this data.
+     */
+    create: XOR<RetailParcelWorkEventCreateInput, RetailParcelWorkEventUncheckedCreateInput>
+    /**
+     * In case the RetailParcelWorkEvent was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RetailParcelWorkEventUpdateInput, RetailParcelWorkEventUncheckedUpdateInput>
+  }
+
+  /**
+   * RetailParcelWorkEvent delete
+   */
+  export type RetailParcelWorkEventDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWorkEvent
+     */
+    select?: RetailParcelWorkEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWorkEvent
+     */
+    omit?: RetailParcelWorkEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkEventInclude<ExtArgs> | null
+    /**
+     * Filter which RetailParcelWorkEvent to delete.
+     */
+    where: RetailParcelWorkEventWhereUniqueInput
+  }
+
+  /**
+   * RetailParcelWorkEvent deleteMany
+   */
+  export type RetailParcelWorkEventDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailParcelWorkEvents to delete
+     */
+    where?: RetailParcelWorkEventWhereInput
+    /**
+     * Limit how many RetailParcelWorkEvents to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailParcelWorkEvent without action
+   */
+  export type RetailParcelWorkEventDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailParcelWorkEvent
+     */
+    select?: RetailParcelWorkEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailParcelWorkEvent
+     */
+    omit?: RetailParcelWorkEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RetailParcelWorkEventInclude<ExtArgs> | null
   }
 
 
@@ -61128,6 +66498,78 @@ export namespace Prisma {
   export type RetailShippingCostApprovalScalarFieldEnum = (typeof RetailShippingCostApprovalScalarFieldEnum)[keyof typeof RetailShippingCostApprovalScalarFieldEnum]
 
 
+  export const RetailItemWorkScalarFieldEnum: {
+    onlineOrderItemId: 'onlineOrderItemId',
+    preparedQty: 'preparedQty',
+    qcQty: 'qcQty',
+    version: 'version',
+    note: 'note',
+    updatedById: 'updatedById',
+    updatedByName: 'updatedByName',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type RetailItemWorkScalarFieldEnum = (typeof RetailItemWorkScalarFieldEnum)[keyof typeof RetailItemWorkScalarFieldEnum]
+
+
+  export const RetailItemWorkEventScalarFieldEnum: {
+    id: 'id',
+    onlineOrderItemId: 'onlineOrderItemId',
+    preparedQty: 'preparedQty',
+    qcQty: 'qcQty',
+    version: 'version',
+    note: 'note',
+    actorId: 'actorId',
+    actorName: 'actorName',
+    createdAt: 'createdAt'
+  };
+
+  export type RetailItemWorkEventScalarFieldEnum = (typeof RetailItemWorkEventScalarFieldEnum)[keyof typeof RetailItemWorkEventScalarFieldEnum]
+
+
+  export const RetailParcelWorkScalarFieldEnum: {
+    id: 'id',
+    onlineOrderId: 'onlineOrderId',
+    parcelIndex: 'parcelIndex',
+    status: 'status',
+    actualWeightGrams: 'actualWeightGrams',
+    lengthMm: 'lengthMm',
+    widthMm: 'widthMm',
+    heightMm: 'heightMm',
+    pickupPlannedAt: 'pickupPlannedAt',
+    pickupReference: 'pickupReference',
+    version: 'version',
+    note: 'note',
+    updatedById: 'updatedById',
+    updatedByName: 'updatedByName',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type RetailParcelWorkScalarFieldEnum = (typeof RetailParcelWorkScalarFieldEnum)[keyof typeof RetailParcelWorkScalarFieldEnum]
+
+
+  export const RetailParcelWorkEventScalarFieldEnum: {
+    id: 'id',
+    parcelWorkId: 'parcelWorkId',
+    status: 'status',
+    actualWeightGrams: 'actualWeightGrams',
+    lengthMm: 'lengthMm',
+    widthMm: 'widthMm',
+    heightMm: 'heightMm',
+    pickupPlannedAt: 'pickupPlannedAt',
+    pickupReference: 'pickupReference',
+    version: 'version',
+    note: 'note',
+    actorId: 'actorId',
+    actorName: 'actorName',
+    createdAt: 'createdAt'
+  };
+
+  export type RetailParcelWorkEventScalarFieldEnum = (typeof RetailParcelWorkEventScalarFieldEnum)[keyof typeof RetailParcelWorkEventScalarFieldEnum]
+
+
   export const RetailVoucherScalarFieldEnum: {
     id: 'id',
     code: 'code',
@@ -62543,6 +67985,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentListRelationFilter
     shippingCosts?: RetailShippingCostListRelationFilter
     shippingCostApproval?: XOR<RetailShippingCostApprovalNullableScalarRelationFilter, RetailShippingCostApprovalWhereInput> | null
+    parcelWorks?: RetailParcelWorkListRelationFilter
     voucherClaim?: XOR<RetailVoucherClaimNullableScalarRelationFilter, RetailVoucherClaimWhereInput> | null
     paymentAttempt?: XOR<RetailPaymentAttemptNullableScalarRelationFilter, RetailPaymentAttemptWhereInput> | null
     emails?: RetailEmailOutboxListRelationFilter
@@ -62583,6 +68026,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentOrderByRelationAggregateInput
     shippingCosts?: RetailShippingCostOrderByRelationAggregateInput
     shippingCostApproval?: RetailShippingCostApprovalOrderByWithRelationInput
+    parcelWorks?: RetailParcelWorkOrderByRelationAggregateInput
     voucherClaim?: RetailVoucherClaimOrderByWithRelationInput
     paymentAttempt?: RetailPaymentAttemptOrderByWithRelationInput
     emails?: RetailEmailOutboxOrderByRelationAggregateInput
@@ -62626,6 +68070,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentListRelationFilter
     shippingCosts?: RetailShippingCostListRelationFilter
     shippingCostApproval?: XOR<RetailShippingCostApprovalNullableScalarRelationFilter, RetailShippingCostApprovalWhereInput> | null
+    parcelWorks?: RetailParcelWorkListRelationFilter
     voucherClaim?: XOR<RetailVoucherClaimNullableScalarRelationFilter, RetailVoucherClaimWhereInput> | null
     paymentAttempt?: XOR<RetailPaymentAttemptNullableScalarRelationFilter, RetailPaymentAttemptWhereInput> | null
     emails?: RetailEmailOutboxListRelationFilter
@@ -62722,6 +68167,7 @@ export namespace Prisma {
     measurements?: JsonFilter<"OnlineOrderItem">
     order?: XOR<OnlineOrderScalarRelationFilter, OnlineOrderWhereInput>
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+    work?: XOR<RetailItemWorkNullableScalarRelationFilter, RetailItemWorkWhereInput> | null
   }
 
   export type OnlineOrderItemOrderByWithRelationInput = {
@@ -62741,6 +68187,7 @@ export namespace Prisma {
     measurements?: SortOrder
     order?: OnlineOrderOrderByWithRelationInput
     product?: ProductOrderByWithRelationInput
+    work?: RetailItemWorkOrderByWithRelationInput
   }
 
   export type OnlineOrderItemWhereUniqueInput = Prisma.AtLeast<{
@@ -62763,6 +68210,7 @@ export namespace Prisma {
     measurements?: JsonFilter<"OnlineOrderItem">
     order?: XOR<OnlineOrderScalarRelationFilter, OnlineOrderWhereInput>
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+    work?: XOR<RetailItemWorkNullableScalarRelationFilter, RetailItemWorkWhereInput> | null
   }, "id">
 
   export type OnlineOrderItemOrderByWithAggregationInput = {
@@ -63190,6 +68638,381 @@ export namespace Prisma {
     approvedById?: IntWithAggregatesFilter<"RetailShippingCostApproval"> | number
     approvedByName?: StringWithAggregatesFilter<"RetailShippingCostApproval"> | string
     approvedAt?: DateTimeWithAggregatesFilter<"RetailShippingCostApproval"> | Date | string
+  }
+
+  export type RetailItemWorkWhereInput = {
+    AND?: RetailItemWorkWhereInput | RetailItemWorkWhereInput[]
+    OR?: RetailItemWorkWhereInput[]
+    NOT?: RetailItemWorkWhereInput | RetailItemWorkWhereInput[]
+    onlineOrderItemId?: IntFilter<"RetailItemWork"> | number
+    preparedQty?: IntFilter<"RetailItemWork"> | number
+    qcQty?: IntFilter<"RetailItemWork"> | number
+    version?: IntFilter<"RetailItemWork"> | number
+    note?: StringFilter<"RetailItemWork"> | string
+    updatedById?: IntFilter<"RetailItemWork"> | number
+    updatedByName?: StringFilter<"RetailItemWork"> | string
+    createdAt?: DateTimeFilter<"RetailItemWork"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailItemWork"> | Date | string
+    item?: XOR<OnlineOrderItemScalarRelationFilter, OnlineOrderItemWhereInput>
+    events?: RetailItemWorkEventListRelationFilter
+  }
+
+  export type RetailItemWorkOrderByWithRelationInput = {
+    onlineOrderItemId?: SortOrder
+    preparedQty?: SortOrder
+    qcQty?: SortOrder
+    version?: SortOrder
+    note?: SortOrder
+    updatedById?: SortOrder
+    updatedByName?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    item?: OnlineOrderItemOrderByWithRelationInput
+    events?: RetailItemWorkEventOrderByRelationAggregateInput
+  }
+
+  export type RetailItemWorkWhereUniqueInput = Prisma.AtLeast<{
+    onlineOrderItemId?: number
+    AND?: RetailItemWorkWhereInput | RetailItemWorkWhereInput[]
+    OR?: RetailItemWorkWhereInput[]
+    NOT?: RetailItemWorkWhereInput | RetailItemWorkWhereInput[]
+    preparedQty?: IntFilter<"RetailItemWork"> | number
+    qcQty?: IntFilter<"RetailItemWork"> | number
+    version?: IntFilter<"RetailItemWork"> | number
+    note?: StringFilter<"RetailItemWork"> | string
+    updatedById?: IntFilter<"RetailItemWork"> | number
+    updatedByName?: StringFilter<"RetailItemWork"> | string
+    createdAt?: DateTimeFilter<"RetailItemWork"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailItemWork"> | Date | string
+    item?: XOR<OnlineOrderItemScalarRelationFilter, OnlineOrderItemWhereInput>
+    events?: RetailItemWorkEventListRelationFilter
+  }, "onlineOrderItemId">
+
+  export type RetailItemWorkOrderByWithAggregationInput = {
+    onlineOrderItemId?: SortOrder
+    preparedQty?: SortOrder
+    qcQty?: SortOrder
+    version?: SortOrder
+    note?: SortOrder
+    updatedById?: SortOrder
+    updatedByName?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: RetailItemWorkCountOrderByAggregateInput
+    _avg?: RetailItemWorkAvgOrderByAggregateInput
+    _max?: RetailItemWorkMaxOrderByAggregateInput
+    _min?: RetailItemWorkMinOrderByAggregateInput
+    _sum?: RetailItemWorkSumOrderByAggregateInput
+  }
+
+  export type RetailItemWorkScalarWhereWithAggregatesInput = {
+    AND?: RetailItemWorkScalarWhereWithAggregatesInput | RetailItemWorkScalarWhereWithAggregatesInput[]
+    OR?: RetailItemWorkScalarWhereWithAggregatesInput[]
+    NOT?: RetailItemWorkScalarWhereWithAggregatesInput | RetailItemWorkScalarWhereWithAggregatesInput[]
+    onlineOrderItemId?: IntWithAggregatesFilter<"RetailItemWork"> | number
+    preparedQty?: IntWithAggregatesFilter<"RetailItemWork"> | number
+    qcQty?: IntWithAggregatesFilter<"RetailItemWork"> | number
+    version?: IntWithAggregatesFilter<"RetailItemWork"> | number
+    note?: StringWithAggregatesFilter<"RetailItemWork"> | string
+    updatedById?: IntWithAggregatesFilter<"RetailItemWork"> | number
+    updatedByName?: StringWithAggregatesFilter<"RetailItemWork"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"RetailItemWork"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"RetailItemWork"> | Date | string
+  }
+
+  export type RetailItemWorkEventWhereInput = {
+    AND?: RetailItemWorkEventWhereInput | RetailItemWorkEventWhereInput[]
+    OR?: RetailItemWorkEventWhereInput[]
+    NOT?: RetailItemWorkEventWhereInput | RetailItemWorkEventWhereInput[]
+    id?: IntFilter<"RetailItemWorkEvent"> | number
+    onlineOrderItemId?: IntFilter<"RetailItemWorkEvent"> | number
+    preparedQty?: IntFilter<"RetailItemWorkEvent"> | number
+    qcQty?: IntFilter<"RetailItemWorkEvent"> | number
+    version?: IntFilter<"RetailItemWorkEvent"> | number
+    note?: StringFilter<"RetailItemWorkEvent"> | string
+    actorId?: IntFilter<"RetailItemWorkEvent"> | number
+    actorName?: StringFilter<"RetailItemWorkEvent"> | string
+    createdAt?: DateTimeFilter<"RetailItemWorkEvent"> | Date | string
+    work?: XOR<RetailItemWorkScalarRelationFilter, RetailItemWorkWhereInput>
+  }
+
+  export type RetailItemWorkEventOrderByWithRelationInput = {
+    id?: SortOrder
+    onlineOrderItemId?: SortOrder
+    preparedQty?: SortOrder
+    qcQty?: SortOrder
+    version?: SortOrder
+    note?: SortOrder
+    actorId?: SortOrder
+    actorName?: SortOrder
+    createdAt?: SortOrder
+    work?: RetailItemWorkOrderByWithRelationInput
+  }
+
+  export type RetailItemWorkEventWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: RetailItemWorkEventWhereInput | RetailItemWorkEventWhereInput[]
+    OR?: RetailItemWorkEventWhereInput[]
+    NOT?: RetailItemWorkEventWhereInput | RetailItemWorkEventWhereInput[]
+    onlineOrderItemId?: IntFilter<"RetailItemWorkEvent"> | number
+    preparedQty?: IntFilter<"RetailItemWorkEvent"> | number
+    qcQty?: IntFilter<"RetailItemWorkEvent"> | number
+    version?: IntFilter<"RetailItemWorkEvent"> | number
+    note?: StringFilter<"RetailItemWorkEvent"> | string
+    actorId?: IntFilter<"RetailItemWorkEvent"> | number
+    actorName?: StringFilter<"RetailItemWorkEvent"> | string
+    createdAt?: DateTimeFilter<"RetailItemWorkEvent"> | Date | string
+    work?: XOR<RetailItemWorkScalarRelationFilter, RetailItemWorkWhereInput>
+  }, "id">
+
+  export type RetailItemWorkEventOrderByWithAggregationInput = {
+    id?: SortOrder
+    onlineOrderItemId?: SortOrder
+    preparedQty?: SortOrder
+    qcQty?: SortOrder
+    version?: SortOrder
+    note?: SortOrder
+    actorId?: SortOrder
+    actorName?: SortOrder
+    createdAt?: SortOrder
+    _count?: RetailItemWorkEventCountOrderByAggregateInput
+    _avg?: RetailItemWorkEventAvgOrderByAggregateInput
+    _max?: RetailItemWorkEventMaxOrderByAggregateInput
+    _min?: RetailItemWorkEventMinOrderByAggregateInput
+    _sum?: RetailItemWorkEventSumOrderByAggregateInput
+  }
+
+  export type RetailItemWorkEventScalarWhereWithAggregatesInput = {
+    AND?: RetailItemWorkEventScalarWhereWithAggregatesInput | RetailItemWorkEventScalarWhereWithAggregatesInput[]
+    OR?: RetailItemWorkEventScalarWhereWithAggregatesInput[]
+    NOT?: RetailItemWorkEventScalarWhereWithAggregatesInput | RetailItemWorkEventScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"RetailItemWorkEvent"> | number
+    onlineOrderItemId?: IntWithAggregatesFilter<"RetailItemWorkEvent"> | number
+    preparedQty?: IntWithAggregatesFilter<"RetailItemWorkEvent"> | number
+    qcQty?: IntWithAggregatesFilter<"RetailItemWorkEvent"> | number
+    version?: IntWithAggregatesFilter<"RetailItemWorkEvent"> | number
+    note?: StringWithAggregatesFilter<"RetailItemWorkEvent"> | string
+    actorId?: IntWithAggregatesFilter<"RetailItemWorkEvent"> | number
+    actorName?: StringWithAggregatesFilter<"RetailItemWorkEvent"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"RetailItemWorkEvent"> | Date | string
+  }
+
+  export type RetailParcelWorkWhereInput = {
+    AND?: RetailParcelWorkWhereInput | RetailParcelWorkWhereInput[]
+    OR?: RetailParcelWorkWhereInput[]
+    NOT?: RetailParcelWorkWhereInput | RetailParcelWorkWhereInput[]
+    id?: IntFilter<"RetailParcelWork"> | number
+    onlineOrderId?: UuidFilter<"RetailParcelWork"> | string
+    parcelIndex?: IntFilter<"RetailParcelWork"> | number
+    status?: StringFilter<"RetailParcelWork"> | string
+    actualWeightGrams?: IntFilter<"RetailParcelWork"> | number
+    lengthMm?: IntFilter<"RetailParcelWork"> | number
+    widthMm?: IntFilter<"RetailParcelWork"> | number
+    heightMm?: IntFilter<"RetailParcelWork"> | number
+    pickupPlannedAt?: DateTimeNullableFilter<"RetailParcelWork"> | Date | string | null
+    pickupReference?: StringNullableFilter<"RetailParcelWork"> | string | null
+    version?: IntFilter<"RetailParcelWork"> | number
+    note?: StringFilter<"RetailParcelWork"> | string
+    updatedById?: IntFilter<"RetailParcelWork"> | number
+    updatedByName?: StringFilter<"RetailParcelWork"> | string
+    createdAt?: DateTimeFilter<"RetailParcelWork"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailParcelWork"> | Date | string
+    order?: XOR<OnlineOrderScalarRelationFilter, OnlineOrderWhereInput>
+    events?: RetailParcelWorkEventListRelationFilter
+  }
+
+  export type RetailParcelWorkOrderByWithRelationInput = {
+    id?: SortOrder
+    onlineOrderId?: SortOrder
+    parcelIndex?: SortOrder
+    status?: SortOrder
+    actualWeightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    pickupPlannedAt?: SortOrderInput | SortOrder
+    pickupReference?: SortOrderInput | SortOrder
+    version?: SortOrder
+    note?: SortOrder
+    updatedById?: SortOrder
+    updatedByName?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    order?: OnlineOrderOrderByWithRelationInput
+    events?: RetailParcelWorkEventOrderByRelationAggregateInput
+  }
+
+  export type RetailParcelWorkWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    onlineOrderId_parcelIndex?: RetailParcelWorkOnlineOrderIdParcelIndexCompoundUniqueInput
+    AND?: RetailParcelWorkWhereInput | RetailParcelWorkWhereInput[]
+    OR?: RetailParcelWorkWhereInput[]
+    NOT?: RetailParcelWorkWhereInput | RetailParcelWorkWhereInput[]
+    onlineOrderId?: UuidFilter<"RetailParcelWork"> | string
+    parcelIndex?: IntFilter<"RetailParcelWork"> | number
+    status?: StringFilter<"RetailParcelWork"> | string
+    actualWeightGrams?: IntFilter<"RetailParcelWork"> | number
+    lengthMm?: IntFilter<"RetailParcelWork"> | number
+    widthMm?: IntFilter<"RetailParcelWork"> | number
+    heightMm?: IntFilter<"RetailParcelWork"> | number
+    pickupPlannedAt?: DateTimeNullableFilter<"RetailParcelWork"> | Date | string | null
+    pickupReference?: StringNullableFilter<"RetailParcelWork"> | string | null
+    version?: IntFilter<"RetailParcelWork"> | number
+    note?: StringFilter<"RetailParcelWork"> | string
+    updatedById?: IntFilter<"RetailParcelWork"> | number
+    updatedByName?: StringFilter<"RetailParcelWork"> | string
+    createdAt?: DateTimeFilter<"RetailParcelWork"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailParcelWork"> | Date | string
+    order?: XOR<OnlineOrderScalarRelationFilter, OnlineOrderWhereInput>
+    events?: RetailParcelWorkEventListRelationFilter
+  }, "id" | "onlineOrderId_parcelIndex">
+
+  export type RetailParcelWorkOrderByWithAggregationInput = {
+    id?: SortOrder
+    onlineOrderId?: SortOrder
+    parcelIndex?: SortOrder
+    status?: SortOrder
+    actualWeightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    pickupPlannedAt?: SortOrderInput | SortOrder
+    pickupReference?: SortOrderInput | SortOrder
+    version?: SortOrder
+    note?: SortOrder
+    updatedById?: SortOrder
+    updatedByName?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: RetailParcelWorkCountOrderByAggregateInput
+    _avg?: RetailParcelWorkAvgOrderByAggregateInput
+    _max?: RetailParcelWorkMaxOrderByAggregateInput
+    _min?: RetailParcelWorkMinOrderByAggregateInput
+    _sum?: RetailParcelWorkSumOrderByAggregateInput
+  }
+
+  export type RetailParcelWorkScalarWhereWithAggregatesInput = {
+    AND?: RetailParcelWorkScalarWhereWithAggregatesInput | RetailParcelWorkScalarWhereWithAggregatesInput[]
+    OR?: RetailParcelWorkScalarWhereWithAggregatesInput[]
+    NOT?: RetailParcelWorkScalarWhereWithAggregatesInput | RetailParcelWorkScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"RetailParcelWork"> | number
+    onlineOrderId?: UuidWithAggregatesFilter<"RetailParcelWork"> | string
+    parcelIndex?: IntWithAggregatesFilter<"RetailParcelWork"> | number
+    status?: StringWithAggregatesFilter<"RetailParcelWork"> | string
+    actualWeightGrams?: IntWithAggregatesFilter<"RetailParcelWork"> | number
+    lengthMm?: IntWithAggregatesFilter<"RetailParcelWork"> | number
+    widthMm?: IntWithAggregatesFilter<"RetailParcelWork"> | number
+    heightMm?: IntWithAggregatesFilter<"RetailParcelWork"> | number
+    pickupPlannedAt?: DateTimeNullableWithAggregatesFilter<"RetailParcelWork"> | Date | string | null
+    pickupReference?: StringNullableWithAggregatesFilter<"RetailParcelWork"> | string | null
+    version?: IntWithAggregatesFilter<"RetailParcelWork"> | number
+    note?: StringWithAggregatesFilter<"RetailParcelWork"> | string
+    updatedById?: IntWithAggregatesFilter<"RetailParcelWork"> | number
+    updatedByName?: StringWithAggregatesFilter<"RetailParcelWork"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"RetailParcelWork"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"RetailParcelWork"> | Date | string
+  }
+
+  export type RetailParcelWorkEventWhereInput = {
+    AND?: RetailParcelWorkEventWhereInput | RetailParcelWorkEventWhereInput[]
+    OR?: RetailParcelWorkEventWhereInput[]
+    NOT?: RetailParcelWorkEventWhereInput | RetailParcelWorkEventWhereInput[]
+    id?: IntFilter<"RetailParcelWorkEvent"> | number
+    parcelWorkId?: IntFilter<"RetailParcelWorkEvent"> | number
+    status?: StringFilter<"RetailParcelWorkEvent"> | string
+    actualWeightGrams?: IntFilter<"RetailParcelWorkEvent"> | number
+    lengthMm?: IntFilter<"RetailParcelWorkEvent"> | number
+    widthMm?: IntFilter<"RetailParcelWorkEvent"> | number
+    heightMm?: IntFilter<"RetailParcelWorkEvent"> | number
+    pickupPlannedAt?: DateTimeNullableFilter<"RetailParcelWorkEvent"> | Date | string | null
+    pickupReference?: StringNullableFilter<"RetailParcelWorkEvent"> | string | null
+    version?: IntFilter<"RetailParcelWorkEvent"> | number
+    note?: StringFilter<"RetailParcelWorkEvent"> | string
+    actorId?: IntFilter<"RetailParcelWorkEvent"> | number
+    actorName?: StringFilter<"RetailParcelWorkEvent"> | string
+    createdAt?: DateTimeFilter<"RetailParcelWorkEvent"> | Date | string
+    work?: XOR<RetailParcelWorkScalarRelationFilter, RetailParcelWorkWhereInput>
+  }
+
+  export type RetailParcelWorkEventOrderByWithRelationInput = {
+    id?: SortOrder
+    parcelWorkId?: SortOrder
+    status?: SortOrder
+    actualWeightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    pickupPlannedAt?: SortOrderInput | SortOrder
+    pickupReference?: SortOrderInput | SortOrder
+    version?: SortOrder
+    note?: SortOrder
+    actorId?: SortOrder
+    actorName?: SortOrder
+    createdAt?: SortOrder
+    work?: RetailParcelWorkOrderByWithRelationInput
+  }
+
+  export type RetailParcelWorkEventWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: RetailParcelWorkEventWhereInput | RetailParcelWorkEventWhereInput[]
+    OR?: RetailParcelWorkEventWhereInput[]
+    NOT?: RetailParcelWorkEventWhereInput | RetailParcelWorkEventWhereInput[]
+    parcelWorkId?: IntFilter<"RetailParcelWorkEvent"> | number
+    status?: StringFilter<"RetailParcelWorkEvent"> | string
+    actualWeightGrams?: IntFilter<"RetailParcelWorkEvent"> | number
+    lengthMm?: IntFilter<"RetailParcelWorkEvent"> | number
+    widthMm?: IntFilter<"RetailParcelWorkEvent"> | number
+    heightMm?: IntFilter<"RetailParcelWorkEvent"> | number
+    pickupPlannedAt?: DateTimeNullableFilter<"RetailParcelWorkEvent"> | Date | string | null
+    pickupReference?: StringNullableFilter<"RetailParcelWorkEvent"> | string | null
+    version?: IntFilter<"RetailParcelWorkEvent"> | number
+    note?: StringFilter<"RetailParcelWorkEvent"> | string
+    actorId?: IntFilter<"RetailParcelWorkEvent"> | number
+    actorName?: StringFilter<"RetailParcelWorkEvent"> | string
+    createdAt?: DateTimeFilter<"RetailParcelWorkEvent"> | Date | string
+    work?: XOR<RetailParcelWorkScalarRelationFilter, RetailParcelWorkWhereInput>
+  }, "id">
+
+  export type RetailParcelWorkEventOrderByWithAggregationInput = {
+    id?: SortOrder
+    parcelWorkId?: SortOrder
+    status?: SortOrder
+    actualWeightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    pickupPlannedAt?: SortOrderInput | SortOrder
+    pickupReference?: SortOrderInput | SortOrder
+    version?: SortOrder
+    note?: SortOrder
+    actorId?: SortOrder
+    actorName?: SortOrder
+    createdAt?: SortOrder
+    _count?: RetailParcelWorkEventCountOrderByAggregateInput
+    _avg?: RetailParcelWorkEventAvgOrderByAggregateInput
+    _max?: RetailParcelWorkEventMaxOrderByAggregateInput
+    _min?: RetailParcelWorkEventMinOrderByAggregateInput
+    _sum?: RetailParcelWorkEventSumOrderByAggregateInput
+  }
+
+  export type RetailParcelWorkEventScalarWhereWithAggregatesInput = {
+    AND?: RetailParcelWorkEventScalarWhereWithAggregatesInput | RetailParcelWorkEventScalarWhereWithAggregatesInput[]
+    OR?: RetailParcelWorkEventScalarWhereWithAggregatesInput[]
+    NOT?: RetailParcelWorkEventScalarWhereWithAggregatesInput | RetailParcelWorkEventScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"RetailParcelWorkEvent"> | number
+    parcelWorkId?: IntWithAggregatesFilter<"RetailParcelWorkEvent"> | number
+    status?: StringWithAggregatesFilter<"RetailParcelWorkEvent"> | string
+    actualWeightGrams?: IntWithAggregatesFilter<"RetailParcelWorkEvent"> | number
+    lengthMm?: IntWithAggregatesFilter<"RetailParcelWorkEvent"> | number
+    widthMm?: IntWithAggregatesFilter<"RetailParcelWorkEvent"> | number
+    heightMm?: IntWithAggregatesFilter<"RetailParcelWorkEvent"> | number
+    pickupPlannedAt?: DateTimeNullableWithAggregatesFilter<"RetailParcelWorkEvent"> | Date | string | null
+    pickupReference?: StringNullableWithAggregatesFilter<"RetailParcelWorkEvent"> | string | null
+    version?: IntWithAggregatesFilter<"RetailParcelWorkEvent"> | number
+    note?: StringWithAggregatesFilter<"RetailParcelWorkEvent"> | string
+    actorId?: IntWithAggregatesFilter<"RetailParcelWorkEvent"> | number
+    actorName?: StringWithAggregatesFilter<"RetailParcelWorkEvent"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"RetailParcelWorkEvent"> | Date | string
   }
 
   export type RetailVoucherWhereInput = {
@@ -66689,6 +72512,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
     shippingCosts?: RetailShippingCostCreateNestedManyWithoutOrderInput
     shippingCostApproval?: RetailShippingCostApprovalCreateNestedOneWithoutOrderInput
+    parcelWorks?: RetailParcelWorkCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxCreateNestedManyWithoutOrderInput
@@ -66729,6 +72553,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
     shippingCosts?: RetailShippingCostUncheckedCreateNestedManyWithoutOrderInput
     shippingCostApproval?: RetailShippingCostApprovalUncheckedCreateNestedOneWithoutOrderInput
+    parcelWorks?: RetailParcelWorkUncheckedCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxUncheckedCreateNestedManyWithoutOrderInput
@@ -66769,6 +72594,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
     shippingCosts?: RetailShippingCostUpdateManyWithoutOrderNestedInput
     shippingCostApproval?: RetailShippingCostApprovalUpdateOneWithoutOrderNestedInput
+    parcelWorks?: RetailParcelWorkUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUpdateManyWithoutOrderNestedInput
@@ -66809,6 +72635,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
     shippingCosts?: RetailShippingCostUncheckedUpdateManyWithoutOrderNestedInput
     shippingCostApproval?: RetailShippingCostApprovalUncheckedUpdateOneWithoutOrderNestedInput
+    parcelWorks?: RetailParcelWorkUncheckedUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUncheckedUpdateManyWithoutOrderNestedInput
@@ -66922,6 +72749,7 @@ export namespace Prisma {
     measurements: JsonNullValueInput | InputJsonValue
     order: OnlineOrderCreateNestedOneWithoutItemsInput
     product: ProductCreateNestedOneWithoutOnlineOrderItemsInput
+    work?: RetailItemWorkCreateNestedOneWithoutItemInput
   }
 
   export type OnlineOrderItemUncheckedCreateInput = {
@@ -66939,6 +72767,7 @@ export namespace Prisma {
     mtoMin?: number | null
     mtoMax?: number | null
     measurements: JsonNullValueInput | InputJsonValue
+    work?: RetailItemWorkUncheckedCreateNestedOneWithoutItemInput
   }
 
   export type OnlineOrderItemUpdateInput = {
@@ -66955,6 +72784,7 @@ export namespace Prisma {
     measurements?: JsonNullValueInput | InputJsonValue
     order?: OnlineOrderUpdateOneRequiredWithoutItemsNestedInput
     product?: ProductUpdateOneRequiredWithoutOnlineOrderItemsNestedInput
+    work?: RetailItemWorkUpdateOneWithoutItemNestedInput
   }
 
   export type OnlineOrderItemUncheckedUpdateInput = {
@@ -66972,6 +72802,7 @@ export namespace Prisma {
     mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
     mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     measurements?: JsonNullValueInput | InputJsonValue
+    work?: RetailItemWorkUncheckedUpdateOneWithoutItemNestedInput
   }
 
   export type OnlineOrderItemCreateManyInput = {
@@ -67420,6 +73251,421 @@ export namespace Prisma {
     approvedById?: IntFieldUpdateOperationsInput | number
     approvedByName?: StringFieldUpdateOperationsInput | string
     approvedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailItemWorkCreateInput = {
+    preparedQty?: number
+    qcQty?: number
+    version?: number
+    note?: string
+    updatedById: number
+    updatedByName: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    item: OnlineOrderItemCreateNestedOneWithoutWorkInput
+    events?: RetailItemWorkEventCreateNestedManyWithoutWorkInput
+  }
+
+  export type RetailItemWorkUncheckedCreateInput = {
+    onlineOrderItemId: number
+    preparedQty?: number
+    qcQty?: number
+    version?: number
+    note?: string
+    updatedById: number
+    updatedByName: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: RetailItemWorkEventUncheckedCreateNestedManyWithoutWorkInput
+  }
+
+  export type RetailItemWorkUpdateInput = {
+    preparedQty?: IntFieldUpdateOperationsInput | number
+    qcQty?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    updatedById?: IntFieldUpdateOperationsInput | number
+    updatedByName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    item?: OnlineOrderItemUpdateOneRequiredWithoutWorkNestedInput
+    events?: RetailItemWorkEventUpdateManyWithoutWorkNestedInput
+  }
+
+  export type RetailItemWorkUncheckedUpdateInput = {
+    onlineOrderItemId?: IntFieldUpdateOperationsInput | number
+    preparedQty?: IntFieldUpdateOperationsInput | number
+    qcQty?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    updatedById?: IntFieldUpdateOperationsInput | number
+    updatedByName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: RetailItemWorkEventUncheckedUpdateManyWithoutWorkNestedInput
+  }
+
+  export type RetailItemWorkCreateManyInput = {
+    onlineOrderItemId: number
+    preparedQty?: number
+    qcQty?: number
+    version?: number
+    note?: string
+    updatedById: number
+    updatedByName: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailItemWorkUpdateManyMutationInput = {
+    preparedQty?: IntFieldUpdateOperationsInput | number
+    qcQty?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    updatedById?: IntFieldUpdateOperationsInput | number
+    updatedByName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailItemWorkUncheckedUpdateManyInput = {
+    onlineOrderItemId?: IntFieldUpdateOperationsInput | number
+    preparedQty?: IntFieldUpdateOperationsInput | number
+    qcQty?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    updatedById?: IntFieldUpdateOperationsInput | number
+    updatedByName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailItemWorkEventCreateInput = {
+    preparedQty: number
+    qcQty: number
+    version: number
+    note: string
+    actorId: number
+    actorName: string
+    createdAt?: Date | string
+    work: RetailItemWorkCreateNestedOneWithoutEventsInput
+  }
+
+  export type RetailItemWorkEventUncheckedCreateInput = {
+    id?: number
+    onlineOrderItemId: number
+    preparedQty: number
+    qcQty: number
+    version: number
+    note: string
+    actorId: number
+    actorName: string
+    createdAt?: Date | string
+  }
+
+  export type RetailItemWorkEventUpdateInput = {
+    preparedQty?: IntFieldUpdateOperationsInput | number
+    qcQty?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    actorId?: IntFieldUpdateOperationsInput | number
+    actorName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    work?: RetailItemWorkUpdateOneRequiredWithoutEventsNestedInput
+  }
+
+  export type RetailItemWorkEventUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    onlineOrderItemId?: IntFieldUpdateOperationsInput | number
+    preparedQty?: IntFieldUpdateOperationsInput | number
+    qcQty?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    actorId?: IntFieldUpdateOperationsInput | number
+    actorName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailItemWorkEventCreateManyInput = {
+    id?: number
+    onlineOrderItemId: number
+    preparedQty: number
+    qcQty: number
+    version: number
+    note: string
+    actorId: number
+    actorName: string
+    createdAt?: Date | string
+  }
+
+  export type RetailItemWorkEventUpdateManyMutationInput = {
+    preparedQty?: IntFieldUpdateOperationsInput | number
+    qcQty?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    actorId?: IntFieldUpdateOperationsInput | number
+    actorName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailItemWorkEventUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    onlineOrderItemId?: IntFieldUpdateOperationsInput | number
+    preparedQty?: IntFieldUpdateOperationsInput | number
+    qcQty?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    actorId?: IntFieldUpdateOperationsInput | number
+    actorName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailParcelWorkCreateInput = {
+    parcelIndex: number
+    status?: string
+    actualWeightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    pickupPlannedAt?: Date | string | null
+    pickupReference?: string | null
+    version?: number
+    note?: string
+    updatedById: number
+    updatedByName: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    order: OnlineOrderCreateNestedOneWithoutParcelWorksInput
+    events?: RetailParcelWorkEventCreateNestedManyWithoutWorkInput
+  }
+
+  export type RetailParcelWorkUncheckedCreateInput = {
+    id?: number
+    onlineOrderId: string
+    parcelIndex: number
+    status?: string
+    actualWeightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    pickupPlannedAt?: Date | string | null
+    pickupReference?: string | null
+    version?: number
+    note?: string
+    updatedById: number
+    updatedByName: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: RetailParcelWorkEventUncheckedCreateNestedManyWithoutWorkInput
+  }
+
+  export type RetailParcelWorkUpdateInput = {
+    parcelIndex?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    actualWeightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    pickupPlannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickupReference?: NullableStringFieldUpdateOperationsInput | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    updatedById?: IntFieldUpdateOperationsInput | number
+    updatedByName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: OnlineOrderUpdateOneRequiredWithoutParcelWorksNestedInput
+    events?: RetailParcelWorkEventUpdateManyWithoutWorkNestedInput
+  }
+
+  export type RetailParcelWorkUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    onlineOrderId?: StringFieldUpdateOperationsInput | string
+    parcelIndex?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    actualWeightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    pickupPlannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickupReference?: NullableStringFieldUpdateOperationsInput | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    updatedById?: IntFieldUpdateOperationsInput | number
+    updatedByName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: RetailParcelWorkEventUncheckedUpdateManyWithoutWorkNestedInput
+  }
+
+  export type RetailParcelWorkCreateManyInput = {
+    id?: number
+    onlineOrderId: string
+    parcelIndex: number
+    status?: string
+    actualWeightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    pickupPlannedAt?: Date | string | null
+    pickupReference?: string | null
+    version?: number
+    note?: string
+    updatedById: number
+    updatedByName: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailParcelWorkUpdateManyMutationInput = {
+    parcelIndex?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    actualWeightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    pickupPlannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickupReference?: NullableStringFieldUpdateOperationsInput | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    updatedById?: IntFieldUpdateOperationsInput | number
+    updatedByName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailParcelWorkUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    onlineOrderId?: StringFieldUpdateOperationsInput | string
+    parcelIndex?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    actualWeightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    pickupPlannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickupReference?: NullableStringFieldUpdateOperationsInput | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    updatedById?: IntFieldUpdateOperationsInput | number
+    updatedByName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailParcelWorkEventCreateInput = {
+    status: string
+    actualWeightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    pickupPlannedAt?: Date | string | null
+    pickupReference?: string | null
+    version: number
+    note: string
+    actorId: number
+    actorName: string
+    createdAt?: Date | string
+    work: RetailParcelWorkCreateNestedOneWithoutEventsInput
+  }
+
+  export type RetailParcelWorkEventUncheckedCreateInput = {
+    id?: number
+    parcelWorkId: number
+    status: string
+    actualWeightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    pickupPlannedAt?: Date | string | null
+    pickupReference?: string | null
+    version: number
+    note: string
+    actorId: number
+    actorName: string
+    createdAt?: Date | string
+  }
+
+  export type RetailParcelWorkEventUpdateInput = {
+    status?: StringFieldUpdateOperationsInput | string
+    actualWeightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    pickupPlannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickupReference?: NullableStringFieldUpdateOperationsInput | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    actorId?: IntFieldUpdateOperationsInput | number
+    actorName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    work?: RetailParcelWorkUpdateOneRequiredWithoutEventsNestedInput
+  }
+
+  export type RetailParcelWorkEventUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    parcelWorkId?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    actualWeightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    pickupPlannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickupReference?: NullableStringFieldUpdateOperationsInput | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    actorId?: IntFieldUpdateOperationsInput | number
+    actorName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailParcelWorkEventCreateManyInput = {
+    id?: number
+    parcelWorkId: number
+    status: string
+    actualWeightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    pickupPlannedAt?: Date | string | null
+    pickupReference?: string | null
+    version: number
+    note: string
+    actorId: number
+    actorName: string
+    createdAt?: Date | string
+  }
+
+  export type RetailParcelWorkEventUpdateManyMutationInput = {
+    status?: StringFieldUpdateOperationsInput | string
+    actualWeightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    pickupPlannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickupReference?: NullableStringFieldUpdateOperationsInput | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    actorId?: IntFieldUpdateOperationsInput | number
+    actorName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailParcelWorkEventUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    parcelWorkId?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    actualWeightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    pickupPlannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickupReference?: NullableStringFieldUpdateOperationsInput | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    actorId?: IntFieldUpdateOperationsInput | number
+    actorName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type RetailVoucherCreateInput = {
@@ -71101,6 +77347,12 @@ export namespace Prisma {
     isNot?: RetailShippingCostApprovalWhereInput | null
   }
 
+  export type RetailParcelWorkListRelationFilter = {
+    every?: RetailParcelWorkWhereInput
+    some?: RetailParcelWorkWhereInput
+    none?: RetailParcelWorkWhereInput
+  }
+
   export type RetailVoucherClaimNullableScalarRelationFilter = {
     is?: RetailVoucherClaimWhereInput | null
     isNot?: RetailVoucherClaimWhereInput | null
@@ -71131,6 +77383,10 @@ export namespace Prisma {
   }
 
   export type RetailShippingCostOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type RetailParcelWorkOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -71267,6 +77523,11 @@ export namespace Prisma {
   export type OnlineOrderScalarRelationFilter = {
     is?: OnlineOrderWhereInput
     isNot?: OnlineOrderWhereInput
+  }
+
+  export type RetailItemWorkNullableScalarRelationFilter = {
+    is?: RetailItemWorkWhereInput | null
+    isNot?: RetailItemWorkWhereInput | null
   }
 
   export type OnlineOrderItemCountOrderByAggregateInput = {
@@ -71610,6 +77871,132 @@ export namespace Prisma {
     approvedById?: SortOrder
   }
 
+  export type OnlineOrderItemScalarRelationFilter = {
+    is?: OnlineOrderItemWhereInput
+    isNot?: OnlineOrderItemWhereInput
+  }
+
+  export type RetailItemWorkEventListRelationFilter = {
+    every?: RetailItemWorkEventWhereInput
+    some?: RetailItemWorkEventWhereInput
+    none?: RetailItemWorkEventWhereInput
+  }
+
+  export type RetailItemWorkEventOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type RetailItemWorkCountOrderByAggregateInput = {
+    onlineOrderItemId?: SortOrder
+    preparedQty?: SortOrder
+    qcQty?: SortOrder
+    version?: SortOrder
+    note?: SortOrder
+    updatedById?: SortOrder
+    updatedByName?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailItemWorkAvgOrderByAggregateInput = {
+    onlineOrderItemId?: SortOrder
+    preparedQty?: SortOrder
+    qcQty?: SortOrder
+    version?: SortOrder
+    updatedById?: SortOrder
+  }
+
+  export type RetailItemWorkMaxOrderByAggregateInput = {
+    onlineOrderItemId?: SortOrder
+    preparedQty?: SortOrder
+    qcQty?: SortOrder
+    version?: SortOrder
+    note?: SortOrder
+    updatedById?: SortOrder
+    updatedByName?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailItemWorkMinOrderByAggregateInput = {
+    onlineOrderItemId?: SortOrder
+    preparedQty?: SortOrder
+    qcQty?: SortOrder
+    version?: SortOrder
+    note?: SortOrder
+    updatedById?: SortOrder
+    updatedByName?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailItemWorkSumOrderByAggregateInput = {
+    onlineOrderItemId?: SortOrder
+    preparedQty?: SortOrder
+    qcQty?: SortOrder
+    version?: SortOrder
+    updatedById?: SortOrder
+  }
+
+  export type RetailItemWorkScalarRelationFilter = {
+    is?: RetailItemWorkWhereInput
+    isNot?: RetailItemWorkWhereInput
+  }
+
+  export type RetailItemWorkEventCountOrderByAggregateInput = {
+    id?: SortOrder
+    onlineOrderItemId?: SortOrder
+    preparedQty?: SortOrder
+    qcQty?: SortOrder
+    version?: SortOrder
+    note?: SortOrder
+    actorId?: SortOrder
+    actorName?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type RetailItemWorkEventAvgOrderByAggregateInput = {
+    id?: SortOrder
+    onlineOrderItemId?: SortOrder
+    preparedQty?: SortOrder
+    qcQty?: SortOrder
+    version?: SortOrder
+    actorId?: SortOrder
+  }
+
+  export type RetailItemWorkEventMaxOrderByAggregateInput = {
+    id?: SortOrder
+    onlineOrderItemId?: SortOrder
+    preparedQty?: SortOrder
+    qcQty?: SortOrder
+    version?: SortOrder
+    note?: SortOrder
+    actorId?: SortOrder
+    actorName?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type RetailItemWorkEventMinOrderByAggregateInput = {
+    id?: SortOrder
+    onlineOrderItemId?: SortOrder
+    preparedQty?: SortOrder
+    qcQty?: SortOrder
+    version?: SortOrder
+    note?: SortOrder
+    actorId?: SortOrder
+    actorName?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type RetailItemWorkEventSumOrderByAggregateInput = {
+    id?: SortOrder
+    onlineOrderItemId?: SortOrder
+    preparedQty?: SortOrder
+    qcQty?: SortOrder
+    version?: SortOrder
+    actorId?: SortOrder
+  }
+
   export type DateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -71619,6 +78006,192 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type RetailParcelWorkEventListRelationFilter = {
+    every?: RetailParcelWorkEventWhereInput
+    some?: RetailParcelWorkEventWhereInput
+    none?: RetailParcelWorkEventWhereInput
+  }
+
+  export type RetailParcelWorkEventOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type RetailParcelWorkOnlineOrderIdParcelIndexCompoundUniqueInput = {
+    onlineOrderId: string
+    parcelIndex: number
+  }
+
+  export type RetailParcelWorkCountOrderByAggregateInput = {
+    id?: SortOrder
+    onlineOrderId?: SortOrder
+    parcelIndex?: SortOrder
+    status?: SortOrder
+    actualWeightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    pickupPlannedAt?: SortOrder
+    pickupReference?: SortOrder
+    version?: SortOrder
+    note?: SortOrder
+    updatedById?: SortOrder
+    updatedByName?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailParcelWorkAvgOrderByAggregateInput = {
+    id?: SortOrder
+    parcelIndex?: SortOrder
+    actualWeightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    version?: SortOrder
+    updatedById?: SortOrder
+  }
+
+  export type RetailParcelWorkMaxOrderByAggregateInput = {
+    id?: SortOrder
+    onlineOrderId?: SortOrder
+    parcelIndex?: SortOrder
+    status?: SortOrder
+    actualWeightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    pickupPlannedAt?: SortOrder
+    pickupReference?: SortOrder
+    version?: SortOrder
+    note?: SortOrder
+    updatedById?: SortOrder
+    updatedByName?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailParcelWorkMinOrderByAggregateInput = {
+    id?: SortOrder
+    onlineOrderId?: SortOrder
+    parcelIndex?: SortOrder
+    status?: SortOrder
+    actualWeightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    pickupPlannedAt?: SortOrder
+    pickupReference?: SortOrder
+    version?: SortOrder
+    note?: SortOrder
+    updatedById?: SortOrder
+    updatedByName?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RetailParcelWorkSumOrderByAggregateInput = {
+    id?: SortOrder
+    parcelIndex?: SortOrder
+    actualWeightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    version?: SortOrder
+    updatedById?: SortOrder
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type RetailParcelWorkScalarRelationFilter = {
+    is?: RetailParcelWorkWhereInput
+    isNot?: RetailParcelWorkWhereInput
+  }
+
+  export type RetailParcelWorkEventCountOrderByAggregateInput = {
+    id?: SortOrder
+    parcelWorkId?: SortOrder
+    status?: SortOrder
+    actualWeightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    pickupPlannedAt?: SortOrder
+    pickupReference?: SortOrder
+    version?: SortOrder
+    note?: SortOrder
+    actorId?: SortOrder
+    actorName?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type RetailParcelWorkEventAvgOrderByAggregateInput = {
+    id?: SortOrder
+    parcelWorkId?: SortOrder
+    actualWeightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    version?: SortOrder
+    actorId?: SortOrder
+  }
+
+  export type RetailParcelWorkEventMaxOrderByAggregateInput = {
+    id?: SortOrder
+    parcelWorkId?: SortOrder
+    status?: SortOrder
+    actualWeightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    pickupPlannedAt?: SortOrder
+    pickupReference?: SortOrder
+    version?: SortOrder
+    note?: SortOrder
+    actorId?: SortOrder
+    actorName?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type RetailParcelWorkEventMinOrderByAggregateInput = {
+    id?: SortOrder
+    parcelWorkId?: SortOrder
+    status?: SortOrder
+    actualWeightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    pickupPlannedAt?: SortOrder
+    pickupReference?: SortOrder
+    version?: SortOrder
+    note?: SortOrder
+    actorId?: SortOrder
+    actorName?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type RetailParcelWorkEventSumOrderByAggregateInput = {
+    id?: SortOrder
+    parcelWorkId?: SortOrder
+    actualWeightGrams?: SortOrder
+    lengthMm?: SortOrder
+    widthMm?: SortOrder
+    heightMm?: SortOrder
+    version?: SortOrder
+    actorId?: SortOrder
   }
 
   export type RetailVoucherClaimListRelationFilter = {
@@ -71688,20 +78261,6 @@ export namespace Prisma {
     amount?: SortOrder
     quota?: SortOrder
     version?: SortOrder
-  }
-
-  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type RetailVoucherScalarRelationFilter = {
@@ -74197,6 +80756,13 @@ export namespace Prisma {
     connect?: RetailShippingCostApprovalWhereUniqueInput
   }
 
+  export type RetailParcelWorkCreateNestedManyWithoutOrderInput = {
+    create?: XOR<RetailParcelWorkCreateWithoutOrderInput, RetailParcelWorkUncheckedCreateWithoutOrderInput> | RetailParcelWorkCreateWithoutOrderInput[] | RetailParcelWorkUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: RetailParcelWorkCreateOrConnectWithoutOrderInput | RetailParcelWorkCreateOrConnectWithoutOrderInput[]
+    createMany?: RetailParcelWorkCreateManyOrderInputEnvelope
+    connect?: RetailParcelWorkWhereUniqueInput | RetailParcelWorkWhereUniqueInput[]
+  }
+
   export type RetailVoucherClaimCreateNestedOneWithoutOrderInput = {
     create?: XOR<RetailVoucherClaimCreateWithoutOrderInput, RetailVoucherClaimUncheckedCreateWithoutOrderInput>
     connectOrCreate?: RetailVoucherClaimCreateOrConnectWithoutOrderInput
@@ -74254,6 +80820,13 @@ export namespace Prisma {
     create?: XOR<RetailShippingCostApprovalCreateWithoutOrderInput, RetailShippingCostApprovalUncheckedCreateWithoutOrderInput>
     connectOrCreate?: RetailShippingCostApprovalCreateOrConnectWithoutOrderInput
     connect?: RetailShippingCostApprovalWhereUniqueInput
+  }
+
+  export type RetailParcelWorkUncheckedCreateNestedManyWithoutOrderInput = {
+    create?: XOR<RetailParcelWorkCreateWithoutOrderInput, RetailParcelWorkUncheckedCreateWithoutOrderInput> | RetailParcelWorkCreateWithoutOrderInput[] | RetailParcelWorkUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: RetailParcelWorkCreateOrConnectWithoutOrderInput | RetailParcelWorkCreateOrConnectWithoutOrderInput[]
+    createMany?: RetailParcelWorkCreateManyOrderInputEnvelope
+    connect?: RetailParcelWorkWhereUniqueInput | RetailParcelWorkWhereUniqueInput[]
   }
 
   export type RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput = {
@@ -74345,6 +80918,20 @@ export namespace Prisma {
     delete?: RetailShippingCostApprovalWhereInput | boolean
     connect?: RetailShippingCostApprovalWhereUniqueInput
     update?: XOR<XOR<RetailShippingCostApprovalUpdateToOneWithWhereWithoutOrderInput, RetailShippingCostApprovalUpdateWithoutOrderInput>, RetailShippingCostApprovalUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type RetailParcelWorkUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<RetailParcelWorkCreateWithoutOrderInput, RetailParcelWorkUncheckedCreateWithoutOrderInput> | RetailParcelWorkCreateWithoutOrderInput[] | RetailParcelWorkUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: RetailParcelWorkCreateOrConnectWithoutOrderInput | RetailParcelWorkCreateOrConnectWithoutOrderInput[]
+    upsert?: RetailParcelWorkUpsertWithWhereUniqueWithoutOrderInput | RetailParcelWorkUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: RetailParcelWorkCreateManyOrderInputEnvelope
+    set?: RetailParcelWorkWhereUniqueInput | RetailParcelWorkWhereUniqueInput[]
+    disconnect?: RetailParcelWorkWhereUniqueInput | RetailParcelWorkWhereUniqueInput[]
+    delete?: RetailParcelWorkWhereUniqueInput | RetailParcelWorkWhereUniqueInput[]
+    connect?: RetailParcelWorkWhereUniqueInput | RetailParcelWorkWhereUniqueInput[]
+    update?: RetailParcelWorkUpdateWithWhereUniqueWithoutOrderInput | RetailParcelWorkUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: RetailParcelWorkUpdateManyWithWhereWithoutOrderInput | RetailParcelWorkUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: RetailParcelWorkScalarWhereInput | RetailParcelWorkScalarWhereInput[]
   }
 
   export type RetailVoucherClaimUpdateOneWithoutOrderNestedInput = {
@@ -74457,6 +81044,20 @@ export namespace Prisma {
     update?: XOR<XOR<RetailShippingCostApprovalUpdateToOneWithWhereWithoutOrderInput, RetailShippingCostApprovalUpdateWithoutOrderInput>, RetailShippingCostApprovalUncheckedUpdateWithoutOrderInput>
   }
 
+  export type RetailParcelWorkUncheckedUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<RetailParcelWorkCreateWithoutOrderInput, RetailParcelWorkUncheckedCreateWithoutOrderInput> | RetailParcelWorkCreateWithoutOrderInput[] | RetailParcelWorkUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: RetailParcelWorkCreateOrConnectWithoutOrderInput | RetailParcelWorkCreateOrConnectWithoutOrderInput[]
+    upsert?: RetailParcelWorkUpsertWithWhereUniqueWithoutOrderInput | RetailParcelWorkUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: RetailParcelWorkCreateManyOrderInputEnvelope
+    set?: RetailParcelWorkWhereUniqueInput | RetailParcelWorkWhereUniqueInput[]
+    disconnect?: RetailParcelWorkWhereUniqueInput | RetailParcelWorkWhereUniqueInput[]
+    delete?: RetailParcelWorkWhereUniqueInput | RetailParcelWorkWhereUniqueInput[]
+    connect?: RetailParcelWorkWhereUniqueInput | RetailParcelWorkWhereUniqueInput[]
+    update?: RetailParcelWorkUpdateWithWhereUniqueWithoutOrderInput | RetailParcelWorkUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: RetailParcelWorkUpdateManyWithWhereWithoutOrderInput | RetailParcelWorkUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: RetailParcelWorkScalarWhereInput | RetailParcelWorkScalarWhereInput[]
+  }
+
   export type RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput = {
     create?: XOR<RetailVoucherClaimCreateWithoutOrderInput, RetailVoucherClaimUncheckedCreateWithoutOrderInput>
     connectOrCreate?: RetailVoucherClaimCreateOrConnectWithoutOrderInput
@@ -74513,6 +81114,18 @@ export namespace Prisma {
     connect?: ProductWhereUniqueInput
   }
 
+  export type RetailItemWorkCreateNestedOneWithoutItemInput = {
+    create?: XOR<RetailItemWorkCreateWithoutItemInput, RetailItemWorkUncheckedCreateWithoutItemInput>
+    connectOrCreate?: RetailItemWorkCreateOrConnectWithoutItemInput
+    connect?: RetailItemWorkWhereUniqueInput
+  }
+
+  export type RetailItemWorkUncheckedCreateNestedOneWithoutItemInput = {
+    create?: XOR<RetailItemWorkCreateWithoutItemInput, RetailItemWorkUncheckedCreateWithoutItemInput>
+    connectOrCreate?: RetailItemWorkCreateOrConnectWithoutItemInput
+    connect?: RetailItemWorkWhereUniqueInput
+  }
+
   export type OnlineOrderUpdateOneRequiredWithoutItemsNestedInput = {
     create?: XOR<OnlineOrderCreateWithoutItemsInput, OnlineOrderUncheckedCreateWithoutItemsInput>
     connectOrCreate?: OnlineOrderCreateOrConnectWithoutItemsInput
@@ -74527,6 +81140,26 @@ export namespace Prisma {
     upsert?: ProductUpsertWithoutOnlineOrderItemsInput
     connect?: ProductWhereUniqueInput
     update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutOnlineOrderItemsInput, ProductUpdateWithoutOnlineOrderItemsInput>, ProductUncheckedUpdateWithoutOnlineOrderItemsInput>
+  }
+
+  export type RetailItemWorkUpdateOneWithoutItemNestedInput = {
+    create?: XOR<RetailItemWorkCreateWithoutItemInput, RetailItemWorkUncheckedCreateWithoutItemInput>
+    connectOrCreate?: RetailItemWorkCreateOrConnectWithoutItemInput
+    upsert?: RetailItemWorkUpsertWithoutItemInput
+    disconnect?: RetailItemWorkWhereInput | boolean
+    delete?: RetailItemWorkWhereInput | boolean
+    connect?: RetailItemWorkWhereUniqueInput
+    update?: XOR<XOR<RetailItemWorkUpdateToOneWithWhereWithoutItemInput, RetailItemWorkUpdateWithoutItemInput>, RetailItemWorkUncheckedUpdateWithoutItemInput>
+  }
+
+  export type RetailItemWorkUncheckedUpdateOneWithoutItemNestedInput = {
+    create?: XOR<RetailItemWorkCreateWithoutItemInput, RetailItemWorkUncheckedCreateWithoutItemInput>
+    connectOrCreate?: RetailItemWorkCreateOrConnectWithoutItemInput
+    upsert?: RetailItemWorkUpsertWithoutItemInput
+    disconnect?: RetailItemWorkWhereInput | boolean
+    delete?: RetailItemWorkWhereInput | boolean
+    connect?: RetailItemWorkWhereUniqueInput
+    update?: XOR<XOR<RetailItemWorkUpdateToOneWithWhereWithoutItemInput, RetailItemWorkUpdateWithoutItemInput>, RetailItemWorkUncheckedUpdateWithoutItemInput>
   }
 
   export type OnlineOrderCreateNestedOneWithoutHistoryInput = {
@@ -74641,6 +81274,150 @@ export namespace Prisma {
     update?: XOR<XOR<OnlineOrderUpdateToOneWithWhereWithoutShippingCostApprovalInput, OnlineOrderUpdateWithoutShippingCostApprovalInput>, OnlineOrderUncheckedUpdateWithoutShippingCostApprovalInput>
   }
 
+  export type OnlineOrderItemCreateNestedOneWithoutWorkInput = {
+    create?: XOR<OnlineOrderItemCreateWithoutWorkInput, OnlineOrderItemUncheckedCreateWithoutWorkInput>
+    connectOrCreate?: OnlineOrderItemCreateOrConnectWithoutWorkInput
+    connect?: OnlineOrderItemWhereUniqueInput
+  }
+
+  export type RetailItemWorkEventCreateNestedManyWithoutWorkInput = {
+    create?: XOR<RetailItemWorkEventCreateWithoutWorkInput, RetailItemWorkEventUncheckedCreateWithoutWorkInput> | RetailItemWorkEventCreateWithoutWorkInput[] | RetailItemWorkEventUncheckedCreateWithoutWorkInput[]
+    connectOrCreate?: RetailItemWorkEventCreateOrConnectWithoutWorkInput | RetailItemWorkEventCreateOrConnectWithoutWorkInput[]
+    createMany?: RetailItemWorkEventCreateManyWorkInputEnvelope
+    connect?: RetailItemWorkEventWhereUniqueInput | RetailItemWorkEventWhereUniqueInput[]
+  }
+
+  export type RetailItemWorkEventUncheckedCreateNestedManyWithoutWorkInput = {
+    create?: XOR<RetailItemWorkEventCreateWithoutWorkInput, RetailItemWorkEventUncheckedCreateWithoutWorkInput> | RetailItemWorkEventCreateWithoutWorkInput[] | RetailItemWorkEventUncheckedCreateWithoutWorkInput[]
+    connectOrCreate?: RetailItemWorkEventCreateOrConnectWithoutWorkInput | RetailItemWorkEventCreateOrConnectWithoutWorkInput[]
+    createMany?: RetailItemWorkEventCreateManyWorkInputEnvelope
+    connect?: RetailItemWorkEventWhereUniqueInput | RetailItemWorkEventWhereUniqueInput[]
+  }
+
+  export type OnlineOrderItemUpdateOneRequiredWithoutWorkNestedInput = {
+    create?: XOR<OnlineOrderItemCreateWithoutWorkInput, OnlineOrderItemUncheckedCreateWithoutWorkInput>
+    connectOrCreate?: OnlineOrderItemCreateOrConnectWithoutWorkInput
+    upsert?: OnlineOrderItemUpsertWithoutWorkInput
+    connect?: OnlineOrderItemWhereUniqueInput
+    update?: XOR<XOR<OnlineOrderItemUpdateToOneWithWhereWithoutWorkInput, OnlineOrderItemUpdateWithoutWorkInput>, OnlineOrderItemUncheckedUpdateWithoutWorkInput>
+  }
+
+  export type RetailItemWorkEventUpdateManyWithoutWorkNestedInput = {
+    create?: XOR<RetailItemWorkEventCreateWithoutWorkInput, RetailItemWorkEventUncheckedCreateWithoutWorkInput> | RetailItemWorkEventCreateWithoutWorkInput[] | RetailItemWorkEventUncheckedCreateWithoutWorkInput[]
+    connectOrCreate?: RetailItemWorkEventCreateOrConnectWithoutWorkInput | RetailItemWorkEventCreateOrConnectWithoutWorkInput[]
+    upsert?: RetailItemWorkEventUpsertWithWhereUniqueWithoutWorkInput | RetailItemWorkEventUpsertWithWhereUniqueWithoutWorkInput[]
+    createMany?: RetailItemWorkEventCreateManyWorkInputEnvelope
+    set?: RetailItemWorkEventWhereUniqueInput | RetailItemWorkEventWhereUniqueInput[]
+    disconnect?: RetailItemWorkEventWhereUniqueInput | RetailItemWorkEventWhereUniqueInput[]
+    delete?: RetailItemWorkEventWhereUniqueInput | RetailItemWorkEventWhereUniqueInput[]
+    connect?: RetailItemWorkEventWhereUniqueInput | RetailItemWorkEventWhereUniqueInput[]
+    update?: RetailItemWorkEventUpdateWithWhereUniqueWithoutWorkInput | RetailItemWorkEventUpdateWithWhereUniqueWithoutWorkInput[]
+    updateMany?: RetailItemWorkEventUpdateManyWithWhereWithoutWorkInput | RetailItemWorkEventUpdateManyWithWhereWithoutWorkInput[]
+    deleteMany?: RetailItemWorkEventScalarWhereInput | RetailItemWorkEventScalarWhereInput[]
+  }
+
+  export type RetailItemWorkEventUncheckedUpdateManyWithoutWorkNestedInput = {
+    create?: XOR<RetailItemWorkEventCreateWithoutWorkInput, RetailItemWorkEventUncheckedCreateWithoutWorkInput> | RetailItemWorkEventCreateWithoutWorkInput[] | RetailItemWorkEventUncheckedCreateWithoutWorkInput[]
+    connectOrCreate?: RetailItemWorkEventCreateOrConnectWithoutWorkInput | RetailItemWorkEventCreateOrConnectWithoutWorkInput[]
+    upsert?: RetailItemWorkEventUpsertWithWhereUniqueWithoutWorkInput | RetailItemWorkEventUpsertWithWhereUniqueWithoutWorkInput[]
+    createMany?: RetailItemWorkEventCreateManyWorkInputEnvelope
+    set?: RetailItemWorkEventWhereUniqueInput | RetailItemWorkEventWhereUniqueInput[]
+    disconnect?: RetailItemWorkEventWhereUniqueInput | RetailItemWorkEventWhereUniqueInput[]
+    delete?: RetailItemWorkEventWhereUniqueInput | RetailItemWorkEventWhereUniqueInput[]
+    connect?: RetailItemWorkEventWhereUniqueInput | RetailItemWorkEventWhereUniqueInput[]
+    update?: RetailItemWorkEventUpdateWithWhereUniqueWithoutWorkInput | RetailItemWorkEventUpdateWithWhereUniqueWithoutWorkInput[]
+    updateMany?: RetailItemWorkEventUpdateManyWithWhereWithoutWorkInput | RetailItemWorkEventUpdateManyWithWhereWithoutWorkInput[]
+    deleteMany?: RetailItemWorkEventScalarWhereInput | RetailItemWorkEventScalarWhereInput[]
+  }
+
+  export type RetailItemWorkCreateNestedOneWithoutEventsInput = {
+    create?: XOR<RetailItemWorkCreateWithoutEventsInput, RetailItemWorkUncheckedCreateWithoutEventsInput>
+    connectOrCreate?: RetailItemWorkCreateOrConnectWithoutEventsInput
+    connect?: RetailItemWorkWhereUniqueInput
+  }
+
+  export type RetailItemWorkUpdateOneRequiredWithoutEventsNestedInput = {
+    create?: XOR<RetailItemWorkCreateWithoutEventsInput, RetailItemWorkUncheckedCreateWithoutEventsInput>
+    connectOrCreate?: RetailItemWorkCreateOrConnectWithoutEventsInput
+    upsert?: RetailItemWorkUpsertWithoutEventsInput
+    connect?: RetailItemWorkWhereUniqueInput
+    update?: XOR<XOR<RetailItemWorkUpdateToOneWithWhereWithoutEventsInput, RetailItemWorkUpdateWithoutEventsInput>, RetailItemWorkUncheckedUpdateWithoutEventsInput>
+  }
+
+  export type OnlineOrderCreateNestedOneWithoutParcelWorksInput = {
+    create?: XOR<OnlineOrderCreateWithoutParcelWorksInput, OnlineOrderUncheckedCreateWithoutParcelWorksInput>
+    connectOrCreate?: OnlineOrderCreateOrConnectWithoutParcelWorksInput
+    connect?: OnlineOrderWhereUniqueInput
+  }
+
+  export type RetailParcelWorkEventCreateNestedManyWithoutWorkInput = {
+    create?: XOR<RetailParcelWorkEventCreateWithoutWorkInput, RetailParcelWorkEventUncheckedCreateWithoutWorkInput> | RetailParcelWorkEventCreateWithoutWorkInput[] | RetailParcelWorkEventUncheckedCreateWithoutWorkInput[]
+    connectOrCreate?: RetailParcelWorkEventCreateOrConnectWithoutWorkInput | RetailParcelWorkEventCreateOrConnectWithoutWorkInput[]
+    createMany?: RetailParcelWorkEventCreateManyWorkInputEnvelope
+    connect?: RetailParcelWorkEventWhereUniqueInput | RetailParcelWorkEventWhereUniqueInput[]
+  }
+
+  export type RetailParcelWorkEventUncheckedCreateNestedManyWithoutWorkInput = {
+    create?: XOR<RetailParcelWorkEventCreateWithoutWorkInput, RetailParcelWorkEventUncheckedCreateWithoutWorkInput> | RetailParcelWorkEventCreateWithoutWorkInput[] | RetailParcelWorkEventUncheckedCreateWithoutWorkInput[]
+    connectOrCreate?: RetailParcelWorkEventCreateOrConnectWithoutWorkInput | RetailParcelWorkEventCreateOrConnectWithoutWorkInput[]
+    createMany?: RetailParcelWorkEventCreateManyWorkInputEnvelope
+    connect?: RetailParcelWorkEventWhereUniqueInput | RetailParcelWorkEventWhereUniqueInput[]
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
+  }
+
+  export type OnlineOrderUpdateOneRequiredWithoutParcelWorksNestedInput = {
+    create?: XOR<OnlineOrderCreateWithoutParcelWorksInput, OnlineOrderUncheckedCreateWithoutParcelWorksInput>
+    connectOrCreate?: OnlineOrderCreateOrConnectWithoutParcelWorksInput
+    upsert?: OnlineOrderUpsertWithoutParcelWorksInput
+    connect?: OnlineOrderWhereUniqueInput
+    update?: XOR<XOR<OnlineOrderUpdateToOneWithWhereWithoutParcelWorksInput, OnlineOrderUpdateWithoutParcelWorksInput>, OnlineOrderUncheckedUpdateWithoutParcelWorksInput>
+  }
+
+  export type RetailParcelWorkEventUpdateManyWithoutWorkNestedInput = {
+    create?: XOR<RetailParcelWorkEventCreateWithoutWorkInput, RetailParcelWorkEventUncheckedCreateWithoutWorkInput> | RetailParcelWorkEventCreateWithoutWorkInput[] | RetailParcelWorkEventUncheckedCreateWithoutWorkInput[]
+    connectOrCreate?: RetailParcelWorkEventCreateOrConnectWithoutWorkInput | RetailParcelWorkEventCreateOrConnectWithoutWorkInput[]
+    upsert?: RetailParcelWorkEventUpsertWithWhereUniqueWithoutWorkInput | RetailParcelWorkEventUpsertWithWhereUniqueWithoutWorkInput[]
+    createMany?: RetailParcelWorkEventCreateManyWorkInputEnvelope
+    set?: RetailParcelWorkEventWhereUniqueInput | RetailParcelWorkEventWhereUniqueInput[]
+    disconnect?: RetailParcelWorkEventWhereUniqueInput | RetailParcelWorkEventWhereUniqueInput[]
+    delete?: RetailParcelWorkEventWhereUniqueInput | RetailParcelWorkEventWhereUniqueInput[]
+    connect?: RetailParcelWorkEventWhereUniqueInput | RetailParcelWorkEventWhereUniqueInput[]
+    update?: RetailParcelWorkEventUpdateWithWhereUniqueWithoutWorkInput | RetailParcelWorkEventUpdateWithWhereUniqueWithoutWorkInput[]
+    updateMany?: RetailParcelWorkEventUpdateManyWithWhereWithoutWorkInput | RetailParcelWorkEventUpdateManyWithWhereWithoutWorkInput[]
+    deleteMany?: RetailParcelWorkEventScalarWhereInput | RetailParcelWorkEventScalarWhereInput[]
+  }
+
+  export type RetailParcelWorkEventUncheckedUpdateManyWithoutWorkNestedInput = {
+    create?: XOR<RetailParcelWorkEventCreateWithoutWorkInput, RetailParcelWorkEventUncheckedCreateWithoutWorkInput> | RetailParcelWorkEventCreateWithoutWorkInput[] | RetailParcelWorkEventUncheckedCreateWithoutWorkInput[]
+    connectOrCreate?: RetailParcelWorkEventCreateOrConnectWithoutWorkInput | RetailParcelWorkEventCreateOrConnectWithoutWorkInput[]
+    upsert?: RetailParcelWorkEventUpsertWithWhereUniqueWithoutWorkInput | RetailParcelWorkEventUpsertWithWhereUniqueWithoutWorkInput[]
+    createMany?: RetailParcelWorkEventCreateManyWorkInputEnvelope
+    set?: RetailParcelWorkEventWhereUniqueInput | RetailParcelWorkEventWhereUniqueInput[]
+    disconnect?: RetailParcelWorkEventWhereUniqueInput | RetailParcelWorkEventWhereUniqueInput[]
+    delete?: RetailParcelWorkEventWhereUniqueInput | RetailParcelWorkEventWhereUniqueInput[]
+    connect?: RetailParcelWorkEventWhereUniqueInput | RetailParcelWorkEventWhereUniqueInput[]
+    update?: RetailParcelWorkEventUpdateWithWhereUniqueWithoutWorkInput | RetailParcelWorkEventUpdateWithWhereUniqueWithoutWorkInput[]
+    updateMany?: RetailParcelWorkEventUpdateManyWithWhereWithoutWorkInput | RetailParcelWorkEventUpdateManyWithWhereWithoutWorkInput[]
+    deleteMany?: RetailParcelWorkEventScalarWhereInput | RetailParcelWorkEventScalarWhereInput[]
+  }
+
+  export type RetailParcelWorkCreateNestedOneWithoutEventsInput = {
+    create?: XOR<RetailParcelWorkCreateWithoutEventsInput, RetailParcelWorkUncheckedCreateWithoutEventsInput>
+    connectOrCreate?: RetailParcelWorkCreateOrConnectWithoutEventsInput
+    connect?: RetailParcelWorkWhereUniqueInput
+  }
+
+  export type RetailParcelWorkUpdateOneRequiredWithoutEventsNestedInput = {
+    create?: XOR<RetailParcelWorkCreateWithoutEventsInput, RetailParcelWorkUncheckedCreateWithoutEventsInput>
+    connectOrCreate?: RetailParcelWorkCreateOrConnectWithoutEventsInput
+    upsert?: RetailParcelWorkUpsertWithoutEventsInput
+    connect?: RetailParcelWorkWhereUniqueInput
+    update?: XOR<XOR<RetailParcelWorkUpdateToOneWithWhereWithoutEventsInput, RetailParcelWorkUpdateWithoutEventsInput>, RetailParcelWorkUncheckedUpdateWithoutEventsInput>
+  }
+
   export type RetailVoucherClaimCreateNestedManyWithoutVoucherInput = {
     create?: XOR<RetailVoucherClaimCreateWithoutVoucherInput, RetailVoucherClaimUncheckedCreateWithoutVoucherInput> | RetailVoucherClaimCreateWithoutVoucherInput[] | RetailVoucherClaimUncheckedCreateWithoutVoucherInput[]
     connectOrCreate?: RetailVoucherClaimCreateOrConnectWithoutVoucherInput | RetailVoucherClaimCreateOrConnectWithoutVoucherInput[]
@@ -74653,10 +81430,6 @@ export namespace Prisma {
     connectOrCreate?: RetailVoucherClaimCreateOrConnectWithoutVoucherInput | RetailVoucherClaimCreateOrConnectWithoutVoucherInput[]
     createMany?: RetailVoucherClaimCreateManyVoucherInputEnvelope
     connect?: RetailVoucherClaimWhereUniqueInput | RetailVoucherClaimWhereUniqueInput[]
-  }
-
-  export type NullableDateTimeFieldUpdateOperationsInput = {
-    set?: Date | string | null
   }
 
   export type RetailVoucherClaimUpdateManyWithoutVoucherNestedInput = {
@@ -76804,6 +83577,7 @@ export namespace Prisma {
     mtoMax?: number | null
     measurements: JsonNullValueInput | InputJsonValue
     order: OnlineOrderCreateNestedOneWithoutItemsInput
+    work?: RetailItemWorkCreateNestedOneWithoutItemInput
   }
 
   export type OnlineOrderItemUncheckedCreateWithoutProductInput = {
@@ -76820,6 +83594,7 @@ export namespace Prisma {
     mtoMin?: number | null
     mtoMax?: number | null
     measurements: JsonNullValueInput | InputJsonValue
+    work?: RetailItemWorkUncheckedCreateNestedOneWithoutItemInput
   }
 
   export type OnlineOrderItemCreateOrConnectWithoutProductInput = {
@@ -77799,6 +84574,7 @@ export namespace Prisma {
     mtoMax?: number | null
     measurements: JsonNullValueInput | InputJsonValue
     product: ProductCreateNestedOneWithoutOnlineOrderItemsInput
+    work?: RetailItemWorkCreateNestedOneWithoutItemInput
   }
 
   export type OnlineOrderItemUncheckedCreateWithoutOrderInput = {
@@ -77815,6 +84591,7 @@ export namespace Prisma {
     mtoMin?: number | null
     mtoMax?: number | null
     measurements: JsonNullValueInput | InputJsonValue
+    work?: RetailItemWorkUncheckedCreateNestedOneWithoutItemInput
   }
 
   export type OnlineOrderItemCreateOrConnectWithoutOrderInput = {
@@ -77947,6 +84724,53 @@ export namespace Prisma {
   export type RetailShippingCostApprovalCreateOrConnectWithoutOrderInput = {
     where: RetailShippingCostApprovalWhereUniqueInput
     create: XOR<RetailShippingCostApprovalCreateWithoutOrderInput, RetailShippingCostApprovalUncheckedCreateWithoutOrderInput>
+  }
+
+  export type RetailParcelWorkCreateWithoutOrderInput = {
+    parcelIndex: number
+    status?: string
+    actualWeightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    pickupPlannedAt?: Date | string | null
+    pickupReference?: string | null
+    version?: number
+    note?: string
+    updatedById: number
+    updatedByName: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: RetailParcelWorkEventCreateNestedManyWithoutWorkInput
+  }
+
+  export type RetailParcelWorkUncheckedCreateWithoutOrderInput = {
+    id?: number
+    parcelIndex: number
+    status?: string
+    actualWeightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    pickupPlannedAt?: Date | string | null
+    pickupReference?: string | null
+    version?: number
+    note?: string
+    updatedById: number
+    updatedByName: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: RetailParcelWorkEventUncheckedCreateNestedManyWithoutWorkInput
+  }
+
+  export type RetailParcelWorkCreateOrConnectWithoutOrderInput = {
+    where: RetailParcelWorkWhereUniqueInput
+    create: XOR<RetailParcelWorkCreateWithoutOrderInput, RetailParcelWorkUncheckedCreateWithoutOrderInput>
+  }
+
+  export type RetailParcelWorkCreateManyOrderInputEnvelope = {
+    data: RetailParcelWorkCreateManyOrderInput | RetailParcelWorkCreateManyOrderInput[]
+    skipDuplicates?: boolean
   }
 
   export type RetailVoucherClaimCreateWithoutOrderInput = {
@@ -78259,6 +85083,44 @@ export namespace Prisma {
     approvedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type RetailParcelWorkUpsertWithWhereUniqueWithoutOrderInput = {
+    where: RetailParcelWorkWhereUniqueInput
+    update: XOR<RetailParcelWorkUpdateWithoutOrderInput, RetailParcelWorkUncheckedUpdateWithoutOrderInput>
+    create: XOR<RetailParcelWorkCreateWithoutOrderInput, RetailParcelWorkUncheckedCreateWithoutOrderInput>
+  }
+
+  export type RetailParcelWorkUpdateWithWhereUniqueWithoutOrderInput = {
+    where: RetailParcelWorkWhereUniqueInput
+    data: XOR<RetailParcelWorkUpdateWithoutOrderInput, RetailParcelWorkUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type RetailParcelWorkUpdateManyWithWhereWithoutOrderInput = {
+    where: RetailParcelWorkScalarWhereInput
+    data: XOR<RetailParcelWorkUpdateManyMutationInput, RetailParcelWorkUncheckedUpdateManyWithoutOrderInput>
+  }
+
+  export type RetailParcelWorkScalarWhereInput = {
+    AND?: RetailParcelWorkScalarWhereInput | RetailParcelWorkScalarWhereInput[]
+    OR?: RetailParcelWorkScalarWhereInput[]
+    NOT?: RetailParcelWorkScalarWhereInput | RetailParcelWorkScalarWhereInput[]
+    id?: IntFilter<"RetailParcelWork"> | number
+    onlineOrderId?: UuidFilter<"RetailParcelWork"> | string
+    parcelIndex?: IntFilter<"RetailParcelWork"> | number
+    status?: StringFilter<"RetailParcelWork"> | string
+    actualWeightGrams?: IntFilter<"RetailParcelWork"> | number
+    lengthMm?: IntFilter<"RetailParcelWork"> | number
+    widthMm?: IntFilter<"RetailParcelWork"> | number
+    heightMm?: IntFilter<"RetailParcelWork"> | number
+    pickupPlannedAt?: DateTimeNullableFilter<"RetailParcelWork"> | Date | string | null
+    pickupReference?: StringNullableFilter<"RetailParcelWork"> | string | null
+    version?: IntFilter<"RetailParcelWork"> | number
+    note?: StringFilter<"RetailParcelWork"> | string
+    updatedById?: IntFilter<"RetailParcelWork"> | number
+    updatedByName?: StringFilter<"RetailParcelWork"> | string
+    createdAt?: DateTimeFilter<"RetailParcelWork"> | Date | string
+    updatedAt?: DateTimeFilter<"RetailParcelWork"> | Date | string
+  }
+
   export type RetailVoucherClaimUpsertWithoutOrderInput = {
     update: XOR<RetailVoucherClaimUpdateWithoutOrderInput, RetailVoucherClaimUncheckedUpdateWithoutOrderInput>
     create: XOR<RetailVoucherClaimCreateWithoutOrderInput, RetailVoucherClaimUncheckedCreateWithoutOrderInput>
@@ -78468,6 +85330,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
     shippingCosts?: RetailShippingCostCreateNestedManyWithoutOrderInput
     shippingCostApproval?: RetailShippingCostApprovalCreateNestedOneWithoutOrderInput
+    parcelWorks?: RetailParcelWorkCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxCreateNestedManyWithoutOrderInput
@@ -78507,6 +85370,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
     shippingCosts?: RetailShippingCostUncheckedCreateNestedManyWithoutOrderInput
     shippingCostApproval?: RetailShippingCostApprovalUncheckedCreateNestedOneWithoutOrderInput
+    parcelWorks?: RetailParcelWorkUncheckedCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxUncheckedCreateNestedManyWithoutOrderInput
@@ -78596,6 +85460,35 @@ export namespace Prisma {
     create: XOR<ProductCreateWithoutOnlineOrderItemsInput, ProductUncheckedCreateWithoutOnlineOrderItemsInput>
   }
 
+  export type RetailItemWorkCreateWithoutItemInput = {
+    preparedQty?: number
+    qcQty?: number
+    version?: number
+    note?: string
+    updatedById: number
+    updatedByName: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: RetailItemWorkEventCreateNestedManyWithoutWorkInput
+  }
+
+  export type RetailItemWorkUncheckedCreateWithoutItemInput = {
+    preparedQty?: number
+    qcQty?: number
+    version?: number
+    note?: string
+    updatedById: number
+    updatedByName: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: RetailItemWorkEventUncheckedCreateNestedManyWithoutWorkInput
+  }
+
+  export type RetailItemWorkCreateOrConnectWithoutItemInput = {
+    where: RetailItemWorkWhereUniqueInput
+    create: XOR<RetailItemWorkCreateWithoutItemInput, RetailItemWorkUncheckedCreateWithoutItemInput>
+  }
+
   export type OnlineOrderUpsertWithoutItemsInput = {
     update: XOR<OnlineOrderUpdateWithoutItemsInput, OnlineOrderUncheckedUpdateWithoutItemsInput>
     create: XOR<OnlineOrderCreateWithoutItemsInput, OnlineOrderUncheckedCreateWithoutItemsInput>
@@ -78640,6 +85533,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
     shippingCosts?: RetailShippingCostUpdateManyWithoutOrderNestedInput
     shippingCostApproval?: RetailShippingCostApprovalUpdateOneWithoutOrderNestedInput
+    parcelWorks?: RetailParcelWorkUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUpdateManyWithoutOrderNestedInput
@@ -78679,6 +85573,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
     shippingCosts?: RetailShippingCostUncheckedUpdateManyWithoutOrderNestedInput
     shippingCostApproval?: RetailShippingCostApprovalUncheckedUpdateOneWithoutOrderNestedInput
+    parcelWorks?: RetailParcelWorkUncheckedUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUncheckedUpdateManyWithoutOrderNestedInput
@@ -78769,6 +85664,41 @@ export namespace Prisma {
     tarifPengrajin?: TarifPengrajinUncheckedUpdateManyWithoutProductNestedInput
   }
 
+  export type RetailItemWorkUpsertWithoutItemInput = {
+    update: XOR<RetailItemWorkUpdateWithoutItemInput, RetailItemWorkUncheckedUpdateWithoutItemInput>
+    create: XOR<RetailItemWorkCreateWithoutItemInput, RetailItemWorkUncheckedCreateWithoutItemInput>
+    where?: RetailItemWorkWhereInput
+  }
+
+  export type RetailItemWorkUpdateToOneWithWhereWithoutItemInput = {
+    where?: RetailItemWorkWhereInput
+    data: XOR<RetailItemWorkUpdateWithoutItemInput, RetailItemWorkUncheckedUpdateWithoutItemInput>
+  }
+
+  export type RetailItemWorkUpdateWithoutItemInput = {
+    preparedQty?: IntFieldUpdateOperationsInput | number
+    qcQty?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    updatedById?: IntFieldUpdateOperationsInput | number
+    updatedByName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: RetailItemWorkEventUpdateManyWithoutWorkNestedInput
+  }
+
+  export type RetailItemWorkUncheckedUpdateWithoutItemInput = {
+    preparedQty?: IntFieldUpdateOperationsInput | number
+    qcQty?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    updatedById?: IntFieldUpdateOperationsInput | number
+    updatedByName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: RetailItemWorkEventUncheckedUpdateManyWithoutWorkNestedInput
+  }
+
   export type OnlineOrderCreateWithoutHistoryInput = {
     id: string
     code: string
@@ -78802,6 +85732,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
     shippingCosts?: RetailShippingCostCreateNestedManyWithoutOrderInput
     shippingCostApproval?: RetailShippingCostApprovalCreateNestedOneWithoutOrderInput
+    parcelWorks?: RetailParcelWorkCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxCreateNestedManyWithoutOrderInput
@@ -78841,6 +85772,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
     shippingCosts?: RetailShippingCostUncheckedCreateNestedManyWithoutOrderInput
     shippingCostApproval?: RetailShippingCostApprovalUncheckedCreateNestedOneWithoutOrderInput
+    parcelWorks?: RetailParcelWorkUncheckedCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxUncheckedCreateNestedManyWithoutOrderInput
@@ -78896,6 +85828,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
     shippingCosts?: RetailShippingCostUpdateManyWithoutOrderNestedInput
     shippingCostApproval?: RetailShippingCostApprovalUpdateOneWithoutOrderNestedInput
+    parcelWorks?: RetailParcelWorkUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUpdateManyWithoutOrderNestedInput
@@ -78935,6 +85868,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
     shippingCosts?: RetailShippingCostUncheckedUpdateManyWithoutOrderNestedInput
     shippingCostApproval?: RetailShippingCostApprovalUncheckedUpdateOneWithoutOrderNestedInput
+    parcelWorks?: RetailParcelWorkUncheckedUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUncheckedUpdateManyWithoutOrderNestedInput
@@ -78974,6 +85908,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryCreateNestedManyWithoutOrderInput
     shippingCosts?: RetailShippingCostCreateNestedManyWithoutOrderInput
     shippingCostApproval?: RetailShippingCostApprovalCreateNestedOneWithoutOrderInput
+    parcelWorks?: RetailParcelWorkCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxCreateNestedManyWithoutOrderInput
@@ -79013,6 +85948,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
     shippingCosts?: RetailShippingCostUncheckedCreateNestedManyWithoutOrderInput
     shippingCostApproval?: RetailShippingCostApprovalUncheckedCreateNestedOneWithoutOrderInput
+    parcelWorks?: RetailParcelWorkUncheckedCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxUncheckedCreateNestedManyWithoutOrderInput
@@ -79068,6 +86004,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryUpdateManyWithoutOrderNestedInput
     shippingCosts?: RetailShippingCostUpdateManyWithoutOrderNestedInput
     shippingCostApproval?: RetailShippingCostApprovalUpdateOneWithoutOrderNestedInput
+    parcelWorks?: RetailParcelWorkUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUpdateManyWithoutOrderNestedInput
@@ -79107,6 +86044,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
     shippingCosts?: RetailShippingCostUncheckedUpdateManyWithoutOrderNestedInput
     shippingCostApproval?: RetailShippingCostApprovalUncheckedUpdateOneWithoutOrderNestedInput
+    parcelWorks?: RetailParcelWorkUncheckedUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUncheckedUpdateManyWithoutOrderNestedInput
@@ -79146,6 +86084,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryCreateNestedManyWithoutOrderInput
     shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
     shippingCostApproval?: RetailShippingCostApprovalCreateNestedOneWithoutOrderInput
+    parcelWorks?: RetailParcelWorkCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxCreateNestedManyWithoutOrderInput
@@ -79185,6 +86124,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
     shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
     shippingCostApproval?: RetailShippingCostApprovalUncheckedCreateNestedOneWithoutOrderInput
+    parcelWorks?: RetailParcelWorkUncheckedCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxUncheckedCreateNestedManyWithoutOrderInput
@@ -79269,6 +86209,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryUpdateManyWithoutOrderNestedInput
     shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
     shippingCostApproval?: RetailShippingCostApprovalUpdateOneWithoutOrderNestedInput
+    parcelWorks?: RetailParcelWorkUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUpdateManyWithoutOrderNestedInput
@@ -79308,6 +86249,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
     shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
     shippingCostApproval?: RetailShippingCostApprovalUncheckedUpdateOneWithoutOrderNestedInput
+    parcelWorks?: RetailParcelWorkUncheckedUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUncheckedUpdateManyWithoutOrderNestedInput
@@ -79443,6 +86385,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryCreateNestedManyWithoutOrderInput
     shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
     shippingCosts?: RetailShippingCostCreateNestedManyWithoutOrderInput
+    parcelWorks?: RetailParcelWorkCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxCreateNestedManyWithoutOrderInput
@@ -79482,6 +86425,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
     shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
     shippingCosts?: RetailShippingCostUncheckedCreateNestedManyWithoutOrderInput
+    parcelWorks?: RetailParcelWorkUncheckedCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxUncheckedCreateNestedManyWithoutOrderInput
@@ -79537,6 +86481,7 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryUpdateManyWithoutOrderNestedInput
     shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
     shippingCosts?: RetailShippingCostUpdateManyWithoutOrderNestedInput
+    parcelWorks?: RetailParcelWorkUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUpdateManyWithoutOrderNestedInput
@@ -79576,10 +86521,562 @@ export namespace Prisma {
     history?: OnlineOrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
     shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
     shippingCosts?: RetailShippingCostUncheckedUpdateManyWithoutOrderNestedInput
+    parcelWorks?: RetailParcelWorkUncheckedUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUncheckedUpdateManyWithoutOrderNestedInput
     sale?: TransactionUncheckedUpdateOneWithoutSourceOrderNestedInput
+  }
+
+  export type OnlineOrderItemCreateWithoutWorkInput = {
+    variantId?: number | null
+    productName: string
+    variantName?: string | null
+    quantity: number
+    unitPrice: number
+    subtotal: number
+    fulfillment: string
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
+    measurements: JsonNullValueInput | InputJsonValue
+    order: OnlineOrderCreateNestedOneWithoutItemsInput
+    product: ProductCreateNestedOneWithoutOnlineOrderItemsInput
+  }
+
+  export type OnlineOrderItemUncheckedCreateWithoutWorkInput = {
+    id?: number
+    onlineOrderId: string
+    productId: number
+    variantId?: number | null
+    productName: string
+    variantName?: string | null
+    quantity: number
+    unitPrice: number
+    subtotal: number
+    fulfillment: string
+    mtoStatus?: string | null
+    mtoMin?: number | null
+    mtoMax?: number | null
+    measurements: JsonNullValueInput | InputJsonValue
+  }
+
+  export type OnlineOrderItemCreateOrConnectWithoutWorkInput = {
+    where: OnlineOrderItemWhereUniqueInput
+    create: XOR<OnlineOrderItemCreateWithoutWorkInput, OnlineOrderItemUncheckedCreateWithoutWorkInput>
+  }
+
+  export type RetailItemWorkEventCreateWithoutWorkInput = {
+    preparedQty: number
+    qcQty: number
+    version: number
+    note: string
+    actorId: number
+    actorName: string
+    createdAt?: Date | string
+  }
+
+  export type RetailItemWorkEventUncheckedCreateWithoutWorkInput = {
+    id?: number
+    preparedQty: number
+    qcQty: number
+    version: number
+    note: string
+    actorId: number
+    actorName: string
+    createdAt?: Date | string
+  }
+
+  export type RetailItemWorkEventCreateOrConnectWithoutWorkInput = {
+    where: RetailItemWorkEventWhereUniqueInput
+    create: XOR<RetailItemWorkEventCreateWithoutWorkInput, RetailItemWorkEventUncheckedCreateWithoutWorkInput>
+  }
+
+  export type RetailItemWorkEventCreateManyWorkInputEnvelope = {
+    data: RetailItemWorkEventCreateManyWorkInput | RetailItemWorkEventCreateManyWorkInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OnlineOrderItemUpsertWithoutWorkInput = {
+    update: XOR<OnlineOrderItemUpdateWithoutWorkInput, OnlineOrderItemUncheckedUpdateWithoutWorkInput>
+    create: XOR<OnlineOrderItemCreateWithoutWorkInput, OnlineOrderItemUncheckedCreateWithoutWorkInput>
+    where?: OnlineOrderItemWhereInput
+  }
+
+  export type OnlineOrderItemUpdateToOneWithWhereWithoutWorkInput = {
+    where?: OnlineOrderItemWhereInput
+    data: XOR<OnlineOrderItemUpdateWithoutWorkInput, OnlineOrderItemUncheckedUpdateWithoutWorkInput>
+  }
+
+  export type OnlineOrderItemUpdateWithoutWorkInput = {
+    variantId?: NullableIntFieldUpdateOperationsInput | number | null
+    productName?: StringFieldUpdateOperationsInput | string
+    variantName?: NullableStringFieldUpdateOperationsInput | string | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPrice?: IntFieldUpdateOperationsInput | number
+    subtotal?: IntFieldUpdateOperationsInput | number
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
+    measurements?: JsonNullValueInput | InputJsonValue
+    order?: OnlineOrderUpdateOneRequiredWithoutItemsNestedInput
+    product?: ProductUpdateOneRequiredWithoutOnlineOrderItemsNestedInput
+  }
+
+  export type OnlineOrderItemUncheckedUpdateWithoutWorkInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    onlineOrderId?: StringFieldUpdateOperationsInput | string
+    productId?: IntFieldUpdateOperationsInput | number
+    variantId?: NullableIntFieldUpdateOperationsInput | number | null
+    productName?: StringFieldUpdateOperationsInput | string
+    variantName?: NullableStringFieldUpdateOperationsInput | string | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPrice?: IntFieldUpdateOperationsInput | number
+    subtotal?: IntFieldUpdateOperationsInput | number
+    fulfillment?: StringFieldUpdateOperationsInput | string
+    mtoStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
+    mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
+    measurements?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type RetailItemWorkEventUpsertWithWhereUniqueWithoutWorkInput = {
+    where: RetailItemWorkEventWhereUniqueInput
+    update: XOR<RetailItemWorkEventUpdateWithoutWorkInput, RetailItemWorkEventUncheckedUpdateWithoutWorkInput>
+    create: XOR<RetailItemWorkEventCreateWithoutWorkInput, RetailItemWorkEventUncheckedCreateWithoutWorkInput>
+  }
+
+  export type RetailItemWorkEventUpdateWithWhereUniqueWithoutWorkInput = {
+    where: RetailItemWorkEventWhereUniqueInput
+    data: XOR<RetailItemWorkEventUpdateWithoutWorkInput, RetailItemWorkEventUncheckedUpdateWithoutWorkInput>
+  }
+
+  export type RetailItemWorkEventUpdateManyWithWhereWithoutWorkInput = {
+    where: RetailItemWorkEventScalarWhereInput
+    data: XOR<RetailItemWorkEventUpdateManyMutationInput, RetailItemWorkEventUncheckedUpdateManyWithoutWorkInput>
+  }
+
+  export type RetailItemWorkEventScalarWhereInput = {
+    AND?: RetailItemWorkEventScalarWhereInput | RetailItemWorkEventScalarWhereInput[]
+    OR?: RetailItemWorkEventScalarWhereInput[]
+    NOT?: RetailItemWorkEventScalarWhereInput | RetailItemWorkEventScalarWhereInput[]
+    id?: IntFilter<"RetailItemWorkEvent"> | number
+    onlineOrderItemId?: IntFilter<"RetailItemWorkEvent"> | number
+    preparedQty?: IntFilter<"RetailItemWorkEvent"> | number
+    qcQty?: IntFilter<"RetailItemWorkEvent"> | number
+    version?: IntFilter<"RetailItemWorkEvent"> | number
+    note?: StringFilter<"RetailItemWorkEvent"> | string
+    actorId?: IntFilter<"RetailItemWorkEvent"> | number
+    actorName?: StringFilter<"RetailItemWorkEvent"> | string
+    createdAt?: DateTimeFilter<"RetailItemWorkEvent"> | Date | string
+  }
+
+  export type RetailItemWorkCreateWithoutEventsInput = {
+    preparedQty?: number
+    qcQty?: number
+    version?: number
+    note?: string
+    updatedById: number
+    updatedByName: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    item: OnlineOrderItemCreateNestedOneWithoutWorkInput
+  }
+
+  export type RetailItemWorkUncheckedCreateWithoutEventsInput = {
+    onlineOrderItemId: number
+    preparedQty?: number
+    qcQty?: number
+    version?: number
+    note?: string
+    updatedById: number
+    updatedByName: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailItemWorkCreateOrConnectWithoutEventsInput = {
+    where: RetailItemWorkWhereUniqueInput
+    create: XOR<RetailItemWorkCreateWithoutEventsInput, RetailItemWorkUncheckedCreateWithoutEventsInput>
+  }
+
+  export type RetailItemWorkUpsertWithoutEventsInput = {
+    update: XOR<RetailItemWorkUpdateWithoutEventsInput, RetailItemWorkUncheckedUpdateWithoutEventsInput>
+    create: XOR<RetailItemWorkCreateWithoutEventsInput, RetailItemWorkUncheckedCreateWithoutEventsInput>
+    where?: RetailItemWorkWhereInput
+  }
+
+  export type RetailItemWorkUpdateToOneWithWhereWithoutEventsInput = {
+    where?: RetailItemWorkWhereInput
+    data: XOR<RetailItemWorkUpdateWithoutEventsInput, RetailItemWorkUncheckedUpdateWithoutEventsInput>
+  }
+
+  export type RetailItemWorkUpdateWithoutEventsInput = {
+    preparedQty?: IntFieldUpdateOperationsInput | number
+    qcQty?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    updatedById?: IntFieldUpdateOperationsInput | number
+    updatedByName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    item?: OnlineOrderItemUpdateOneRequiredWithoutWorkNestedInput
+  }
+
+  export type RetailItemWorkUncheckedUpdateWithoutEventsInput = {
+    onlineOrderItemId?: IntFieldUpdateOperationsInput | number
+    preparedQty?: IntFieldUpdateOperationsInput | number
+    qcQty?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    updatedById?: IntFieldUpdateOperationsInput | number
+    updatedByName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OnlineOrderCreateWithoutParcelWorksInput = {
+    id: string
+    code: string
+    idempotencyHash: string
+    requestHash: string
+    guestAccessHash: string
+    guestAccessExpiresAt: Date | string
+    status: string
+    paymentHold?: boolean
+    shippingCostRevision?: number
+    buyerEmail: string
+    destination: JsonNullValueInput | InputJsonValue
+    origin: JsonNullValueInput | InputJsonValue
+    service: JsonNullValueInput | InputJsonValue
+    parcels: JsonNullValueInput | InputJsonValue
+    packageVersion: string
+    packingFeePolicyVersion: number
+    itemSubtotal: number
+    discountGoods?: number
+    packingFee: number
+    shippingFee: number
+    discountShipping?: number
+    total: number
+    voucherCode?: string | null
+    voucherKind?: string | null
+    voucherAmount?: number | null
+    voucherVersion?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: OnlineOrderItemCreateNestedManyWithoutOrderInput
+    history?: OnlineOrderStatusHistoryCreateNestedManyWithoutOrderInput
+    shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
+    shippingCosts?: RetailShippingCostCreateNestedManyWithoutOrderInput
+    shippingCostApproval?: RetailShippingCostApprovalCreateNestedOneWithoutOrderInput
+    voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
+    paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
+    emails?: RetailEmailOutboxCreateNestedManyWithoutOrderInput
+    sale?: TransactionCreateNestedOneWithoutSourceOrderInput
+  }
+
+  export type OnlineOrderUncheckedCreateWithoutParcelWorksInput = {
+    id: string
+    code: string
+    idempotencyHash: string
+    requestHash: string
+    guestAccessHash: string
+    guestAccessExpiresAt: Date | string
+    status: string
+    paymentHold?: boolean
+    shippingCostRevision?: number
+    buyerEmail: string
+    destination: JsonNullValueInput | InputJsonValue
+    origin: JsonNullValueInput | InputJsonValue
+    service: JsonNullValueInput | InputJsonValue
+    parcels: JsonNullValueInput | InputJsonValue
+    packageVersion: string
+    packingFeePolicyVersion: number
+    itemSubtotal: number
+    discountGoods?: number
+    packingFee: number
+    shippingFee: number
+    discountShipping?: number
+    total: number
+    voucherCode?: string | null
+    voucherKind?: string | null
+    voucherAmount?: number | null
+    voucherVersion?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: OnlineOrderItemUncheckedCreateNestedManyWithoutOrderInput
+    history?: OnlineOrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
+    shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
+    shippingCosts?: RetailShippingCostUncheckedCreateNestedManyWithoutOrderInput
+    shippingCostApproval?: RetailShippingCostApprovalUncheckedCreateNestedOneWithoutOrderInput
+    voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
+    paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
+    emails?: RetailEmailOutboxUncheckedCreateNestedManyWithoutOrderInput
+    sale?: TransactionUncheckedCreateNestedOneWithoutSourceOrderInput
+  }
+
+  export type OnlineOrderCreateOrConnectWithoutParcelWorksInput = {
+    where: OnlineOrderWhereUniqueInput
+    create: XOR<OnlineOrderCreateWithoutParcelWorksInput, OnlineOrderUncheckedCreateWithoutParcelWorksInput>
+  }
+
+  export type RetailParcelWorkEventCreateWithoutWorkInput = {
+    status: string
+    actualWeightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    pickupPlannedAt?: Date | string | null
+    pickupReference?: string | null
+    version: number
+    note: string
+    actorId: number
+    actorName: string
+    createdAt?: Date | string
+  }
+
+  export type RetailParcelWorkEventUncheckedCreateWithoutWorkInput = {
+    id?: number
+    status: string
+    actualWeightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    pickupPlannedAt?: Date | string | null
+    pickupReference?: string | null
+    version: number
+    note: string
+    actorId: number
+    actorName: string
+    createdAt?: Date | string
+  }
+
+  export type RetailParcelWorkEventCreateOrConnectWithoutWorkInput = {
+    where: RetailParcelWorkEventWhereUniqueInput
+    create: XOR<RetailParcelWorkEventCreateWithoutWorkInput, RetailParcelWorkEventUncheckedCreateWithoutWorkInput>
+  }
+
+  export type RetailParcelWorkEventCreateManyWorkInputEnvelope = {
+    data: RetailParcelWorkEventCreateManyWorkInput | RetailParcelWorkEventCreateManyWorkInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OnlineOrderUpsertWithoutParcelWorksInput = {
+    update: XOR<OnlineOrderUpdateWithoutParcelWorksInput, OnlineOrderUncheckedUpdateWithoutParcelWorksInput>
+    create: XOR<OnlineOrderCreateWithoutParcelWorksInput, OnlineOrderUncheckedCreateWithoutParcelWorksInput>
+    where?: OnlineOrderWhereInput
+  }
+
+  export type OnlineOrderUpdateToOneWithWhereWithoutParcelWorksInput = {
+    where?: OnlineOrderWhereInput
+    data: XOR<OnlineOrderUpdateWithoutParcelWorksInput, OnlineOrderUncheckedUpdateWithoutParcelWorksInput>
+  }
+
+  export type OnlineOrderUpdateWithoutParcelWorksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    idempotencyHash?: StringFieldUpdateOperationsInput | string
+    requestHash?: StringFieldUpdateOperationsInput | string
+    guestAccessHash?: StringFieldUpdateOperationsInput | string
+    guestAccessExpiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    paymentHold?: BoolFieldUpdateOperationsInput | boolean
+    shippingCostRevision?: IntFieldUpdateOperationsInput | number
+    buyerEmail?: StringFieldUpdateOperationsInput | string
+    destination?: JsonNullValueInput | InputJsonValue
+    origin?: JsonNullValueInput | InputJsonValue
+    service?: JsonNullValueInput | InputJsonValue
+    parcels?: JsonNullValueInput | InputJsonValue
+    packageVersion?: StringFieldUpdateOperationsInput | string
+    packingFeePolicyVersion?: IntFieldUpdateOperationsInput | number
+    itemSubtotal?: IntFieldUpdateOperationsInput | number
+    discountGoods?: IntFieldUpdateOperationsInput | number
+    packingFee?: IntFieldUpdateOperationsInput | number
+    shippingFee?: IntFieldUpdateOperationsInput | number
+    discountShipping?: IntFieldUpdateOperationsInput | number
+    total?: IntFieldUpdateOperationsInput | number
+    voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherKind?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    voucherVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: OnlineOrderItemUpdateManyWithoutOrderNestedInput
+    history?: OnlineOrderStatusHistoryUpdateManyWithoutOrderNestedInput
+    shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
+    shippingCosts?: RetailShippingCostUpdateManyWithoutOrderNestedInput
+    shippingCostApproval?: RetailShippingCostApprovalUpdateOneWithoutOrderNestedInput
+    voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
+    paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
+    emails?: RetailEmailOutboxUpdateManyWithoutOrderNestedInput
+    sale?: TransactionUpdateOneWithoutSourceOrderNestedInput
+  }
+
+  export type OnlineOrderUncheckedUpdateWithoutParcelWorksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    idempotencyHash?: StringFieldUpdateOperationsInput | string
+    requestHash?: StringFieldUpdateOperationsInput | string
+    guestAccessHash?: StringFieldUpdateOperationsInput | string
+    guestAccessExpiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    paymentHold?: BoolFieldUpdateOperationsInput | boolean
+    shippingCostRevision?: IntFieldUpdateOperationsInput | number
+    buyerEmail?: StringFieldUpdateOperationsInput | string
+    destination?: JsonNullValueInput | InputJsonValue
+    origin?: JsonNullValueInput | InputJsonValue
+    service?: JsonNullValueInput | InputJsonValue
+    parcels?: JsonNullValueInput | InputJsonValue
+    packageVersion?: StringFieldUpdateOperationsInput | string
+    packingFeePolicyVersion?: IntFieldUpdateOperationsInput | number
+    itemSubtotal?: IntFieldUpdateOperationsInput | number
+    discountGoods?: IntFieldUpdateOperationsInput | number
+    packingFee?: IntFieldUpdateOperationsInput | number
+    shippingFee?: IntFieldUpdateOperationsInput | number
+    discountShipping?: IntFieldUpdateOperationsInput | number
+    total?: IntFieldUpdateOperationsInput | number
+    voucherCode?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherKind?: NullableStringFieldUpdateOperationsInput | string | null
+    voucherAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    voucherVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: OnlineOrderItemUncheckedUpdateManyWithoutOrderNestedInput
+    history?: OnlineOrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
+    shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
+    shippingCosts?: RetailShippingCostUncheckedUpdateManyWithoutOrderNestedInput
+    shippingCostApproval?: RetailShippingCostApprovalUncheckedUpdateOneWithoutOrderNestedInput
+    voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
+    paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
+    emails?: RetailEmailOutboxUncheckedUpdateManyWithoutOrderNestedInput
+    sale?: TransactionUncheckedUpdateOneWithoutSourceOrderNestedInput
+  }
+
+  export type RetailParcelWorkEventUpsertWithWhereUniqueWithoutWorkInput = {
+    where: RetailParcelWorkEventWhereUniqueInput
+    update: XOR<RetailParcelWorkEventUpdateWithoutWorkInput, RetailParcelWorkEventUncheckedUpdateWithoutWorkInput>
+    create: XOR<RetailParcelWorkEventCreateWithoutWorkInput, RetailParcelWorkEventUncheckedCreateWithoutWorkInput>
+  }
+
+  export type RetailParcelWorkEventUpdateWithWhereUniqueWithoutWorkInput = {
+    where: RetailParcelWorkEventWhereUniqueInput
+    data: XOR<RetailParcelWorkEventUpdateWithoutWorkInput, RetailParcelWorkEventUncheckedUpdateWithoutWorkInput>
+  }
+
+  export type RetailParcelWorkEventUpdateManyWithWhereWithoutWorkInput = {
+    where: RetailParcelWorkEventScalarWhereInput
+    data: XOR<RetailParcelWorkEventUpdateManyMutationInput, RetailParcelWorkEventUncheckedUpdateManyWithoutWorkInput>
+  }
+
+  export type RetailParcelWorkEventScalarWhereInput = {
+    AND?: RetailParcelWorkEventScalarWhereInput | RetailParcelWorkEventScalarWhereInput[]
+    OR?: RetailParcelWorkEventScalarWhereInput[]
+    NOT?: RetailParcelWorkEventScalarWhereInput | RetailParcelWorkEventScalarWhereInput[]
+    id?: IntFilter<"RetailParcelWorkEvent"> | number
+    parcelWorkId?: IntFilter<"RetailParcelWorkEvent"> | number
+    status?: StringFilter<"RetailParcelWorkEvent"> | string
+    actualWeightGrams?: IntFilter<"RetailParcelWorkEvent"> | number
+    lengthMm?: IntFilter<"RetailParcelWorkEvent"> | number
+    widthMm?: IntFilter<"RetailParcelWorkEvent"> | number
+    heightMm?: IntFilter<"RetailParcelWorkEvent"> | number
+    pickupPlannedAt?: DateTimeNullableFilter<"RetailParcelWorkEvent"> | Date | string | null
+    pickupReference?: StringNullableFilter<"RetailParcelWorkEvent"> | string | null
+    version?: IntFilter<"RetailParcelWorkEvent"> | number
+    note?: StringFilter<"RetailParcelWorkEvent"> | string
+    actorId?: IntFilter<"RetailParcelWorkEvent"> | number
+    actorName?: StringFilter<"RetailParcelWorkEvent"> | string
+    createdAt?: DateTimeFilter<"RetailParcelWorkEvent"> | Date | string
+  }
+
+  export type RetailParcelWorkCreateWithoutEventsInput = {
+    parcelIndex: number
+    status?: string
+    actualWeightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    pickupPlannedAt?: Date | string | null
+    pickupReference?: string | null
+    version?: number
+    note?: string
+    updatedById: number
+    updatedByName: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    order: OnlineOrderCreateNestedOneWithoutParcelWorksInput
+  }
+
+  export type RetailParcelWorkUncheckedCreateWithoutEventsInput = {
+    id?: number
+    onlineOrderId: string
+    parcelIndex: number
+    status?: string
+    actualWeightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    pickupPlannedAt?: Date | string | null
+    pickupReference?: string | null
+    version?: number
+    note?: string
+    updatedById: number
+    updatedByName: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RetailParcelWorkCreateOrConnectWithoutEventsInput = {
+    where: RetailParcelWorkWhereUniqueInput
+    create: XOR<RetailParcelWorkCreateWithoutEventsInput, RetailParcelWorkUncheckedCreateWithoutEventsInput>
+  }
+
+  export type RetailParcelWorkUpsertWithoutEventsInput = {
+    update: XOR<RetailParcelWorkUpdateWithoutEventsInput, RetailParcelWorkUncheckedUpdateWithoutEventsInput>
+    create: XOR<RetailParcelWorkCreateWithoutEventsInput, RetailParcelWorkUncheckedCreateWithoutEventsInput>
+    where?: RetailParcelWorkWhereInput
+  }
+
+  export type RetailParcelWorkUpdateToOneWithWhereWithoutEventsInput = {
+    where?: RetailParcelWorkWhereInput
+    data: XOR<RetailParcelWorkUpdateWithoutEventsInput, RetailParcelWorkUncheckedUpdateWithoutEventsInput>
+  }
+
+  export type RetailParcelWorkUpdateWithoutEventsInput = {
+    parcelIndex?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    actualWeightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    pickupPlannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickupReference?: NullableStringFieldUpdateOperationsInput | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    updatedById?: IntFieldUpdateOperationsInput | number
+    updatedByName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: OnlineOrderUpdateOneRequiredWithoutParcelWorksNestedInput
+  }
+
+  export type RetailParcelWorkUncheckedUpdateWithoutEventsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    onlineOrderId?: StringFieldUpdateOperationsInput | string
+    parcelIndex?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    actualWeightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    pickupPlannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickupReference?: NullableStringFieldUpdateOperationsInput | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    updatedById?: IntFieldUpdateOperationsInput | number
+    updatedByName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type RetailVoucherClaimCreateWithoutVoucherInput = {
@@ -79712,6 +87209,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
     shippingCosts?: RetailShippingCostCreateNestedManyWithoutOrderInput
     shippingCostApproval?: RetailShippingCostApprovalCreateNestedOneWithoutOrderInput
+    parcelWorks?: RetailParcelWorkCreateNestedManyWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxCreateNestedManyWithoutOrderInput
     sale?: TransactionCreateNestedOneWithoutSourceOrderInput
@@ -79751,6 +87249,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
     shippingCosts?: RetailShippingCostUncheckedCreateNestedManyWithoutOrderInput
     shippingCostApproval?: RetailShippingCostApprovalUncheckedCreateNestedOneWithoutOrderInput
+    parcelWorks?: RetailParcelWorkUncheckedCreateNestedManyWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxUncheckedCreateNestedManyWithoutOrderInput
     sale?: TransactionUncheckedCreateNestedOneWithoutSourceOrderInput
@@ -79846,6 +87345,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
     shippingCosts?: RetailShippingCostUpdateManyWithoutOrderNestedInput
     shippingCostApproval?: RetailShippingCostApprovalUpdateOneWithoutOrderNestedInput
+    parcelWorks?: RetailParcelWorkUpdateManyWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUpdateManyWithoutOrderNestedInput
     sale?: TransactionUpdateOneWithoutSourceOrderNestedInput
@@ -79885,6 +87385,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
     shippingCosts?: RetailShippingCostUncheckedUpdateManyWithoutOrderNestedInput
     shippingCostApproval?: RetailShippingCostApprovalUncheckedUpdateOneWithoutOrderNestedInput
+    parcelWorks?: RetailParcelWorkUncheckedUpdateManyWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUncheckedUpdateManyWithoutOrderNestedInput
     sale?: TransactionUncheckedUpdateOneWithoutSourceOrderNestedInput
@@ -79924,6 +87425,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
     shippingCosts?: RetailShippingCostCreateNestedManyWithoutOrderInput
     shippingCostApproval?: RetailShippingCostApprovalCreateNestedOneWithoutOrderInput
+    parcelWorks?: RetailParcelWorkCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxCreateNestedManyWithoutOrderInput
     sale?: TransactionCreateNestedOneWithoutSourceOrderInput
@@ -79963,6 +87465,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
     shippingCosts?: RetailShippingCostUncheckedCreateNestedManyWithoutOrderInput
     shippingCostApproval?: RetailShippingCostApprovalUncheckedCreateNestedOneWithoutOrderInput
+    parcelWorks?: RetailParcelWorkUncheckedCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxUncheckedCreateNestedManyWithoutOrderInput
     sale?: TransactionUncheckedCreateNestedOneWithoutSourceOrderInput
@@ -80128,6 +87631,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
     shippingCosts?: RetailShippingCostUpdateManyWithoutOrderNestedInput
     shippingCostApproval?: RetailShippingCostApprovalUpdateOneWithoutOrderNestedInput
+    parcelWorks?: RetailParcelWorkUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUpdateManyWithoutOrderNestedInput
     sale?: TransactionUpdateOneWithoutSourceOrderNestedInput
@@ -80167,6 +87671,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
     shippingCosts?: RetailShippingCostUncheckedUpdateManyWithoutOrderNestedInput
     shippingCostApproval?: RetailShippingCostApprovalUncheckedUpdateOneWithoutOrderNestedInput
+    parcelWorks?: RetailParcelWorkUncheckedUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUncheckedUpdateManyWithoutOrderNestedInput
     sale?: TransactionUncheckedUpdateOneWithoutSourceOrderNestedInput
@@ -80766,6 +88271,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
     shippingCosts?: RetailShippingCostCreateNestedManyWithoutOrderInput
     shippingCostApproval?: RetailShippingCostApprovalCreateNestedOneWithoutOrderInput
+    parcelWorks?: RetailParcelWorkCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
     sale?: TransactionCreateNestedOneWithoutSourceOrderInput
@@ -80805,6 +88311,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
     shippingCosts?: RetailShippingCostUncheckedCreateNestedManyWithoutOrderInput
     shippingCostApproval?: RetailShippingCostApprovalUncheckedCreateNestedOneWithoutOrderInput
+    parcelWorks?: RetailParcelWorkUncheckedCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
     sale?: TransactionUncheckedCreateNestedOneWithoutSourceOrderInput
@@ -80860,6 +88367,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
     shippingCosts?: RetailShippingCostUpdateManyWithoutOrderNestedInput
     shippingCostApproval?: RetailShippingCostApprovalUpdateOneWithoutOrderNestedInput
+    parcelWorks?: RetailParcelWorkUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
     sale?: TransactionUpdateOneWithoutSourceOrderNestedInput
@@ -80899,6 +88407,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
     shippingCosts?: RetailShippingCostUncheckedUpdateManyWithoutOrderNestedInput
     shippingCostApproval?: RetailShippingCostApprovalUncheckedUpdateOneWithoutOrderNestedInput
+    parcelWorks?: RetailParcelWorkUncheckedUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
     sale?: TransactionUncheckedUpdateOneWithoutSourceOrderNestedInput
@@ -80962,6 +88471,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentCreateNestedManyWithoutOrderInput
     shippingCosts?: RetailShippingCostCreateNestedManyWithoutOrderInput
     shippingCostApproval?: RetailShippingCostApprovalCreateNestedOneWithoutOrderInput
+    parcelWorks?: RetailParcelWorkCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxCreateNestedManyWithoutOrderInput
@@ -81001,6 +88511,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedCreateNestedManyWithoutOrderInput
     shippingCosts?: RetailShippingCostUncheckedCreateNestedManyWithoutOrderInput
     shippingCostApproval?: RetailShippingCostApprovalUncheckedCreateNestedOneWithoutOrderInput
+    parcelWorks?: RetailParcelWorkUncheckedCreateNestedManyWithoutOrderInput
     voucherClaim?: RetailVoucherClaimUncheckedCreateNestedOneWithoutOrderInput
     paymentAttempt?: RetailPaymentAttemptUncheckedCreateNestedOneWithoutOrderInput
     emails?: RetailEmailOutboxUncheckedCreateNestedManyWithoutOrderInput
@@ -81233,6 +88744,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUpdateManyWithoutOrderNestedInput
     shippingCosts?: RetailShippingCostUpdateManyWithoutOrderNestedInput
     shippingCostApproval?: RetailShippingCostApprovalUpdateOneWithoutOrderNestedInput
+    parcelWorks?: RetailParcelWorkUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUpdateManyWithoutOrderNestedInput
@@ -81272,6 +88784,7 @@ export namespace Prisma {
     shipments?: OnlineOrderShipmentUncheckedUpdateManyWithoutOrderNestedInput
     shippingCosts?: RetailShippingCostUncheckedUpdateManyWithoutOrderNestedInput
     shippingCostApproval?: RetailShippingCostApprovalUncheckedUpdateOneWithoutOrderNestedInput
+    parcelWorks?: RetailParcelWorkUncheckedUpdateManyWithoutOrderNestedInput
     voucherClaim?: RetailVoucherClaimUncheckedUpdateOneWithoutOrderNestedInput
     paymentAttempt?: RetailPaymentAttemptUncheckedUpdateOneWithoutOrderNestedInput
     emails?: RetailEmailOutboxUncheckedUpdateManyWithoutOrderNestedInput
@@ -85053,6 +92566,7 @@ export namespace Prisma {
     mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     measurements?: JsonNullValueInput | InputJsonValue
     order?: OnlineOrderUpdateOneRequiredWithoutItemsNestedInput
+    work?: RetailItemWorkUpdateOneWithoutItemNestedInput
   }
 
   export type OnlineOrderItemUncheckedUpdateWithoutProductInput = {
@@ -85069,6 +92583,7 @@ export namespace Prisma {
     mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
     mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     measurements?: JsonNullValueInput | InputJsonValue
+    work?: RetailItemWorkUncheckedUpdateOneWithoutItemNestedInput
   }
 
   export type OnlineOrderItemUncheckedUpdateManyWithoutProductInput = {
@@ -85355,6 +92870,24 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type RetailParcelWorkCreateManyOrderInput = {
+    id?: number
+    parcelIndex: number
+    status?: string
+    actualWeightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    pickupPlannedAt?: Date | string | null
+    pickupReference?: string | null
+    version?: number
+    note?: string
+    updatedById: number
+    updatedByName: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type RetailEmailOutboxCreateManyOrderInput = {
     id: string
     eventKey: string
@@ -85389,6 +92922,7 @@ export namespace Prisma {
     mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     measurements?: JsonNullValueInput | InputJsonValue
     product?: ProductUpdateOneRequiredWithoutOnlineOrderItemsNestedInput
+    work?: RetailItemWorkUpdateOneWithoutItemNestedInput
   }
 
   export type OnlineOrderItemUncheckedUpdateWithoutOrderInput = {
@@ -85405,6 +92939,7 @@ export namespace Prisma {
     mtoMin?: NullableIntFieldUpdateOperationsInput | number | null
     mtoMax?: NullableIntFieldUpdateOperationsInput | number | null
     measurements?: JsonNullValueInput | InputJsonValue
+    work?: RetailItemWorkUncheckedUpdateOneWithoutItemNestedInput
   }
 
   export type OnlineOrderItemUncheckedUpdateManyWithoutOrderInput = {
@@ -85524,6 +93059,61 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type RetailParcelWorkUpdateWithoutOrderInput = {
+    parcelIndex?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    actualWeightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    pickupPlannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickupReference?: NullableStringFieldUpdateOperationsInput | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    updatedById?: IntFieldUpdateOperationsInput | number
+    updatedByName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: RetailParcelWorkEventUpdateManyWithoutWorkNestedInput
+  }
+
+  export type RetailParcelWorkUncheckedUpdateWithoutOrderInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    parcelIndex?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    actualWeightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    pickupPlannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickupReference?: NullableStringFieldUpdateOperationsInput | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    updatedById?: IntFieldUpdateOperationsInput | number
+    updatedByName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: RetailParcelWorkEventUncheckedUpdateManyWithoutWorkNestedInput
+  }
+
+  export type RetailParcelWorkUncheckedUpdateManyWithoutOrderInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    parcelIndex?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    actualWeightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    pickupPlannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickupReference?: NullableStringFieldUpdateOperationsInput | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    updatedById?: IntFieldUpdateOperationsInput | number
+    updatedByName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type RetailEmailOutboxUpdateWithoutOrderInput = {
     id?: StringFieldUpdateOperationsInput | string
     eventKey?: StringFieldUpdateOperationsInput | string
@@ -85621,6 +93211,112 @@ export namespace Prisma {
     actualFee?: IntFieldUpdateOperationsInput | number
     reference?: StringFieldUpdateOperationsInput | string
     version?: IntFieldUpdateOperationsInput | number
+    actorId?: IntFieldUpdateOperationsInput | number
+    actorName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailItemWorkEventCreateManyWorkInput = {
+    id?: number
+    preparedQty: number
+    qcQty: number
+    version: number
+    note: string
+    actorId: number
+    actorName: string
+    createdAt?: Date | string
+  }
+
+  export type RetailItemWorkEventUpdateWithoutWorkInput = {
+    preparedQty?: IntFieldUpdateOperationsInput | number
+    qcQty?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    actorId?: IntFieldUpdateOperationsInput | number
+    actorName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailItemWorkEventUncheckedUpdateWithoutWorkInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    preparedQty?: IntFieldUpdateOperationsInput | number
+    qcQty?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    actorId?: IntFieldUpdateOperationsInput | number
+    actorName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailItemWorkEventUncheckedUpdateManyWithoutWorkInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    preparedQty?: IntFieldUpdateOperationsInput | number
+    qcQty?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    actorId?: IntFieldUpdateOperationsInput | number
+    actorName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailParcelWorkEventCreateManyWorkInput = {
+    id?: number
+    status: string
+    actualWeightGrams: number
+    lengthMm: number
+    widthMm: number
+    heightMm: number
+    pickupPlannedAt?: Date | string | null
+    pickupReference?: string | null
+    version: number
+    note: string
+    actorId: number
+    actorName: string
+    createdAt?: Date | string
+  }
+
+  export type RetailParcelWorkEventUpdateWithoutWorkInput = {
+    status?: StringFieldUpdateOperationsInput | string
+    actualWeightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    pickupPlannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickupReference?: NullableStringFieldUpdateOperationsInput | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    actorId?: IntFieldUpdateOperationsInput | number
+    actorName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailParcelWorkEventUncheckedUpdateWithoutWorkInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    actualWeightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    pickupPlannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickupReference?: NullableStringFieldUpdateOperationsInput | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
+    actorId?: IntFieldUpdateOperationsInput | number
+    actorName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RetailParcelWorkEventUncheckedUpdateManyWithoutWorkInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    actualWeightGrams?: IntFieldUpdateOperationsInput | number
+    lengthMm?: IntFieldUpdateOperationsInput | number
+    widthMm?: IntFieldUpdateOperationsInput | number
+    heightMm?: IntFieldUpdateOperationsInput | number
+    pickupPlannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickupReference?: NullableStringFieldUpdateOperationsInput | string | null
+    version?: IntFieldUpdateOperationsInput | number
+    note?: StringFieldUpdateOperationsInput | string
     actorId?: IntFieldUpdateOperationsInput | number
     actorName?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string

@@ -56,6 +56,10 @@ async function main() {
       .replace(/model RetailShippingCost \{[^]*?\n\}/,"")
       .replace(/model RetailShippingCostEvent \{[^]*?\n\}/,"")
       .replace(/model RetailShippingCostApproval \{[^]*?\n\}/,"")
+      .replace(/model RetailItemWork \{[^]*?\n\}/,"")
+      .replace(/model RetailItemWorkEvent \{[^]*?\n\}/,"")
+      .replace(/model RetailParcelWork \{[^]*?\n\}/,"")
+      .replace(/model RetailParcelWorkEvent \{[^]*?\n\}/,"")
       .replace(/model RetailVoucher \{[^]*?\n\}/,"")
       .replace(/model RetailVoucherClaim \{[^]*?\n\}/,"")
       .replace(/model RetailPaymentAttempt \{[^]*?\n\}/,"")
@@ -67,7 +71,7 @@ async function main() {
       .replace(/^ +paymentAttempt +.*$/gm,"")
       .replace(/^ +refunds +.*$/gm,"")
       .replace(/^ +emails +.*$/gm,"")
-      .replace(/^ +(?:shippingCostRevision|shippingCosts|shippingCostApproval|events) +.*$/gm,"")
+      .replace(/^ +(?:shippingCostRevision|shippingCosts|shippingCostApproval|parcelWorks|work|events) +.*$/gm,"")
       .replace(/^ +(?:onlineOrderItems|sourceOrder|sourceOrderId|retailCode|retailBreakdown|channel|sale) +.*$/gm,"")
       .replace(/^ +(?:categoryId|category |catalogSlug|catalogDescription|weightGrams|lengthMm|widthMm|heightMm|posEnabled|retailEnabled|catalogSlugLocked|catalogVersion|retailPublished|packingRules) +.*$/gm,"");
     assert.notEqual(catalogFree,schema);
@@ -209,6 +213,10 @@ async function main() {
     migrate("rekonsiliasi-ongkir-retail.sql");
     assert.equal(await db.retailShippingCost.count(),0);
     assert.equal(await db.retailShippingCostEvent.count(),0);
+    migrate("produksi-pemenuhan-retail.sql");
+    migrate("produksi-pemenuhan-retail.sql");
+    assert.equal(await db.retailItemWork.count(),0);
+    assert.equal(await db.retailParcelWork.count(),0);
     assert.match((await db.$queryRaw`SELECT column_default AS value FROM information_schema.columns
       WHERE table_name='Transaction' AND column_name='channel'`)[0].value,/LEGACY/);
     setDatabase(db);
@@ -662,7 +670,8 @@ async function browserChecks({phone,code,trx,saleId}) {
     const urls = [], errors = [];
     page.on("request",r=>urls.push(r.url()));
     page.on("pageerror",e=>errors.push(e.name));
-    await page.addInitScript(()=>{window.print=()=>{};window.open=url=>{window.intercepted=url;};});
+    await page.addInitScript(()=>{window.print=()=>{};window.__originalOpen=window.open.bind(window);
+      window.open=url=>{window.intercepted=url;};});
     for(let i=0;i<50;i++){
       if(await fetch(baseURL+"/api/produk?public=1").then(r=>r.ok).catch(()=>false)) break;
       await new Promise(done=>setTimeout(done,200));
@@ -1060,6 +1069,7 @@ async function browserChecks({phone,code,trx,saleId}) {
       console.log("Browser katalog Owner, pengukuran, varian, muat ulang dan responsif OK",width);
     }
     await ownerRetailTrackingBrowserChecks(page,answers);
+    await ownerRetailProductionBrowserChecks(page,answers);
     await ownerRetailVoucherBrowserChecks(page);
     await ownerRetailPaymentBrowserChecks(page);
     await ownerRetailRefundBrowserChecks(page);
@@ -1244,6 +1254,7 @@ async function ownerRetailTrackingBrowserChecks(page,answers) {
   const accessPattern="**/api/pesanan-online/akses";
   const costPattern="**/api/pesanan-online/rekonsiliasi";
   const order={code:"LF-ABCDEF123456",status:"PAID",paymentHold:false,parcelCount:1,shipments:[],
+    fulfillmentSummary:{qcReady:true,packedReady:true,packedCount:1},
     shippingCosts:[],shippingCostRevision:0,shippingCostApproval:null,
     shippingSummary:{quotedGross:1000,promoShipping:0,customerNet:1000,actualTotal:null,
       differenceFromQuote:null,businessContribution:null,excess:null,complete:false,approved:false,ready:false}};
@@ -1293,6 +1304,71 @@ async function ownerRetailTrackingBrowserChecks(page,answers) {
     await page.setViewportSize({width:1440,height:900});
     console.log("Browser Owner resi dan rotasi akses retail OK");
   } finally { await page.unroute(routePattern); await page.unroute(accessPattern); await page.unroute(costPattern); }
+}
+
+async function ownerRetailProductionBrowserChecks(page,answers) {
+  const pattern="**/api/produksi-retail*";
+  const order={code:"LF-ABCDEF123457",status:"PAID",paymentHold:false,refundBlocked:false,
+    destination:{recipientName:"Pembeli Uji",phone:"081234567890",address:"Jalan Uji 1",
+      district:"Kecamatan",city:"Kota",province:"Provinsi",postalCode:"12345"},
+    parcels:[{allocations:[{productId:900001,variantId:null,quantity:2}]}],
+    items:[{id:700001,productId:900001,variantId:null,productName:"Bunga Uji",variantName:null,
+      quantity:2,fulfillment:"MTO",mtoMin:2,mtoMax:4,work:null}],
+    parcelWorks:[],shipments:[],summary:{totalPieces:2,preparedPieces:0,qcPieces:0,qcReady:false,
+      packedCount:0,parcelCount:1,packedReady:false,fulfillmentStatus:"PRODUCTION"}};
+  await page.route(pattern,async route=>{
+    const method=route.request().method();
+    if(method==="PUT") {
+      const data=route.request().postDataJSON();
+      order.items[0].work={preparedQty:data.preparedQty,qcQty:data.qcQty,version:0,note:data.note,
+        events:[{id:1,preparedQty:data.preparedQty,qcQty:data.qcQty,
+          actorName:"Owner",note:data.note,createdAt:new Date().toISOString()}]};
+      order.summary={...order.summary,preparedPieces:data.preparedQty,qcPieces:data.qcQty,
+        qcReady:true,fulfillmentStatus:"READY_FOR_PACKING"};
+      await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify(order.items[0].work)});
+    } else if(method==="POST") {
+      const data=route.request().postDataJSON();
+      order.parcelWorks=[{parcelIndex:0,status:"PACKED",version:0,actualWeightGrams:data.actualWeightGrams,
+        lengthMm:data.lengthMm,widthMm:data.widthMm,heightMm:data.heightMm,
+        pickupPlannedAt:null,pickupReference:null,events:[]}];
+      order.summary={...order.summary,packedCount:1,packedReady:true,fulfillmentStatus:"PACKED"};
+      await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify(order.parcelWorks[0])});
+    } else await route.fulfill({status:200,contentType:"application/json",
+      body:JSON.stringify(route.request().url().includes("?code=")?order:[order])});
+  });
+  try {
+    await page.goto("/produksi-retail");
+    await page.getByRole("heading",{name:"Produksi dan pemenuhan retail"}).waitFor();
+    await page.getByLabel("Antrean 50 order lunas terbaru").selectOption(order.code);
+    await page.getByRole("button",{name:"Tandai dikemas"}).waitFor();
+    assert(await page.getByRole("button",{name:"Tandai dikemas"}).isDisabled());
+    await page.getByLabel("Disiapkan (pcs)").fill("2");
+    await page.getByLabel("Lolos QC (pcs)").fill("2");
+    await page.getByRole("button",{name:"Simpan progres"}).click();
+    await page.getByText("Progres tersimpan.").waitFor();
+    await page.getByLabel("Berat gram").fill("500");
+    await page.getByLabel("Panjang mm").fill("200");
+    await page.getByLabel("Lebar mm").fill("100");
+    await page.getByLabel("Tinggi mm").fill("80");
+    await page.getByRole("button",{name:"Tandai dikemas"}).click();
+    await page.getByText("Status paket tersimpan.").waitFor();
+    assert(await page.getByRole("button",{name:"Cetak label paket"}).isEnabled());
+    await page.evaluate(()=>{window.open=window.__originalOpen;});
+    const popupPromise=page.waitForEvent("popup");
+    await page.getByRole("button",{name:"Cetak label paket"}).click();
+    const labelPage=await popupPromise;
+    await labelPage.locator("body").waitFor();
+    const labelText=await labelPage.locator("body").innerText();
+    assert(labelText.includes("Bunga Uji"));
+    assert(labelText.includes("Pembeli Uji"));
+    assert(!labelText.includes("guestToken"));
+    await labelPage.close();
+    await page.setViewportSize({width:390,height:844});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.setViewportSize({width:1440,height:900});
+    answers.push(true);
+    console.log("Browser Owner produksi, QC, paket dan responsif OK");
+  } finally { await page.unroute(pattern); }
 }
 
 async function retailBrowserChecks(browser,baseURL) {
